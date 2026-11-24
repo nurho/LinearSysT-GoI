@@ -51,11 +51,18 @@ data Token = Token
   , tokD :: [DElem]
   } deriving (Eq, Show)
 
+-- | Statistics of a run. The peaks are taken over every token the run
+-- passes through, including the first; the C code's @-DMEMSTATS@ computes
+-- the @stPeak*@ fields the same way.
 data Stats = Stats
-  { stJumps :: !Int   -- ^ number of edges travelled
-  , stMaxM  :: !Int
-  , stMaxI  :: !Int   -- ^ maximum height of i plus all the s stacks
-  , stMaxD  :: !Int
+  { stJumps     :: !Int   -- ^ number of edges travelled
+  , stMaxM      :: !Int
+  , stMaxI      :: !Int   -- ^ maximum height of i plus all the s stacks
+  , stMaxD      :: !Int
+  , stPeakIWords :: !Int  -- ^ peak words in i (a pair is 2 words, a count 1)
+  , stPeakSWords :: !Int  -- ^ peak words in all the s stacks together
+  , stPeakBits  :: !Int   -- ^ peak size of the whole token at one moment:
+                          --   one bit per m entry plus 64 per word of i, s, d
   } deriving (Eq, Show)
 
 initialToken :: Token
@@ -137,12 +144,22 @@ step kind port tok@(Token m i s d) = case (kind, port) of
     bad = Left ("stuck at " ++ show kind ++ " port " ++ show port ++ " with " ++ show tok)
 
 measure :: Token -> Stats -> Stats
-measure (Token m i s d) (Stats j mm mi md) =
-  Stats (j + 1) (max mm (length m)) (max mi (length i + sum (map length (IM.elems s)))) (max md (length d))
+measure (Token m i s d) (Stats j mm mi md piw psw pb) =
+  Stats (j + 1) (max mm lm) (max mi (length i + sum (map length ss))) (max md ld)
+        (max piw iw) (max psw sw) (max pb (lm + 64 * (iw + sw + ld)))
+  where
+    ss = IM.elems s
+    lm = length m
+    ld = length d
+    iw = words' i
+    sw = sum (map words' ss)
+    words' = sum . map size
+    size (INum _) = 1
+    size (IPair _ _) = 2
 
 -- | Run from a start token until the token returns to the root.
 runFrom :: Int -> Net -> Token -> Either String (Token, Stats)
-runFrom fuel net tok0 = go fuel (target net (0, 0)) tok0 (measure tok0 (Stats (-1) 0 0 0))
+runFrom fuel net tok0 = go fuel (target net (0, 0)) tok0 (measure tok0 (Stats (-1) 0 0 0 0 0 0))
   where
     go 0 _ _ _ = Left "out of fuel"
     go f (n, p) tok st = case IM.lookup n (netNodes net) of

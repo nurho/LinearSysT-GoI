@@ -6,14 +6,20 @@
 -- 4. QuickCheck on random closed, linear, well-typed programs of type N:
 --    the token machine agrees with the reference evaluator, and running it
 --    backwards from the answer returns to the initial question.
+-- 5. The generated C with -DMEMSTATS reports the same peak token sizes as
+--    the Haskell machine (skipped if there is no C compiler).
 module Main (main) where
 
+import Control.Exception (IOException, try)
 import Control.Monad.State.Strict
 import Data.IORef
 import qualified Data.IntMap.Strict as IM
-import System.Exit (exitFailure)
+import System.Directory (getTemporaryDirectory, removeFile)
+import System.Exit (ExitCode (..), exitFailure)
+import System.Process (readProcessWithExitCode)
 import Test.QuickCheck
 
+import CGen
 import Check
 import Eval
 import Machine
@@ -75,10 +81,8 @@ paperTraces ref = do
 
 -- 2. Examples ---------------------------------------------------------------------
 
-examples :: Failures -> IO ()
-examples ref = do
-  putStrLn "Examples"
-  mapM_ (check1 ref)
+exampleList :: [(String, Integer)]
+exampleList =
     [ ("add 2 3", 5), ("mult 3 4", 12), ("ack 2 3", 9), ("ack 3 2", 29)
     , ("two two (\\x. S x) 0", 4), ("two two two (\\x. S x) 0", 16)
     , ("iter 0 (\\x. S x) 7", 7), ("let <a, b> = <2, 5> in iter a (\\x. S x) b", 7)
@@ -86,6 +90,11 @@ examples ref = do
     , ("(\\f. iter 2 f (\\y. S y)) (\\h u. h (S u)) 0", 3)
     , ("let <f, g> = <\\x. S x, \\y. S (S y)> in f (g 0)", 3)
     ]
+
+examples :: Failures -> IO ()
+examples ref = do
+  putStrLn "Examples"
+  mapM_ (check1 ref) exampleList
   where
     check1 r (src, n) = do
       let t = prog (defs ++ src)
@@ -372,12 +381,59 @@ numeralTower t = case t of
     isEta f (Lam y (App (Var f') (Var y'))) = f == f' && y == y'
     isEta _ _ = False
 
+-- 5. Memory statistics of the generated C ---------------------------------------
+
+-- | Compile each example to C with -DMEMSTATS, run it and compare the peaks
+-- it prints with the Haskell machine's. (Without -DSHARE_SUCC, which the
+-- Haskell machine does not model.)
+cMemStats :: Failures -> IO ()
+cMemStats ref = do
+  putStrLn "C -DMEMSTATS peaks agree with the Haskell machine"
+  cc <- try (readProcessWithExitCode "cc" ["--version"] "") :: IO (Either IOException (ExitCode, String, String))
+  case cc of
+    Right (ExitSuccess, _, _) -> do
+      tmp <- getTemporaryDirectory
+      mapM_ (one tmp) (zip [0 :: Int ..] exampleList)
+    _ -> putStrLn "  skip  no C compiler (cc) found"
+  where
+    one tmp (k, (src, _)) = do
+      let t = prog (defs ++ src)
+          cfile = tmp ++ "/linsyst-memstats-" ++ show k ++ ".c"
+          exe = tmp ++ "/linsyst-memstats-" ++ show k
+      writeFile cfile (emitC src (compile t))
+      (ec, _, err) <- readProcessWithExitCode "cc" ["-O1", "-DMEMSTATS", "-o", exe, cfile] ""
+      got <- case ec of
+        ExitSuccess -> do
+          (_, out, err') <- readProcessWithExitCode exe [] ""
+          removeFile exe
+          pure (Right (out, memLine err'))
+        _ -> pure (Left err)
+      removeFile cfile
+      let want = case runNat fuel (compile t) of
+            Right (n, st) -> Right ( show n
+                                   , [ ("peak_m_bits", stMaxM st), ("peak_i_words", stPeakIWords st)
+                                     , ("peak_s_words", stPeakSWords st), ("peak_d_words", stMaxD st)
+                                     , ("peak_token_bits", stPeakBits st) ] )
+            Left e -> Left e
+      case (got, want) of
+        (Right (out, kvs), Right (n, ws)) -> do
+          let ok = words out == [n] && all (\(key, v) -> lookup key kvs == Just v) ws
+          expect ref (src ++ ": " ++ unwords [ key ++ "=" ++ show v | (key, v) <- ws ]) ok
+          unless ok (putStrLn ("        C printed " ++ show out ++ " " ++ show kvs))
+        (Left e, _) -> expect ref (src ++ ": C compile failed: " ++ e) False
+        (_, Left e) -> expect ref (src ++ ": machine failed: " ++ e) False
+    -- "memstats key=value ..." -> [(key, value)]
+    memLine err = [ (key, read (drop 1 v)) | l <- lines err, ("memstats" : kvs) <- [words l]
+                                          , kv <- kvs, let (key, v) = break (== '=') kv
+                                          , key /= "peak_token_bytes", key /= "peak_rss_kb" ]
+
 main :: IO ()
 main = do
   ref <- newIORef 0
   paperTraces ref
   examples ref
   rejections ref
+  cMemStats ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
   rs <- sequence

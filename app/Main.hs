@@ -60,6 +60,9 @@ go cmd file out = do
       putStrLn ("result " ++ show n)
       putStrLn ("jumps " ++ show (stJumps st) ++ ", max m " ++ show (stMaxM st)
                 ++ ", max i " ++ show (stMaxI st) ++ ", max d " ++ show (stMaxD st))
+      putStrLn ("peak words: i " ++ show (stPeakIWords st) ++ ", s " ++ show (stPeakSWords st)
+                ++ "; peak token " ++ show (stPeakBits st) ++ " bits ("
+                ++ show ((stPeakBits st + 7) `div` 8) ++ " bytes)")
       ref <- orDie (evalNat term)
       if ref == n then putStrLn "agrees with the reference evaluator"
                   else die' ("DISAGREES with the reference evaluator: " ++ show ref)

@@ -37,7 +37,8 @@ Options when compiling the generated C:
 | `-DCOUNT` | count jumps and maximum stack heights (leave off for energy runs) |
 | `-DSHARE_SUCC` | S reuses its result's question for its argument (Mackie §5); keeps d small |
 | `-DREPEAT=n` | repeat the computation n times (to measure short programs) |
-| `-DMMAX` `-DIMAX` `-DSMAX` `-DDMAX` | stack sizes |
+| `-DMEMSTATS` | report the peak size of the token and the peak RSS (see [Memory](#memory)) |
+| `-DMMAX` `-DIMAX` `-DSMAX` `-DDMAX` | stack sizes in entries: m and i 4096, s 2¹⁶ per t node, d 2¹⁷; an overflow names the flag to raise |
 
 ## The language
 
@@ -112,11 +113,11 @@ With `-DSHARE_SUCC`:
 | two two two two (λx.Sx) 0 | 65536 | 2 | 2 | 92M | 112M |
 | ack 3 2 | 29 | 15 | 15 | 2.4M | 3.5M |
 | ack 2 24 | 51 | 26 | 26 | 537M | 7,114M |
-| ack 3 3 | 61 | 31 | — | 4.7M | 227,640M |
+| ack 3 3 | 61 | 31 | 31 | 4.7M | 227,640M |
 
-- **d matches exactly** in every row that was measured with this option.
-  `ack 3 3` was only run without the option, where d is 61 and not
-  comparable.
+- **d matches exactly** in every row. For `ack 3 3` it was measured with
+  `-DMEMSTATS` (see [Memory](#memory)); its jump count is from a run
+  without `-DSHARE_SUCC`.
 - **Jump counts are close for the two smaller programs** but much larger
   for `ack 2 24` and `ack 3 3`.
   - The node rules can't explain the gap: I, c and c′ are the paper's
@@ -137,6 +138,8 @@ With `-DSHARE_SUCC`:
 - Example programs through four checks: type checker, evaluator, machine,
   and a backward run that must end at the initial question.
 - Programs the type system must reject.
+- The generated C, compiled with `-DMEMSTATS`, reports the same peaks as the
+  Haskell machine for every example (skipped if there is no `cc`).
 - QuickCheck on random closed, linear, well-typed programs:
   - the generator only produces programs the checker accepts
   - the machine agrees with the evaluator
@@ -163,3 +166,62 @@ integrates power over the run and subtracts idle power, giving joules used by
 the program. `bench/run-all.sh` builds the GoI and conventional versions of
 each workload, calibrates `REPEAT` so each run lasts a few seconds, and
 measures them.
+
+## Memory
+
+`bench/memory.sh` builds each workload with `-DMEMSTATS`, runs it once and
+writes `bench/out/memory.csv`. `ACK33=1` adds `ack 3 3`, which takes a
+while: sampling the token at every jump makes the GoI C about 5–10× slower.
+On an Apple M-series Mac the `-DSHARE_SUCC` build took 7.3 minutes with
+`-DMEMSTATS`, against 43 s without. So never use `-DMEMSTATS` for energy
+runs. What is counted:
+
+- **GoI:** the token, sampled after every step, the same way as the
+  Haskell machine's `Stats`. A test checks that the two agree.
+  - m is one bit per entry (Mackie §5).
+  - In i and s, a pair of counters is 2 words and a bare count is 1 word.
+  - d is 1 word per entry.
+  - `peak_bytes` is the largest the whole token gets at any one moment,
+    rounded up to whole bytes. This is not the sum of the separate peaks.
+- **Conventional:** how far the call stack goes below `main`, from probing
+  `__builtin_frame_address(0)` in each call. Taking a local's address
+  instead would stop the compiler turning `ack`'s tail calls into a loop,
+  so the measured build would no longer match the one used for energy.
+  Painting the stack gives the same figure to within 16 bytes (the deepest
+  frame's saved registers).
+- **RSS** is that of the whole process. It is mostly the C runtime: a
+  program that does nothing uses about 1.7 MB.
+
+macOS (Apple clang, `-O2`):
+
+| program | version | peak bytes | m bits | i words | s words | d words | RSS KB |
+|---|---|---|---|---|---|---|---|
+| ack 2 3 | GoI | 121 | 2 | 4 | 4 | 9 | 1792 |
+| | GoI + SHARE_SUCC | 81 | 2 | 4 | 4 | 5 | 1792 |
+| | conventional | 464 (stack) | | | | | 1728 |
+| ack 3 2 | GoI | 297 | 2 | 4 | 6 | 29 | 1792 |
+| | GoI + SHARE_SUCC | 177 | 2 | 4 | 6 | 15 | 1792 |
+| | conventional | 1104 (stack) | | | | | 1728 |
+| two two two two (λx.Sx) 0 | GoI | 1,048,913 | 5 | 2 | 65577 | 65538 | 3536 |
+| | GoI + SHARE_SUCC | 524,625 | 5 | 2 | 65577 | 2 | 3024 |
+| | conventional | 240 (stack) | | | | | 1744 |
+| ack 3 3 | GoI | 553 | 2 | 4 | 6 | 61 | 1776 |
+| | GoI + SHARE_SUCC | 305 | 2 | 4 | 6 | 31 | 1776 |
+| | conventional | 2128 (stack) | | | | | 1744 |
+
+- **For Ackermann the token is smaller than the conventional call stack:**
+  about 4× smaller, or 6–7× with `-DSHARE_SUCC`. The d stack is the
+  part that grows.
+  - The conventional stack holds a 32-byte frame for each pending inner
+    call, and how many calls are pending grows with the result.
+  - The token's d stack also grows with the result, but at 8 bytes an
+    entry. `-DSHARE_SUCC` roughly halves it.
+- **For `two4` the token is very large,** although m, i and d stay tiny
+  with `-DSHARE_SUCC`. At its peak the s stacks hold 65,577 words (about
+  2¹⁵ saved counter pairs). One t node alone needs more than 32,769
+  entries, which is why `SMAX` stays at 2¹⁶. The conventional loop needs a
+  constant 240 bytes. Worth checking whether this growth is inherent, or
+  comes from the one-stack-per-t-node choice in decision 3.
+- These are the token's own sizes. The generated C reserves static arrays
+  of the maximum sizes, but pages it never touches aren't resident, as the
+  RSS column shows.

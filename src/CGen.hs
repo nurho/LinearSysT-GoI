@@ -12,7 +12,15 @@
 -- * @-DSHARE_SUCC@  S reuses the question of its result for its argument
 --                   instead of pushing a new ∗ (Mackie, Section 5). Still
 --                   deterministic and reversible; the data stack stays small.
--- * @-DMMAX@, @-DIMAX@, @-DSMAX@, @-DDMAX@  stack sizes (default 2¹⁶, d 2²⁰).
+-- * @-DMEMSTATS@   track the size of the token after every step and print
+--                   its peaks (and the peak RSS) to stderr at exit; see
+--                   'runtime'. Off, the generated code is unchanged.
+-- * @-DMMAX@, @-DIMAX@  sizes of m and i in entries (default 4096);
+--   @-DSMAX@ the size of each t node's own stack (default 2¹⁶ per t node);
+--   @-DDMAX@ the size of d (default 2¹⁷: without @-DSHARE_SUCC@ every S
+--   pushes a question, and two4 needs 65538). Pages of these static arrays
+--   that are never touched are not resident, so large sizes cost address
+--   space, not memory. An overflow names the -D to raise.
 module CGen
   ( emitC
   ) where
@@ -108,22 +116,39 @@ block net (n, kind) = case kind of
     l p = label (n, p) ++ ":"
     j p = jump net n p
 
+-- | The run-time system: the four stacks of the token and the macros the
+-- node blocks use.
+--
+-- With @-DMEMSTATS@, 'TICK' (run once per jump, i.e. after every step,
+-- like 'Machine.measure') also samples the current size of the token:
+--
+-- * m: one bit per entry (Mackie, Section 5);
+-- * i and s: a pair of counters is 2 words, a bare count 1 word;
+-- * d: 1 word per entry;
+--
+-- and keeps the peak of each and of the total (m bits + 64 × words). The
+-- total's peak is the largest simultaneous sum, not the sum of the peaks.
+-- Node blocks only change the top of i, push it or pop it, so the words of
+-- i are kept as prefix sums @pw@ and only the top one or two are recomputed
+-- per jump. The words of s are counted by 'SPUSH' and 'SPOP'.
 runtime :: Int -> String
 runtime ntags = intercalate "\n"
   [ "#include <stdio.h>"
   , "#include <stdlib.h>"
   , ""
+  , "/* Stack sizes in entries; SMAX is the size of each t node's own stack."
+  , "   Untouched pages of these arrays are not resident. */"
   , "#ifndef MMAX"
-  , "#define MMAX (1 << 16)"
+  , "#define MMAX 4096"
   , "#endif"
   , "#ifndef IMAX"
-  , "#define IMAX (1 << 16)"
+  , "#define IMAX 4096"
   , "#endif"
   , "#ifndef SMAX"
   , "#define SMAX (1 << 16)"
   , "#endif"
   , "#ifndef DMAX"
-  , "#define DMAX (1 << 20)"
+  , "#define DMAX (1 << 17)"
   , "#endif"
   , "#ifndef REPEAT"
   , "#define REPEAT 1"
@@ -137,41 +162,98 @@ runtime ntags = intercalate "\n"
   , ""
   , "static unsigned char ms[MMAX]; static long mp;               /* m: l/r stack  */"
   , "static long long ia[IMAX], ib[IMAX]; static long ip;         /* i: counts / (c1,c2) */"
-  , "static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX]; static long sp[NTAGS]; /* s */"
+  , "static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX]; static long sp[NTAGS]; /* s: one stack per t node */"
   , "static long long ds[DMAX]; static long dp;                   /* d: data stack */"
   , ""
   , "#ifdef COUNT"
   , "static unsigned long long jumps; static long maxm, maxi, maxd;"
-  , "#define TICK() (jumps++)"
   , "#define HI(v, m) do { if ((v) > (m)) (m) = (v); } while (0)"
   , "#else"
-  , "#define TICK() ((void)0)"
   , "#define HI(v, m) ((void)0)"
+  , "#endif"
+  , ""
+  , "#ifdef MEMSTATS"
+  , "static long long pw[IMAX + 1];   /* pw[k] = words in i[0..k-1], valid for k <= pwok */"
+  , "static long pwok;"
+  , "static long long sw;             /* words in all the s stacks */"
+  , "static long long pk_m, pk_i, pk_s, pk_d, pk_bits;"
+  , "#define IWORDS(k) (ib[k] == NOPAIR ? 1 : 2)"
+  , "static inline void mem_sample(void) {"
+  , "  long k = (pwok < ip ? pwok : ip) - 1;  /* entries below this are unchanged */"
+  , "  if (k < 0) k = 0;"
+  , "  for (; k < ip; k++) pw[k + 1] = pw[k] + IWORDS(k);"
+  , "  pwok = ip;"
+  , "  long long iw = pw[ip], bits = mp + 64 * (iw + sw + dp);"
+  , "  if (mp > pk_m) pk_m = mp;"
+  , "  if (iw > pk_i) pk_i = iw;"
+  , "  if (sw > pk_s) pk_s = sw;"
+  , "  if (dp > pk_d) pk_d = dp;"
+  , "  if (bits > pk_bits) pk_bits = bits;"
+  , "}"
+  , "#ifdef COUNT"
+  , "#define TICK() (jumps++, mem_sample())"
+  , "#else"
+  , "#define TICK() mem_sample()"
+  , "#endif"
+  , "#elif defined(COUNT)"
+  , "#define TICK() (jumps++)"
+  , "#else"
+  , "#define TICK() ((void)0)"
   , "#endif"
   , ""
   , "static void fail(const char *what) { fprintf(stderr, \"token machine stuck: %s\\n\", what); exit(2); }"
   , ""
-  , "#define MPUSH(x) do { if (mp >= MMAX) fail(\"m overflow\"); ms[mp++] = (x); HI(mp, maxm); } while (0)"
+  , "#define MPUSH(x) do { if (mp >= MMAX) fail(\"m overflow: raise -DMMAX\"); ms[mp++] = (x); HI(mp, maxm); } while (0)"
   , "#define MPOP() (mp <= 0 ? (fail(\"m underflow\"), 0) : ms[--mp])"
   , "#define DTOP (ds[dp-1])"
-  , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow\"); ds[dp++] = (x); HI(dp, maxd); } while (0)"
+  , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); ds[dp++] = (x); HI(dp, maxd); } while (0)"
   , "#define DPOP() (ds[--dp])"
-  , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow\"); ia[ip] = (a); ib[ip] = (b); ip++; HI(ip, maxi); } while (0)"
-  , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow\"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sp[t]++; } while (0)"
+  , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); ia[ip] = (a); ib[ip] = (b); ip++; HI(ip, maxi); } while (0)"
+  , "#ifdef MEMSTATS"
+  , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sw += IWORDS(ip); sp[t]++; } while (0)"
+  , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; sw -= IWORDS(ip); ip++; HI(ip, maxi); } while (0)"
+  , "#else"
+  , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sp[t]++; } while (0)"
   , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; ip++; HI(ip, maxi); } while (0)"
+  , "#endif"
   , ""
-  , "static void reset(void) { mp = 0; ip = 0; dp = 0; for (int t = 0; t < NTAGS; t++) sp[t] = 0; }"
+  , "static void reset(void) {"
+  , "  mp = 0; ip = 0; dp = 0; for (int t = 0; t < NTAGS; t++) sp[t] = 0;"
+  , "#ifdef MEMSTATS"
+  , "  pwok = 0; sw = 0;"
+  , "#endif"
+  , "}"
   , ""
   ]
 
 mainC :: String
 mainC = intercalate "\n"
-  [ "int main(void) {"
+  [ "#ifdef MEMSTATS"
+  , "#include <sys/resource.h>"
+  , "/* Peak resident set size in KB: ru_maxrss is in bytes on macOS, KB on Linux. */"
+  , "static long peak_rss_kb(void) {"
+  , "  struct rusage ru; getrusage(RUSAGE_SELF, &ru);"
+  , "#ifdef __APPLE__"
+  , "  return (long)(ru.ru_maxrss / 1024);"
+  , "#else"
+  , "  return (long)ru.ru_maxrss;"
+  , "#endif"
+  , "}"
+  , "#endif"
+  , ""
+  , "int main(void) {"
   , "  long long result = 0;"
   , "  for (long r = 0; r < REPEAT; r++) result = run_once();"
   , "  printf(\"%lld\\n\", result);"
   , "#ifdef COUNT"
   , "  fprintf(stderr, \"jumps %llu  max m %ld  max i %ld  max d %ld\\n\", jumps, maxm, maxi, maxd);"
+  , "#endif"
+  , "#ifdef MEMSTATS"
+  , "  /* One line, key=value, for scripts: peaks of m (bits), i, s and d (64-bit"
+  , "     words) and of the whole token at any one moment (bits and bytes). */"
+  , "  fprintf(stderr, \"memstats peak_m_bits=%lld peak_i_words=%lld peak_s_words=%lld \""
+  , "                  \"peak_d_words=%lld peak_token_bits=%lld peak_token_bytes=%lld peak_rss_kb=%ld\\n\","
+  , "          pk_m, pk_i, pk_s, pk_d, pk_bits, (pk_bits + 7) / 8, peak_rss_kb());"
   , "#endif"
   , "  return 0;"
   , "}"
