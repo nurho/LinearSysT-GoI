@@ -1,0 +1,11 @@
+program,version,result,peak_bytes,peak_m_bits,peak_i_words,peak_s_words,peak_d_words,painted_stack_bytes,peak_rss_kb
+ack2-3,goi,9,121,2,4,4,9,,1024
+ack2-3,goi-share,9,81,2,4,4,5,,1024
+ack2-3,conventional,9,112,,,,,112,1024
+ack3-2,goi,29,297,2,4,6,29,,1024
+ack3-2,goi-share,29,177,2,4,6,15,,1024
+ack3-2,conventional,29,448,,,,,448,1024
+two4,goi,65536,1048913,5,2,65577,65538,,2560
+two4,goi-share,65536,524625,5,2,65577,2,,1536
+two4,conventional,65536,16,,,,,16,1024
+empty,c,0,,,,,,,1024
