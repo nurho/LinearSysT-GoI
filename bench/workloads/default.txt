@@ -1,0 +1,14 @@
+# One workload per line, fields separated by |  (blank lines and # comments ignored):
+#
+#   name | hand-optimised C source | its -D flags | its arguments | GoI -D flags | GHC baseline arguments
+#
+# The GoI and naive-closure C are goi/NAME.c and naive/NAME.c, generated from
+# ../examples/NAME.lst by gen.sh. GoI flags size the token's stacks: s is per
+# t node and grows with the result (README, Memory), d grows with the result
+# without -DSHARE_SUCC. On the Church workloads one t node can hold nearly
+# all of s, so SMAX is 2^k + 4096 entries per t node: up to 16 t nodes x 64 MB
+# of address space for church22 (untouched pages are not resident).
+
+ack2-3|conventional/ack.c||2 3||ack 2 3
+ack3-2|conventional/ack.c||3 2||ack 3 2
+two4|conventional/twoN.c|-DN=65536|||two4

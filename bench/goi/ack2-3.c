@@ -51,6 +51,28 @@ static long long pw[IMAX + 1];   /* pw[k] = words in i[0..k-1], valid for k <= p
 static long pwok;
 static long long sw;             /* words in all the s stacks */
 static long long pk_m, pk_i, pk_s, pk_d, pk_bits;
+#include <sys/resource.h>
+/* Peak resident set size in KB: ru_maxrss is in bytes on macOS, KB on Linux. */
+static long peak_rss_kb(void) {
+  struct rusage ru; getrusage(RUSAGE_SELF, &ru);
+#ifdef __APPLE__
+  return (long)(ru.ru_maxrss / 1024);
+#else
+  return (long)ru.ru_maxrss;
+#endif
+}
+/* One line, key=value, for scripts: peaks of m (bits), i, s and d (64-bit
+   words) and of the whole token at any one moment (bits and bytes). */
+static void memstats_report(int capped) {
+  fprintf(stderr, "memstats peak_m_bits=%lld peak_i_words=%lld peak_s_words=%lld "
+                  "peak_d_words=%lld peak_token_bits=%lld peak_token_bytes=%lld peak_rss_kb=%ld capped=%d\n",
+          pk_m, pk_i, pk_s, pk_d, pk_bits, (pk_bits + 7) / 8, peak_rss_kb(), capped);
+}
+#ifdef SCAP_WORDS
+#define SCAP() do { if (sw > (SCAP_WORDS)) { if (sw > pk_s) pk_s = sw; memstats_report(1); exit(3); } } while (0)
+#else
+#define SCAP() ((void)0)
+#endif
 #define IWORDS(k) (ib[k] == NOPAIR ? 1 : 2)
 static inline void mem_sample(void) {
   long k = (pwok < ip ? pwok : ip) - 1;  /* entries below this are unchanged */
@@ -84,7 +106,7 @@ static void fail(const char *what) { fprintf(stderr, "token machine stuck: %s\n"
 #define DPOP() (ds[--dp])
 #define IPUSH(a, b) do { if (ip >= IMAX) fail("i overflow: raise -DIMAX"); ia[ip] = (a); ib[ip] = (b); ip++; HI(ip, maxi); } while (0)
 #ifdef MEMSTATS
-#define SPUSH(t) do { if (sp[t] >= SMAX) fail("s overflow: raise -DSMAX (per t node)"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sw += IWORDS(ip); sp[t]++; } while (0)
+#define SPUSH(t) do { if (sp[t] >= SMAX) fail("s overflow: raise -DSMAX (per t node)"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sw += IWORDS(ip); sp[t]++; SCAP(); } while (0)
 #define SPOP(t) do { if (sp[t] <= 0) fail("s underflow"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; sw -= IWORDS(ip); ip++; HI(ip, maxi); } while (0)
 #else
 #define SPUSH(t) do { if (sp[t] >= SMAX) fail("s overflow: raise -DSMAX (per t node)"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sp[t]++; } while (0)
@@ -230,19 +252,6 @@ done:
   return DTOP;
 }
 
-#ifdef MEMSTATS
-#include <sys/resource.h>
-/* Peak resident set size in KB: ru_maxrss is in bytes on macOS, KB on Linux. */
-static long peak_rss_kb(void) {
-  struct rusage ru; getrusage(RUSAGE_SELF, &ru);
-#ifdef __APPLE__
-  return (long)(ru.ru_maxrss / 1024);
-#else
-  return (long)ru.ru_maxrss;
-#endif
-}
-#endif
-
 int main(void) {
   long long result = 0;
   for (long r = 0; r < REPEAT; r++) result = run_once();
@@ -251,11 +260,7 @@ int main(void) {
   fprintf(stderr, "jumps %llu  max m %ld  max i %ld  max d %ld\n", jumps, maxm, maxi, maxd);
 #endif
 #ifdef MEMSTATS
-  /* One line, key=value, for scripts: peaks of m (bits), i, s and d (64-bit
-     words) and of the whole token at any one moment (bits and bytes). */
-  fprintf(stderr, "memstats peak_m_bits=%lld peak_i_words=%lld peak_s_words=%lld "
-                  "peak_d_words=%lld peak_token_bits=%lld peak_token_bytes=%lld peak_rss_kb=%ld\n",
-          pk_m, pk_i, pk_s, pk_d, pk_bits, (pk_bits + 7) / 8, peak_rss_kb());
+  memstats_report(0);
 #endif
   return 0;
 }

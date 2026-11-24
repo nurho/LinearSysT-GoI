@@ -28,6 +28,8 @@ linsyst back  FILE        run backwards from the answer to the first question
 linsyst trace FILE        print every step of the token
 linsyst net   FILE        print the network
 linsyst c     FILE [OUT]  compile to C
+linsyst cnaive FILE [OUT] compile to C with the naive closure compiler
+                          (the "ordinary compiler" baseline, see below)
 ```
 
 Options when compiling the generated C:
@@ -38,6 +40,7 @@ Options when compiling the generated C:
 | `-DSHARE_SUCC` | S reuses its result's question for its argument (Mackie §5); keeps d small |
 | `-DREPEAT=n` | repeat the computation n times (to measure short programs) |
 | `-DMEMSTATS` | report the peak size of the token and the peak RSS (see [Memory](#memory)) |
+| `-DSCAP_WORDS=n` | with `-DMEMSTATS`: stop with exit code 3 once the s stacks hold more than n words |
 | `-DMMAX` `-DIMAX` `-DSMAX` `-DDMAX` | stack sizes in entries: m and i 4096, s 2¹⁶ per t node, d 2¹⁷; an overflow names the flag to raise |
 
 ## The language
@@ -71,8 +74,9 @@ each copy is used linearly.
 | `Net` | networks and the compilation T(·) | §3 |
 | `Machine` | the token (m, i, s, d), node rules, forward and backward runs | Def. 2, §3 |
 | `CGen` | network → C with one labelled block per (node, port) | §5 |
+| `CNaive` | term → C the ordinary way: heap closures, C calls, recursive `iter`, bump allocator and no GC | |
 | `test/Spec.hs` | the tests | |
-| `bench/` | Raspberry Pi energy harness and conventional C baselines | |
+| `bench/` | Raspberry Pi energy, memory and perf harness, and the baselines | |
 
 ## Decisions where the paper is incomplete
 
@@ -140,6 +144,10 @@ With `-DSHARE_SUCC`:
 - Programs the type system must reject.
 - The generated C, compiled with `-DMEMSTATS`, reports the same peaks as the
   Haskell machine for every example (skipped if there is no `cc`).
+- The naive closure compiler agrees with the evaluator on every program in
+  `examples/`, the example list, and 600 random programs from the
+  QuickCheck generator (each set compiled into one C file; skipped without
+  `cc`).
 - QuickCheck on random closed, linear, well-typed programs:
   - the generator only produces programs the checker accepts
   - the machine agrees with the evaluator
@@ -163,15 +171,51 @@ machine gets stuck. Programs whose forward run fails are discarded by
 
 See `bench/`. `bench/energy.py` samples `vcgencmd pmic_read_adc` on a Pi 5,
 integrates power over the run and subtracts idle power, giving joules used by
-the program. `bench/run-all.sh` builds the GoI and conventional versions of
-each workload, calibrates `REPEAT` so each run lasts a few seconds, and
-measures them.
+the program. `bench/run-all.sh` builds each version of each workload,
+calibrates `REPEAT` so each run lasts a few seconds, and measures them.
+
+**Workloads** are listed in `bench/workloads/*.txt` and chosen with
+`WORKLOADS` by `run-all.sh`, `memory.sh` and `perf.sh` (default `default`):
+
+| list | programs |
+|---|---|
+| `default` | `ack 2 3`, `ack 3 2`, `two two two two (λx.Sx) 0` |
+| `ack33` | `ack 3 3` (GoI is slow, so it is separate) |
+| `church` | `church16` … `church22`: towers of `two`/`three` and a linear `mul = λm n f x. m (n f) x`, giving 2¹⁶ … 2²² successor applications |
+| `churcheta` | the same with the innermost numeral η-expanded (`twoe = λf x. iter 2 (λy. f y) x`) |
+
+In this calculus a numeral applied to a numeral is exponentiation
+(`m n = nᵐ`), so towers alone jump from 2¹⁶ to 2⁶⁵⁵³⁶. `mul` fills the gaps.
+Every program is in `examples/`, and the evaluator checks each one gives 2ᵏ.
+
+**Versions** (the "kinds" of `run-all.sh`, default `goi naive conventional`):
+
+| version | source | what it is |
+|---|---|---|
+| `goi` | `bench/goi/NAME.c` (`linsyst c`) | the token machine, with `-DSHARE_SUCC` |
+| `naive` | `bench/naive/NAME.c` (`linsyst cnaive`) | what an ordinary, unoptimising compiler would produce |
+| `conventional` | `bench/conventional/` | hand-optimised C: `ack.c`, and `twoN.c` (N successor calls through a function pointer, `-DN=…`) |
+| `ghc` | `bench/haskell/Church.hs` | the same definitions in Haskell, `ghc -O2`; in `memory.sh` and `perf.sh` only |
+
+`bench/gen.sh` regenerates `goi/` and `naive/` from `examples/`; it needs
+GHC, so run it before copying `bench/` to the Pi.
+
+**Hardware counters:** `bench/perf.sh` runs each version under
+`perf stat` and writes `bench/out/perf.csv`. It counts cycles,
+instructions, cache references and misses, L1D load misses, L2 refills,
+LLC load misses and duration. For each metric it uses the first event perf
+accepts on the machine; on the Pi 5's Cortex-A76 that may mean the Arm
+events (`l1d_cache_refill`, `l2d_cache_refill`, `ll_cache_miss_rd`). Without
+perf (e.g. on macOS) it says so and exits. It has only been checked against
+a stand-in `perf` so far, not on the Pi.
 
 ## Memory
 
-`bench/memory.sh` builds each workload with `-DMEMSTATS`, runs it once and
-writes `bench/out/memory.csv`. `ACK33=1` adds `ack 3 3`, which takes a
-while: sampling the token at every jump makes the GoI C about 5–10× slower.
+`bench/memory.sh` builds each workload with `-DMEMSTATS` (every version:
+`goi`, `goi-share`, `naive`, `conventional`, `ghc`), runs it once and writes
+`bench/out/memory.csv`. `WORKLOADS` chooses the lists, as above
+(`WORKLOADS="default church churcheta"` takes about 100 s on a Mac).
+`WORKLOADS=ack33` (or `ACK33=1`) adds `ack 3 3`, which takes a while: sampling the token at every jump makes the GoI C about 5–10× slower.
 On an Apple M-series Mac the `-DSHARE_SUCC` build took 7.3 minutes with
 `-DMEMSTATS`, against 43 s without. So never use `-DMEMSTATS` for energy
 runs. What is counted:
@@ -189,6 +233,13 @@ runs. What is counted:
   so the measured build would no longer match the one used for energy.
   Painting the stack gives the same figure to within 16 bytes (the deepest
   frame's saved registers).
+- **Naive closure C:** call-stack depth (the same frame-address probe) plus
+  the heap the bump allocator hands out.
+- **GHC:** total allocation and maximum residency from `+RTS -s`.
+  Residency is only sampled at major GCs, and `peak_rss_kb` for GHC is the
+  RTS's "total memory in use".
+- **Cap:** a GoI run whose s stacks pass 64 MB (`SCAP_MB`) stops cleanly
+  and is recorded as `capped`, with the peaks reached so far.
 - **RSS** is that of the whole process. It is mostly the C runtime: a
   program that does nothing uses about 1.7 MB.
 
@@ -225,3 +276,50 @@ macOS (Apple clang, `-O2`):
 - These are the token's own sizes. The generated C reserves static arrays
   of the maximum sizes, but pages it never touches aren't resident, as the
   RSS column shows.
+
+### The Church workloads
+
+macOS, `WORKLOADS="church churcheta" bench/memory.sh`. GoI and naive figures
+are exact counts and should be the same on the Pi; the GHC figures may
+differ slightly.
+
+| program | result | GoI token | GoI + SHARE_SUCC token | naive heap + stack | hand-optimised stack | GHC allocated | GHC max residency |
+|---|---|---|---|---|---|---|---|
+| church16 | 2^16 | 1.0 MB | 512 KB | 1.2 KB | 240 B | 1.1 MB | 43.3 KB |
+| church17 | 2^17 | 2.0 MB | 1.0 MB | 1.3 KB | 240 B | 2.1 MB | 43.3 KB |
+| church18 | 2^18 | 4.0 MB | 2.0 MB | 1.4 KB | 240 B | 4.1 MB | 43.3 KB |
+| church19 | 2^19 | 8.0 MB | 4.0 MB | 1.4 KB | 240 B | 8.1 MB | 43.3 KB |
+| church20 | 2^20 | 16.0 MB | 8.0 MB | 1.5 KB | 240 B | 16.1 MB | 43.3 KB |
+| church21 | 2^21 | 32.0 MB | 16.0 MB | 5.0 MB | 240 B | 40.1 MB | 43.3 KB |
+| church22 | 2^22 | 64.0 MB | 32.0 MB | 1.6 KB | 240 B | 64.1 MB | 43.3 KB |
+| churcheta16 | 2^16 | 1.0 MB | 512 KB | 1.0 MB | 240 B | 2.1 MB | 43.3 KB |
+| churcheta17 | 2^17 | 2.0 MB | 1.0 MB | 1.0 MB | 240 B | 2.1 MB | 43.3 KB |
+| churcheta18 | 2^18 | 4.0 MB | 2.0 MB | 3.0 MB | 240 B | 7.1 MB | 43.3 KB |
+| churcheta19 | 2^19 | 8.0 MB | 4.0 MB | 7.0 MB | 240 B | 15.1 MB | 43.3 KB |
+| churcheta20 | 2^20 | 16.0 MB | 8.0 MB | 15.0 MB | 240 B | 31.1 MB | 43.3 KB |
+| churcheta21 | 2^21 | 32.0 MB | 16.0 MB | 21.0 MB | 240 B | 40.1 MB | 43.3 KB |
+| churcheta22 | 2^22 | 64.0 MB | 32.0 MB | 63.0 MB | 240 B | 127 MB | 43.3 KB |
+
+- **The GoI token is the largest thing here.** The s stacks grow by one
+  word per successor application (`s_words_per_result` is 1.000 in every
+  row), so with `-DSHARE_SUCC` the token is 8 bytes per successor. It
+  just exceeds the Pi 5's 512 KB L2 at 2¹⁶ and its 2 MB L3 at 2¹⁸. Without
+  `-DSHARE_SUCC`, d grows at the same rate and doubles it. η-expansion
+  makes no difference to GoI.
+- **Plain towers cost the naive closure code almost nothing.** Applying a
+  numeral to a function builds a few closures once; after that there are
+  only calls, so `church16` … `church22` need about 1.5 KB.
+  - `church21` is the exception (5 MB). Its inner `mul` sits under a λ that
+    is called 2¹⁶ times, and each call allocates.
+  - In `churcheta`, the η-expanded numeral allocates `λy. f y` on every
+    call. That is about 16 bytes per successor: 1 MB at 2¹⁶ and 63 MB at
+    2²², past L3 from 2¹⁸ on. This is the family where the ordinary
+    baseline is out of cache too.
+- **The hand-optimised loop** needs a constant 240 bytes of stack.
+- **GHC allocates 16–32 bytes per successor** (64–127 MB at 2²²), but it
+  all dies young. Residency stays at the RTS's 43 KB, so the live data
+  stays in cache.
+- **So on these workloads the hypothesis runs the other way.** GoI's token
+  isn't small: because of the one-stack-per-t-node choice in decision 3,
+  it is the version that leaves the caches first. The two `churcheta`
+  columns (GoI and naive) are the pair where both sides are out of cache.

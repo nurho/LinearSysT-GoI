@@ -1,0 +1,8 @@
+-- As church16.lst, but the innermost numeral (the one at type N) is
+-- eta-expanded: twoe f x = iter 2 (\y. f y) x. A closure compiler allocates
+-- the closure \y. f y on every call, so its heap grows with the result.
+two   = \f x. iter 2 f x;
+three = \f x. iter 3 f x;
+mul   = \m n f x. m (n f) x;
+twoe  = \f x. iter 2 (\y. f y) x;
+two two two twoe (\x. S x) 0

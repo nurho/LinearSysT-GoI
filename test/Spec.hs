@@ -8,18 +8,23 @@
 --    backwards from the answer returns to the initial question.
 -- 5. The generated C with -DMEMSTATS reports the same peak token sizes as
 --    the Haskell machine (skipped if there is no C compiler).
+-- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
+--    program in examples/, the example list above, and several hundred
+--    random programs from the QuickCheck generator (also needs cc).
 module Main (main) where
 
 import Control.Exception (IOException, try)
 import Control.Monad.State.Strict
 import Data.IORef
 import qualified Data.IntMap.Strict as IM
-import System.Directory (getTemporaryDirectory, removeFile)
+import Data.List (isSuffixOf, sort, sortOn)
+import System.Directory (getTemporaryDirectory, listDirectory, removeFile)
 import System.Exit (ExitCode (..), exitFailure)
 import System.Process (readProcessWithExitCode)
 import Test.QuickCheck
 
 import CGen
+import CNaive
 import Check
 import Eval
 import Machine
@@ -427,6 +432,60 @@ cMemStats ref = do
                                           , kv <- kvs, let (key, v) = break (== '=') kv
                                           , key /= "peak_token_bytes", key /= "peak_rss_kb" ]
 
+-- 6. Naive closure compiler ---------------------------------------------------
+
+-- | Is there a C compiler called cc?
+haveCC :: IO Bool
+haveCC = do
+  r <- try (readProcessWithExitCode "cc" ["--version"] "") :: IO (Either IOException (ExitCode, String, String))
+  pure (case r of Right (ExitSuccess, _, _) -> True; _ -> False)
+
+-- | Compile the programs into one C file with the naive closure compiler,
+-- run it, and return one output line per program.
+runNaiveBatch :: String -> [Term] -> IO (Either String [String])
+runNaiveBatch tag ts = do
+  tmp <- getTemporaryDirectory
+  let cfile = tmp ++ "/linsyst-naive-" ++ tag ++ ".c"
+      exe = tmp ++ "/linsyst-naive-" ++ tag
+  writeFile cfile (emitNaiveBatch tag ts)
+  (ec, _, err) <- readProcessWithExitCode "cc" ["-O1", "-o", exe, cfile] ""
+  removeFile cfile
+  case ec of
+    ExitSuccess -> do
+      (ec', out, err') <- readProcessWithExitCode exe [] ""
+      removeFile exe
+      pure (if ec' == ExitSuccess then Right (lines out) else Left ("run failed: " ++ err'))
+    _ -> pure (Left ("C compile failed: " ++ take 2000 err))
+
+naiveTests :: Failures -> IO ()
+naiveTests ref = do
+  putStrLn "Naive closure compiler agrees with the evaluator"
+  ok <- haveCC
+  if not ok then putStrLn "  skip  no C compiler (cc) found" else do
+    -- every example file, and the example list
+    files <- sort . filter (".lst" `isSuffixOf`) <$> listDirectory "examples"
+    fromFiles <- forM files $ \f -> do
+      src <- readFile ("examples/" ++ f)
+      pure (f, either error id (parseProgram f src))
+    let progs = fromFiles ++ [ (src, prog (defs ++ src)) | (src, _) <- exampleList ]
+    batch "examples" progs
+    -- random programs from the QuickCheck generator, small to large; keep the
+    -- ones the evaluator finishes with a modest result
+    ts <- mapM (\n -> generate (resize n genProgram)) (take 600 (cycle [0 .. 72]))
+    let keep = [ (pretty t, t) | t <- ts, Right v <- [evalNat t], v <= 1000000 ]
+    batch "random" keep
+  where
+    batch tag progs = do
+      r <- runNaiveBatch tag (map snd progs)
+      case r of
+        Left e -> expect ref (tag ++ ": " ++ e) False
+        Right outs -> do
+          let bad = [ (name, show v, o) | ((name, t), o) <- zip progs (outs ++ repeat "<missing>")
+                                        , Right v <- [evalNat t], show v /= o ]
+          expect ref (tag ++ ": " ++ show (length progs) ++ " programs") (null bad)
+          forM_ (take 3 (sortOn (\(n, _, _) -> length n) bad)) $ \(n, want, got) ->
+            putStrLn ("        " ++ n ++ "\n          evaluator " ++ want ++ ", naive C " ++ got)
+
 main :: IO ()
 main = do
   ref <- newIORef 0
@@ -434,6 +493,7 @@ main = do
   examples ref
   rejections ref
   cMemStats ref
+  naiveTests ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
   rs <- sequence

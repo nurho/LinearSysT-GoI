@@ -1,0 +1,20 @@
+# One workload per line, fields separated by |  (blank lines and # comments ignored):
+#
+#   name | hand-optimised C source | its -D flags | its arguments | GoI -D flags | GHC baseline arguments
+#
+# The GoI and naive-closure C are goi/NAME.c and naive/NAME.c, generated from
+# ../examples/NAME.lst by gen.sh. GoI flags size the token's stacks: s is per
+# t node and grows with the result (README, Memory), d grows with the result
+# without -DSHARE_SUCC. On the Church workloads one t node can hold nearly
+# all of s, so SMAX is 2^k + 4096 entries per t node: up to 16 t nodes x 64 MB
+# of address space for church22 (untouched pages are not resident).
+
+# Church numerals: 2^16 to 2^22 successor applications. The naive closure C
+# allocates almost nothing on these; see churcheta.txt.
+church16|conventional/twoN.c|-DN=65536||-DSMAX=((1<<16)+4096) -DDMAX=((1<<16)+4096)|church16
+church17|conventional/twoN.c|-DN=131072||-DSMAX=((1<<17)+4096) -DDMAX=((1<<17)+4096)|church17
+church18|conventional/twoN.c|-DN=262144||-DSMAX=((1<<18)+4096) -DDMAX=((1<<18)+4096)|church18
+church19|conventional/twoN.c|-DN=524288||-DSMAX=((1<<19)+4096) -DDMAX=((1<<19)+4096)|church19
+church20|conventional/twoN.c|-DN=1048576||-DSMAX=((1<<20)+4096) -DDMAX=((1<<20)+4096)|church20
+church21|conventional/twoN.c|-DN=2097152||-DSMAX=((1<<21)+4096) -DDMAX=((1<<21)+4096)|church21
+church22|conventional/twoN.c|-DN=4194304||-DSMAX=((1<<22)+4096) -DDMAX=((1<<22)+4096)|church22

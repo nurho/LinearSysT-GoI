@@ -7,6 +7,8 @@
 -- > linsyst trace  FILE        print every step of the token
 -- > linsyst net    FILE        print the network
 -- > linsyst c      FILE [OUT]  compile to C (default OUT = FILE with .c)
+-- > linsyst cnaive FILE [OUT]  compile to C with the naive closure compiler
+--                              (default OUT = FILE with .naive.c)
 module Main (main) where
 
 import System.Environment (getArgs)
@@ -16,6 +18,7 @@ import System.IO (hPutStrLn, hSetEncoding, stderr, stdout, utf8)
 
 import Check
 import CGen
+import CNaive
 import Eval
 import Machine
 import Net
@@ -32,10 +35,11 @@ main = do
   case args of
     [cmd, file]      -> go cmd file Nothing
     ["c", file, out] -> go "c" file (Just out)
+    ["cnaive", file, out] -> go "cnaive" file (Just out)
     _                -> usage
 
 usage :: IO ()
-usage = die' "usage: linsyst (check|eval|run|back|trace|net|c) FILE [OUT]"
+usage = die' "usage: linsyst (check|eval|run|back|trace|net|c|cnaive) FILE [OUT]"
 
 die' :: String -> IO a
 die' msg = hPutStrLn stderr msg >> exitFailure
@@ -80,5 +84,10 @@ go cmd file out = do
       needNat
       let o = maybe (replaceExtension file "c") id out
       writeFile o (emitC src net)
+      putStrLn ("wrote " ++ o)
+    "cnaive" -> do
+      needNat
+      let o = maybe (replaceExtension file "naive.c") id out
+      writeFile o (emitNaive src term)
       putStrLn ("wrote " ++ o)
     _       -> usage
