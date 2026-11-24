@@ -1,0 +1,6 @@
+dist-newstyle/
+*.o
+*.hi
+scratch/
+bench/out/
+*.out

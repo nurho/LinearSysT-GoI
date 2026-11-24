@@ -1,0 +1,2 @@
+-- Mackie 2017, Section 3, first example
+(\x. S x) 3

@@ -1,0 +1,36 @@
+cabal-version:      3.0
+name:               LinearSysT-GoI
+version:            0.2.0.0
+synopsis:           Geometry of Interaction token machine and compiler for Linear System T
+description:        Implements Mackie (2017), "A Geometry of Interaction Machine for
+                    Gödel's System T": parser, linear type checker, reference
+                    evaluator, network compilation, token machine and a C backend.
+author:             Willow
+build-type:         Simple
+extra-doc-files:    README.md
+
+common shared
+    default-language: GHC2021
+    ghc-options:      -Wall -Wno-name-shadowing
+    build-depends:    base >=4.16 && <5,
+                      containers >=0.6,
+                      mtl >=2.2
+
+library
+    import:           shared
+    hs-source-dirs:   src
+    exposed-modules:  Syntax, Parser, Check, Eval, Net, Machine, CGen
+    build-depends:    megaparsec >=9.0
+
+executable linsyst
+    import:           shared
+    hs-source-dirs:   app
+    main-is:          Main.hs
+    build-depends:    LinearSysT-GoI, filepath
+
+test-suite spec
+    import:           shared
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Spec.hs
+    build-depends:    LinearSysT-GoI, QuickCheck >=2.14

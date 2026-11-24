@@ -1,0 +1,3 @@
+-- pairs and let
+swapadd = \p. let <a, b> = p in iter a (\x. S x) b;
+swapadd <2, 5>

@@ -1,0 +1,81 @@
+-- | Command-line driver.
+--
+-- > linsyst check  FILE        type and linearity check, print the type
+-- > linsyst eval   FILE        reference evaluator
+-- > linsyst run    FILE        token machine (with stats), compared with eval
+-- > linsyst back   FILE        run backwards from the answer to the question
+-- > linsyst trace  FILE        print every step of the token
+-- > linsyst net    FILE        print the network
+-- > linsyst c      FILE [OUT]  compile to C (default OUT = FILE with .c)
+module Main (main) where
+
+import System.Environment (getArgs)
+import System.Exit (exitFailure)
+import System.FilePath (replaceExtension)
+import System.IO (hPutStrLn, hSetEncoding, stderr, stdout, utf8)
+
+import Check
+import CGen
+import Eval
+import Machine
+import Net
+import Parser
+
+fuel :: Int
+fuel = 200000000
+
+main :: IO ()
+main = do
+  hSetEncoding stdout utf8
+  hSetEncoding stderr utf8
+  args <- getArgs
+  case args of
+    [cmd, file]      -> go cmd file Nothing
+    ["c", file, out] -> go "c" file (Just out)
+    _                -> usage
+
+usage :: IO ()
+usage = die' "usage: linsyst (check|eval|run|back|trace|net|c) FILE [OUT]"
+
+die' :: String -> IO a
+die' msg = hPutStrLn stderr msg >> exitFailure
+
+orDie :: Either String a -> IO a
+orDie = either die' pure
+
+go :: String -> FilePath -> Maybe FilePath -> IO ()
+go cmd file out = do
+  src  <- readFile file
+  term <- orDie (parseProgram file src)
+  orDie (checkLinear term)
+  ty   <- orDie (inferType term)
+  let net = compile term
+      needNat = orDie (checkProgram term)
+  case cmd of
+    "check" -> putStrLn ("ok : " ++ prettyType ty)
+    "eval"  -> needNat >> orDie (evalNat term) >>= print
+    "run"   -> do
+      needNat
+      (n, st) <- orDie (runNat fuel net)
+      putStrLn ("result " ++ show n)
+      putStrLn ("jumps " ++ show (stJumps st) ++ ", max m " ++ show (stMaxM st)
+                ++ ", max i " ++ show (stMaxI st) ++ ", max d " ++ show (stMaxD st))
+      ref <- orDie (evalNat term)
+      if ref == n then putStrLn "agrees with the reference evaluator"
+                  else die' ("DISAGREES with the reference evaluator: " ++ show ref)
+    "back"  -> do
+      needNat
+      (n, _) <- orDie (runNat fuel net)
+      (tok, _) <- orDie (runBackward fuel net n)
+      putStrLn ("from answer " ++ show n ++ " the token returns as " ++ show tok)
+    "trace" -> do
+      needNat
+      mapM_ (\((nd, p), k, tok) -> putStrLn (show nd ++ "." ++ show p ++ " " ++ show k ++ "  " ++ show tok))
+            (traceRun fuel net)
+    "net"   -> putStr (prettyNet net)
+    "c"     -> do
+      needNat
+      let o = maybe (replaceExtension file "c") id out
+      writeFile o (emitC src net)
+      putStrLn ("wrote " ++ o)
+    _       -> usage
