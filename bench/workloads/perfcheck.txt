@@ -1,0 +1,2 @@
+church16|conventional/twoN.c|-DN=65536||-DSMAX=((1<<16)+4096) -DDMAX=((1<<16)+4096)|church16
+church20|conventional/twoN.c|-DN=1048576||-DSMAX=((1<<20)+4096) -DDMAX=((1<<20)+4096)|church20
