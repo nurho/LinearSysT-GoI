@@ -141,11 +141,20 @@ With `-DSHARE_SUCC`:
   - the generator only produces programs the checker accepts
   - the machine agrees with the evaluator
   - every forward run reverses
-  - about 60% of the cases iterate at a function type
+  - about 70% of the cases iterate at a function type, and about 45% apply
+    a numeral to a numeral
 
-**Known gap:** the random programs alone don't find the shared-stack bug in
-decision 3. Only the `two two` examples do. Generating iterators whose
-step function is itself an iterator is the next improvement.
+**Numeral towers.** The generator also builds programs like
+`two two (λx.Sx) 0`: numerals `λf x. iter k f x` (sometimes with the step
+η-expanded as `λy. f y`) applied to each other, then to a generated step
+function and base, `N_d … N_1 N_0 step base` with d ≤ 2 and k ≤ 2. Every
+numeral above N_0 is an iterator at a function type whose step and base
+are both free variables, and its step argument is itself an iterator. This
+covers the shared-stack bug in decision 3. With all t nodes of an iterator
+sharing one stack, `prop_machineAgrees` fails within the first ~15 cases
+and shrinks to `(λf x. iter 2 f x) (λf x. iter 1 f x) (λy. y) 0`, where the
+machine gets stuck. Programs whose forward run fails are discarded by
+`prop_reversible`, so that property doesn't catch the bug.
 
 ## Energy measurements
 

@@ -165,9 +165,29 @@ gen size ctx ty
             , [ (3, iter s) ]
             , [ (3, iter s) | TF _ _ <- [ty] ]   -- higher-order iteration
             , [ (1, letP s) ]
+            , [ (3, tower s) | small ty ]
+            , [ (3, numeral ctx) | isNumeralTy ty ]
             ]
       join (liftG (frequency [ (w, pure g) | (w, g) <- opts ]))
   where
+    -- Church-numeral towers such as  two two (λx.Sx) 0:
+    --
+    --   N_d N_{d-1} … N_0 step base      with  N_i = λf x. iter k_i f x : E_{i+2}
+    --
+    -- where E_0 = ty and E_{i+1} = E_i ⊸ E_i. Each N_i with i ≥ 1 is an
+    -- iterator at a function type whose step and base are both free
+    -- variables, and its step argument is itself an iterator. The token then
+    -- leaves the iterator through the base and comes back in through the
+    -- step function, which is what the shared-stack bug in README decision 3
+    -- got wrong.
+    tower s = do
+      d <- liftG (frequency [(1, pure 0), (5, pure 1), (2, pure 2)])
+      (cStep, cBase, cNums) <- split3 ctx
+      nums <- mapM numeral =<< splitN (d + 1) cNums   -- N_0 … N_d
+      let hd = foldl App (last nums) (reverse (init nums))
+      step <- gen (s `div` 3) cStep (TF ty ty)
+      b <- gen (s `div` 3) cBase ty
+      pure (App (App hd step) b)
     lam a b s = do
       x <- freshName
       Lam x <$> gen s ((x, a) : ctx) b
@@ -189,6 +209,41 @@ gen size ctx ty
       x <- freshName
       y <- freshName
       Let x y <$> gen (s `div` 2) c1 (TT TN TN) <*> gen (s `div` 2) ((x, TN) : (y, TN) : c2) ty
+
+-- | Only build towers over small types, so the E_i stay readable.
+small :: Ty -> Bool
+small TN = True
+small (TF TN TN) = True
+small _ = False
+
+-- | Is the type (A ⊸ A) ⊸ A ⊸ A for some A, the type of a numeral?
+isNumeralTy :: Ty -> Bool
+isNumeralTy (TF (TF a a') (TF b c)) = a == a' && a == b && a == c
+isNumeralTy _ = False
+
+-- | A numeral @λf x. iter k f x@ (it has every type (A ⊸ A) ⊸ A ⊸ A),
+-- sometimes with the step η-expanded. The count uses the context if there
+-- is one, so every variable is still used exactly once.
+numeral :: [(Name, Ty)] -> G Term
+numeral ctx = do
+  f <- freshName
+  x <- freshName
+  cnt <- if null ctx
+           then Num <$> liftG (frequency [(1, pure 0), (2, pure 1), (5, pure 2)])
+           else gen 1 ctx TN
+  eta <- liftG (frequency [(4, pure False), (1, pure True)])
+  stepT <- if eta
+             then do y <- freshName; pure (Lam y (App (Var f) (Var y)))
+             else pure (Var f)
+  pure (Lam f (Lam x (Iter cnt stepT (Var x))))
+
+-- | Randomly split a context into n parts.
+splitN :: Int -> [a] -> G [[a]]
+splitN n xs
+  | n <= 1 = pure [xs]
+  | otherwise = do
+      (a, rest) <- split2 xs
+      (a :) <$> splitN (n - 1) rest
 
 -- | Finish off: consume the context and produce the type, without growing.
 finish :: [(Name, Ty)] -> Ty -> G Term
@@ -218,11 +273,14 @@ finish ctx ty = case ctx of
 genProgram :: Gen Term
 genProgram = sized $ \n -> evalStateT (gen (min 12 (2 + n `div` 6)) [] TN) 0
 
--- Shrinking is not needed to find bugs, but helps to read them: try the
--- immediate subterms of type N.
+-- Shrinking is not needed to find bugs, but helps to read them. Try
+-- replacing the program by one of its subterms, replacing any subterm by
+-- one of its own subterms, and lowering numbers; keep the candidates the
+-- checker accepts.
 shrinkTerm :: Term -> [Term]
-shrinkTerm t = [ u | u <- children t, checkProgram u == Right () ]
+shrinkTerm t = [ u | u <- candidates t, checkProgram u == Right () ]
   where
+    candidates s = children s ++ inside s
     children s = case s of
       Succ a -> [a]
       App a b -> [a, b]
@@ -230,6 +288,16 @@ shrinkTerm t = [ u | u <- children t, checkProgram u == Right () ]
       Pair a b -> [a, b]
       Let _ _ a b -> [a, b]
       Lam _ b -> [b]
+      Num n -> [ Num m | m <- [0 .. n - 1] ]
+      _ -> []
+    inside s = case s of
+      Succ a -> Succ <$> candidates a
+      App a b -> [ App a' b | a' <- candidates a ] ++ [ App a b' | b' <- candidates b ]
+      Iter a b c -> [ Iter a' b c | a' <- candidates a ] ++ [ Iter a b' c | b' <- candidates b ]
+                    ++ [ Iter a b c' | c' <- candidates c ]
+      Pair a b -> [ Pair a' b | a' <- candidates a ] ++ [ Pair a b' | b' <- candidates b ]
+      Let x y a b -> [ Let x y a' b | a' <- candidates a ] ++ [ Let x y a b' | b' <- candidates b ]
+      Lam x b -> Lam x <$> candidates b
       _ -> []
 
 prop_generatorWellTyped :: Property
@@ -246,10 +314,11 @@ prop_machineAgrees = forAllShrink genProgram shrinkTerm $ \t ->
         Left "out of fuel" -> discard
         Left e -> counterexample e False
         Right (m, _) -> classify (iterWithFreeVars t) "iterator with free variables in step or base" $
+          classify (numeralTower t) "numeral applied to a numeral (like two two)" $
           classify (higherOrderIter t) "iterator at a function type" (m === n)
 
 prop_reversible :: Property
-prop_reversible = forAll genProgram $ \t ->
+prop_reversible = forAllShrink genProgram shrinkTerm $ \t ->
   case runNat 2000000 (compile t) of
     Left _ -> discard
     Right (n, _) -> counterexample (pretty t) $
@@ -283,6 +352,25 @@ iterWithFreeVars t = case t of
   Let _ _ a b -> iterWithFreeVars a || iterWithFreeVars b
   Lam _ b -> iterWithFreeVars b
   _ -> False
+
+-- | Does a numeral λf x. iter k f x get applied to another numeral? This is
+-- the shape (two two …) of README decision 3.
+numeralTower :: Term -> Bool
+numeralTower t = case t of
+  App a b -> (isNum (headOf a) && isNum b) || numeralTower a || numeralTower b
+  Iter a b c -> any numeralTower [a, b, c]
+  Succ a -> numeralTower a
+  Pair a b -> numeralTower a || numeralTower b
+  Let _ _ a b -> numeralTower a || numeralTower b
+  Lam _ b -> numeralTower b
+  _ -> False
+  where
+    headOf (App a _) = headOf a
+    headOf u = u
+    isNum (Lam f (Lam x (Iter _ s (Var x')))) = x == x' && (s == Var f || isEta f s)
+    isNum _ = False
+    isEta f (Lam y (App (Var f') (Var y'))) = f == f' && y == y'
+    isEta _ _ = False
 
 main :: IO ()
 main = do
