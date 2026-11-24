@@ -4,15 +4,18 @@
 # Run on the Pi from the project folder, after copying over the generated C
 # files (or building linsyst on the Pi):
 #
-#     bench/run-all.sh            # all workloads
+#     bench/run-all.sh            # all workloads, about 15-20 minutes
 #     TARGET=10 bench/run-all.sh  # aim for ~10 s per run instead of 5
+#     SETTLE=60 bench/run-all.sh  # wait longer for the board to cool before idle
 #
-# Each program is first timed once, then rebuilt with -DREPEAT=n so one
-# measured run lasts about TARGET seconds, and measured with energy.py.
+# Each program is calibrated, then rebuilt with -DREPEAT=n so one measured
+# run lasts about TARGET seconds, and measured with energy.py. Results go to
+# out/results.csv, and every power reading of every run to out/traces/.
 set -euo pipefail
 cd "$(dirname "$0")"
 TARGET=${TARGET:-5}
 RUNS=${RUNS:-5}
+SETTLE=${SETTLE:-30}
 CC=${CC:-gcc}
 CFLAGS=${CFLAGS:--O2}
 mkdir -p out
@@ -50,7 +53,8 @@ for w in "${WORKLOADS[@]}"; do
     n=$(calibrate "$src" "$extra" $a)
     $CC $CFLAGS $extra -DREPEAT="$n" -o "$bin" "$src"
     echo "== $name ($kind), REPEAT=$n"
-    python3 energy.py --runs "$RUNS" --repeat "$n" --label "$name-$kind" --csv out/results.csv -- "$bin" $a
+    python3 energy.py --runs "$RUNS" --settle "$SETTLE" --repeat "$n" --label "$name-$kind" \
+      --csv out/results.csv --trace-dir out/traces -- "$bin" $a
   done
 done
-echo "All runs appended to bench/out/results.csv"
+echo "All runs appended to bench/out/results.csv; power readings in bench/out/traces/"
