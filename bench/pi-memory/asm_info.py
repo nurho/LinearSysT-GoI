@@ -55,6 +55,17 @@ def functions(text):
     return funcs, labels
 
 
+COND = {"eq", "ne", "cs", "hs", "cc", "lo", "mi", "pl", "vs", "vc",
+        "hi", "ls", "ge", "lt", "gt", "le", "al"}
+
+
+def is_branch(op):
+    """Local branches: b, cbz/cbnz, tbz/tbnz, and conditional branches in
+    both spellings, b.ne (clang) and bne (gcc)."""
+    return (op in ("b", "cbz", "cbnz", "tbz", "tbnz") or op.startswith("b.")
+            or (op[:1] == "b" and op[1:] in COND))
+
+
 def target(ins):
     parts = ins.replace(",", " ").split()
     return parts[-1] if parts else ""
@@ -96,7 +107,7 @@ def ack_info(text):
         loops = 0
         for idx, ins in enumerate(body):
             op = ins.split()[0]
-            if op == "b" or op.startswith("b.") or op in ("cbz", "cbnz", "tbz", "tbnz"):
+            if is_branch(op):
                 t = target(ins)
                 if t in labels[name] and labels[name][t] <= idx:
                     loops += 1
@@ -113,7 +124,7 @@ def madd_info(text):
         body = funcs.get(name, [])
         mul_at = [i for i, ins in enumerate(body) if ins.split()[0] in ("madd", "mul", "umulh", "msub")]
         back = [i for i, ins in enumerate(body)
-                if (ins.split()[0] in ("b", "cbz", "cbnz") or ins.split()[0].startswith("b."))
+                if is_branch(ins.split()[0])
                 and target(ins) in labels.get(name, {}) and labels[name][target(ins)] <= i]
         in_loop = any(labels[name][target(body[b])] <= m <= b for b in back for m in mul_at)
         out[name] = {"found": bool(body), "multiplies": len(mul_at), "multiply_in_loop": in_loop}
