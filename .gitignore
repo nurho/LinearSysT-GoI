@@ -4,3 +4,4 @@ dist-newstyle/
 scratch/
 bench/out/
 *.out
+bench/mac/out/
