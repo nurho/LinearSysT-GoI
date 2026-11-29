@@ -538,12 +538,15 @@ haveCC = do
 -- | Compile the programs into one C file with the naive closure compiler,
 -- run it, and return one output line per program.
 runNaiveBatch :: String -> [Term] -> IO (Either String [String])
-runNaiveBatch tag ts = do
+runNaiveBatch = runNaiveBatchWith []
+
+runNaiveBatchWith :: [String] -> String -> [Term] -> IO (Either String [String])
+runNaiveBatchWith flags tag ts = do
   tmp <- getTemporaryDirectory
   let cfile = tmp ++ "/linsyst-naive-" ++ tag ++ ".c"
       exe = tmp ++ "/linsyst-naive-" ++ tag
   writeFile cfile (emitNaiveBatch tag ts)
-  (ec, _, err) <- readProcessWithExitCode "cc" ["-O1", "-o", exe, cfile] ""
+  (ec, _, err) <- readProcessWithExitCode "cc" (["-O1"] ++ flags ++ ["-o", exe, cfile]) ""
   removeFile cfile
   case ec of
     ExitSuccess -> do
@@ -564,14 +567,16 @@ naiveTests ref = do
       pure (f, either error id (parseProgram f src))
     let progs = fromFiles ++ [ (src, prog (defs ++ src)) | (src, _) <- exampleList ]
     batch "examples" progs
+    batchWith ["-DALLOCSTATS"] "examples, -DALLOCSTATS" progs
     -- random programs from the QuickCheck generator, small to large; keep the
     -- ones the evaluator finishes with a modest result
     ts <- mapM (\n -> generate (resize n genProgram)) (take 600 (cycle [0 .. 72]))
     let keep = [ (pretty t, t) | t <- ts, Right v <- [evalNat t], v <= 1000000 ]
     batch "random" keep
   where
-    batch tag progs = do
-      r <- runNaiveBatch tag (map snd progs)
+    batch = batchWith []
+    batchWith flags tag progs = do
+      r <- runNaiveBatchWith flags (filter (/= ' ') (takeWhile (/= ',') tag)) (map snd progs)
       case r of
         Left e -> expect ref (tag ++ ": " ++ e) False
         Right outs -> do

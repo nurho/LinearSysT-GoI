@@ -27,6 +27,10 @@
 --                     frame address in every generated function and in
 --                     iter, as in bench/conventional/memstats.h), the peak
 --                     heap use, and the peak RSS, on stderr.
+-- * @-DALLOCSTATS@    count every allocation: total bytes and number of
+--                     closures and pairs allocated, and the number of
+--                     applications and iter calls; printed on stderr at exit.
+--                     Off, the code is unchanged.
 module CNaive
   ( emitNaive
   , emitNaiveBatch
@@ -183,7 +187,16 @@ runtime = intercalate "\n"
   , "  if (!heap) { heap = malloc(HEAP_MAX); if (!heap) fail(\"cannot allocate the heap: lower -DHEAP_MAX\"); hend = heap + HEAP_MAX; }"
   , "  hp = heap;"
   , "}"
+  , "#ifdef ALLOCSTATS"
+  , "static unsigned long long alloc_bytes, alloc_count, apply_count, iter_count;"
+  , "#define ACOUNT(v) ((v)++)"
+  , "#else"
+  , "#define ACOUNT(v) ((void)0)"
+  , "#endif"
   , "static inline void *alloc(size_t bytes) {"
+  , "#ifdef ALLOCSTATS"
+  , "  alloc_bytes += bytes; alloc_count++;"
+  , "#endif"
   , "  if ((size_t)(hend - hp) < bytes) fail(\"heap overflow: raise -DHEAP_MAX\");"
   , "  void *p = hp; hp += bytes; return p;"
   , "}"
@@ -213,11 +226,11 @@ runtime = intercalate "\n"
   , "static inline val mkpair(val a, val b) {"
   , "  struct pair *p = alloc(sizeof(struct pair)); p->a = a; p->b = b; return (val){ .p = p };"
   , "}"
-  , "static inline val apply(val f, val a) { return f.f->code(f.f, a); }"
+  , "static inline val apply(val f, val a) { ACOUNT(apply_count); return f.f->code(f.f, a); }"
   , ""
   , "/* Rec rules: iter 0 f b = b; iter (n+1) f b = f (iter n f b). */"
   , "static val iter(long long n, val f, val b) {"
-  , "  PROBE();"
+  , "  PROBE(); ACOUNT(iter_count);"
   , "  if (n == 0) return b;"
   , "  return apply(f, iter(n - 1, f, b));"
   , "}"
@@ -241,6 +254,10 @@ mainC n =
   , "#ifdef MEMSTATS"
   , "  fprintf(stderr, \"memstats peak_stack_bytes=%ld peak_heap_bytes=%ld peak_rss_kb=%ld\\n\","
   , "          stack_low == UINTPTR_MAX ? 0L : (long)(stack_base - stack_low), peak_heap, peak_rss_kb());"
+  , "#endif"
+  , "#ifdef ALLOCSTATS"
+  , "  fprintf(stderr, \"allocstats alloc_bytes=%llu allocs=%llu applies=%llu iter_calls=%llu\\n\","
+  , "          alloc_bytes, alloc_count, apply_count, iter_count);"
   , "#endif"
   , "  return 0;"
   , "}"
