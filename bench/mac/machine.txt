@@ -1,0 +1,32 @@
+# Machine used for bench/mac (recorded 2026-11-29T22:14Z)
+
+$ sysctl hw.model hw.ncpu hw.perflevel0.l2cachesize hw.perflevel1.l2cachesize hw.l1dcachesize hw.memsize
+hw.model: Mac15,6
+hw.ncpu: 11
+hw.perflevel0.l2cachesize: 16777216
+hw.perflevel1.l2cachesize: 4194304
+hw.l1dcachesize: 65536
+hw.memsize: 38654705664
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+
+$ cc --version
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+$ gcc --version
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+
+$ ghc --version
+The Glorious Glasgow Haskell Compilation System, version 9.4.8
+
+$ cabal --version
+cabal-install version 3.16.1.0 
+compiled using version 3.16.1.0 of the Cabal library (in-tree)
