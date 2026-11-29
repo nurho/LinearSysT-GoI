@@ -9,6 +9,10 @@
 -- > linsyst c      FILE [OUT]  compile to C (default OUT = FILE with .c)
 -- > linsyst cnaive FILE [OUT]  compile to C with the naive closure compiler
 --                              (default OUT = FILE with .naive.c)
+--
+-- @--troot@ anywhere in the arguments puts the t nodes on the root edges of
+-- each iterator's step function and base instead of on their free-variable
+-- edges (see "Net"); it affects run, back, trace, net and c.
 module Main (main) where
 
 import System.Environment (getArgs)
@@ -31,15 +35,17 @@ main :: IO ()
 main = do
   hSetEncoding stdout utf8
   hSetEncoding stderr utf8
-  args <- getArgs
+  args0 <- getArgs
+  let pl = if "--troot" `elem` args0 then TRoot else TFree
+      args = filter (/= "--troot") args0
   case args of
-    [cmd, file]      -> go cmd file Nothing
-    ["c", file, out] -> go "c" file (Just out)
-    ["cnaive", file, out] -> go "cnaive" file (Just out)
+    [cmd, file]      -> go pl cmd file Nothing
+    ["c", file, out] -> go pl "c" file (Just out)
+    ["cnaive", file, out] -> go pl "cnaive" file (Just out)
     _                -> usage
 
 usage :: IO ()
-usage = die' "usage: linsyst (check|eval|run|back|trace|net|c|cnaive) FILE [OUT]"
+usage = die' "usage: linsyst [--troot] (check|eval|run|back|trace|net|c|cnaive) FILE [OUT]"
 
 die' :: String -> IO a
 die' msg = hPutStrLn stderr msg >> exitFailure
@@ -47,13 +53,13 @@ die' msg = hPutStrLn stderr msg >> exitFailure
 orDie :: Either String a -> IO a
 orDie = either die' pure
 
-go :: String -> FilePath -> Maybe FilePath -> IO ()
-go cmd file out = do
+go :: Placement -> String -> FilePath -> Maybe FilePath -> IO ()
+go pl cmd file out = do
   src  <- readFile file
   term <- orDie (parseProgram file src)
   orDie (checkLinear term)
   ty   <- orDie (inferType term)
-  let net = compile term
+  let net = compileWith pl term
       needNat = orDie (checkProgram term)
   case cmd of
     "check" -> putStrLn ("ok : " ++ prettyType ty)

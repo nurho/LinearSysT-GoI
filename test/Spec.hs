@@ -5,7 +5,9 @@
 -- 3. Programs the type system must reject.
 -- 4. QuickCheck on random closed, linear, well-typed programs of type N:
 --    the token machine agrees with the reference evaluator, and running it
---    backwards from the answer returns to the initial question.
+--    backwards from the answer returns to the initial question. Examples
+--    and both properties are also run with the t nodes on the root edges
+--    (Net.TRoot, linsyst --troot).
 -- 5. The generated C with -DMEMSTATS reports the same peak token sizes as
 --    the Haskell machine (skipped if there is no C compiler).
 -- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
@@ -99,15 +101,18 @@ exampleList =
 examples :: Failures -> IO ()
 examples ref = do
   putStrLn "Examples"
-  mapM_ (check1 ref) exampleList
+  mapM_ (check1 TFree "") exampleList
+  putStrLn "Examples, t nodes on the root edges (--troot)"
+  mapM_ (check1 TRoot ", --troot") exampleList
   where
-    check1 r (src, n) = do
+    check1 pl tag (src, n) = do
       let t = prog (defs ++ src)
+          net = compileWith pl t
           ok = checkProgram t == Right ()
             && evalNat t == Right n
-            && fmap fst (runNat fuel (compile t)) == Right n
-            && fmap (stripS . fst) (runBackward fuel (compile t) n) == Right initialToken
-      expect r (src ++ " = " ++ show n ++ " (checker, evaluator, machine, backwards)") ok
+            && fmap fst (runNat fuel net) == Right n
+            && fmap (stripS . fst) (runBackward fuel net n) == Right initialToken
+      expect ref (src ++ " = " ++ show n ++ " (checker, evaluator, machine, backwards" ++ tag ++ ")") ok
 
 stripS :: Token -> Token
 stripS tok = tok { tokS = IM.filter (not . null) (tokS tok) }
@@ -319,12 +324,19 @@ prop_generatorWellTyped = forAll genProgram $ \t ->
   counterexample (pretty t) (checkProgram t === Right ())
 
 prop_machineAgrees :: Property
-prop_machineAgrees = forAllShrink genProgram shrinkTerm $ \t ->
+prop_machineAgrees = machineAgreesWith TFree
+
+-- | The same with the t nodes on the root edges of the step and base.
+prop_machineAgreesRoot :: Property
+prop_machineAgreesRoot = machineAgreesWith TRoot
+
+machineAgreesWith :: Placement -> Property
+machineAgreesWith pl = forAllShrink genProgram shrinkTerm $ \t ->
   case evalNat t of
     Left e -> counterexample e False
     Right n | n > 200 -> discard
     Right n -> counterexample (pretty t) $
-      case runNat 2000000 (compile t) of
+      case runNat 2000000 (compileWith pl t) of
         Left "out of fuel" -> discard
         Left e -> counterexample e False
         Right (m, _) -> classify (iterWithFreeVars t) "iterator with free variables in step or base" $
@@ -332,11 +344,17 @@ prop_machineAgrees = forAllShrink genProgram shrinkTerm $ \t ->
           classify (higherOrderIter t) "iterator at a function type" (m === n)
 
 prop_reversible :: Property
-prop_reversible = forAllShrink genProgram shrinkTerm $ \t ->
-  case runNat 2000000 (compile t) of
+prop_reversible = reversibleWith TFree
+
+prop_reversibleRoot :: Property
+prop_reversibleRoot = reversibleWith TRoot
+
+reversibleWith :: Placement -> Property
+reversibleWith pl = forAllShrink genProgram shrinkTerm $ \t ->
+  case runNat 2000000 (compileWith pl t) of
     Left _ -> discard
     Right (n, _) -> counterexample (pretty t) $
-      fmap (stripS . fst) (runBackward 2000000 (compile t) n) === Right initialToken
+      fmap (stripS . fst) (runBackward 2000000 (compileWith pl t) n) === Right initialToken
 
 -- | Does some iterator produce a function? (Its base is then a λ or uses
 -- a variable of function type; checked by type inference on closed parts.)
@@ -499,7 +517,9 @@ main = do
   rs <- sequence
     [ quickCheckWithResult args prop_generatorWellTyped
     , quickCheckWithResult args prop_machineAgrees
-    , quickCheckWithResult args prop_reversible ]
+    , quickCheckWithResult args prop_reversible
+    , quickCheckWithResult args prop_machineAgreesRoot
+    , quickCheckWithResult args prop_reversibleRoot ]
   fails <- readIORef ref
   let qcFails = length [ () | r <- rs, not (isSuccess r) ]
   if fails + qcFails == 0

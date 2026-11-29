@@ -26,11 +26,21 @@
 --       one iterator shared a stack, a token leaving through the base and
 --       coming back through the step function would restore the wrong
 --       state (found with @two two (λy.S y) 0@).
+--
+--       'compileWith' 'TRoot' instead puts one t node on the root edge of
+--       the step function (between the application node and f) and one on
+--       the root edge of the base (between c′ and b), the other reading of
+--       the paper's diagram (README, decision 2). Port 1 still faces the
+--       iterator's own nodes and port 0 the term, so the token saves the
+--       iterator's state when it enters f or b and restores it when it
+--       comes back. 'compile' is 'compileWith' 'TFree'.
 module Net
   ( Kind (..)
   , Port
   , Net (..)
+  , Placement (..)
   , compile
+  , compileWith
   , target
   , prettyNet
   ) where
@@ -103,16 +113,24 @@ freshTag = do
   put b { bNet = (bNet b) { netTags = j + 1 } }
   pure j
 
+-- | Where the t nodes go: on the free-variable edges of the step function
+-- and the base (the default), or on their root edges.
+data Placement = TFree | TRoot
+  deriving (Eq, Show)
+
 -- | Compile a closed, linear term (check it with "Check" first).
 compile :: Term -> Net
-compile t = bNet (execState (build t (0, 0) M.empty) start)
+compile = compileWith TFree
+
+compileWith :: Placement -> Term -> Net
+compileWith pl t = bNet (execState (build pl t (0, 0) M.empty) start)
   where
     start = B 1 (Net (IM.singleton 0 KRoot) M.empty 0 0)
 
--- | @build t parent env@ builds T(t), connecting its root to @parent@ and
+-- | @build pl t parent env@ builds T(t), connecting its root to @parent@ and
 -- each free variable x to the port @env ! x@.
-build :: Term -> Port -> M.Map Name Port -> Build ()
-build t parent env = case t of
+build :: Placement -> Term -> Port -> M.Map Name Port -> Build ()
+build pl t parent env = case t of
   Var x -> case M.lookup x env of
     Just p  -> connect parent p
     Nothing -> error ("Net.build: unbound variable " ++ x)
@@ -122,25 +140,25 @@ build t parent env = case t of
   Succ a -> do
     k <- node KSucc
     connect (k, 0) parent
-    build a (k, 1) env
+    build pl a (k, 1) env
   Lam x b -> do
     m <- node KMux
     connect (m, 0) parent
-    build b (m, 1) (M.insert x (m, 2) env)
+    build pl b (m, 1) (M.insert x (m, 2) env)
   App f a -> do
     m <- node KMux
     connect (m, 1) parent
-    build f (m, 0) env
-    build a (m, 2) env
+    build pl f (m, 0) env
+    build pl a (m, 2) env
   Pair a b -> do
     m <- node KMux
     connect (m, 0) parent
-    build a (m, 1) env
-    build b (m, 2) env
+    build pl a (m, 1) env
+    build pl b (m, 2) env
   Let x y a b -> do
     m <- node KMux
-    build b parent (M.insert x (m, 1) (M.insert y (m, 2) env))
-    build a (m, 0) env
+    build pl b parent (M.insert x (m, 1) (M.insert y (m, 2) env))
+    build pl a (m, 0) env
   Iter n f b -> do
     _  <- freshIter
     i  <- node KIterI
@@ -148,15 +166,22 @@ build t parent env = case t of
     c' <- node KCnt'
     ap <- node KMux
     connect (i, 1) parent
-    build n (i, 0) env
+    build pl n (i, 0) env
     connect (i, 2) (c, 1)
     connect (c, 0) (c', 0)
     connect (c, 2) (ap, 2)
     connect (c', 1) (ap, 1)
-    envF <- tagged (freeVars f) env
-    build f (ap, 0) envF
-    envB <- tagged (freeVars b) env
-    build b (c', 2) envB
+    case pl of
+      TFree -> do
+        envF <- tagged (freeVars f) env
+        build pl f (ap, 0) envF
+        envB <- tagged (freeVars b) env
+        build pl b (c', 2) envB
+      TRoot -> do
+        tf <- rootTag (ap, 0)
+        build pl f (tf, 0) env
+        tb <- rootTag (c', 2)
+        build pl b (tb, 0) env
 
 -- | Put a t node on the edge of each free variable leaving an iterator.
 -- Each t node gets its own index, i.e. its own stack in the s array.
@@ -170,6 +195,15 @@ tagged vars env = foldM step env (S.toList vars)
         k <- node (KTag j)
         connect (k, 0) p
         pure (M.insert x (k, 1) e)
+
+-- | A t node whose port 1 is wired to the iterator's port p; the term goes
+-- on its port 0 (returned).
+rootTag :: Port -> Build Int
+rootTag p = do
+  j <- freshTag
+  k <- node (KTag j)
+  connect (k, 1) p
+  pure k
 
 prettyNet :: Net -> String
 prettyNet net = unlines $
