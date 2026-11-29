@@ -10,6 +10,8 @@
 --    (Net.TRoot, linsyst --troot).
 -- 5. The generated C with -DMEMSTATS reports the same peak token sizes as
 --    the Haskell machine (skipped if there is no C compiler).
+--    With -DWRITESTATS and -DSTACKSPLIT, under both t-node placements, it
+--    gives the same answers, write counts and i+s peak as the machine.
 -- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
 --    program in examples/, the example list above, and several hundred
 --    random programs from the QuickCheck generator (also needs cc).
@@ -450,6 +452,81 @@ cMemStats ref = do
                                           , kv <- kvs, let (key, v) = break (== '=') kv
                                           , key /= "peak_token_bytes", key /= "peak_rss_kb" ]
 
+-- 5b. -DWRITESTATS and -DSTACKSPLIT -----------------------------------------------
+
+-- | Writes to the token in one step, from the node, the arrival port and the
+-- token on arrival, by the rules documented in CGen's runtime:
+-- (m bits, i pushed, i updated, s pushed, d pushed, d updated).
+stepWrites :: Kind -> Int -> Token -> [Int]
+stepWrites k p tok = case (k, p) of
+  (KNum _, 0)   -> [0, 0, 0, 0, 0, 1]
+  (KSucc, 0)    -> case tokD tok of Q : _ -> [0, 0, 0, 0, 1, 0]; _ -> [0, 0, 0, 0, 1, 1]
+  (KSucc, 1)    -> case tokD tok of _ : Q : _ | isA (tokD tok) -> [0, 0, 0, 0, 0, 1]; _ -> zero
+  (KMux, 0)     -> zero
+  (KMux, _)     -> [1, 0, 0, 0, 0, 0]
+  (KIterI, 1)   -> [0, 0, 0, 0, 1, 0]
+  (KIterI, 0)   -> case tokD tok of A _ : _ -> [0, 1, 0, 0, 0, 0]; _ -> zero
+  (KIterI, 2)   -> [0, 0, 0, 0, 1, 0]
+  (KCnt, 1)     -> [0, 0, 2, 0, 0, 0]
+  (KCnt, _)     -> [0, 0, 1, 0, 0, 0]
+  (KCnt', 0)    -> case tokI tok of IPair _ 0 : _ -> zero; _ -> [0, 0, 1, 0, 0, 0]
+  (KCnt', _)    -> [0, 0, 1, 0, 0, 0]
+  (KTag _, 1)   -> case tokI tok of e : _ -> [0, 0, 0, size e, 0, 0]; _ -> zero
+  (KTag j, 0)   -> case IM.findWithDefault [] j (tokS tok) of e : _ -> [0, size e, 0, 0, 0, 0]; _ -> zero
+  _             -> zero
+  where
+    zero = [0, 0, 0, 0, 0, 0]
+    isA (A _ : _) = True
+    isA _ = False
+    size (INum _) = 1
+    size (IPair _ _) = 2
+
+-- | Compile each example with -DWRITESTATS -DMEMSTATS -DSTACKSPLIT, under
+-- both placements, and compare with the Haskell machine: the result, the
+-- write counts (summed over its trace) and the peak entries of i and s
+-- together. With -DSHARE_SUCC as well, only the result is checked.
+cWriteStats :: Failures -> IO ()
+cWriteStats ref = do
+  putStrLn "C -DWRITESTATS and -DSTACKSPLIT agree with the Haskell machine"
+  ok <- haveCC
+  if not ok then putStrLn "  skip  no C compiler (cc) found" else do
+    tmp <- getTemporaryDirectory
+    sequence_ [ one tmp pl k ex | (pl, k, ex) <- [ (pl, k, ex) | pl <- [TFree, TRoot], (k, ex) <- zip [0 :: Int ..] exampleList ] ]
+  where
+    one tmp pl k (src, n) = do
+      let t = prog (defs ++ src)
+          net = compileWith pl t
+          base = tmp ++ "/linsyst-writes-" ++ show pl ++ show k
+          trace = traceRun fuel net
+          -- the C also counts the initial question, pushed before the first step
+          ws = foldr (zipWith (+)) [0, 0, 0, 0, 1, 0] [ stepWrites kd p tok | ((_, p), kd, tok) <- trace ]
+          wantKeys = zip ["m_bits", "i_push_words", "i_update_words", "s_push_words", "d_push_words", "d_update_words"] ws
+          wantMaxI = either (const (-1)) (stMaxI . snd) (runNat fuel net)
+      writeFile (base ++ ".c") (emitC src net)
+      r1 <- build base ["-DWRITESTATS", "-DMEMSTATS", "-DSTACKSPLIT"]
+      r2 <- build base ["-DWRITESTATS", "-DSHARE_SUCC"]
+      removeFile (base ++ ".c")
+      case (r1, r2) of
+        (Right (out, err), Right (out2, _)) -> do
+          let kv tag = [ (key, read (drop 1 v) :: Int) | l <- lines err, (w : kvs) <- [words l], w == tag
+                                                       , kv' <- kvs, let (key, v) = break (== '=') kv' ]
+              wkv = kv "writestats"
+              good = words out == [show n] && words out2 == [show n]
+                     && all (\(key, v) -> lookup key wkv == Just v) wantKeys
+                     && lookup "peak_is_entries" (kv "stacksplit") == Just wantMaxI
+          expect ref (src ++ " (" ++ show pl ++ "): " ++ unwords [ key ++ "=" ++ show v | (key, v) <- wantKeys ]) good
+          unless good (putStrLn ("        C printed " ++ show (out, out2) ++ " " ++ show (wkv, kv "stacksplit")))
+        (Left e, _) -> expect ref (src ++ ": " ++ e) False
+        (_, Left e) -> expect ref (src ++ ": " ++ e) False
+    build base flags = do
+      (ec, _, err) <- readProcessWithExitCode "cc" (["-O1"] ++ flags ++ ["-o", base, base ++ ".c"]) ""
+      case ec of
+        ExitSuccess -> do
+          (_, out, err') <- readProcessWithExitCode base [] ""
+          removeFile base
+          pure (Right (out, err'))
+        _ -> pure (Left ("C compile failed: " ++ take 2000 err))
+
 -- 6. Naive closure compiler ---------------------------------------------------
 
 -- | Is there a C compiler called cc?
@@ -511,6 +588,7 @@ main = do
   examples ref
   rejections ref
   cMemStats ref
+  cWriteStats ref
   naiveTests ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }

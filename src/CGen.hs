@@ -15,6 +15,11 @@
 -- * @-DMEMSTATS@   track the size of the token after every step and print
 --                   its peaks (and the peak RSS) to stderr at exit; see
 --                   'runtime'. Off, the generated code is unchanged.
+-- * @-DSTACKSPLIT@ (with MEMSTATS) also print the peak height of i on its
+--                   own (entries), and the peak of each t node's s stack and
+--                   of all of them together (entries and words).
+-- * @-DWRITESTATS@  count every write to the token and print the totals at
+--                   exit; see 'runtime'.
 -- * @-DSCAP_WORDS=n@ (with MEMSTATS) stop when the s stacks hold more than n
 --                   words: print the peaks so far with @capped=1@, exit 3.
 -- * @-DMMAX@, @-DIMAX@  sizes of m and i in entries (default 4096);
@@ -63,21 +68,21 @@ block net (n, kind) = case kind of
   KRoot -> []
   KNum k ->
     [ l 0 ++ " /* number " ++ show k ++ " */"
-    , "  if (DTOP == Q) DTOP = " ++ show k ++ "LL; else if (DTOP == " ++ show k ++ "LL) DTOP = Q; else fail(\"num\");"
+    , "  if (DTOP == Q) DTOP = " ++ show k ++ "LL; else if (DTOP == " ++ show k ++ "LL) DTOP = Q; else fail(\"num\"); WDU(1);"
     , "  " ++ j 0 ]
   KSucc ->
     [ l 0 ++ " /* S, from the result side */"
     , "#ifdef SHARE_SUCC"
-    , "  if (DTOP != Q) DTOP--;"
+    , "  if (DTOP != Q) { DTOP--; WDU(1); }"
     , "#else"
-    , "  if (DTOP == Q) { DPUSH(Q); } else { long long v = DTOP; DTOP = Q; DPUSH(v - 1); }"
+    , "  if (DTOP == Q) { DPUSH(Q); } else { long long v = DTOP; DTOP = Q; WDU(1); DPUSH(v - 1); }"
     , "#endif"
     , "  " ++ j 1
     , l 1 ++ " /* S, from the argument side */"
     , "#ifdef SHARE_SUCC"
-    , "  if (DTOP != Q) DTOP++;"
+    , "  if (DTOP != Q) { DTOP++; WDU(1); }"
     , "#else"
-    , "  { long long v = DPOP(); if (v == Q) { /* s1*: drop the question */ } else { DTOP = v + 1; } }"
+    , "  { long long v = DPOP(); if (v == Q) { /* s1*: drop the question */ } else { DTOP = v + 1; WDU(1); } }"
     , "#endif"
     , "  " ++ j 0 ]
   KMux ->
@@ -95,20 +100,20 @@ block net (n, kind) = case kind of
     , "  DPUSH(ia[ip-1]); ip--; " ++ j 0 ]
   KCnt ->
     [ l 1 ++ " /* c, z */"
-    , "  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; " ++ j 0
+    , "  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; WIU(2); " ++ j 0
     , l 2 ++ " /* c, s */"
-    , "  ia[ip-1]++; " ++ j 0
+    , "  ia[ip-1]++; WIU(1); " ++ j 0
     , l 0 ++ " /* c, principal */"
-    , "  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; " ++ j 1 ++ " }"
-    , "  else { ia[ip-1]--; " ++ j 2 ++ " }" ]
+    , "  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; WIU(1); " ++ j 1 ++ " }"
+    , "  else { ia[ip-1]--; WIU(1); " ++ j 2 ++ " }" ]
   KCnt' ->
     [ l 1 ++ " /* c', s' */"
-    , "  ib[ip-1]++; " ++ j 0
+    , "  ib[ip-1]++; WIU(1); " ++ j 0
     , l 2 ++ " /* c', z' */"
-    , "  ib[ip-1] = 0; " ++ j 0
+    , "  ib[ip-1] = 0; WIU(1); " ++ j 0
     , l 0 ++ " /* c', principal */"
     , "  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; " ++ j 2 ++ " }"
-    , "  else { ib[ip-1]--; " ++ j 1 ++ " }" ]
+    , "  else { ib[ip-1]--; WIU(1); " ++ j 1 ++ " }" ]
   KTag t ->
     [ l 1 ++ " /* t" ++ show t ++ ", leaving the iterator */"
     , "  SPUSH(" ++ show t ++ "); " ++ j 0
@@ -133,6 +138,28 @@ block net (n, kind) = case kind of
 -- Node blocks only change the top of i, push it or pop it, so the words of
 -- i are kept as prefix sums @pw@ and only the top one or two are recomputed
 -- per jump. The words of s are counted by 'SPUSH' and 'SPOP'.
+--
+-- With @-DSTACKSPLIT@ as well, the report gains a second line: the peak
+-- height of i alone in entries, the peak number of entries in all the s
+-- stacks together and in i and s together (the Haskell machine's
+-- 'stMaxI'), and the peak entries and words of each t node's stack.
+--
+-- With @-DWRITESTATS@, every write to the token is counted, in the same
+-- units as above (m in bits, i, s and d in 64-bit words, a bare count one
+-- word and a pair two):
+--
+-- * pushes: 'MPUSH' (1 bit), 'DPUSH' (1 word), 'IPUSH' (a bare count, 1
+--   word), 'SPUSH' (the words of i's top, written to s) and 'SPOP' (the
+--   same words written back to i);
+-- * in-place updates of a top entry: each counter value a node changes is
+--   1 word (c's z writes both words of the new pair; dropping the second
+--   word of a pair writes nothing to it, only the marker), and each change
+--   of d's top is 1 word.
+--
+-- Pops only move a stack pointer and are not writes; stack pointers are not
+-- counted. At exit it prints, per stack, the words pushed and updated, and
+-- the total bytes written (m bits rounded up to bytes, 8 bytes a word).
+-- Off, all the counting macros are empty and the code is unchanged.
 runtime :: Int -> String
 runtime ntags = intercalate "\n"
   [ "#include <stdio.h>"
@@ -179,6 +206,17 @@ runtime ntags = intercalate "\n"
   , "static long pwok;"
   , "static long long sw;             /* words in all the s stacks */"
   , "static long long pk_m, pk_i, pk_s, pk_d, pk_bits;"
+  , "#ifdef STACKSPLIT"
+  , "static long pk_ip, se, pk_se, pk_ise;            /* i entries; s entries, all stacks */"
+  , "static long pk_spt[NTAGS]; static long long swt[NTAGS], pk_swt[NTAGS]; /* per t node */"
+  , "#define SPLIT_PUSH(t, w) do { swt[t] += (w); se++; if (sp[t] + 1 > pk_spt[t]) pk_spt[t] = sp[t] + 1; if (swt[t] > pk_swt[t]) pk_swt[t] = swt[t]; } while (0)"
+  , "#define SPLIT_POP(t, w) do { swt[t] -= (w); se--; } while (0)"
+  , "#define SPLIT_SAMPLE() do { if (ip > pk_ip) pk_ip = ip; if (se > pk_se) pk_se = se; if (ip + se > pk_ise) pk_ise = ip + se; } while (0)"
+  , "#else"
+  , "#define SPLIT_PUSH(t, w) ((void)0)"
+  , "#define SPLIT_POP(t, w) ((void)0)"
+  , "#define SPLIT_SAMPLE() ((void)0)"
+  , "#endif"
   , "#include <sys/resource.h>"
   , "/* Peak resident set size in KB: ru_maxrss is in bytes on macOS, KB on Linux. */"
   , "static long peak_rss_kb(void) {"
@@ -195,6 +233,11 @@ runtime ntags = intercalate "\n"
   , "  fprintf(stderr, \"memstats peak_m_bits=%lld peak_i_words=%lld peak_s_words=%lld \""
   , "                  \"peak_d_words=%lld peak_token_bits=%lld peak_token_bytes=%lld peak_rss_kb=%ld capped=%d\\n\","
   , "          pk_m, pk_i, pk_s, pk_d, pk_bits, (pk_bits + 7) / 8, peak_rss_kb(), capped);"
+  , "#ifdef STACKSPLIT"
+  , "  fprintf(stderr, \"stacksplit ntags=%d peak_i_entries=%ld peak_s_entries=%ld peak_is_entries=%ld\", NTAGS, pk_ip, pk_se, pk_ise);"
+  , "  for (int t = 0; t < NTAGS; t++) fprintf(stderr, \" s%d_entries=%ld s%d_words=%lld\", t, pk_spt[t], t, pk_swt[t]);"
+  , "  fprintf(stderr, \"\\n\");"
+  , "#endif"
   , "}"
   , "#ifdef SCAP_WORDS"
   , "#define SCAP() do { if (sw > (SCAP_WORDS)) { if (sw > pk_s) pk_s = sw; memstats_report(1); exit(3); } } while (0)"
@@ -213,6 +256,7 @@ runtime ntags = intercalate "\n"
   , "  if (sw > pk_s) pk_s = sw;"
   , "  if (dp > pk_d) pk_d = dp;"
   , "  if (bits > pk_bits) pk_bits = bits;"
+  , "  SPLIT_SAMPLE();"
   , "}"
   , "#ifdef COUNT"
   , "#define TICK() (jumps++, mem_sample())"
@@ -225,26 +269,54 @@ runtime ntags = intercalate "\n"
   , "#define TICK() ((void)0)"
   , "#endif"
   , ""
+  , "#ifdef WRITESTATS"
+  , "/* Writes to the token: m in bits, i/s/d in words; pushed and updated in place. */"
+  , "static unsigned long long wm, wip, wiu, ws, wdp, wdu;"
+  , "#define WM(n) (wm += (n))"
+  , "#define WIP(n) (wip += (n))"
+  , "#define WIU(n) (wiu += (n))"
+  , "#define WS(n) (ws += (n))"
+  , "#define WDP(n) (wdp += (n))"
+  , "#define WDU(n) (wdu += (n))"
+  , "#define WIWORDS(k) (ib[k] == NOPAIR ? 1 : 2)"
+  , "static void writestats_report(void) {"
+  , "  unsigned long long words = wip + wiu + ws + wdp + wdu;"
+  , "  fprintf(stderr, \"writestats m_bits=%llu i_push_words=%llu i_update_words=%llu s_push_words=%llu \""
+  , "                  \"d_push_words=%llu d_update_words=%llu total_words=%llu total_bytes=%llu\\n\","
+  , "          wm, wip, wiu, ws, wdp, wdu, words, (wm + 7) / 8 + 8 * words);"
+  , "}"
+  , "#else"
+  , "#define WM(n) ((void)0)"
+  , "#define WIP(n) ((void)0)"
+  , "#define WIU(n) ((void)0)"
+  , "#define WS(n) ((void)0)"
+  , "#define WDP(n) ((void)0)"
+  , "#define WDU(n) ((void)0)"
+  , "#endif"
+  , ""
   , "static void fail(const char *what) { fprintf(stderr, \"token machine stuck: %s\\n\", what); exit(2); }"
   , ""
-  , "#define MPUSH(x) do { if (mp >= MMAX) fail(\"m overflow: raise -DMMAX\"); ms[mp++] = (x); HI(mp, maxm); } while (0)"
+  , "#define MPUSH(x) do { if (mp >= MMAX) fail(\"m overflow: raise -DMMAX\"); ms[mp++] = (x); WM(1); HI(mp, maxm); } while (0)"
   , "#define MPOP() (mp <= 0 ? (fail(\"m underflow\"), 0) : ms[--mp])"
   , "#define DTOP (ds[dp-1])"
-  , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); ds[dp++] = (x); HI(dp, maxd); } while (0)"
+  , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); ds[dp++] = (x); WDP(1); HI(dp, maxd); } while (0)"
   , "#define DPOP() (ds[--dp])"
-  , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); ia[ip] = (a); ib[ip] = (b); ip++; HI(ip, maxi); } while (0)"
+  , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); ia[ip] = (a); ib[ip] = (b); WIP((b) == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)"
   , "#ifdef MEMSTATS"
-  , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sw += IWORDS(ip); sp[t]++; SCAP(); } while (0)"
-  , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; sw -= IWORDS(ip); ip++; HI(ip, maxi); } while (0)"
+  , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sw += IWORDS(ip); SPLIT_PUSH(t, IWORDS(ip)); WS(WIWORDS(ip)); sp[t]++; SCAP(); } while (0)"
+  , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; sw -= IWORDS(ip); SPLIT_POP(t, IWORDS(ip)); WIP(WIWORDS(ip)); ip++; HI(ip, maxi); } while (0)"
   , "#else"
-  , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sp[t]++; } while (0)"
-  , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; ip++; HI(ip, maxi); } while (0)"
+  , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; WS(WIWORDS(ip)); sp[t]++; } while (0)"
+  , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; WIP(WIWORDS(ip)); ip++; HI(ip, maxi); } while (0)"
   , "#endif"
   , ""
   , "static void reset(void) {"
   , "  mp = 0; ip = 0; dp = 0; for (int t = 0; t < NTAGS; t++) sp[t] = 0;"
   , "#ifdef MEMSTATS"
   , "  pwok = 0; sw = 0;"
+  , "#ifdef STACKSPLIT"
+  , "  se = 0; for (int t = 0; t < NTAGS; t++) swt[t] = 0;"
+  , "#endif"
   , "#endif"
   , "}"
   , ""
@@ -261,6 +333,9 @@ mainC = intercalate "\n"
   , "#endif"
   , "#ifdef MEMSTATS"
   , "  memstats_report(0);"
+  , "#endif"
+  , "#ifdef WRITESTATS"
+  , "  writestats_report();"
   , "#endif"
   , "  return 0;"
   , "}"
