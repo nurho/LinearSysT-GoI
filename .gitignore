@@ -5,3 +5,4 @@ scratch/
 bench/out/
 *.out
 bench/mac/out/
+bench/results-*-pi-memory-quick/
