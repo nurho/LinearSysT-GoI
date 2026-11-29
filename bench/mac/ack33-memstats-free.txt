@@ -1,0 +1,4 @@
+# GoI ack 3 3, -O2 -DSHARE_SUCC -DMEMSTATS, t nodes: free
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=6 peak_d_words=31 peak_token_bits=2434 peak_token_bytes=305 peak_rss_kb=1792 capped=0
+61
+# rc=0 seconds=368

@@ -1,0 +1,41 @@
+program,implementation,placement,bytes_written_or_allocated,peak_live_bytes,metric,detail
+ack2-3,goi,free,13379,81,token bytes written; peak token,result=9 m_bits=722 i_push=317 i_update=884 s_push=298 d_push=39 d_update=123 (words)
+ack2-3,goi,root,21843,81,token bytes written; peak token,result=9 m_bits=722 i_push=846 i_update=884 s_push=827 d_push=39 d_update=123 (words)
+ack2-3,naive,-,72,616,heap bytes allocated; peak stack + heap,result=9 allocs=6 applies=29 iter_calls=32 stack=544 heap=72
+ack2-3,hand,-,640,320,frames x frame size; main frame + deepest frames,result=9 calls=44 frames=20 frame_bytes=32 max_frames=8 main_frame=64
+ack2-3,ghc,-,60976,44328,heap bytes allocated; max residency,result=9 copied_during_GC=3272
+ack3-2,goi,free,15691393,177,token bytes written; peak token,result=29 m_bits=825668 i_push=379764 i_update=1040323 s_push=363232 d_push=33065 d_update=132139 (words)
+ack3-2,goi,root,25731313,177,token bytes written; peak token,result=29 m_bits=825668 i_push=1007259 i_update=1040323 s_push=990727 d_push=33065 d_update=132139 (words)
+ack3-2,naive,-,88,1272,heap bytes allocated; peak stack + heap,result=29 allocs=7 applies=289 iter_calls=313 stack=1184 heap=88
+ack3-2,hand,-,8256,960,frames x frame size; main frame + deepest frames,result=29 calls=541 frames=258 frame_bytes=32 max_frames=28 main_frame=64
+ack3-2,ghc,-,64840,44328,heap bytes allocated; max residency,result=29 copied_during_GC=3272
+two4,goi,free,491271225,524625,token bytes written; peak token,result=65536 m_bits=31252360 i_push=18529254 i_update=20636168 s_push=17475797 d_push=2106915 d_update=2172451 (words)
+two4,goi,root,491271225,524625,token bytes written; peak token,result=65536 m_bits=31252360 i_push=18529254 i_update=20636168 s_push=17475797 d_push=2106915 d_update=2172451 (words)
+two4,naive,-,408,1240,heap bytes allocated; peak stack + heap,result=65536 allocs=28 applies=131113 iter_calls=196662 stack=832 heap=408
+two4,hand,-,0,48,calls x frame size; main frame + succ frame,result=65536 calls=65536 frame_bytes=0 main_frame=48
+two4,ghc,-,1102608,44328,heap bytes allocated; max residency,result=65536 copied_during_GC=3272
+church16,goi,free,491271225,524625,token bytes written; peak token,result=65536 m_bits=31252360 i_push=18529254 i_update=20636168 s_push=17475797 d_push=2106915 d_update=2172451 (words)
+church16,goi,root,491271225,524625,token bytes written; peak token,result=65536 m_bits=31252360 i_push=18529254 i_update=20636168 s_push=17475797 d_push=2106915 d_update=2172451 (words)
+church16,naive,-,408,1240,heap bytes allocated; peak stack + heap,result=65536 allocs=28 applies=131113 iter_calls=196662 stack=832 heap=408
+church16,hand,-,0,48,calls x frame size; main frame + succ frame,result=65536 calls=65536 frame_bytes=0 main_frame=48
+church16,ghc,-,1101904,44328,heap bytes allocated; max residency,result=65536 copied_during_GC=3272
+church18,goi,free,627356732,2097489,token bytes written; peak token,result=262144 m_bits=46194588 i_push=23509990 i_update=26272264 s_push=22128853 d_push=2762275 d_update=3024419 (words)
+church18,goi,root,627356732,2097489,token bytes written; peak token,result=262144 m_bits=46194588 i_push=23509990 i_update=26272264 s_push=22128853 d_push=2762275 d_update=3024419 (words)
+church18,naive,-,552,1448,heap bytes allocated; peak stack + heap,result=262144 allocs=37 applies=524337 iter_calls=786489 stack=896 heap=552
+church18,hand,-,0,48,calls x frame size; main frame + succ frame,result=262144 calls=262144 frame_bytes=0 main_frame=48
+church18,ghc,-,4248800,44328,heap bytes allocated; max residency,result=262144 copied_during_GC=8160
+church20,goi,free,2385130556,8388945,token bytes written; peak token,result=1048576 m_bits=174907292 i_push=89701350 i_update=99803656 s_push=84650197 d_push=10102307 d_update=11150883 (words)
+church20,goi,root,2385130556,8388945,token bytes written; peak token,result=1048576 m_bits=174907292 i_push=89701350 i_update=99803656 s_push=84650197 d_push=10102307 d_update=11150883 (words)
+church20,naive,-,624,1584,heap bytes allocated; peak stack + heap,result=1048576 allocs=42 applies=2097208 iter_calls=3145794 stack=960 heap=624
+church20,hand,-,0,48,calls x frame size; main frame + succ frame,result=1048576 calls=1048576 frame_bytes=0 main_frame=48
+church20,ghc,-,16832696,44328,heap bytes allocated; max residency,result=1048576 copied_during_GC=16032
+church22,goi,free,4221842492,33554777,token bytes written; peak token,result=4194304 m_bits=364699548 i_push=159169510 i_update=175301128 s_push=151103701 d_push=16131619 d_update=20325923 (words)
+church22,goi,root,4221842492,33554777,token bytes written; peak token,result=4194304 m_bits=364699548 i_push=159169510 i_update=175301128 s_push=151103701 d_push=16131619 d_update=20325923 (words)
+church22,naive,-,640,1664,heap bytes allocated; peak stack + heap,result=4194304 allocs=43 applies=8388665 iter_calls=12582979 stack=1024 heap=640
+church22,hand,-,0,48,calls x frame size; main frame + succ frame,result=4194304 calls=4194304 frame_bytes=0 main_frame=48
+church22,ghc,-,67165384,44328,heap bytes allocated; max residency,result=4194304 copied_during_GC=16944
+ack3-3,goi,free,1020354540901,305,token bytes written; peak token,result=61 m_bits=53688741988 i_push=24696821220 i_update=67647814899 s_push=23623046336 d_push=2147549769 d_update=8590198795 (words) seconds=29
+ack3-3,goi,root,1673209643477,305,token bytes written; peak token,result=61 m_bits=53688741988 i_push=65500265131 i_update=67647814899 s_push=64426490247 d_push=2147549769 d_update=8590198795 (words) seconds=72
+ack3-3,naive,-,88,2296,heap bytes allocated; peak stack + heap,result=61 allocs=7 applies=1250 iter_calls=1305 stack=2208 heap=88
+ack3-3,hand,-,38016,1984,frames x frame size; main frame + deepest frames,result=61 calls=2432 frames=1188 frame_bytes=32 max_frames=60 main_frame=64
+ack3-3,ghc,-,112488,44328,heap bytes allocated; max residency,result=61 copied_during_GC=3272
