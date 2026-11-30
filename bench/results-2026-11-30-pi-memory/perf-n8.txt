@@ -1,0 +1,10 @@
+# started on Mon Nov 30 00:32:05 2026
+
+7201482662,,cycles:u,3016254134,100.00,,
+17630105714,,instructions:u,3016254134,100.00,2.45,insn per cycle
+2678704208,,cache-references:u,3016254134,100.00,,
+19851,,cache-misses:u,3016254134,100.00,0.00,of all cache refs
+19851,,L1-dcache-load-misses:u,3016254134,100.00,,
+14550,,l2d_cache_refill:u,3016254134,100.00,,
+3988,,LLC-load-misses:u,3016254134,100.00,,
+3017211170,ns,duration_time,3017211170,100.00,,

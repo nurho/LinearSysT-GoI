@@ -1,0 +1,41 @@
+Output: /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory
+Estimated run time: A 14.9 min, B 10.6 min, total about 27 min (B guessed at 8 ns per call; n = 8..14 expected to fit, n = 15..16 expected to be skipped by the 30-minute budget)
+== model: Raspberry Pi 5 Model B Rev 1.0
+== assembly
+{"store_pass": {"found": true, "multiplies": 1, "multiply_in_loop": true}, "recompute_pass": {"found": true, "multiplies": 1, "multiply_in_loop": true}}
+{"ack": {"frame_bytes": 96, "saved_regs": 12, "calls": 1, "tail_branches": 0, "loops": 30, "early_exit": true, "instructions": 188}}
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+Estimated run time: A 14.9 min, B 10.6 min, total about 27 min (B guessed at 8 ns per call; n = 8..14 expected to fit, n = 15..16 expected to be skipped by the 30-minute budget)
+ack in the asm: {"frame_bytes": 96, "saved_regs": 12, "calls": 1, "tail_branches": 0, "loops": 30, "early_exit": true, "instructions": 188, "model": "loop", "functions": ["ack"]}
+
+== Experiment A: store vs recompute; 3 repeats of ~3 s; available memory 3531.81 MB
+  idle before (A-k1): settle 30 s, measure 10 s
+    idle before: total 2.651 W, ddr 0.005 W, core 1.515 W
+  k=1    16 KB store     rep 1:    1.938 ns/element, 755667 passes
+  k=1    16 KB store     rep 2:    1.938 ns/element, 755680 passes
+  k=1    16 KB store     rep 3:    1.938 ns/element, 755688 passes
+  k=1    16 KB recompute rep 1:    1.274 ns/element, 1149988 passes
+  k=1    16 KB recompute rep 2:    1.274 ns/element, 1150028 passes
+  k=1    16 KB recompute rep 3:    1.274 ns/element, 1149977 passes
+  k=1    64 KB store     rep 1:    1.929 ns/element, 189886 passes
+  k=1    64 KB store     rep 2:    1.931 ns/element, 189697 passes
+  k=1    64 KB store     rep 3:    1.929 ns/element, 189797 passes
+  k=1    64 KB recompute rep 1:    1.256 ns/element, 291474 passes
+  k=1    64 KB recompute rep 2:    1.256 ns/element, 291475 passes
+  k=1    64 KB recompute rep 3:    1.256 ns/element, 291477 passes
+  k=1   256 KB store     rep 1:    1.958 ns/element, 46756 passes
+  k=1   256 KB store     rep 2:    1.956 ns/element, 46820 passes
+  k=1   256 KB store     rep 3:    1.958 ns/element, 46771 passes
+  k=1   256 KB recompute rep 1:    1.252 ns/element, 73117 passes
+  k=1   256 KB recompute rep 2:    1.252 ns/element, 73121 passes
+  k=1   256 KB recompute rep 3:    1.252 ns/element, 73121 passes
+  k=1     1 MB store     rep 1:    1.968 ns/element, 11634 passes
+  k=1     1 MB store     rep 2:    1.968 ns/element, 11631 passes
+  k=1     1 MB store     rep 3:    1.969 ns/element, 11625 passes
+  k=1     1 MB recompute rep 1:    1.251 ns/element, 18297 passes
+  k=1     1 MB recompute rep 2:    1.251 ns/element, 18297 passes
+  k=1     1 MB recompute rep 3:    1.251 ns/element, 18297 passes
+  k=1     4 MB store     rep 1:    1.997 ns/element, 2866 passes
+  k=1     4 MB store     rep 2:    1.997 ns/element, 2866 passes
+  k=1     4 MB store     rep 3:    1.997 ns/element, 2866 passes
+  k=1     4 MB recompute rep 1:    1.251 ns/element, 4576 passes

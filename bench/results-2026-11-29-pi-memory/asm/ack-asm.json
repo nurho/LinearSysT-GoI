@@ -1,0 +1,11 @@
+{
+  "ack": {
+    "frame_bytes": 96,
+    "saved_regs": 12,
+    "calls": 1,
+    "tail_branches": 0,
+    "loops": 30,
+    "early_exit": true,
+    "instructions": 188
+  }
+}

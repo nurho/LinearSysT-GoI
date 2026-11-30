@@ -1,0 +1,16 @@
+batch,when,rail,watts,samples
+A-k1,before,0V8_AON,0.00321,446
+A-k1,before,0V8_SW,0.28182,446
+A-k1,before,1V1_SYS,0.23453,446
+A-k1,before,1V8_SYS,0.28803,446
+A-k1,before,3V3_ADC,0.00170,446
+A-k1,before,3V3_DAC,0.00059,446
+A-k1,before,3V3_SYS,0.22563,446
+A-k1,before,3V7_WL_SW,0.01443,446
+A-k1,before,DDR_VDD2,0.00541,446
+A-k1,before,DDR_VDDQ,0.00001,446
+A-k1,before,HDMI,0.08086,446
+A-k1,before,VDD_CORE,1.51485,446
+A-k1,before,SUM_ddr,0.00542,446
+A-k1,before,SUM_core,1.51485,446
+A-k1,before,SUM_total,2.65106,446

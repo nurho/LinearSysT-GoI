@@ -1,0 +1,137 @@
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+Estimated run time: A 14.9 min, B 10.6 min, total about 27 min (B guessed at 8 ns per call; n = 8..14 expected to fit, n = 15..16 expected to be skipped by the 30-minute budget)
+ack in the asm: {"frame_bytes": 96, "saved_regs": 12, "calls": 1, "tail_branches": 0, "loops": 30, "early_exit": true, "instructions": 188, "model": "loop", "functions": ["ack"]}
+
+== Experiment A: store vs recompute; 3 repeats of ~3 s; available memory 3522.62 MB
+  idle before (A-k1): settle 30 s, measure 10 s
+    idle before: total 2.669 W, ddr 0.006 W, core 1.533 W
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 16384 1 3.0
+mode=store bytes=16384 n=2048 k=1 passes=755531 elements=1547327488 seconds=3.000000 ns_per_element=1.9388 pass_sum=6433677194885573632 t_start=5827.393434 t_end=5830.393434
+  k=1    16 KB store     rep 1:    1.939 ns/element, 755531 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 16384 1 3.0
+mode=store bytes=16384 n=2048 k=1 passes=755851 elements=1547982848 seconds=3.000002 ns_per_element=1.9380 pass_sum=6433677194885573632 t_start=5831.453973 t_end=5834.453975
+  k=1    16 KB store     rep 2:    1.938 ns/element, 755851 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 16384 1 3.0
+mode=store bytes=16384 n=2048 k=1 passes=755666 elements=1547603968 seconds=3.000004 ns_per_element=1.9385 pass_sum=6433677194885573632 t_start=5835.512543 t_end=5838.512547
+  k=1    16 KB store     rep 3:    1.938 ns/element, 755666 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 16384 1 3.0
+mode=recompute bytes=16384 n=2048 k=1 passes=1149904 elements=2355003392 seconds=3.000001 ns_per_element=1.2739 pass_sum=6433677194885573632 t_start=5839.570731 t_end=5842.570732
+  k=1    16 KB recompute rep 1:    1.274 ns/element, 1149904 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 16384 1 3.0
+mode=recompute bytes=16384 n=2048 k=1 passes=1149931 elements=2355058688 seconds=3.000002 ns_per_element=1.2739 pass_sum=6433677194885573632 t_start=5843.629417 t_end=5846.629419
+  k=1    16 KB recompute rep 2:    1.274 ns/element, 1149931 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 16384 1 3.0
+mode=recompute bytes=16384 n=2048 k=1 passes=1149978 elements=2355154944 seconds=3.000002 ns_per_element=1.2738 pass_sum=6433677194885573632 t_start=5847.686576 t_end=5850.686577
+  k=1    16 KB recompute rep 3:    1.274 ns/element, 1149978 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 65536 1 3.0
+mode=store bytes=65536 n=8192 k=1 passes=189847 elements=1555226624 seconds=3.000007 ns_per_element=1.9290 pass_sum=18114318842749431808 t_start=5851.744139 t_end=5854.744146
+  k=1    64 KB store     rep 1:    1.929 ns/element, 189847 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 65536 1 3.0
+mode=store bytes=65536 n=8192 k=1 passes=189722 elements=1554202624 seconds=3.000001 ns_per_element=1.9303 pass_sum=18114318842749431808 t_start=5855.801446 t_end=5858.801446
+  k=1    64 KB store     rep 2:    1.930 ns/element, 189722 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 65536 1 3.0
+mode=store bytes=65536 n=8192 k=1 passes=189637 elements=1553506304 seconds=3.000003 ns_per_element=1.9311 pass_sum=18114318842749431808 t_start=5859.859855 t_end=5862.859858
+  k=1    64 KB store     rep 3:    1.931 ns/element, 189637 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 65536 1 3.0
+mode=recompute bytes=65536 n=8192 k=1 passes=291469 elements=2387714048 seconds=3.000002 ns_per_element=1.2564 pass_sum=18114318842749431808 t_start=5863.917792 t_end=5866.917794
+  k=1    64 KB recompute rep 1:    1.256 ns/element, 291469 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 65536 1 3.0
+mode=recompute bytes=65536 n=8192 k=1 passes=291464 elements=2387673088 seconds=3.000009 ns_per_element=1.2565 pass_sum=18114318842749431808 t_start=5867.975128 t_end=5870.975137
+  k=1    64 KB recompute rep 2:    1.256 ns/element, 291464 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 65536 1 3.0
+mode=recompute bytes=65536 n=8192 k=1 passes=291463 elements=2387664896 seconds=3.000001 ns_per_element=1.2565 pass_sum=18114318842749431808 t_start=5872.033505 t_end=5875.033506
+  k=1    64 KB recompute rep 3:    1.256 ns/element, 291463 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 262144 1 3.0
+mode=store bytes=262144 n=32768 k=1 passes=46791 elements=1533247488 seconds=3.000019 ns_per_element=1.9566 pass_sum=5871268603440578560 t_start=5876.082226 t_end=5879.082245
+  k=1   256 KB store     rep 1:    1.957 ns/element, 46791 passes
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+Estimated run time: A 14.9 min, B 10.6 min, total about 27 min (B guessed at 8 ns per call; n = 8..14 expected to fit, n = 15..16 expected to be skipped by the 30-minute budget)
+ack in the asm: {"frame_bytes": 96, "saved_regs": 12, "calls": 1, "tail_branches": 0, "loops": 30, "early_exit": true, "instructions": 188, "model": "loop", "functions": ["ack"]}
+
+== Experiment A: store vs recompute; 3 repeats of ~3 s; available memory 3531.81 MB
+  idle before (A-k1): settle 30 s, measure 10 s
+    idle before: total 2.651 W, ddr 0.005 W, core 1.515 W
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 16384 1 3.0
+mode=store bytes=16384 n=2048 k=1 passes=755667 elements=1547606016 seconds=3.000002 ns_per_element=1.9385 pass_sum=6433677194885573632 t_start=5928.048251 t_end=5931.048253
+  k=1    16 KB store     rep 1:    1.938 ns/element, 755667 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 16384 1 3.0
+mode=store bytes=16384 n=2048 k=1 passes=755680 elements=1547632640 seconds=3.000004 ns_per_element=1.9384 pass_sum=6433677194885573632 t_start=5932.107513 t_end=5935.107517
+  k=1    16 KB store     rep 2:    1.938 ns/element, 755680 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 16384 1 3.0
+mode=store bytes=16384 n=2048 k=1 passes=755688 elements=1547649024 seconds=3.000000 ns_per_element=1.9384 pass_sum=6433677194885573632 t_start=5936.165922 t_end=5939.165923
+  k=1    16 KB store     rep 3:    1.938 ns/element, 755688 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 16384 1 3.0
+mode=recompute bytes=16384 n=2048 k=1 passes=1149988 elements=2355175424 seconds=3.000000 ns_per_element=1.2738 pass_sum=6433677194885573632 t_start=5940.224081 t_end=5943.224081
+  k=1    16 KB recompute rep 1:    1.274 ns/element, 1149988 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 16384 1 3.0
+mode=recompute bytes=16384 n=2048 k=1 passes=1150028 elements=2355257344 seconds=3.000002 ns_per_element=1.2737 pass_sum=6433677194885573632 t_start=5944.283206 t_end=5947.283208
+  k=1    16 KB recompute rep 2:    1.274 ns/element, 1150028 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 16384 1 3.0
+mode=recompute bytes=16384 n=2048 k=1 passes=1149977 elements=2355152896 seconds=3.000002 ns_per_element=1.2738 pass_sum=6433677194885573632 t_start=5948.344214 t_end=5951.344216
+  k=1    16 KB recompute rep 3:    1.274 ns/element, 1149977 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 65536 1 3.0
+mode=store bytes=65536 n=8192 k=1 passes=189886 elements=1555546112 seconds=3.000003 ns_per_element=1.9286 pass_sum=18114318842749431808 t_start=5952.401219 t_end=5955.401222
+  k=1    64 KB store     rep 1:    1.929 ns/element, 189886 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 65536 1 3.0
+mode=store bytes=65536 n=8192 k=1 passes=189697 elements=1553997824 seconds=3.000009 ns_per_element=1.9305 pass_sum=18114318842749431808 t_start=5956.459075 t_end=5959.459084
+  k=1    64 KB store     rep 2:    1.931 ns/element, 189697 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 65536 1 3.0
+mode=store bytes=65536 n=8192 k=1 passes=189797 elements=1554817024 seconds=3.000001 ns_per_element=1.9295 pass_sum=18114318842749431808 t_start=5960.517853 t_end=5963.517854
+  k=1    64 KB store     rep 3:    1.929 ns/element, 189797 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 65536 1 3.0
+mode=recompute bytes=65536 n=8192 k=1 passes=291474 elements=2387755008 seconds=3.000001 ns_per_element=1.2564 pass_sum=18114318842749431808 t_start=5964.575199 t_end=5967.575200
+  k=1    64 KB recompute rep 1:    1.256 ns/element, 291474 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 65536 1 3.0
+mode=recompute bytes=65536 n=8192 k=1 passes=291475 elements=2387763200 seconds=3.000004 ns_per_element=1.2564 pass_sum=18114318842749431808 t_start=5968.634366 t_end=5971.634370
+  k=1    64 KB recompute rep 2:    1.256 ns/element, 291475 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 65536 1 3.0
+mode=recompute bytes=65536 n=8192 k=1 passes=291477 elements=2387779584 seconds=3.000000 ns_per_element=1.2564 pass_sum=18114318842749431808 t_start=5972.693893 t_end=5975.693894
+  k=1    64 KB recompute rep 3:    1.256 ns/element, 291477 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 262144 1 3.0
+mode=store bytes=262144 n=32768 k=1 passes=46756 elements=1532100608 seconds=3.000021 ns_per_element=1.9581 pass_sum=5871268603440578560 t_start=5976.752216 t_end=5979.752236
+  k=1   256 KB store     rep 1:    1.958 ns/element, 46756 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 262144 1 3.0
+mode=store bytes=262144 n=32768 k=1 passes=46820 elements=1534197760 seconds=3.000058 ns_per_element=1.9555 pass_sum=5871268603440578560 t_start=5980.803273 t_end=5983.803331
+  k=1   256 KB store     rep 2:    1.956 ns/element, 46820 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 262144 1 3.0
+mode=store bytes=262144 n=32768 k=1 passes=46771 elements=1532592128 seconds=3.000029 ns_per_element=1.9575 pass_sum=5871268603440578560 t_start=5984.861948 t_end=5987.861977
+  k=1   256 KB store     rep 3:    1.958 ns/element, 46771 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 262144 1 3.0
+mode=recompute bytes=262144 n=32768 k=1 passes=73117 elements=2395897856 seconds=3.000030 ns_per_element=1.2522 pass_sum=5871268603440578560 t_start=5988.920121 t_end=5991.920151
+  k=1   256 KB recompute rep 1:    1.252 ns/element, 73117 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 262144 1 3.0
+mode=recompute bytes=262144 n=32768 k=1 passes=73121 elements=2396028928 seconds=3.000025 ns_per_element=1.2521 pass_sum=5871268603440578560 t_start=5992.978208 t_end=5995.978233
+  k=1   256 KB recompute rep 2:    1.252 ns/element, 73121 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 262144 1 3.0
+mode=recompute bytes=262144 n=32768 k=1 passes=73121 elements=2396028928 seconds=3.000028 ns_per_element=1.2521 pass_sum=5871268603440578560 t_start=5997.036853 t_end=6000.036881
+  k=1   256 KB recompute rep 3:    1.252 ns/element, 73121 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 1048576 1 3.0
+mode=store bytes=1048576 n=131072 k=1 passes=11634 elements=1524891648 seconds=3.000220 ns_per_element=1.9675 pass_sum=9573378334292377600 t_start=6001.094524 t_end=6004.094744
+  k=1     1 MB store     rep 1:    1.968 ns/element, 11634 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 1048576 1 3.0
+mode=store bytes=1048576 n=131072 k=1 passes=11631 elements=1524498432 seconds=3.000186 ns_per_element=1.9680 pass_sum=9573378334292377600 t_start=6005.145435 t_end=6008.145621
+  k=1     1 MB store     rep 2:    1.968 ns/element, 11631 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 1048576 1 3.0
+mode=store bytes=1048576 n=131072 k=1 passes=11625 elements=1523712000 seconds=3.000021 ns_per_element=1.9689 pass_sum=9573378334292377600 t_start=6009.198590 t_end=6012.198610
+  k=1     1 MB store     rep 3:    1.969 ns/element, 11625 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 1048576 1 3.0
+mode=recompute bytes=1048576 n=131072 k=1 passes=18297 elements=2398224384 seconds=3.000107 ns_per_element=1.2510 pass_sum=9573378334292377600 t_start=6013.248808 t_end=6016.248915
+  k=1     1 MB recompute rep 1:    1.251 ns/element, 18297 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 1048576 1 3.0
+mode=recompute bytes=1048576 n=131072 k=1 passes=18297 elements=2398224384 seconds=3.000093 ns_per_element=1.2510 pass_sum=9573378334292377600 t_start=6017.306764 t_end=6020.306857
+  k=1     1 MB recompute rep 2:    1.251 ns/element, 18297 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 1048576 1 3.0
+mode=recompute bytes=1048576 n=131072 k=1 passes=18297 elements=2398224384 seconds=3.000146 ns_per_element=1.2510 pass_sum=9573378334292377600 t_start=6021.365743 t_end=6024.365888
+  k=1     1 MB recompute rep 3:    1.251 ns/element, 18297 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 4194304 1 3.0
+mode=store bytes=4194304 n=524288 k=1 passes=2866 elements=1502609408 seconds=3.000792 ns_per_element=1.9971 pass_sum=173816802746040320 t_start=6025.423673 t_end=6028.424465
+  k=1     4 MB store     rep 1:    1.997 ns/element, 2866 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 4194304 1 3.0
+mode=store bytes=4194304 n=524288 k=1 passes=2866 elements=1502609408 seconds=3.000462 ns_per_element=1.9968 pass_sum=173816802746040320 t_start=6029.479699 t_end=6032.480161
+  k=1     4 MB store     rep 2:    1.997 ns/element, 2866 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest store 4194304 1 3.0
+mode=store bytes=4194304 n=524288 k=1 passes=2866 elements=1502609408 seconds=3.000391 ns_per_element=1.9968 pass_sum=173816802746040320 t_start=6033.539465 t_end=6036.539856
+  k=1     4 MB store     rep 3:    1.997 ns/element, 2866 passes
+$ /home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/memtest recompute 4194304 1 3.0
+mode=recompute bytes=4194304 n=524288 k=1 passes=4576 elements=2399141888 seconds=3.000651 ns_per_element=1.2507 pass_sum=173816802746040320 t_start=6037.598457 t_end=6040.599108
+  k=1     4 MB recompute rep 1:    1.251 ns/element, 4576 passes

@@ -1,0 +1,622 @@
+
+/home/willow/LinearSysT-GoI/bench/results-2026-11-29-pi-memory/bin/ackstack:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+0000000000000820 <_init>:
+ 820:	d503201f 	nop
+ 824:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+ 828:	910003fd 	mov	x29, sp
+ 82c:	940000a2 	bl	ab4 <call_weak_fn>
+ 830:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ 834:	d65f03c0 	ret
+
+Disassembly of section .plt:
+
+0000000000000840 <.plt>:
+ 840:	a9bf7bf0 	stp	x16, x30, [sp, #-16]!
+ 844:	f00000f0 	adrp	x16, 1f000 <__FRAME_END__+0x1dc34>
+ 848:	f947fe11 	ldr	x17, [x16, #4088]
+ 84c:	913fe210 	add	x16, x16, #0xff8
+ 850:	d61f0220 	br	x17
+ 854:	d503201f 	nop
+ 858:	d503201f 	nop
+ 85c:	d503201f 	nop
+
+0000000000000860 <__libc_start_main@plt>:
+ 860:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 864:	f9400211 	ldr	x17, [x16]
+ 868:	91000210 	add	x16, x16, #0x0
+ 86c:	d61f0220 	br	x17
+
+0000000000000870 <strtoll@plt>:
+ 870:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 874:	f9400611 	ldr	x17, [x16, #8]
+ 878:	91002210 	add	x16, x16, #0x8
+ 87c:	d61f0220 	br	x17
+
+0000000000000880 <strtod@plt>:
+ 880:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 884:	f9400a11 	ldr	x17, [x16, #16]
+ 888:	91004210 	add	x16, x16, #0x10
+ 88c:	d61f0220 	br	x17
+
+0000000000000890 <__cxa_finalize@plt>:
+ 890:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 894:	f9400e11 	ldr	x17, [x16, #24]
+ 898:	91006210 	add	x16, x16, #0x18
+ 89c:	d61f0220 	br	x17
+
+00000000000008a0 <pthread_attr_init@plt>:
+ 8a0:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 8a4:	f9401211 	ldr	x17, [x16, #32]
+ 8a8:	91008210 	add	x16, x16, #0x20
+ 8ac:	d61f0220 	br	x17
+
+00000000000008b0 <clock_gettime@plt>:
+ 8b0:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 8b4:	f9401611 	ldr	x17, [x16, #40]
+ 8b8:	9100a210 	add	x16, x16, #0x28
+ 8bc:	d61f0220 	br	x17
+
+00000000000008c0 <__gmon_start__@plt>:
+ 8c0:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 8c4:	f9401a11 	ldr	x17, [x16, #48]
+ 8c8:	9100c210 	add	x16, x16, #0x30
+ 8cc:	d61f0220 	br	x17
+
+00000000000008d0 <abort@plt>:
+ 8d0:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 8d4:	f9401e11 	ldr	x17, [x16, #56]
+ 8d8:	9100e210 	add	x16, x16, #0x38
+ 8dc:	d61f0220 	br	x17
+
+00000000000008e0 <fwrite@plt>:
+ 8e0:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 8e4:	f9402211 	ldr	x17, [x16, #64]
+ 8e8:	91010210 	add	x16, x16, #0x40
+ 8ec:	d61f0220 	br	x17
+
+00000000000008f0 <pthread_create@plt>:
+ 8f0:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 8f4:	f9402611 	ldr	x17, [x16, #72]
+ 8f8:	91012210 	add	x16, x16, #0x48
+ 8fc:	d61f0220 	br	x17
+
+0000000000000900 <printf@plt>:
+ 900:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 904:	f9402a11 	ldr	x17, [x16, #80]
+ 908:	91014210 	add	x16, x16, #0x50
+ 90c:	d61f0220 	br	x17
+
+0000000000000910 <pthread_join@plt>:
+ 910:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 914:	f9402e11 	ldr	x17, [x16, #88]
+ 918:	91016210 	add	x16, x16, #0x58
+ 91c:	d61f0220 	br	x17
+
+0000000000000920 <fprintf@plt>:
+ 920:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 924:	f9403211 	ldr	x17, [x16, #96]
+ 928:	91018210 	add	x16, x16, #0x60
+ 92c:	d61f0220 	br	x17
+
+0000000000000930 <pthread_attr_setstacksize@plt>:
+ 930:	90000110 	adrp	x16, 20000 <__libc_start_main@GLIBC_2.34>
+ 934:	f9403611 	ldr	x17, [x16, #104]
+ 938:	9101a210 	add	x16, x16, #0x68
+ 93c:	d61f0220 	br	x17
+
+Disassembly of section .text:
+
+0000000000000940 <main>:
+     940:	a9b87bfd 	stp	x29, x30, [sp, #-128]!
+     944:	910003fd 	mov	x29, sp
+     948:	a90153f3 	stp	x19, x20, [sp, #16]
+     94c:	aa0103f3 	mov	x19, x1
+     950:	7100101f 	cmp	w0, #0x4
+     954:	540001a0 	b.eq	988 <main+0x48>  // b.none
+     958:	f00000e0 	adrp	x0, 1f000 <__FRAME_END__+0x1dc34>
+     95c:	f947e400 	ldr	x0, [x0, #4040]
+     960:	b0000001 	adrp	x1, 1000 <ack_c_main>
+     964:	f9400262 	ldr	x2, [x19]
+     968:	91056021 	add	x1, x1, #0x158
+     96c:	f9400000 	ldr	x0, [x0]
+     970:	52800033 	mov	w19, #0x1                   	// #1
+     974:	97ffffeb 	bl	920 <fprintf@plt>
+     978:	2a1303e0 	mov	w0, w19
+     97c:	a94153f3 	ldp	x19, x20, [sp, #16]
+     980:	a8c87bfd 	ldp	x29, x30, [sp], #128
+     984:	d65f03c0 	ret
+     988:	f9400660 	ldr	x0, [x19, #8]
+     98c:	52800142 	mov	w2, #0xa                   	// #10
+     990:	d2800001 	mov	x1, #0x0                   	// #0
+     994:	f90013f5 	str	x21, [sp, #32]
+     998:	910103f4 	add	x20, sp, #0x40
+     99c:	97ffffb5 	bl	870 <strtoll@plt>
+     9a0:	90000101 	adrp	x1, 20000 <__libc_start_main@GLIBC_2.34>
+     9a4:	52800142 	mov	w2, #0xa                   	// #10
+     9a8:	91022035 	add	x21, x1, #0x88
+     9ac:	f9004420 	str	x0, [x1, #136]
+     9b0:	d2800001 	mov	x1, #0x0                   	// #0
+     9b4:	f9400a60 	ldr	x0, [x19, #16]
+     9b8:	97ffffae 	bl	870 <strtoll@plt>
+     9bc:	aa0003e2 	mov	x2, x0
+     9c0:	f9400e60 	ldr	x0, [x19, #24]
+     9c4:	d2800001 	mov	x1, #0x0                   	// #0
+     9c8:	f90006a2 	str	x2, [x21, #8]
+     9cc:	97ffffad 	bl	880 <strtod@plt>
+     9d0:	fd000aa0 	str	d0, [x21, #16]
+     9d4:	aa1403e0 	mov	x0, x20
+     9d8:	97ffffb2 	bl	8a0 <pthread_attr_init@plt>
+     9dc:	aa1403e0 	mov	x0, x20
+     9e0:	d2a40001 	mov	x1, #0x20000000            	// #536870912
+     9e4:	97ffffd3 	bl	930 <pthread_attr_setstacksize@plt>
+     9e8:	350001c0 	cbnz	w0, a20 <main+0xe0>
+     9ec:	aa1403e1 	mov	x1, x20
+     9f0:	9100e3e0 	add	x0, sp, #0x38
+     9f4:	90000002 	adrp	x2, 0 <__abi_tag-0x278>
+     9f8:	d2800003 	mov	x3, #0x0                   	// #0
+     9fc:	913b8042 	add	x2, x2, #0xee0
+     a00:	97ffffbc 	bl	8f0 <pthread_create@plt>
+     a04:	2a0003f3 	mov	w19, w0
+     a08:	35000200 	cbnz	w0, a48 <main+0x108>
+     a0c:	f9401fe0 	ldr	x0, [sp, #56]
+     a10:	d2800001 	mov	x1, #0x0                   	// #0
+     a14:	97ffffbf 	bl	910 <pthread_join@plt>
+     a18:	f94013f5 	ldr	x21, [sp, #32]
+     a1c:	17ffffd7 	b	978 <main+0x38>
+     a20:	f00000e0 	adrp	x0, 1f000 <__FRAME_END__+0x1dc34>
+     a24:	f947e400 	ldr	x0, [x0, #4040]
+     a28:	b0000001 	adrp	x1, 1000 <ack_c_main>
+     a2c:	d2a40002 	mov	x2, #0x20000000            	// #536870912
+     a30:	9105c021 	add	x1, x1, #0x170
+     a34:	f9400000 	ldr	x0, [x0]
+     a38:	97ffffba 	bl	920 <fprintf@plt>
+     a3c:	f94013f5 	ldr	x21, [sp, #32]
+     a40:	52800053 	mov	w19, #0x2                   	// #2
+     a44:	17ffffcd 	b	978 <main+0x38>
+     a48:	f00000e3 	adrp	x3, 1f000 <__FRAME_END__+0x1dc34>
+     a4c:	f947e463 	ldr	x3, [x3, #4040]
+     a50:	b0000000 	adrp	x0, 1000 <ack_c_main>
+     a54:	d28002c2 	mov	x2, #0x16                  	// #22
+     a58:	d2800021 	mov	x1, #0x1                   	// #1
+     a5c:	91064000 	add	x0, x0, #0x190
+     a60:	f9400063 	ldr	x3, [x3]
+     a64:	97ffff9f 	bl	8e0 <fwrite@plt>
+     a68:	17fffff5 	b	a3c <main+0xfc>
+     a6c:	d503201f 	nop
+     a70:	d503201f 	nop
+     a74:	d503201f 	nop
+     a78:	d503201f 	nop
+     a7c:	d503201f 	nop
+
+0000000000000a80 <_start>:
+     a80:	d503201f 	nop
+     a84:	d280001d 	mov	x29, #0x0                   	// #0
+     a88:	d280001e 	mov	x30, #0x0                   	// #0
+     a8c:	aa0003e5 	mov	x5, x0
+     a90:	f94003e1 	ldr	x1, [sp]
+     a94:	910023e2 	add	x2, sp, #0x8
+     a98:	910003e6 	mov	x6, sp
+     a9c:	f00000e0 	adrp	x0, 1f000 <__FRAME_END__+0x1dc34>
+     aa0:	f947ec00 	ldr	x0, [x0, #4056]
+     aa4:	d2800003 	mov	x3, #0x0                   	// #0
+     aa8:	d2800004 	mov	x4, #0x0                   	// #0
+     aac:	97ffff6d 	bl	860 <__libc_start_main@plt>
+     ab0:	97ffff88 	bl	8d0 <abort@plt>
+
+0000000000000ab4 <call_weak_fn>:
+     ab4:	f00000e0 	adrp	x0, 1f000 <__FRAME_END__+0x1dc34>
+     ab8:	f947e800 	ldr	x0, [x0, #4048]
+     abc:	b4000040 	cbz	x0, ac4 <call_weak_fn+0x10>
+     ac0:	17ffff80 	b	8c0 <__gmon_start__@plt>
+     ac4:	d65f03c0 	ret
+     ac8:	d503201f 	nop
+     acc:	d503201f 	nop
+
+0000000000000ad0 <deregister_tm_clones>:
+     ad0:	90000100 	adrp	x0, 20000 <__libc_start_main@GLIBC_2.34>
+     ad4:	91020000 	add	x0, x0, #0x80
+     ad8:	90000101 	adrp	x1, 20000 <__libc_start_main@GLIBC_2.34>
+     adc:	91020021 	add	x1, x1, #0x80
+     ae0:	eb00003f 	cmp	x1, x0
+     ae4:	540000c0 	b.eq	afc <deregister_tm_clones+0x2c>  // b.none
+     ae8:	f00000e1 	adrp	x1, 1f000 <__FRAME_END__+0x1dc34>
+     aec:	f947dc21 	ldr	x1, [x1, #4024]
+     af0:	b4000061 	cbz	x1, afc <deregister_tm_clones+0x2c>
+     af4:	aa0103f0 	mov	x16, x1
+     af8:	d61f0200 	br	x16
+     afc:	d65f03c0 	ret
+
+0000000000000b00 <register_tm_clones>:
+     b00:	90000100 	adrp	x0, 20000 <__libc_start_main@GLIBC_2.34>
+     b04:	91020000 	add	x0, x0, #0x80
+     b08:	90000101 	adrp	x1, 20000 <__libc_start_main@GLIBC_2.34>
+     b0c:	91020021 	add	x1, x1, #0x80
+     b10:	cb000021 	sub	x1, x1, x0
+     b14:	d37ffc22 	lsr	x2, x1, #63
+     b18:	8b810c41 	add	x1, x2, x1, asr #3
+     b1c:	9341fc21 	asr	x1, x1, #1
+     b20:	b40000c1 	cbz	x1, b38 <register_tm_clones+0x38>
+     b24:	f00000e2 	adrp	x2, 1f000 <__FRAME_END__+0x1dc34>
+     b28:	f947f042 	ldr	x2, [x2, #4064]
+     b2c:	b4000062 	cbz	x2, b38 <register_tm_clones+0x38>
+     b30:	aa0203f0 	mov	x16, x2
+     b34:	d61f0200 	br	x16
+     b38:	d65f03c0 	ret
+     b3c:	d503201f 	nop
+
+0000000000000b40 <__do_global_dtors_aux>:
+     b40:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+     b44:	910003fd 	mov	x29, sp
+     b48:	f9000bf3 	str	x19, [sp, #16]
+     b4c:	90000113 	adrp	x19, 20000 <__libc_start_main@GLIBC_2.34>
+     b50:	39420260 	ldrb	w0, [x19, #128]
+     b54:	35000140 	cbnz	w0, b7c <__do_global_dtors_aux+0x3c>
+     b58:	f00000e0 	adrp	x0, 1f000 <__FRAME_END__+0x1dc34>
+     b5c:	f947e000 	ldr	x0, [x0, #4032]
+     b60:	b4000080 	cbz	x0, b70 <__do_global_dtors_aux+0x30>
+     b64:	90000100 	adrp	x0, 20000 <__libc_start_main@GLIBC_2.34>
+     b68:	f9403c00 	ldr	x0, [x0, #120]
+     b6c:	97ffff49 	bl	890 <__cxa_finalize@plt>
+     b70:	97ffffd8 	bl	ad0 <deregister_tm_clones>
+     b74:	52800020 	mov	w0, #0x1                   	// #1
+     b78:	39020260 	strb	w0, [x19, #128]
+     b7c:	f9400bf3 	ldr	x19, [sp, #16]
+     b80:	a8c27bfd 	ldp	x29, x30, [sp], #32
+     b84:	d65f03c0 	ret
+     b88:	d503201f 	nop
+     b8c:	d503201f 	nop
+
+0000000000000b90 <frame_dummy>:
+     b90:	17ffffdc 	b	b00 <register_tm_clones>
+     b94:	d503201f 	nop
+     b98:	d503201f 	nop
+     b9c:	d503201f 	nop
+
+0000000000000ba0 <touch_stack>:
+     ba0:	b26697e1 	mov	x1, #0xfffffffffc000000    	// #-67108864
+     ba4:	d2a0800c 	mov	x12, #0x4000000             	// #67108864
+     ba8:	d2a08000 	mov	x0, #0x4000000             	// #67108864
+     bac:	cb2c63ff 	sub	sp, sp, x12
+     bb0:	8b010000 	add	x0, x0, x1
+     bb4:	d2a08002 	mov	x2, #0x4000000             	// #67108864
+     bb8:	8b2063e1 	add	x1, sp, x0
+     bbc:	d503201f 	nop
+     bc0:	3820683f 	strb	wzr, [x1, x0]
+     bc4:	91400400 	add	x0, x0, #0x1, lsl #12
+     bc8:	eb02001f 	cmp	x0, x2
+     bcc:	54ffffa1 	b.ne	bc0 <touch_stack+0x20>  // b.any
+     bd0:	b27437e0 	mov	x0, #0x3fff000             	// #67104768
+     bd4:	8b2063e0 	add	x0, sp, x0
+     bd8:	393ffc1f 	strb	wzr, [x0, #4095]
+     bdc:	8b2c63ff 	add	sp, sp, x12
+     be0:	d65f03c0 	ret
+
+0000000000000be4 <ack>:
+     be4:	b40014c0 	cbz	x0, e7c <ack+0x298>
+     be8:	a9ba7bfd 	stp	x29, x30, [sp, #-96]!
+     bec:	910003fd 	mov	x29, sp
+     bf0:	a90153f3 	stp	x19, x20, [sp, #16]
+     bf4:	a9025bf5 	stp	x21, x22, [sp, #32]
+     bf8:	a90363f7 	stp	x23, x24, [sp, #48]
+     bfc:	aa0003f7 	mov	x23, x0
+     c00:	a9046bf9 	stp	x25, x26, [sp, #64]
+     c04:	a90573fb 	stp	x27, x28, [sp, #80]
+     c08:	b5000101 	cbnz	x1, c28 <ack+0x44>
+     c0c:	d10006fa 	sub	x26, x23, #0x1
+     c10:	d2800021 	mov	x1, #0x1                   	// #1
+     c14:	b4000eda 	cbz	x26, dec <ack+0x208>
+     c18:	b5001361 	cbnz	x1, e84 <ack+0x2a0>
+     c1c:	f1000af7 	subs	x23, x23, #0x2
+     c20:	d2800021 	mov	x1, #0x1                   	// #1
+     c24:	54000e40 	b.eq	dec <ack+0x208>  // b.none
+     c28:	d1000421 	sub	x1, x1, #0x1
+     c2c:	b5001141 	cbnz	x1, e54 <ack+0x270>
+     c30:	d10006fa 	sub	x26, x23, #0x1
+     c34:	d2800021 	mov	x1, #0x1                   	// #1
+     c38:	aa1a03f3 	mov	x19, x26
+     c3c:	b4000d5a 	cbz	x26, de4 <ack+0x200>
+     c40:	aa1303fb 	mov	x27, x19
+     c44:	f100043f 	cmp	x1, #0x1
+     c48:	54001121 	b.ne	e6c <ack+0x288>  // b.any
+     c4c:	f1000673 	subs	x19, x19, #0x1
+     c50:	d2800021 	mov	x1, #0x1                   	// #1
+     c54:	54000ba0 	b.eq	dc8 <ack+0x1e4>  // b.none
+     c58:	aa1303fc 	mov	x28, x19
+     c5c:	f100043f 	cmp	x1, #0x1
+     c60:	54000f21 	b.ne	e44 <ack+0x260>  // b.any
+     c64:	f1000673 	subs	x19, x19, #0x1
+     c68:	d2800021 	mov	x1, #0x1                   	// #1
+     c6c:	54000a00 	b.eq	dac <ack+0x1c8>  // b.none
+     c70:	aa1303f9 	mov	x25, x19
+     c74:	f100043f 	cmp	x1, #0x1
+     c78:	54000de1 	b.ne	e34 <ack+0x250>  // b.any
+     c7c:	f1000673 	subs	x19, x19, #0x1
+     c80:	d2800021 	mov	x1, #0x1                   	// #1
+     c84:	54000860 	b.eq	d90 <ack+0x1ac>  // b.none
+     c88:	aa1303f8 	mov	x24, x19
+     c8c:	f100043f 	cmp	x1, #0x1
+     c90:	54000ca1 	b.ne	e24 <ack+0x240>  // b.any
+     c94:	f1000673 	subs	x19, x19, #0x1
+     c98:	d2800021 	mov	x1, #0x1                   	// #1
+     c9c:	540006c0 	b.eq	d74 <ack+0x190>  // b.none
+     ca0:	aa1303f6 	mov	x22, x19
+     ca4:	f100043f 	cmp	x1, #0x1
+     ca8:	54000b21 	b.ne	e0c <ack+0x228>  // b.any
+     cac:	f1000673 	subs	x19, x19, #0x1
+     cb0:	d2800021 	mov	x1, #0x1                   	// #1
+     cb4:	54000520 	b.eq	d58 <ack+0x174>  // b.none
+     cb8:	aa1303f5 	mov	x21, x19
+     cbc:	f1000673 	subs	x19, x19, #0x1
+     cc0:	d2800021 	mov	x1, #0x1                   	// #1
+     cc4:	54000240 	b.eq	d0c <ack+0x128>  // b.none
+     cc8:	aa1303f4 	mov	x20, x19
+     ccc:	d1000421 	sub	x1, x1, #0x1
+     cd0:	aa1403e0 	mov	x0, x20
+     cd4:	d1000694 	sub	x20, x20, #0x1
+     cd8:	b40003a1 	cbz	x1, d4c <ack+0x168>
+     cdc:	d1000421 	sub	x1, x1, #0x1
+     ce0:	97ffffc1 	bl	be4 <ack>
+     ce4:	aa0003e1 	mov	x1, x0
+     ce8:	b50002d4 	cbnz	x20, d40 <ack+0x15c>
+     cec:	d503201f 	nop
+     cf0:	91000421 	add	x1, x1, #0x1
+     cf4:	f1000674 	subs	x20, x19, #0x1
+     cf8:	540000a0 	b.eq	d0c <ack+0x128>  // b.none
+     cfc:	b5000c81 	cbnz	x1, e8c <ack+0x2a8>
+     d00:	f1000a73 	subs	x19, x19, #0x2
+     d04:	d2800021 	mov	x1, #0x1                   	// #1
+     d08:	54fffe01 	b.ne	cc8 <ack+0xe4>  // b.any
+     d0c:	91000421 	add	x1, x1, #0x1
+     d10:	f10006b3 	subs	x19, x21, #0x1
+     d14:	54000220 	b.eq	d58 <ack+0x174>  // b.none
+     d18:	b5000081 	cbnz	x1, d28 <ack+0x144>
+     d1c:	f1000ab3 	subs	x19, x21, #0x2
+     d20:	d2800021 	mov	x1, #0x1                   	// #1
+     d24:	540001a0 	b.eq	d58 <ack+0x174>  // b.none
+     d28:	f100043f 	cmp	x1, #0x1
+     d2c:	54fffc60 	b.eq	cb8 <ack+0xd4>  // b.none
+     d30:	d1000821 	sub	x1, x1, #0x2
+     d34:	aa1303f4 	mov	x20, x19
+     d38:	aa1303f5 	mov	x21, x19
+     d3c:	d503201f 	nop
+     d40:	aa1403e0 	mov	x0, x20
+     d44:	d1000694 	sub	x20, x20, #0x1
+     d48:	b5fffca1 	cbnz	x1, cdc <ack+0xf8>
+     d4c:	d2800021 	mov	x1, #0x1                   	// #1
+     d50:	b5ffff94 	cbnz	x20, d40 <ack+0x15c>
+     d54:	17ffffe7 	b	cf0 <ack+0x10c>
+     d58:	91000421 	add	x1, x1, #0x1
+     d5c:	f10006d3 	subs	x19, x22, #0x1
+     d60:	540000a0 	b.eq	d74 <ack+0x190>  // b.none
+     d64:	b5fff9e1 	cbnz	x1, ca0 <ack+0xbc>
+     d68:	f1000ad3 	subs	x19, x22, #0x2
+     d6c:	d2800021 	mov	x1, #0x1                   	// #1
+     d70:	54fff981 	b.ne	ca0 <ack+0xbc>  // b.any
+     d74:	91000421 	add	x1, x1, #0x1
+     d78:	f1000713 	subs	x19, x24, #0x1
+     d7c:	540000a0 	b.eq	d90 <ack+0x1ac>  // b.none
+     d80:	b5fff841 	cbnz	x1, c88 <ack+0xa4>
+     d84:	f1000b13 	subs	x19, x24, #0x2
+     d88:	d2800021 	mov	x1, #0x1                   	// #1
+     d8c:	54fff7e1 	b.ne	c88 <ack+0xa4>  // b.any
+     d90:	91000421 	add	x1, x1, #0x1
+     d94:	f1000733 	subs	x19, x25, #0x1
+     d98:	540000a0 	b.eq	dac <ack+0x1c8>  // b.none
+     d9c:	b5fff6a1 	cbnz	x1, c70 <ack+0x8c>
+     da0:	f1000b33 	subs	x19, x25, #0x2
+     da4:	d2800021 	mov	x1, #0x1                   	// #1
+     da8:	54fff641 	b.ne	c70 <ack+0x8c>  // b.any
+     dac:	91000421 	add	x1, x1, #0x1
+     db0:	f1000793 	subs	x19, x28, #0x1
+     db4:	540000a0 	b.eq	dc8 <ack+0x1e4>  // b.none
+     db8:	b5fff501 	cbnz	x1, c58 <ack+0x74>
+     dbc:	f1000b93 	subs	x19, x28, #0x2
+     dc0:	d2800021 	mov	x1, #0x1                   	// #1
+     dc4:	54fff4a1 	b.ne	c58 <ack+0x74>  // b.any
+     dc8:	91000421 	add	x1, x1, #0x1
+     dcc:	f1000773 	subs	x19, x27, #0x1
+     dd0:	540000a0 	b.eq	de4 <ack+0x200>  // b.none
+     dd4:	b5fff361 	cbnz	x1, c40 <ack+0x5c>
+     dd8:	f1000b73 	subs	x19, x27, #0x2
+     ddc:	d2800021 	mov	x1, #0x1                   	// #1
+     de0:	54fff301 	b.ne	c40 <ack+0x5c>  // b.any
+     de4:	91000421 	add	x1, x1, #0x1
+     de8:	b5fff19a 	cbnz	x26, c18 <ack+0x34>
+     dec:	a94153f3 	ldp	x19, x20, [sp, #16]
+     df0:	91000420 	add	x0, x1, #0x1
+     df4:	a9425bf5 	ldp	x21, x22, [sp, #32]
+     df8:	a94363f7 	ldp	x23, x24, [sp, #48]
+     dfc:	a9446bf9 	ldp	x25, x26, [sp, #64]
+     e00:	a94573fb 	ldp	x27, x28, [sp, #80]
+     e04:	a8c67bfd 	ldp	x29, x30, [sp], #96
+     e08:	d65f03c0 	ret
+     e0c:	d1000821 	sub	x1, x1, #0x2
+     e10:	aa1303f5 	mov	x21, x19
+     e14:	b4fff541 	cbz	x1, cbc <ack+0xd8>
+     e18:	d1000421 	sub	x1, x1, #0x1
+     e1c:	aa1303f4 	mov	x20, x19
+     e20:	17ffffc8 	b	d40 <ack+0x15c>
+     e24:	d1000821 	sub	x1, x1, #0x2
+     e28:	b5000381 	cbnz	x1, e98 <ack+0x2b4>
+     e2c:	aa1303f6 	mov	x22, x19
+     e30:	17ffff9f 	b	cac <ack+0xc8>
+     e34:	d1000821 	sub	x1, x1, #0x2
+     e38:	b5000461 	cbnz	x1, ec4 <ack+0x2e0>
+     e3c:	aa1303f8 	mov	x24, x19
+     e40:	17ffff95 	b	c94 <ack+0xb0>
+     e44:	d1000821 	sub	x1, x1, #0x2
+     e48:	b5000381 	cbnz	x1, eb8 <ack+0x2d4>
+     e4c:	aa1303f9 	mov	x25, x19
+     e50:	17ffff8b 	b	c7c <ack+0x98>
+     e54:	f100043f 	cmp	x1, #0x1
+     e58:	54000261 	b.ne	ea4 <ack+0x2c0>  // b.any
+     e5c:	aa1703fb 	mov	x27, x23
+     e60:	aa1703f3 	mov	x19, x23
+     e64:	d10006fa 	sub	x26, x23, #0x1
+     e68:	17ffff79 	b	c4c <ack+0x68>
+     e6c:	d1000821 	sub	x1, x1, #0x2
+     e70:	b5000301 	cbnz	x1, ed0 <ack+0x2ec>
+     e74:	aa1303fc 	mov	x28, x19
+     e78:	17ffff7b 	b	c64 <ack+0x80>
+     e7c:	91000420 	add	x0, x1, #0x1
+     e80:	d65f03c0 	ret
+     e84:	aa1a03f7 	mov	x23, x26
+     e88:	17ffff68 	b	c28 <ack+0x44>
+     e8c:	aa1403f3 	mov	x19, x20
+     e90:	d1000421 	sub	x1, x1, #0x1
+     e94:	17ffff8f 	b	cd0 <ack+0xec>
+     e98:	d1000421 	sub	x1, x1, #0x1
+     e9c:	aa1303f6 	mov	x22, x19
+     ea0:	17ffffdc 	b	e10 <ack+0x22c>
+     ea4:	d1000821 	sub	x1, x1, #0x2
+     ea8:	aa1703fb 	mov	x27, x23
+     eac:	aa1703f3 	mov	x19, x23
+     eb0:	d10006fa 	sub	x26, x23, #0x1
+     eb4:	17ffffef 	b	e70 <ack+0x28c>
+     eb8:	d1000421 	sub	x1, x1, #0x1
+     ebc:	aa1303f9 	mov	x25, x19
+     ec0:	17ffffde 	b	e38 <ack+0x254>
+     ec4:	d1000421 	sub	x1, x1, #0x1
+     ec8:	aa1303f8 	mov	x24, x19
+     ecc:	17ffffd7 	b	e28 <ack+0x244>
+     ed0:	d1000421 	sub	x1, x1, #0x1
+     ed4:	aa1303fc 	mov	x28, x19
+     ed8:	17ffffdc 	b	e48 <ack+0x264>
+     edc:	d503201f 	nop
+
+0000000000000ee0 <worker>:
+     ee0:	a9b97bfd 	stp	x29, x30, [sp, #-112]!
+     ee4:	910003fd 	mov	x29, sp
+     ee8:	a90153f3 	stp	x19, x20, [sp, #16]
+     eec:	d2800014 	mov	x20, #0x0                   	// #0
+     ef0:	a9025bf5 	stp	x21, x22, [sp, #32]
+     ef4:	910183f5 	add	x21, sp, #0x60
+     ef8:	f9001bf7 	str	x23, [sp, #48]
+     efc:	fd001fea 	str	d10, [sp, #56]
+     f00:	6d0427e8 	stp	d8, d9, [sp, #64]
+     f04:	97ffff27 	bl	ba0 <touch_stack>
+     f08:	90000100 	adrp	x0, 20000 <__libc_start_main@GLIBC_2.34>
+     f0c:	91022013 	add	x19, x0, #0x88
+     f10:	aa1503e1 	mov	x1, x21
+     f14:	f9404416 	ldr	x22, [x0, #136]
+     f18:	f9002bf6 	str	x22, [sp, #80]
+     f1c:	f9400677 	ldr	x23, [x19, #8]
+     f20:	52800020 	mov	w0, #0x1                   	// #1
+     f24:	f9002ff7 	str	x23, [sp, #88]
+     f28:	97fffe62 	bl	8b0 <clock_gettime@plt>
+     f2c:	6d4603e8 	ldp	d8, d0, [sp, #96]
+     f30:	b0000000 	adrp	x0, 1000 <ack_c_main>
+     f34:	fd400a6a 	ldr	d10, [x19, #16]
+     f38:	fd40d409 	ldr	d9, [x0, #424]
+     f3c:	5e61d908 	scvtf	d8, d8
+     f40:	5e61d800 	scvtf	d0, d0
+     f44:	1f492008 	fmadd	d8, d0, d9, d8
+     f48:	f9402be2 	ldr	x2, [sp, #80]
+     f4c:	f9402ff3 	ldr	x19, [sp, #88]
+     f50:	b40000c2 	cbz	x2, f68 <worker+0x88>
+     f54:	aa0203e0 	mov	x0, x2
+     f58:	d1000442 	sub	x2, x2, #0x1
+     f5c:	b5000493 	cbnz	x19, fec <worker+0x10c>
+     f60:	d2800033 	mov	x19, #0x1                   	// #1
+     f64:	b5ffff82 	cbnz	x2, f54 <worker+0x74>
+     f68:	aa1503e1 	mov	x1, x21
+     f6c:	52800020 	mov	w0, #0x1                   	// #1
+     f70:	97fffe50 	bl	8b0 <clock_gettime@plt>
+     f74:	91000694 	add	x20, x20, #0x1
+     f78:	6d4603e3 	ldp	d3, d0, [sp, #96]
+     f7c:	5e61d800 	scvtf	d0, d0
+     f80:	5e61d863 	scvtf	d3, d3
+     f84:	1f490c03 	fmadd	d3, d0, d9, d3
+     f88:	1e683860 	fsub	d0, d3, d8
+     f8c:	1e6a2010 	fcmpe	d0, d10
+     f90:	54fffdc4 	b.mi	f48 <worker+0x68>  // b.first
+     f94:	d2d9aca0 	mov	x0, #0xcd6500000000        	// #225833675390976
+     f98:	9e620284 	scvtf	d4, x20
+     f9c:	f2e839a0 	movk	x0, #0x41cd, lsl #48
+     fa0:	9e670001 	fmov	d1, x0
+     fa4:	1e604102 	fmov	d2, d8
+     fa8:	91000663 	add	x3, x19, #0x1
+     fac:	1e610801 	fmul	d1, d0, d1
+     fb0:	aa1703e2 	mov	x2, x23
+     fb4:	aa1603e1 	mov	x1, x22
+     fb8:	aa1403e4 	mov	x4, x20
+     fbc:	b0000000 	adrp	x0, 1000 <ack_c_main>
+     fc0:	91038000 	add	x0, x0, #0xe0
+     fc4:	1e641821 	fdiv	d1, d1, d4
+     fc8:	97fffe4e 	bl	900 <printf@plt>
+     fcc:	a94153f3 	ldp	x19, x20, [sp, #16]
+     fd0:	d2800000 	mov	x0, #0x0                   	// #0
+     fd4:	a9425bf5 	ldp	x21, x22, [sp, #32]
+     fd8:	f9401bf7 	ldr	x23, [sp, #48]
+     fdc:	fd401fea 	ldr	d10, [sp, #56]
+     fe0:	6d4427e8 	ldp	d8, d9, [sp, #64]
+     fe4:	a8c77bfd 	ldp	x29, x30, [sp], #112
+     fe8:	d65f03c0 	ret
+     fec:	d1000661 	sub	x1, x19, #0x1
+     ff0:	97fffefd 	bl	be4 <ack>
+     ff4:	aa0003f3 	mov	x19, x0
+     ff8:	b5fffae2 	cbnz	x2, f54 <worker+0x74>
+     ffc:	17ffffdb 	b	f68 <worker+0x88>
+
+0000000000001000 <ack_c_main>:
+    1000:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+    1004:	910003fd 	mov	x29, sp
+    1008:	f9000bf3 	str	x19, [sp, #16]
+    100c:	aa0103f3 	mov	x19, x1
+    1010:	71000c1f 	cmp	w0, #0x3
+    1014:	54000180 	b.eq	1044 <ack_c_main+0x44>  // b.none
+    1018:	d00000e0 	adrp	x0, 1f000 <__FRAME_END__+0x1dc34>
+    101c:	f947e400 	ldr	x0, [x0, #4040]
+    1020:	90000001 	adrp	x1, 1000 <ack_c_main>
+    1024:	f9400262 	ldr	x2, [x19]
+    1028:	91050021 	add	x1, x1, #0x140
+    102c:	f9400000 	ldr	x0, [x0]
+    1030:	97fffe3c 	bl	920 <fprintf@plt>
+    1034:	f9400bf3 	ldr	x19, [sp, #16]
+    1038:	52800020 	mov	w0, #0x1                   	// #1
+    103c:	a8c37bfd 	ldp	x29, x30, [sp], #48
+    1040:	d65f03c0 	ret
+    1044:	f9400660 	ldr	x0, [x19, #8]
+    1048:	52800142 	mov	w2, #0xa                   	// #10
+    104c:	d2800001 	mov	x1, #0x0                   	// #0
+    1050:	97fffe08 	bl	870 <strtoll@plt>
+    1054:	aa0003e3 	mov	x3, x0
+    1058:	f9400a60 	ldr	x0, [x19, #16]
+    105c:	52800142 	mov	w2, #0xa                   	// #10
+    1060:	d2800001 	mov	x1, #0x0                   	// #0
+    1064:	f90013e3 	str	x3, [sp, #32]
+    1068:	97fffe02 	bl	870 <strtoll@plt>
+    106c:	f90017e0 	str	x0, [sp, #40]
+    1070:	f94013e2 	ldr	x2, [sp, #32]
+    1074:	f94017e1 	ldr	x1, [sp, #40]
+    1078:	b40000c2 	cbz	x2, 1090 <ack_c_main+0x90>
+    107c:	aa0203e0 	mov	x0, x2
+    1080:	d1000442 	sub	x2, x2, #0x1
+    1084:	b5000161 	cbnz	x1, 10b0 <ack_c_main+0xb0>
+    1088:	d2800021 	mov	x1, #0x1                   	// #1
+    108c:	b5ffff82 	cbnz	x2, 107c <ack_c_main+0x7c>
+    1090:	91000421 	add	x1, x1, #0x1
+    1094:	90000000 	adrp	x0, 1000 <ack_c_main>
+    1098:	91054000 	add	x0, x0, #0x150
+    109c:	97fffe19 	bl	900 <printf@plt>
+    10a0:	f9400bf3 	ldr	x19, [sp, #16]
+    10a4:	52800000 	mov	w0, #0x0                   	// #0
+    10a8:	a8c37bfd 	ldp	x29, x30, [sp], #48
+    10ac:	d65f03c0 	ret
+    10b0:	d1000421 	sub	x1, x1, #0x1
+    10b4:	97fffecc 	bl	be4 <ack>
+    10b8:	aa0003e1 	mov	x1, x0
+    10bc:	17fffff4 	b	108c <ack_c_main+0x8c>
+
+Disassembly of section .fini:
+
+00000000000010c0 <_fini>:
+    10c0:	d503201f 	nop
+    10c4:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+    10c8:	910003fd 	mov	x29, sp
+    10cc:	a8c17bfd 	ldp	x29, x30, [sp], #16
+    10d0:	d65f03c0 	ret

@@ -1,0 +1,12 @@
+{
+  "store_pass": {
+    "found": true,
+    "multiplies": 1,
+    "multiply_in_loop": true
+  },
+  "recompute_pass": {
+    "found": true,
+    "multiplies": 1,
+    "multiply_in_loop": true
+  }
+}
