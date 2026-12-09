@@ -30,9 +30,15 @@
 --                   the answer jumps and the peak number of records, with
 --                   @-DMEMSTATS@ the peak records and arena bytes, and with
 --                   @-DWRITESTATS@ the bytes written to the arena and to the
---                   record stack. @-DARENA@ (bytes per arena, default 2²⁶)
+--                   record stack. @-DARENA@ (bytes of address space per arena, reserved
+--                   with mmap at the start and not committed; default 2³⁰)
 --                   and @-DRMAX@ (records, default 2¹⁷) size them. Not with
 --                   @-DSTACKSPLIT@.
+-- * @-DSTEADY@     with STEADY=SECONDS in the environment, repeat the
+--                   program for that long (after WARMUP seconds, default 0,
+--                   that are not timed) and print one line
+--                   @result=R reps=N seconds=S warmup=W t_start=T0 t_end=T1@
+--                   (CLOCK_MONOTONIC seconds), as the bench/lang programs do.
 -- * @-DMMAX@, @-DIMAX@  sizes of m and i in entries (default 4096);
 --   @-DSMAX@ the size of each t node's own stack (default 2¹⁶ per t node);
 --   @-DDMAX@ the size of d (default 2¹⁷: without @-DSHARE_SUCC@ every S
@@ -240,7 +246,7 @@ runtime ntags = intercalate "\n"
   , "#error \"-DSTACKSPLIT is not supported with -DJUMP\""
   , "#endif"
   , "#ifndef ARENA"
-  , "#define ARENA (1L << 26)                                   /* bytes per arena */"
+  , "#define ARENA (1L << 30)            /* bytes of address space per arena, reserved, not committed */"
   , "#endif"
   , "#ifndef RMAX"
   , "#define RMAX (1L << 17)                                   /* as DMAX: one record per pending question */"
@@ -254,7 +260,11 @@ runtime ntags = intercalate "\n"
   , "typedef struct icell { long long a, b; struct icell *next; } icell; /* 24 bytes; b = NOPAIR: a bare count */"
   , "typedef struct { icell *h[NTAGS]; } sheads;                         /* the tops of the s stacks */"
   , "typedef struct { void *resume; mcell *m; icell *i; sheads *s; long long ns; long mp, ip; long long sw; char *top[NAR]; } jrec;"
-  , "static char arenas[NAR][ARENA] __attribute__((aligned(16)));"
+  , "#include <sys/mman.h>"
+  , "#ifndef MAP_NORESERVE"
+  , "#define MAP_NORESERVE 0"
+  , "#endif"
+  , "static char *arenas[NAR];                          /* mmap'd at the first reset */"
   , "static char *ap[NAR], *mk[NAR];                    /* arena tops; cells below mk are shared */"
   , "static jrec recs[RMAX]; static long rp;           /* the return records */"
   , "static mcell *mtop; static icell *itop; static sheads *stop;"
@@ -468,6 +478,11 @@ runtime ntags = intercalate "\n"
   , "static void reset(void) {"
   , "#ifdef JUMP"
   , "  mp = 0; ip = 0; dp = 0; rp = 0; mtop = 0; itop = 0;"
+  , "  if (!arenas[0]) {"
+  , "    char *p = mmap(0, (size_t)NAR * ARENA, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);"
+  , "    if (p == MAP_FAILED) fail(\"cannot reserve the arenas: lower -DARENA\");"
+  , "    for (int x = 0; x < NAR; x++) arenas[x] = p + (size_t)x * ARENA;"
+  , "  }"
   , "  for (int x = 0; x < NAR; x++) ap[x] = mk[x] = arenas[x];"
   , "  stop = jalloc(AH, sizeof(sheads)); for (int t = 0; t < NTAGS; t++) stop->h[t] = 0;"
   , "#else"
@@ -485,7 +500,23 @@ runtime ntags = intercalate "\n"
 
 mainC :: String
 mainC = intercalate "\n"
-  [ "int main(void) {"
+  [ "#ifdef STEADY"
+  , "#include <time.h>"
+  , "static double now(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec + ts.tv_nsec * 1e-9; }"
+  , "static int steady_main(double secs) {"
+  , "  double warm = getenv(\"WARMUP\") ? atof(getenv(\"WARMUP\")) : 0, t = now();"
+  , "  long long r = 0; long reps = 0;"
+  , "  while (now() - t < warm) r = run_once();"
+  , "  double t0 = now(), t1;"
+  , "  do { r = run_once(); reps++; t1 = now(); } while (t1 - t0 < secs);"
+  , "  printf(\"result=%lld reps=%ld seconds=%.6f warmup=%.3f t_start=%.6f t_end=%.6f\\n\", r, reps, t1 - t0, warm, t0, t1);"
+  , "  return 0;"
+  , "}"
+  , "#endif"
+  , "int main(void) {"
+  , "#ifdef STEADY"
+  , "  if (getenv(\"STEADY\")) return steady_main(atof(getenv(\"STEADY\")));"
+  , "#endif"
   , "  long long result = 0;"
   , "  for (long r = 0; r < REPEAT; r++) result = run_once();"
   , "  printf(\"%lld\\n\", result);"

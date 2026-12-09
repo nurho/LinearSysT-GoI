@@ -1,0 +1,7 @@
+-- Church-numeral workload: 2^23 applications of the successor.
+-- A numeral applied to a numeral is exponentiation (m n = n^m), and mul
+-- multiplies numerals linearly.
+two   = \f x. iter 2 f x;
+three = \f x. iter 3 f x;
+mul   = \m n f x. m (n f) x;
+mul (two two two two) (mul (three (two two)) two) (\x. S x) 0
