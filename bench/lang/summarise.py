@@ -417,7 +417,7 @@ def make_plots(out, groups, S):
         made.append(save(figo, pd, "%s_%s_store_over_stream.png" % (script, cond)))
 
     # sweep: energy per run against frequency
-    sweep = [k for k in keys if k[0] == "sweep"]
+    sweep = [k for k in keys if k[0] == "sweep" and k[1].startswith("userspace-")]
     if sweep:
         items = sorted({k[3] for k in sweep}, key=item_order)
         figo, axs = plt.subplots(1, len(items), figsize=(3.8 * len(items), 3.6), squeeze=False)

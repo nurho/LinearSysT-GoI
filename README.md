@@ -215,7 +215,21 @@ machine gets stuck. Programs whose forward run fails are discarded by
 
 ## Energy measurements
 
-See `bench/`. `bench/energy.py` samples `vcgencmd pmic_read_adc` on a Pi 5,
+**Across languages (`bench/lang/`):** the same programs exist in eight
+versions: goi-rev, goi-jump, C, Haskell, Python, PyPy, Java and Rust. The
+programs are Ackermann, Church numerals, store vs stream, and EMPTY. The
+workflow on the Pi:
+
+1. `bench/lang/setup-pi.sh` installs the toolchains.
+2. `bench/lang/check.sh` checks that every version gives the right answer.
+3. `bench/lang/run.py SCRIPT` measures, with blocks (A), single runs (B),
+   STEADY, a memory pass, and a frequency sweep.
+4. `bench/lang/summarise.py` makes the statistics, ratios, plots and
+   `RESULTS.md`.
+
+The method is in [docs/methodology.md](docs/methodology.md).
+
+**The older harness:** see `bench/`. `bench/energy.py` samples `vcgencmd pmic_read_adc` on a Pi 5,
 integrates power over the run and subtracts idle power, giving joules used by
 the program. `bench/run-all.sh` builds each version of each workload,
 calibrates `REPEAT` so each run lasts a few seconds, and measures them.

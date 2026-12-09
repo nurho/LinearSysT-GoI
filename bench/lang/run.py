@@ -39,6 +39,11 @@ script. The power rails are read (bench/pi-memory/rails.py) by this process,
 pinned to core 0, while the program runs pinned to core 3; energy is cut to
 the t_start..t_end window that blockrun or the program prints.
 
+Exit status: 0 finished (or --estimate-only), 75 stopped by --max-minutes
+with work left (run it again; `while :; do python3 bench/lang/run.py a-core;
+[ $? -eq 75 ] || break; done` chains invocations), 2 stopped for a reason it
+prints (condition, wrong answer, missing tool).
+
 Conditions: --condition performance (the default: governor performance at
 the maximum frequency), default (the boot governor), userspace-KHZ. Setting
 a governor needs sudo; if `sudo -n` cannot, the script prints the exact
@@ -1518,7 +1523,9 @@ def main():
         if fin and not a.estimate_only:
             open(os.path.join(h.out, "DONE"), "w").write(datetime.datetime.now().isoformat() + "\n")
             h.log("finished: %s. Summarise with: python3 bench/lang/summarise.py %s" % (h.out, h.out))
-        status = 0
+        status = 0 if (fin or a.estimate_only) else 75     # 75: stopped by --max-minutes, more to do
+        if status == 75:
+            h.log("more to do: run the same command again (exit status 75)")
     except Stop as e:
         h.log("\nSTOPPED: %s" % e)
         status = 2
