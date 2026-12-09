@@ -93,7 +93,7 @@ for p in "${PROGRAMS[@]}"; do
   echo "== $p"
   # GoI, both placements
   for pl in free root; do
-    if [ $pl = free ]; then dir=goi; opt=; else dir=goi-root; opt=--troot; fi
+    if [ $pl = free ]; then dir=goi; opt=--tfree; else dir=goi-root; opt=--troot; fi
     "$LS" $opt c "$ROOT/examples/$p.lst" "$dir/$p.c" > /dev/null
     if [ "$p" = ack3-3 ]; then
       # -DWRITESTATS only (MEMSTATS is several times slower); timed

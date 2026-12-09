@@ -6,8 +6,13 @@
 -- 4. QuickCheck on random closed, linear, well-typed programs of type N:
 --    the token machine agrees with the reference evaluator, and running it
 --    backwards from the answer returns to the initial question. Examples
---    and both properties are also run with the t nodes on the root edges
---    (Net.TRoot, linsyst --troot).
+--    and both properties are run under every t-node placement (the
+--    paper's, the default; on every root edge; on free-variable edges),
+--    with the Section 5 known-base optimisation, and with the Section 5
+--    shared question at S.
+-- 2b. The networks of the paper's own examples have the t nodes the paper
+--    draws; one stack per iterator breaks two two unless the base count is
+--    known.
 -- 5. The generated C with -DMEMSTATS reports the same peak token sizes as
 --    the Haskell machine (skipped if there is no C compiler).
 --    With -DWRITESTATS and -DSTACKSPLIT, under both t-node placements, it
@@ -102,19 +107,71 @@ exampleList =
 
 examples :: Failures -> IO ()
 examples ref = do
-  putStrLn "Examples"
-  mapM_ (check1 TFree "") exampleList
-  putStrLn "Examples, t nodes on the root edges (--troot)"
-  mapM_ (check1 TRoot ", --troot") exampleList
+  forM_ variants $ \(tag, o, cfg) -> do
+    putStrLn ("Examples" ++ tag)
+    mapM_ (check1 o cfg tag) exampleList
   where
-    check1 pl tag (src, n) = do
+    check1 o cfg tag (src, n) = do
       let t = prog (defs ++ src)
-          net = compileWith pl t
+          net = compileOpts o t
           ok = checkProgram t == Right ()
             && evalNat t == Right n
-            && fmap fst (runNat fuel net) == Right n
-            && fmap (stripS . fst) (runBackward fuel net n) == Right initialToken
+            && fmap fst (runNatWith cfg fuel net) == Right n
+            && fmap (stripS . fst) (runBackwardWith cfg fuel net n) == Right initialToken
       expect ref (src ++ " = " ++ show n ++ " (checker, evaluator, machine, backwards" ++ tag ++ ")") ok
+
+-- | The configurations every example and QuickCheck property runs under.
+variants :: [(String, Options, Config)]
+variants =
+  [ ("", defaultOptions, defaultConfig)
+  , (", --troot", defaultOptions { optPlacement = TRoot }, defaultConfig)
+  , (", --tfree", defaultOptions { optPlacement = TFree }, defaultConfig)
+  , (", --known-base", defaultOptions { optKnownBase = True }, defaultConfig)
+  , (", --share", defaultOptions, Config True) ]
+
+-- 2b. The paper's networks -----------------------------------------------------
+
+tNodes :: Net -> Int
+tNodes net = length [ () | k <- IM.elems (netNodes net), isT k ]
+  where
+    isT (KTag _) = True
+    isT (KTagK _ _) = True
+    isT _ = False
+
+paperNets :: Failures -> IO ()
+paperNets ref = do
+  putStrLn "The paper's networks"
+  let nt o src = tNodes (compileOpts o (prog (defs ++ src)))
+      d = defaultOptions
+      tr = d { optPlacement = TRoot }
+      tf = d { optPlacement = TFree }
+  -- p. 9: the network of iter 2 (λx.Sx) 3 has no t node
+  expect ref "iter 2 (\\x. S x) 3 has no t node (p. 9)" (nt d "iter 2 (\\x. S x) 3" == 0)
+  -- Fig. 2: Ackermann has a single t node, on the edge of g
+  expect ref "ack 2 3 has one t node (Fig. 2)" (nt d "ack 2 3" == 1)
+  expect ref "--troot puts a t node on every root edge (4 for ack)" (nt tr "ack 2 3" == 4)
+  -- mult's step (add n) has one free variable: one t node either way, but
+  -- on its root edge by default and on n's edge with --tfree
+  let stepRootTags o =
+        let net = compileOpts o (prog (defs ++ "mult 2 3"))
+        in length [ () | (k, KTag _) <- IM.toList (netNodes net)
+                       , let (a, p) = target net (k, 1)
+                       , IM.lookup a (netNodes net) == Just KMux, p == 0 ]
+  expect ref "mult: the step's t node is on its root edge (p. 8)" (stepRootTags d == 1 && stepRootTags tf == 0)
+  -- README decision 3: one stack per iterator breaks two two, unless the
+  -- base count is known (Section 5), as it is in all of the paper's examples
+  let twotwo o = fmap fst (runNat fuel (compileOpts o (prog (defs ++ "two two (\\x. S x) 0"))))
+      perIt = d { optPerIterator = True }
+  expect ref "one stack per iterator: two two gets stuck" (either (const True) (const False) (twotwo perIt))
+  expect ref "one stack per iterator and known base: two two = 4" (twotwo perIt { optKnownBase = True } == Right 4)
+  expect ref "one stack per iterator and known base, --tfree: two two = 4"
+    (twotwo perIt { optKnownBase = True, optPlacement = TFree } == Right 4)
+  -- ... but not when the inner count is computed (found by QuickCheck)
+  let computed = prog (defs ++ "two (\\f x. iter (S 0) f x) (\\y. S y) 0")
+  expect ref "one stack per iterator and known base: stuck when a count is computed"
+    (evalNat computed == Right 1
+     && either (const True) (const False) (runNat fuel (compileOpts perIt { optKnownBase = True } computed))
+     && fmap fst (runNat fuel (compile computed)) == Right 1)
 
 stripS :: Token -> Token
 stripS tok = tok { tokS = IM.filter (not . null) (tokS tok) }
@@ -325,38 +382,25 @@ prop_generatorWellTyped :: Property
 prop_generatorWellTyped = forAll genProgram $ \t ->
   counterexample (pretty t) (checkProgram t === Right ())
 
-prop_machineAgrees :: Property
-prop_machineAgrees = machineAgreesWith TFree
-
--- | The same with the t nodes on the root edges of the step and base.
-prop_machineAgreesRoot :: Property
-prop_machineAgreesRoot = machineAgreesWith TRoot
-
-machineAgreesWith :: Placement -> Property
-machineAgreesWith pl = forAllShrink genProgram shrinkTerm $ \t ->
+machineAgreesWith :: Options -> Config -> Property
+machineAgreesWith o cfg = forAllShrink genProgram shrinkTerm $ \t ->
   case evalNat t of
     Left e -> counterexample e False
     Right n | n > 200 -> discard
     Right n -> counterexample (pretty t) $
-      case runNat 2000000 (compileWith pl t) of
+      case runNatWith cfg 2000000 (compileOpts o t) of
         Left "out of fuel" -> discard
         Left e -> counterexample e False
         Right (m, _) -> classify (iterWithFreeVars t) "iterator with free variables in step or base" $
           classify (numeralTower t) "numeral applied to a numeral (like two two)" $
           classify (higherOrderIter t) "iterator at a function type" (m === n)
 
-prop_reversible :: Property
-prop_reversible = reversibleWith TFree
-
-prop_reversibleRoot :: Property
-prop_reversibleRoot = reversibleWith TRoot
-
-reversibleWith :: Placement -> Property
-reversibleWith pl = forAllShrink genProgram shrinkTerm $ \t ->
-  case runNat 2000000 (compileWith pl t) of
+reversibleWith :: Options -> Config -> Property
+reversibleWith o cfg = forAllShrink genProgram shrinkTerm $ \t ->
+  case runNatWith cfg 2000000 (compileOpts o t) of
     Left _ -> discard
     Right (n, _) -> counterexample (pretty t) $
-      fmap (stripS . fst) (runBackward 2000000 (compileWith pl t) n) === Right initialToken
+      fmap (stripS . fst) (runBackwardWith cfg 2000000 (compileOpts o t) n) === Right initialToken
 
 -- | Does some iterator produce a function? (Its base is then a λ or uses
 -- a variable of function type; checked by type inference on closed parts.)
@@ -473,6 +517,7 @@ stepWrites k p tok = case (k, p) of
   (KCnt', _)    -> [0, 0, 1, 0, 0, 0]
   (KTag _, 1)   -> case tokI tok of e : _ -> [0, 0, 0, size e, 0, 0]; _ -> zero
   (KTag j, 0)   -> case IM.findWithDefault [] j (tokS tok) of e : _ -> [0, size e, 0, 0, 0, 0]; _ -> zero
+  (KTagK _ _, 0) -> [0, 1, 0, 0, 0, 0]
   _             -> zero
   where
     zero = [0, 0, 0, 0, 0, 0]
@@ -482,21 +527,24 @@ stepWrites k p tok = case (k, p) of
     size (IPair _ _) = 2
 
 -- | Compile each example with -DWRITESTATS -DMEMSTATS -DSTACKSPLIT, under
--- both placements, and compare with the Haskell machine: the result, the
--- write counts (summed over its trace) and the peak entries of i and s
--- together. With -DSHARE_SUCC as well, only the result is checked.
+-- every placement and with the known-base optimisation, and compare with
+-- the Haskell machine: the result, the write counts (summed over its
+-- trace) and the peak entries of i and s together. With -DSHARE_SUCC
+-- -DCOUNT, compare the result, the jumps (the C also counts the first jump
+-- from the root) and the peak heights of m and d with the Haskell machine
+-- run with the shared question ('cfgShare').
 cWriteStats :: Failures -> IO ()
 cWriteStats ref = do
   putStrLn "C -DWRITESTATS and -DSTACKSPLIT agree with the Haskell machine"
   ok <- haveCC
   if not ok then putStrLn "  skip  no C compiler (cc) found" else do
     tmp <- getTemporaryDirectory
-    sequence_ [ one tmp pl k ex | (pl, k, ex) <- [ (pl, k, ex) | pl <- [TFree, TRoot], (k, ex) <- zip [0 :: Int ..] exampleList ] ]
+    sequence_ [ one tmp v k ex | v <- take 4 variants, (k, ex) <- zip [0 :: Int ..] exampleList ]
   where
-    one tmp pl k (src, n) = do
+    one tmp (tag, o, _) k (src, n) = do
       let t = prog (defs ++ src)
-          net = compileWith pl t
-          base = tmp ++ "/linsyst-writes-" ++ show pl ++ show k
+          net = compileOpts o t
+          base = tmp ++ "/linsyst-writes-" ++ filter (`elem` ['a'..'z']) tag ++ show k
           trace = traceRun fuel net
           -- the C also counts the initial question, pushed before the first step
           ws = foldr (zipWith (+)) [0, 0, 0, 0, 1, 0] [ stepWrites kd p tok | ((_, p), kd, tok) <- trace ]
@@ -504,18 +552,26 @@ cWriteStats ref = do
           wantMaxI = either (const (-1)) (stMaxI . snd) (runNat fuel net)
       writeFile (base ++ ".c") (emitC src net)
       r1 <- build base ["-DWRITESTATS", "-DMEMSTATS", "-DSTACKSPLIT"]
-      r2 <- build base ["-DWRITESTATS", "-DSHARE_SUCC"]
+      r2 <- build base ["-DWRITESTATS", "-DSHARE_SUCC", "-DCOUNT"]
       removeFile (base ++ ".c")
       case (r1, r2) of
-        (Right (out, err), Right (out2, _)) -> do
-          let kv tag = [ (key, read (drop 1 v) :: Int) | l <- lines err, (w : kvs) <- [words l], w == tag
-                                                       , kv' <- kvs, let (key, v) = break (== '=') kv' ]
+        (Right (out, err), Right (out2, err2)) -> do
+          let kv w0 = [ (key, read (drop 1 v) :: Int) | l <- lines err, (w : kvs) <- [words l], w == w0
+                                                      , kv' <- kvs, let (key, v) = break (== '=') kv' ]
               wkv = kv "writestats"
+              -- "jumps J  max m M  max i I  max d D"
+              counts = [ (read a, read b, read c) | l <- lines err2
+                       , ["jumps", a, "max", "m", b, "max", "i", _, "max", "d", c] <- [words l] ] :: [(Int, Int, Int)]
+              wantShare = case runNatWith (Config True) fuel net of
+                Right (_, st) -> [(stJumps st + 1, stMaxM st, stMaxD st)]
+                Left _ -> []
               good = words out == [show n] && words out2 == [show n]
                      && all (\(key, v) -> lookup key wkv == Just v) wantKeys
                      && lookup "peak_is_entries" (kv "stacksplit") == Just wantMaxI
-          expect ref (src ++ " (" ++ show pl ++ "): " ++ unwords [ key ++ "=" ++ show v | (key, v) <- wantKeys ]) good
-          unless good (putStrLn ("        C printed " ++ show (out, out2) ++ " " ++ show (wkv, kv "stacksplit")))
+                     && counts == wantShare
+          expect ref (src ++ tag ++ ": " ++ unwords [ key ++ "=" ++ show v | (key, v) <- wantKeys ]
+                      ++ "; shared S: jumps, max m, max d = " ++ show wantShare) good
+          unless good (putStrLn ("        C printed " ++ show (out, out2) ++ " " ++ show (wkv, kv "stacksplit", counts)))
         (Left e, _) -> expect ref (src ++ ": " ++ e) False
         (_, Left e) -> expect ref (src ++ ": " ++ e) False
     build base flags = do
@@ -591,20 +647,22 @@ main = do
   ref <- newIORef 0
   paperTraces ref
   examples ref
+  paperNets ref
   rejections ref
   cMemStats ref
   cWriteStats ref
   naiveTests ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
-  rs <- sequence
-    [ quickCheckWithResult args prop_generatorWellTyped
-    , quickCheckWithResult args prop_machineAgrees
-    , quickCheckWithResult args prop_reversible
-    , quickCheckWithResult args prop_machineAgreesRoot
-    , quickCheckWithResult args prop_reversibleRoot ]
+  r0 <- quickCheckWithResult args prop_generatorWellTyped
+  rs <- fmap concat $ forM variants $ \(tag, o, cfg) -> do
+    putStrLn ("machine agrees with the evaluator" ++ tag)
+    a <- quickCheckWithResult args (machineAgreesWith o cfg)
+    putStrLn ("every run reverses" ++ tag)
+    b <- quickCheckWithResult args (reversibleWith o cfg)
+    pure [a, b]
   fails <- readIORef ref
-  let qcFails = length [ () | r <- rs, not (isSuccess r) ]
+  let qcFails = length [ () | r <- r0 : rs, not (isSuccess r) ]
   if fails + qcFails == 0
     then putStrLn "All tests passed."
     else putStrLn (show (fails + qcFails) ++ " failure(s).") >> exitFailure

@@ -11,6 +11,6 @@ load_workloads
 mkdir -p goi naive
 for line in "${WL[@]}"; do
   IFS='|' read -r name _ <<< "$line"
-  (cd .. && cabal run -v0 linsyst -- c "examples/$name.lst" "bench/goi/$name.c" &&
+  (cd .. && cabal run -v0 linsyst -- --tfree c "examples/$name.lst" "bench/goi/$name.c" &&
             cabal run -v0 linsyst -- cnaive "examples/$name.lst" "bench/naive/$name.c")
 done

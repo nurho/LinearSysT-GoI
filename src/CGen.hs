@@ -57,6 +57,7 @@ emitC comment net = unlines $
   ] ++ concatMap (block net) (IM.toList (netNodes net)) ++
   [ "done:"
   , "  if (dp != 1 || mp != 0 || ip != 0 || DTOP == Q) fail(\"malformed final token\");"
+  , "  for (int t = 0; t < NTAGS; t++) if (sp[t] != 0) fail(\"malformed final token: s is not empty\");"
   , "  return DTOP;"
   , "}"
   , ""
@@ -119,6 +120,11 @@ block net (n, kind) = case kind of
     , "  SPUSH(" ++ show t ++ "); " ++ j 0
     , l 0 ++ " /* t" ++ show t ++ ", entering the iterator */"
     , "  SPOP(" ++ show t ++ "); " ++ j 1 ]
+  KTagK t k ->
+    [ l 1 ++ " /* t" ++ show t ++ ", leaving the base of an iterator with known count " ++ show k ++ ": nothing saved */"
+    , "  ip--; " ++ j 0
+    , l 0 ++ " /* t" ++ show t ++ ", entering the base: the count is " ++ show k ++ " */"
+    , "  IPUSH(" ++ show k ++ "LL, NOPAIR); " ++ j 1 ]
   where
     l p = label (n, p) ++ ":"
     j p = jump net n p

@@ -16,17 +16,31 @@
 --   step while c₁ ≠ 0 and out to I when c₁ = 0.
 -- * t_j moves whatever is on top of i (a pair, or a bare number inside the
 --   base) into s[j]; the paper only defines it on pairs.
+--
+-- 'Config' chooses the S rules: the paper's Section 3 rules (the default),
+-- or the shared question of Section 5 ('cfgShare', the C backend's
+-- @-DSHARE_SUCC@), where a question passes S unchanged and an answer is
+-- incremented on its way back.
 module Machine
   ( DElem (..)
   , IElem (..)
   , Dir (..)
   , Token (..)
   , Stats (..)
+  , Config (..)
+  , defaultConfig
   , initialToken
   , run
+  , runWith
   , runBackward
+  , runBackwardWith
   , runNat
+  , runNatWith
   , traceRun
+  , traceRunWith
+  , step
+  , measure
+  , emptyStats
   ) where
 
 import qualified Data.IntMap.Strict as IM
@@ -63,19 +77,42 @@ data Stats = Stats
   , stPeakSWords :: !Int  -- ^ peak words in all the s stacks together
   , stPeakBits  :: !Int   -- ^ peak size of the whole token at one moment:
                           --   one bit per m entry plus 64 per word of i, s, d
+  , stMaxSStack :: !Int   -- ^ peak height of the fullest single s stack
   } deriving (Eq, Show)
+
+emptyStats :: Stats
+emptyStats = Stats (-1) 0 0 0 0 0 0 0
+
+-- | Which rules the S node uses.
+newtype Config = Config
+  { cfgShare :: Bool  -- ^ Section 5: S reuses its result's question
+  } deriving (Eq, Show)
+
+-- | The rules of Section 3.
+defaultConfig :: Config
+defaultConfig = Config False
 
 initialToken :: Token
 initialToken = Token [] [] IM.empty [Q]
 
 -- | One step: the token arrives at a port of a node; return the port it
 -- leaves from and the new token.
-step :: Kind -> Int -> Token -> Either String (Int, Token)
-step kind port tok@(Token m i s d) = case (kind, port) of
+step :: Config -> Kind -> Int -> Token -> Either String (Int, Token)
+step cfg kind port tok@(Token m i s d) = case (kind, port) of
   -- Value node n: collect n on a question, drop it off on an answer.
   (KNum n, 0) -> case d of
     Q : d'            -> ok 0 tok { tokD = A n : d' }
     A k : d' | k == n -> ok 0 tok { tokD = Q : d' }
+    _ -> bad
+
+  -- Successor, Section 5: the argument is asked with the result's question.
+  (KSucc, 0) | cfgShare cfg -> case d of
+    Q : _               -> ok 1 tok
+    A k : d' | k > 0    -> ok 1 tok { tokD = A (k - 1) : d' }
+    _ -> bad
+  (KSucc, 1) | cfgShare cfg -> case d of
+    A k : d'            -> ok 0 tok { tokD = A (k + 1) : d' }
+    Q : _               -> ok 0 tok
     _ -> bad
 
   -- Successor (s₁, s₂ and their inverses).
@@ -138,15 +175,22 @@ step kind port tok@(Token m i s d) = case (kind, port) of
     e : rest -> ok 1 tok { tokI = e : i, tokS = IM.insert j rest s }       -- t_j*
     [] -> bad
 
+  -- t node with a known base count n (Section 5): nothing is saved.
+  (KTagK _ n, 1) -> case i of
+    INum k : i' | k == n -> ok 0 tok { tokI = i' }
+    _ -> bad
+  (KTagK _ n, 0) -> ok 1 tok { tokI = INum n : i }
+
   _ -> bad
   where
     ok p t = Right (p, t)
     bad = Left ("stuck at " ++ show kind ++ " port " ++ show port ++ " with " ++ show tok)
 
 measure :: Token -> Stats -> Stats
-measure (Token m i s d) (Stats j mm mi md piw psw pb) =
+measure (Token m i s d) (Stats j mm mi md piw psw pb ms) =
   Stats (j + 1) (max mm lm) (max mi (length i + sum (map length ss))) (max md ld)
         (max piw iw) (max psw sw) (max pb (lm + 64 * (iw + sw + ld)))
+        (maximum (ms : map length ss))
   where
     ss = IM.elems s
     lm = length m
@@ -158,30 +202,39 @@ measure (Token m i s d) (Stats j mm mi md piw psw pb) =
     size (IPair _ _) = 2
 
 -- | Run from a start token until the token returns to the root.
-runFrom :: Int -> Net -> Token -> Either String (Token, Stats)
-runFrom fuel net tok0 = go fuel (target net (0, 0)) tok0 (measure tok0 (Stats (-1) 0 0 0 0 0 0))
+runFrom :: Config -> Int -> Net -> Token -> Either String (Token, Stats)
+runFrom cfg fuel net tok0 = go fuel (target net (0, 0)) tok0 (measure tok0 emptyStats)
   where
     go 0 _ _ _ = Left "out of fuel"
     go f (n, p) tok st = case IM.lookup n (netNodes net) of
       Just KRoot -> Right (tok, st)
       Just k -> do
-        (q, tok') <- step k p tok
+        (q, tok') <- step cfg k p tok
         go (f - 1) (target net (n, q)) tok' (measure tok' st)
       Nothing -> Left ("no node " ++ show n)
 
 -- | Run a program forwards, starting from (ε, ε, ε, ∗ : ε).
 run :: Int -> Net -> Either String (Token, Stats)
-run fuel net = runFrom fuel net initialToken
+run = runWith defaultConfig
+
+runWith :: Config -> Int -> Net -> Either String (Token, Stats)
+runWith cfg fuel net = runFrom cfg fuel net initialToken
 
 -- | Run backwards: start from the answer (ε, ε, ε, n : ε); a correct
 -- reversible run must end at the initial question (ε, ε, ε, ∗ : ε).
 runBackward :: Int -> Net -> Integer -> Either String (Token, Stats)
-runBackward fuel net n = runFrom fuel net initialToken { tokD = [A n] }
+runBackward = runBackwardWith defaultConfig
+
+runBackwardWith :: Config -> Int -> Net -> Integer -> Either String (Token, Stats)
+runBackwardWith cfg fuel net n = runFrom cfg fuel net initialToken { tokD = [A n] }
 
 -- | Run forwards and check that the final token is (ε, ε, ε, n : ε).
 runNat :: Int -> Net -> Either String (Integer, Stats)
-runNat fuel net = do
-  (tok, st) <- run fuel net
+runNat = runNatWith defaultConfig
+
+runNatWith :: Config -> Int -> Net -> Either String (Integer, Stats)
+runNatWith cfg fuel net = do
+  (tok, st) <- runWith cfg fuel net
   case tok of
     Token [] [] s [A n] | all null (IM.elems s) -> Right (n, st)
     _ -> Left ("run ended with a malformed token: " ++ show tok)
@@ -189,12 +242,15 @@ runNat fuel net = do
 -- | The sequence of (arrival port, token) pairs, for comparing with the
 -- traces printed in the paper. The last entry is the arrival at the root.
 traceRun :: Int -> Net -> [(Port, Kind, Token)]
-traceRun fuel net = go fuel (target net (0, 0)) initialToken
+traceRun = traceRunWith defaultConfig
+
+traceRunWith :: Config -> Int -> Net -> [(Port, Kind, Token)]
+traceRunWith cfg fuel net = go fuel (target net (0, 0)) initialToken
   where
     go 0 _ _ = []
     go f (n, p) tok = case IM.lookup n (netNodes net) of
       Just KRoot -> [((n, p), KRoot, tok)]
-      Just k -> ((n, p), k, tok) : case step k p tok of
+      Just k -> ((n, p), k, tok) : case step cfg k p tok of
         Right (q, tok') -> go (f - 1) (target net (n, q)) tok'
         Left _ -> []
       Nothing -> []

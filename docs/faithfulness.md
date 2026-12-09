@@ -20,7 +20,10 @@ Page numbers are those printed on the 2017 paper (pp. 1–12).
 | **1994** | I. Mackie, *The Geometry of Implementation*, PhD thesis, Imperial College, 1994; chapter 6, "A Sequential Data Flow Machine", pp. 163–194 | `~/Zotero/storage/PU4NQQUG/`. The text cache stops at p. 98, so chapter 6 was read from the page images. |
 | **2010** | S. Alves, M. Fernández, M. Florido, I. Mackie, *Gödel's System T revisited*, TCS 411 (2010) | `~/Zotero/storage/XE6REU9G/` (System L; the 2017 paper's reference [2]) |
 
-Code references are to the commit this file was written in:
+Sections 1–8 are the audit as first written, against commit 9794b73.
+Section 9 lists what was changed afterwards, and the summary table (§8)
+gives the status after those changes. Code references in §1–8 are to the
+audit commit:
 [src/Machine.hs](../src/Machine.hs) (the Haskell machine),
 [src/CGen.hs](../src/CGen.hs) (the C backend) and [src/Net.hs](../src/Net.hs)
 (the translation T(·)).
@@ -423,13 +426,16 @@ Under `TRoot` (t nodes on every root edge), the same programs take 112.2M,
 
 ## 8. Summary
 
+Status after the changes in §9. "Was" gives the status at the audit where
+it changed.
+
 | component | paper reference | status | notes |
 |---|---|---|---|
 | syntax and types | §2, Fig. 1, pp. 2–3 | exact | step may be open (Θ) |
 | reduction | Def. 1, p. 3 | exact | Rec fires on closed step only |
 | token m, i, d | Def. 2, pp. 4–5 | exact | |
-| token s | Def. 2, p. 4; p. 9 | deviation | one stack per t node, not per iterator; needed for `two two` |
-| initial / final token | p. 5 | exact in Haskell; deviation in C | the C does not check that s is empty at the end |
+| token s | Def. 2, p. 4; p. 9 | deviation | one stack per t node, not per iterator; needed for `two two`; `--per-iterator` gives the paper's |
+| initial / final token | p. 5 | exact | was a deviation in C: the C now also checks that s is empty at the end |
 | backward run | p. 5, Lemma 1 | exact | Haskell only |
 | number n | p. 5 | exact | |
 | S | p. 6 | exact | the C skips precondition checks (choice) |
@@ -441,14 +447,72 @@ Under `TRoot` (t nodes on every root edge), the same programs take 112.2M,
 | t_j on a bare count | not defined | choice | needed inside the base |
 | T(·) for x, n, S, λ, app, pair, let | p. 8 | exact | app's orientation fixed by the p. 9 trace |
 | T(iter): I, c, c′, m | p. 8 | exact | wiring fixed by the p. 9 trace |
-| T(iter): t placement | p. 8 figure, p. 9, Fig. 2 | deviation | default is free-variable edges; paper is root edges, omitted when closed |
-| T(iter): t index | p. 9 | deviation | see token s |
+| T(iter): t placement | p. 8 figure, p. 9, Fig. 2 | exact (choice where closed) | was a deviation: the default is now root edges with none on a closed step or base (`--tpaper`); `--tfree` and `--troot` remain |
+| T(iter): t index | p. 9 | deviation (option for the paper's) | `--per-iterator` gives the paper's; it breaks `two two`, and with `--known-base` it breaks on a computed count |
 | code generation | §5, p. 11 | exact (structure) | C instead of assembly (choice) |
 | d split into numbers and question bits | §5, p. 10 | choice | one stack; heights unchanged |
-| shared question at S | §5, p. 11 | exact (C option); gap in Haskell | `-DSHARE_SUCC` |
-| known base value | §5, p. 11 | gap | explains `two4`'s i = 16 |
+| shared question at S | §5, p. 11 | exact (option) | `-DSHARE_SUCC` in C; was a gap in Haskell, now `--share`, and the two agree on jumps, m and d |
+| known base value | §5, p. 11 | exact (option) | was a gap; now `--known-base` (Haskell and C); gives `two4`'s i = 16 |
 | β-reduction (Fig. 2) and "little improvements" | p. 10, p. 11 | not done | worth 48 jumps on ack |
-| answer→question jump | 1995 §5; 1994 §6.4.3; 2017 p. 12 | gap | added in step 3 |
+| answer→question jump | 1995 §5; 1994 §6.4.3; 2017 p. 12 | exact (option) | was a gap; now `linsyst run --jump` and `-DJUMP`, see `docs/jump.md` |
 | §5 table, d | p. 11 | matches | all four rows |
-| §5 table, i | p. 11 | matches as "largest s stack" | two4 after the known-base optimisation |
+| §5 table, i | p. 11 | matches as "largest s stack" | two4 with `--known-base` (16) |
 | §5 table, jumps | p. 11 | does not match | 1.2× to 48,000× |
+
+## 9. Changes made after the audit
+
+Each change is in the Haskell machine and the C backend, with tests that
+would have caught the problem. After them, `cabal test` passes. That
+includes the two §3 trace tests and QuickCheck (1000 programs for each
+property under each of five configurations: the default, `--troot`,
+`--tfree`, `--known-base` and `--share`).
+
+1. **The default placement is now the paper's** (`Net.TPaper`,
+   `linsyst --tpaper`). t nodes go on the root edges of the step and base,
+   as in the figure on p. 8, but not on a closed step or base, as in the
+   networks on p. 9 and in Fig. 2. `--tfree` (the old default) and
+   `--troot` (every root edge) are still available. `bench/gen.sh` and
+   `bench/mac/` pass `--tfree` explicitly, so they produce what they did
+   before. For Ackermann and the Church towers, `--tpaper` and `--tfree`
+   build the same network, so every figure already measured for those
+   programs still holds.
+   - Tests: the network of `iter 2 (λx.Sx) 3` has no t node (p. 9), that
+     of `ack 2 3` has exactly one (Fig. 2), and the step of `mult` gets
+     its t node on its root edge. The §3 traces are checked under the new
+     default.
+2. **One stack per iterator is an option** (`--per-iterator`), so the
+   paper's s can be run. It stays off. Tests check that it gets stuck on
+   `two two (λx.Sx) 0`; that with `--known-base` it computes `two two`; and
+   that with `--known-base` it still gets stuck on
+   `two (λf x. iter (S 0) f x) (λy. S y) 0`. QuickCheck found this last
+   program in its general form (it found a counterexample within 228 cases).
+   It is the same problem with a count that is computed, not a literal.
+3. **The known-base optimisation of §5 is an option** (`--known-base`;
+   `Net.KTagK`). A t node on the base side of an iterator whose count is
+   the literal n drops n from i on the way out and puts n back on the way
+   in, saving nothing. With it, the largest s stack of `two4` is 16
+   entries, the paper's i, and the whole token's peak (C, `-DSHARE_SUCC
+   -DMEMSTATS`) falls from 524,625 bytes to 377. The jumps are unchanged
+   (112,215,438). It is tested on every example and under
+   QuickCheck (agreement and reversibility), and the C's write counts
+   match the Haskell machine's.
+4. **The Haskell machine has the §5 shared question** (`--share`,
+   `Machine.Config`). The C's `-DSHARE_SUCC -DCOUNT` jumps, peak m and
+   peak d are now checked against it on every example, under every
+   placement. (The C counts one more jump: the first one from the root.)
+5. **The C checks the final token's s.** At the end of a run it fails
+   unless every s stack is empty, as `runNat` already required. A forward
+   run from the initial token never leaves anything in s, so no test can
+   fail on this short of a broken network. It is a check, not a fix of a
+   wrong answer.
+6. **The answer→question jump** of 1995 §5 is step 3 (`docs/jump.md`).
+
+Not changed:
+
+- One stack per t node remains the default (§4.1). It is the only
+  configuration that passes every test.
+- t still moves a bare count (§3.6).
+- The C still does not check preconditions that determinism guarantees
+  (§3.2).
+- No β-reduction of the network, and no unspecified "little
+  improvements" (§6.4).

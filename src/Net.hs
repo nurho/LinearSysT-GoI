@@ -27,20 +27,40 @@
 --       coming back through the step function would restore the wrong
 --       state (found with @two two (λy.S y) 0@).
 --
---       'compileWith' 'TRoot' instead puts one t node on the root edge of
---       the step function (between the application node and f) and one on
---       the root edge of the base (between c′ and b), the other reading of
---       the paper's diagram (README, decision 2). Port 1 still faces the
---       iterator's own nodes and port 0 the term, so the token saves the
---       iterator's state when it enters f or b and restores it when it
---       comes back. 'compile' is 'compileWith' 'TFree'.
+--       Where the t nodes go is a 'Placement':
+--
+--         * 'TPaper' (the default, 'compile'): one t node on the root edge of
+--           the step function (between the application node and f) and one
+--           on the root edge of the base (between c′ and b), as in the
+--           figure of the recursor (Mackie 2017, p. 8), but none on a step
+--           or base that is closed. A closed term never leaves through a t
+--           node, so its t node would only save the state on the way in and
+--           restore it on the way out; the paper's own networks (p. 9 and
+--           Fig. 2) are drawn without them. Port 1 faces the iterator's own
+--           nodes and port 0 the term, so the token saves the iterator's
+--           state when it enters f or b and restores it when it comes back.
+--         * 'TRoot': the same, but a t node on every root edge, closed or
+--           not (@linsyst --troot@).
+--         * 'TFree': a t node on each free-variable edge of f and of b
+--           (@linsyst --tfree@; the default before December 2026).
+--
+--       'Options' also chooses one stack per t node (the default, see
+--       above) or one per iterator as in the paper ('optPerIterator'), and
+--       the known-base optimisation of Section 5 ('optKnownBase'): a t node
+--       on the base side of an iterator whose count is a literal n does not
+--       save the top of i, which is always the bare count n there; it is a
+--       'KTagK' node that drops n on the way out and puts n back on the way
+--       in.
 module Net
   ( Kind (..)
   , Port
   , Net (..)
   , Placement (..)
+  , Options (..)
+  , defaultOptions
   , compile
   , compileWith
+  , compileOpts
   , target
   , prettyNet
   ) where
@@ -61,6 +81,8 @@ data Kind
   | KCnt
   | KCnt'
   | KTag Int
+  | KTagK Int Integer   -- ^ t node on the base side of an iterator whose
+                        --   count is the literal n (known-base optimisation)
   deriving (Eq, Show)
 
 -- | (node id, port number)
@@ -113,24 +135,38 @@ freshTag = do
   put b { bNet = (bNet b) { netTags = j + 1 } }
   pure j
 
--- | Where the t nodes go: on the free-variable edges of the step function
--- and the base (the default), or on their root edges.
-data Placement = TFree | TRoot
+-- | Where the t nodes go (see the module header).
+data Placement = TPaper | TRoot | TFree
   deriving (Eq, Show)
+
+data Options = Options
+  { optPlacement   :: Placement
+  , optPerIterator :: Bool   -- ^ all t nodes of an iterator share one stack
+  , optKnownBase   :: Bool   -- ^ Section 5: don't save a known base count
+  } deriving (Eq, Show)
+
+-- | The configuration closest to the paper that is correct: root
+-- placement without t nodes on closed terms, one stack per t node, no
+-- optimisations.
+defaultOptions :: Options
+defaultOptions = Options TPaper False False
 
 -- | Compile a closed, linear term (check it with "Check" first).
 compile :: Term -> Net
-compile = compileWith TFree
+compile = compileOpts defaultOptions
 
 compileWith :: Placement -> Term -> Net
-compileWith pl t = bNet (execState (build pl t (0, 0) M.empty) start)
+compileWith pl = compileOpts defaultOptions { optPlacement = pl }
+
+compileOpts :: Options -> Term -> Net
+compileOpts o t = bNet (execState (build o t (0, 0) M.empty) start)
   where
     start = B 1 (Net (IM.singleton 0 KRoot) M.empty 0 0)
 
--- | @build pl t parent env@ builds T(t), connecting its root to @parent@ and
+-- | @build o t parent env@ builds T(t), connecting its root to @parent@ and
 -- each free variable x to the port @env ! x@.
-build :: Placement -> Term -> Port -> M.Map Name Port -> Build ()
-build pl t parent env = case t of
+build :: Options -> Term -> Port -> M.Map Name Port -> Build ()
+build o t parent env = case t of
   Var x -> case M.lookup x env of
     Just p  -> connect parent p
     Nothing -> error ("Net.build: unbound variable " ++ x)
@@ -140,70 +176,90 @@ build pl t parent env = case t of
   Succ a -> do
     k <- node KSucc
     connect (k, 0) parent
-    build pl a (k, 1) env
+    build o a (k, 1) env
   Lam x b -> do
     m <- node KMux
     connect (m, 0) parent
-    build pl b (m, 1) (M.insert x (m, 2) env)
+    build o b (m, 1) (M.insert x (m, 2) env)
   App f a -> do
     m <- node KMux
     connect (m, 1) parent
-    build pl f (m, 0) env
-    build pl a (m, 2) env
+    build o f (m, 0) env
+    build o a (m, 2) env
   Pair a b -> do
     m <- node KMux
     connect (m, 0) parent
-    build pl a (m, 1) env
-    build pl b (m, 2) env
+    build o a (m, 1) env
+    build o b (m, 2) env
   Let x y a b -> do
     m <- node KMux
-    build pl b parent (M.insert x (m, 1) (M.insert y (m, 2) env))
-    build pl a (m, 0) env
+    build o b parent (M.insert x (m, 1) (M.insert y (m, 2) env))
+    build o a (m, 0) env
   Iter n f b -> do
-    _  <- freshIter
+    it <- freshIter
     i  <- node KIterI
     c  <- node KCnt
     c' <- node KCnt'
     ap <- node KMux
     connect (i, 1) parent
-    build pl n (i, 0) env
+    build o n (i, 0) env
     connect (i, 2) (c, 1)
     connect (c, 0) (c', 0)
     connect (c, 2) (ap, 2)
     connect (c', 1) (ap, 1)
-    case pl of
+    let idx = if optPerIterator o then Just it else Nothing
+        known = case n of
+          Num k | optKnownBase o -> Just k
+          _ -> Nothing
+        open u = not (S.null (freeVars u))
+    case optPlacement o of
       TFree -> do
-        envF <- tagged (freeVars f) env
-        build pl f (ap, 0) envF
-        envB <- tagged (freeVars b) env
-        build pl b (c', 2) envB
-      TRoot -> do
-        tf <- rootTag (ap, 0)
-        build pl f (tf, 0) env
-        tb <- rootTag (c', 2)
-        build pl b (tb, 0) env
+        envF <- tagged idx Nothing (freeVars f) env
+        build o f (ap, 0) envF
+        envB <- tagged idx known (freeVars b) env
+        build o b (c', 2) envB
+      _ -> do
+        let always = optPlacement o == TRoot
+        if always || open f
+          then do tf <- rootTag idx Nothing (ap, 0); build o f (tf, 0) env
+          else build o f (ap, 0) env
+        if always || open b
+          then do tb <- rootTag idx known (c', 2); build o b (tb, 0) env
+          else build o b (c', 2) env
 
 -- | Put a t node on the edge of each free variable leaving an iterator.
--- Each t node gets its own index, i.e. its own stack in the s array.
-tagged :: S.Set Name -> M.Map Name Port -> Build (M.Map Name Port)
-tagged vars env = foldM step env (S.toList vars)
+-- Each t node gets its own index, i.e. its own stack in the s array, unless
+-- an iterator index is given (one stack per iterator). With a known base
+-- count k the node is a 'KTagK'.
+tagged :: Maybe Int -> Maybe Integer -> S.Set Name -> M.Map Name Port -> Build (M.Map Name Port)
+tagged idx known vars env = foldM step env (S.toList vars)
   where
     step e x = case M.lookup x e of
       Nothing -> error ("Net.tagged: unbound variable " ++ x)
       Just p  -> do
-        j <- freshTag
-        k <- node (KTag j)
+        k <- tagNode idx known
         connect (k, 0) p
         pure (M.insert x (k, 1) e)
 
 -- | A t node whose port 1 is wired to the iterator's port p; the term goes
 -- on its port 0 (returned).
-rootTag :: Port -> Build Int
-rootTag p = do
-  j <- freshTag
-  k <- node (KTag j)
+rootTag :: Maybe Int -> Maybe Integer -> Port -> Build Int
+rootTag idx known p = do
+  k <- tagNode idx known
   connect (k, 1) p
   pure k
+
+-- | A new t node: its stack is the iterator's (if given) or a fresh one.
+-- With one stack per iterator, s has one stack per iterator, so the
+-- indices are the iterator numbers and netTags is raised to cover them.
+tagNode :: Maybe Int -> Maybe Integer -> Build Int
+tagNode idx known = do
+  j <- case idx of
+    Nothing -> freshTag
+    Just it -> do
+      modify $ \b -> b { bNet = (bNet b) { netTags = max (netTags (bNet b)) (it + 1) } }
+      pure it
+  node (maybe (KTag j) (KTagK j) known)
 
 prettyNet :: Net -> String
 prettyNet net = unlines $
@@ -215,4 +271,5 @@ prettyNet net = unlines $
       KNum _ -> [0]
       KSucc  -> [0, 1]
       KTag _ -> [0, 1]
+      KTagK _ _ -> [0, 1]
       _      -> [0, 1, 2]

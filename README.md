@@ -32,6 +32,23 @@ linsyst cnaive FILE [OUT] compile to C with the naive closure compiler
                           (the "ordinary compiler" baseline, see below)
 ```
 
+Options, anywhere on the command line:
+
+| option | effect |
+|---|---|
+| `--tpaper` | t nodes on the root edges of each iterator's step and base, none on a closed one: the paper's recursor figure (p. 8) and its example networks (p. 9, Fig. 2). **The default.** |
+| `--troot` | t nodes on every root edge, closed or not |
+| `--tfree` | t nodes on the free-variable edges of the step and base (the default before December 2026; `bench/gen.sh` and `bench/mac/` still use it) |
+| `--per-iterator` | one s stack per iterator, as in the paper, instead of one per t node; breaks `two two` (decision 3) |
+| `--known-base` | the paper's §5 optimisation: a t node on the base side of an iterator with a literal count saves nothing |
+| `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
+
+**The default is the configuration closest to the paper that is correct:**
+`--tpaper`, one stack per t node, the §3 rules for S. The C backend's
+`-DSHARE_SUCC` (or `--share`) gives the §5 implementation the paper's table
+was measured with. `docs/faithfulness.md` audits every part of the machine
+against the paper.
+
 Options when compiling the generated C:
 
 | flag | effect |
@@ -89,39 +106,53 @@ each copy is used linearly.
    - Higher-order iteration (A ≠ N) needs no extra rules. When the token
      leaves the iterator upwards, I hands the count back to the count term,
      which "un-computes" it, and recomputes it on the way back in.
-2. **t nodes go on the free-variable edges** of the step function and the
-   base, the edges where the token leaves the iterator's scope.
+2. **t nodes go on the root edges of the step function and the base,**
+   as in the paper's figure of the recursor (p. 8), **but not on a closed
+   step or base.** A closed term never leaves through its t node, so the
+   node would only save the state on the way in and restore it on the way
+   out. The paper's own networks leave them out: `iter 2 (λx.Sx) 3` (p. 9)
+   has none, and Ackermann (Fig. 2) has one, on the edge of `g`. Until
+   December 2026 the default was `--tfree`: one t node on each
+   free-variable edge. For Ackermann and the Church towers the two give the
+   same network. `--troot` puts a t node on every root edge, which costs
+   about 20% more jumps (4.29M for `ack 3 2`).
 3. **Each t node has its own stack in s.** The paper indexes s by iterator.
-   With one stack per iterator, `two two (λx.Sx) 0` breaks: the token
-   leaves through the base, comes back in through the step function and
-   restores the wrong state. One stack per t node fixes this, and every test
-   passes. This should be checked with Ian, since it isn't proved here.
+   With one stack per iterator (`--per-iterator`), `two two (λx.Sx) 0`
+   breaks under every placement: the token leaves through the base, comes
+   back in through the step function and restores the wrong state. One
+   stack per t node fixes this, and every test passes. This should be
+   checked with Ian, since it isn't proved here.
 
-   The paper's diagram can also be read as putting the t nodes on the *root*
-   edges of the step and base. That was tried too. With one stack per
-   iterator it breaks `two two` in the same way. With one stack per t node
-   it passes the tests and takes about 20% more jumps (e.g. 4.29M for
-   `ack 3 2`).
+   With the paper's §5 known-base optimisation (`--known-base`), the base's
+   t node saves nothing when the count is a literal. One stack per iterator
+   then works on `two two` and on all of the paper's examples, so the
+   paper's own implementation may never have met the problem. It still
+   breaks when a count is computed: `two (λf x. iter (S 0) f x) (λy. S y) 0`
+   gets stuck (a test checks this).
 4. **t moves whatever is on top of i,** which is a bare number inside the
-   base. The paper only defines it on pairs.
+   base. The paper only defines it on pairs. This bare number is always the
+   iteration count, which is why §5's known-base optimisation works.
 5. **The step function may have free variables** (Θ in the Rec rule).
    Ackermann needs this. Closedness is only a condition on when the
    reduction rules fire, which the evaluator respects.
 
 ## Against the paper's table (§5)
 
-With `-DSHARE_SUCC`:
+With `-DSHARE_SUCC`, default networks (for these programs `--tpaper` and
+`--tfree` give the same network). `docs/faithfulness.md` §6.5 explains each
+column.
 
-| program | result | max d (paper) | max d (here) | jumps (paper) | jumps (here) |
-|---|---|---|---|---|---|
-| two two two two (λx.Sx) 0 | 65536 | 2 | 2 | 92M | 112M |
-| ack 3 2 | 29 | 15 | 15 | 2.4M | 3.5M |
-| ack 2 24 | 51 | 26 | 26 | 537M | 7,114M |
-| ack 3 3 | 61 | 31 | 31 | 4.7M | 227,640M |
+| program | result | i (paper) | largest s stack (here) | d (paper) | d (here) | jumps (paper) | jumps (here) |
+|---|---|---|---|---|---|---|---|
+| two two two two (λx.Sx) 0 | 65536 | 16 | 65,535; 16 with `--known-base` | 2 | 2 | 92M | 112M |
+| ack 3 2 | 29 | 3 | 3 | 15 | 15 | 2.4M | 3.5M |
+| ack 2 24 | 51 | 2 | 2 | 26 | 26 | 537M | 7,114M |
+| ack 3 3 | 61 | 3 | 3 | 31 | 31 | 4.7M | 227,640M |
 
-- **d matches exactly** in every row. For `ack 3 3` it was measured with
-  `-DMEMSTATS` (see [Memory](#memory)); its jump count is from a run
-  without `-DSHARE_SUCC`.
+- **d matches exactly** in every row. So does **i**, read as the height of
+  the fullest single stack of saved iterator state. For `two4` this holds
+  once the bare base count is no longer saved, which is what the paper's §5
+  optimisation does.
 - **Jump counts are close for the two smaller programs** but much larger
   for `ack 2 24` and `ack 3 3`.
   - The node rules can't explain the gap: I, c and c′ are the paper's
@@ -132,15 +163,19 @@ With `-DSHARE_SUCC`:
     but doesn't describe, or from the table itself. Its 4.7M for `ack 3 3`
     is only about twice its 2.4M for `ack 3 2`, whereas here each step from
     `ack 3 1` to `ack 3 2` to `ack 3 3` multiplies the count by about 250
-    and then 65,000. Worth asking Ian.
-- **The i heights aren't comparable**, because state saved by t nodes lives
-  in s here.
+    and then 65,000. Worth asking Ian. The jump machine (`--jump`,
+    `docs/jump.md`) is one candidate.
 
 ## Testing
 
 - The two traces in §3, compared step by step.
+- The networks of the paper's examples have the t nodes the paper draws
+  (none for `iter 2 (λx.Sx) 3`, one for Ackermann). One stack per iterator
+  gets stuck on `two two` without `--known-base` and on a computed count
+  with it.
 - Example programs through four checks: type checker, evaluator, machine,
-  and a backward run that must end at the initial question.
+  and a backward run that must end at the initial question. They run under
+  every placement, with `--known-base`, and with `--share`.
 - Programs the type system must reject.
 - The generated C, compiled with `-DMEMSTATS`, reports the same peaks as the
   Haskell machine for every example (skipped if there is no `cc`).
@@ -148,7 +183,11 @@ With `-DSHARE_SUCC`:
   `examples/`, the example list, and 600 random programs from the
   QuickCheck generator (each set compiled into one C file; skipped without
   `cc`).
-- QuickCheck on random closed, linear, well-typed programs:
+- The C with `-DSHARE_SUCC -DCOUNT` gives the same jumps (plus the first
+  jump from the root) and peak m and d as the Haskell machine with
+  `--share`, under every placement.
+- QuickCheck on random closed, linear, well-typed programs, under each of
+  the configurations above:
   - the generator only produces programs the checker accepts
   - the machine agrees with the evaluator
   - every forward run reverses

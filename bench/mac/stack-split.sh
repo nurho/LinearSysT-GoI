@@ -41,7 +41,7 @@ CSV=stack-split.csv
 echo "program,placement,result,peak_i_entries,peak_i_words,peak_s_entries,peak_s_words,peak_is_entries,max_s1_entries,max_s1_tag,ntags,peak_d_words,peak_m_bits,peak_token_bytes,jumps,s_per_tag" > "$CSV"
 for p in $PROGRAMS; do
   for pl in free root; do
-    if [ $pl = free ]; then dir=goi; opt=; else dir=goi-root; opt=--troot; fi
+    if [ $pl = free ]; then dir=goi; opt=--tfree; else dir=goi-root; opt=--troot; fi
     "$LS" $opt c "$ROOT/examples/$p.lst" "$dir/$p.c" > /dev/null
     bin="$OUT/split-$p-$pl"
     # shellcheck disable=SC2046
