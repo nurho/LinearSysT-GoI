@@ -24,6 +24,7 @@ linsyst check FILE        linearity + type check, print the type
 linsyst eval  FILE        reference evaluator (the test oracle)
 linsyst run   FILE        token machine: result, jumps, stack heights, and
                           a check against the reference evaluator
+linsyst run --jump FILE   the same with the answer→question jump (docs/jump.md)
 linsyst back  FILE        run backwards from the answer to the first question
 linsyst trace FILE        print every step of the token
 linsyst net   FILE        print the network
@@ -42,6 +43,7 @@ Options, anywhere on the command line:
 | `--per-iterator` | one s stack per iterator, as in the paper, instead of one per t node; breaks `two two` (decision 3) |
 | `--known-base` | the paper's §5 optimisation: a t node on the base side of an iterator with a literal count saves nothing |
 | `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
+| `--jump` | `run`: the answer→question jump; the Haskell twin of `-DJUMP` |
 
 **The default is the configuration closest to the paper that is correct:**
 `--tpaper`, one stack per t node, the §3 rules for S. The C backend's
@@ -55,6 +57,7 @@ Options when compiling the generated C:
 |---|---|
 | `-DCOUNT` | count jumps and maximum stack heights (leave off for energy runs) |
 | `-DSHARE_SUCC` | S reuses its result's question for its argument (Mackie §5); keeps d small |
+| `-DJUMP` | the answer→question jump (Mackie 1995 §5): m, i, s become persistent stacks in arenas, questions push return records, answers jump back; see `docs/jump.md` (`-DARENA`, `-DRMAX` size it) |
 | `-DREPEAT=n` | repeat the computation n times (to measure short programs) |
 | `-DMEMSTATS` | report the peak size of the token and the peak RSS (see [Memory](#memory)) |
 | `-DSCAP_WORDS=n` | with `-DMEMSTATS`: stop with exit code 3 once the s stacks hold more than n words |
@@ -186,6 +189,10 @@ column.
 - The C with `-DSHARE_SUCC -DCOUNT` gives the same jumps (plus the first
   jump from the root) and peak m and d as the Haskell machine with
   `--share`, under every placement.
+- The jump machine (`--jump`) agrees with the evaluator on every example
+  and in QuickCheck, and its jump count equals the ordinary run's jumps
+  minus the steps of its answer journeys plus their number. The C's
+  `-DJUMP` agrees with it on every count.
 - QuickCheck on random closed, linear, well-typed programs, under each of
   the configurations above:
   - the generator only produces programs the checker accepts

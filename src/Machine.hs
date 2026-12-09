@@ -41,6 +41,10 @@ module Machine
   , step
   , measure
   , emptyStats
+    -- * The answer→question jump (Mackie 1995, Section 5)
+  , JStats (..)
+  , runJump
+  , answerJourneys
   ) where
 
 import qualified Data.IntMap.Strict as IM
@@ -254,3 +258,139 @@ traceRunWith cfg fuel net = go fuel (target net (0, 0)) initialToken
         Right (q, tok') -> go (f - 1) (target net (n, q)) tok'
         Left _ -> []
       Nothing -> []
+
+-- The answer→question jump ---------------------------------------------------
+
+-- | A return record of the jump machine: where the answer goes back to,
+-- the token's m, i and s as they were when the question was asked, and
+-- (with the shared question at S) the number of S nodes the question has
+-- passed since, which the answer must be increased by.
+data Record = Record
+  { recResume :: Port
+  , recM      :: [Dir]
+  , recI      :: [IElem]
+  , recS      :: IM.IntMap [IElem]
+  , recSucc   :: !Integer
+  }
+
+-- | Statistics of a jump run.
+data JStats = JStats
+  { jsJumps      :: !Int  -- ^ steps, counting each answer jump as one
+  , jsJourneys   :: !Int  -- ^ answer jumps taken
+  , jsMaxRecords :: !Int  -- ^ peak depth of the record stack
+  , jsMaxM       :: !Int
+  , jsMaxD       :: !Int
+  , jsPeakBits   :: !Int  -- ^ peak of the live token (as 'stPeakBits'),
+                          --   not counting the records
+  } deriving (Eq, Show)
+
+-- | Run with the answer→question jump (Mackie 1995, Section 5; thesis
+-- Section 6.4.3). A question pushes a return record: at the root, at I
+-- when it asks for the count (i₁), and at S when it asks for its argument
+-- (s₁; with the shared question S asks nothing, and instead counts itself
+-- in the top record). When an answer is produced (a number node answering a
+-- question, or S's s₂), the top record is popped, m, i and s are restored
+-- from it, and the token jumps to the record's port with the answer
+-- instead of travelling back. The path back is the reverse of a
+-- well-balanced path, so the token would have arrived there with the same
+-- m, i and s and the same d. The jump is one step. The run is not
+-- reversible.
+runJump :: Config -> Int -> Net -> Either String (Integer, JStats)
+runJump cfg fuel net = go fuel (target net (0, 0)) initialToken [root] (JStats 0 0 1 0 1 64)
+  where
+    root = Record (0, 0) [] [] IM.empty 0
+    go 0 _ _ _ _ = Left "out of fuel"
+    go f (n, p) tok rs st = case IM.lookup n (netNodes net) of
+      Just KRoot -> case tok of
+        Token [] [] s [A v] | all null (IM.elems s), null rs -> Right (v, st)
+        _ -> Left ("jump run ended with a malformed token: " ++ show tok)
+      Just k -> do
+        (q, tok') <- step cfg k p tok
+        let rs1 = case asks cfg k p (tokD tok) of
+              AskRecord port -> Record (n, port) (tokM tok) (tokI tok) (tokS tok) 0 : rs
+              AskCount | r : rest <- rs -> r { recSucc = recSucc r + 1 } : rest
+              _ -> rs
+            st1 = st { jsJumps = jsJumps st + 1 }
+        if not (produces cfg k p (tokD tok))
+          then go (f - 1) (target net (n, q)) tok' rs1 (sample tok' (length rs1) st1)
+          else case (rs1, tokD tok') of
+            (r : rest, A v : d') ->
+              let tokJ = Token (recM r) (recI r) (recS r) (A (v + recSucc r) : d')
+              in go (f - 1) (recResume r) tokJ rest
+                    (sample tokJ (length rest) st1 { jsJourneys = jsJourneys st1 + 1 })
+            ([], _) -> Left ("jump: an answer with no record at " ++ show (n, p))
+            _ -> Left "jump: no answer after an answer step"
+      Nothing -> Left ("no node " ++ show n)
+    sample (Token m i s d) nr st = st
+      { jsMaxRecords = max (jsMaxRecords st) nr
+      , jsMaxM = max (jsMaxM st) (length m)
+      , jsMaxD = max (jsMaxD st) (length d)
+      , jsPeakBits = max (jsPeakBits st) (length m + 64 * (iw i + sum (map iw (IM.elems s)) + length d))
+      }
+    iw = sum . map (\e -> case e of INum _ -> 1; IPair _ _ -> 2)
+
+data Ask = AskRecord Int | AskCount | NoAsk
+
+-- | Does a step ask a question? With a record whose answer returns to the
+-- given port of the same node (I: its count port; S: its argument port),
+-- or, for S with the shared question, by counting itself in the top record.
+asks :: Config -> Kind -> Int -> [DElem] -> Ask
+asks cfg k p d = case (k, p, d) of
+  (KIterI, 1, _)    -> AskRecord 0
+  (KSucc, 0, Q : _) -> if cfgShare cfg then AskCount else AskRecord 1
+  _                 -> NoAsk
+
+-- | Does a step produce an answer (on the token it arrives with)?
+produces :: Config -> Kind -> Int -> [DElem] -> Bool
+produces cfg k p d = case (k, p, d) of
+  (KNum _, 0, Q : _)      -> True
+  (KSucc, 1, A _ : Q : _) -> not (cfgShare cfg)
+  _                       -> False
+
+-- | Is a step the arrival of an answer at the port its question was asked
+-- from (where the jump machine resumes)?
+arrives :: Config -> Kind -> Int -> [DElem] -> Bool
+arrives cfg k p d = case (k, p, d) of
+  (KIterI, 0, A _ : _)    -> True
+  (KSucc, 1, A _ : Q : _) -> not (cfgShare cfg)
+  _                       -> False
+
+-- | The answer journeys of an ordinary (reversible) run: the same records
+-- as 'runJump', kept alongside the run. A journey starts when an answer is
+-- produced and ends when the answer arrives where its question was asked
+-- (or at the root). On its way back an answer can re-enter an iterator,
+-- which asks for its count again; that question and its answer happen
+-- inside the outer journey, which the jump machine skips as a whole. So
+-- only outermost journeys count. Returns (steps, journeys, steps spent on
+-- journeys), where the steps of a journey are the edges the answer
+-- travels: from the step that produced it up to its arrival. The jump run
+-- takes @steps - journey steps + journeys@ steps, with one answer jump per
+-- journey.
+answerJourneys :: Config -> Int -> Net -> Either String (Int, Int, Int)
+answerJourneys cfg fuel net = go fuel (target net (0, 0)) initialToken [Nothing] 0 0 0
+  where
+    go 0 _ _ _ _ _ _ = Left "out of fuel"
+    go f (n, p) tok rs t nj sj = case IM.lookup n (netNodes net) of
+      Just KRoot -> case rs of
+        [Just tp] -> Right (t, nj + 1, sj + t - tp)
+        _ -> Left "answerJourneys: the root's record is not answered at the end"
+      Just k -> do
+        let d = tokD tok
+        -- the arrival closes the top record's journey
+        (rs1, nj1, sj1) <- if arrives cfg k p d
+          then case rs of
+            Just tp : rest
+              | any isJust' rest -> Right (rest, nj, sj)            -- nested
+              | otherwise        -> Right (rest, nj + 1, sj + t - tp)
+            _ -> Left ("answerJourneys: arrival without an answered record at " ++ show (n, p))
+          else Right (rs, nj, sj)
+        let rs2 = case asks cfg k p d of
+              AskRecord _ -> Nothing : rs1
+              _ -> rs1
+            rs3 | produces cfg k p d, _ : rest <- rs2 = Just t : rest
+                | otherwise = rs2
+        (q, tok') <- step cfg k p tok
+        go (f - 1) (target net (n, q)) tok' rs3 (t + 1) nj1 sj1
+      Nothing -> Left ("no node " ++ show n)
+    isJust' (Just _) = True
+    isJust' Nothing = False

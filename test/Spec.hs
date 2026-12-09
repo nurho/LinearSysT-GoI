@@ -10,6 +10,10 @@
 --    paper's, the default; on every root edge; on free-variable edges),
 --    with the Section 5 known-base optimisation, and with the Section 5
 --    shared question at S.
+-- 2c. The answer→question jump ('runJump', linsyst run --jump) gives the
+--    evaluator's result on every example and in QuickCheck, under every
+--    configuration, and takes exactly (ordinary jumps − steps on answer
+--    journeys + journeys) jumps, one answer jump per journey.
 -- 2b. The networks of the paper's own examples have the t nodes the paper
 --    draws; one stack per iterator breaks two two unless the base count is
 --    known.
@@ -17,6 +21,9 @@
 --    the Haskell machine (skipped if there is no C compiler).
 --    With -DWRITESTATS and -DSTACKSPLIT, under both t-node placements, it
 --    gives the same answers, write counts and i+s peak as the machine.
+-- 5c. The C's -DJUMP agrees with 'runJump': result, jumps, answer jumps, peak
+--    records, peak m and d, and the peak token, with and without
+--    -DSHARE_SUCC, under every network option.
 -- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
 --    program in examples/, the example list above, and several hundred
 --    random programs from the QuickCheck generator (also needs cc).
@@ -128,6 +135,39 @@ variants =
   , (", --tfree", defaultOptions { optPlacement = TFree }, defaultConfig)
   , (", --known-base", defaultOptions { optKnownBase = True }, defaultConfig)
   , (", --share", defaultOptions, Config True) ]
+
+-- 2c. The jump machine -----------------------------------------------------------
+
+-- | The jump run agrees with the evaluator, and its count with the ordinary
+-- run's answer journeys.
+jumpCheck :: Options -> Config -> Term -> Either String Integer
+jumpCheck o cfg t = do
+  let net = compileOpts o t
+  (n, js) <- runJump cfg fuel net
+  (steps, nj, sj) <- answerJourneys cfg fuel net
+  ref <- evalNat t
+  if n /= ref then Left ("jump gives " ++ show n ++ ", evaluator " ++ show ref)
+  else if jsJumps js /= steps - sj + nj || jsJourneys js /= nj
+    then Left ("jump count " ++ show (jsJumps js, jsJourneys js) ++ " but ordinary run " ++ show (steps, sj, nj))
+  else Right n
+
+jumpExamples :: Failures -> IO ()
+jumpExamples ref = forM_ variants $ \(tag, o, cfg) -> do
+  putStrLn ("Jump machine" ++ tag)
+  forM_ exampleList $ \(src, n) -> do
+    let r = jumpCheck o cfg (prog (defs ++ src))
+    expect ref (src ++ " = " ++ show n ++ either (" " ++) (const "") r) (r == Right n)
+
+prop_jump :: Options -> Config -> Property
+prop_jump o cfg = forAllShrink genProgram shrinkTerm $ \t ->
+  case evalNat t of
+    Left e -> counterexample e False
+    Right n | n > 200 -> discard
+    Right _ -> case runNatWith cfg 2000000 (compileOpts o t) of
+      Left _ -> discard   -- out of fuel: too big for answerJourneys too
+      Right _ -> counterexample (pretty t) $ case jumpCheck o cfg t of
+        Right _ -> property True
+        Left e -> counterexample e False
 
 -- 2b. The paper's networks -----------------------------------------------------
 
@@ -583,6 +623,44 @@ cWriteStats ref = do
           pure (Right (out, err'))
         _ -> pure (Left ("C compile failed: " ++ take 2000 err))
 
+-- 5c. -DJUMP -------------------------------------------------------------------
+
+cJump :: Failures -> IO ()
+cJump ref = do
+  putStrLn "C -DJUMP agrees with the Haskell jump machine"
+  ok <- haveCC
+  if not ok then putStrLn "  skip  no C compiler (cc) found" else do
+    tmp <- getTemporaryDirectory
+    sequence_ [ one tmp v share k ex | v <- take 4 variants, share <- [False, True]
+                                     , (k, ex) <- zip [0 :: Int ..] exampleList ]
+  where
+    one tmp (tag, o, _) share k (src, n) = do
+      let t = prog (defs ++ src)
+          net = compileOpts o t
+          base = tmp ++ "/linsyst-jump-" ++ filter (`elem` ['a'..'z']) tag ++ show share ++ show k
+          flags = ["-DJUMP", "-DCOUNT", "-DMEMSTATS"] ++ [ "-DSHARE_SUCC" | share ]
+      writeFile (base ++ ".c") (emitC src net)
+      (ec, _, cerr) <- readProcessWithExitCode "cc" (["-O1"] ++ flags ++ ["-o", base, base ++ ".c"]) ""
+      removeFile (base ++ ".c")
+      let name = src ++ tag ++ (if share then ", -DSHARE_SUCC" else "")
+      case ec of
+        ExitSuccess -> do
+          (_, out, err) <- readProcessWithExitCode base [] ""
+          removeFile base
+          let ws = concatMap words (lines err)
+              kv key = [ read (drop 1 v) :: Int | w <- ws, let (k', v) = break (== '=') w, k' == key ]
+              after w = [ read x :: Int | (a, x) <- zip ws (drop 1 ws), a == w ]
+              got = ( words out, take 1 (after "jumps"), take 1 (drop 1 (after "jumps"))
+                    , kv "peak_records", kv "peak_m_bits", kv "peak_d_words", kv "peak_token_bits" )
+              want = case runJump (Config share) fuel net of
+                Right (v, js) -> ( [show v], [jsJumps js + 1], [jsJourneys js], [jsMaxRecords js]
+                                 , [jsMaxM js], [jsMaxD js], [jsPeakBits js] )
+                Left e -> ([e], [], [], [], [], [], [])
+              good = got == want && words out == [show n]
+          expect ref (name ++ ": " ++ show want) good
+          unless good (putStrLn ("        C printed " ++ show got))
+        _ -> expect ref (name ++ ": C compile failed: " ++ take 2000 cerr) False
+
 -- 6. Naive closure compiler ---------------------------------------------------
 
 -- | Is there a C compiler called cc?
@@ -647,10 +725,12 @@ main = do
   ref <- newIORef 0
   paperTraces ref
   examples ref
+  jumpExamples ref
   paperNets ref
   rejections ref
   cMemStats ref
   cWriteStats ref
+  cJump ref
   naiveTests ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
@@ -660,7 +740,9 @@ main = do
     a <- quickCheckWithResult args (machineAgreesWith o cfg)
     putStrLn ("every run reverses" ++ tag)
     b <- quickCheckWithResult args (reversibleWith o cfg)
-    pure [a, b]
+    putStrLn ("the jump machine agrees, and its count with the answer journeys" ++ tag)
+    c <- quickCheckWithResult args (prop_jump o cfg)
+    pure [a, b, c]
   fails <- readIORef ref
   let qcFails = length [ () | r <- r0 : rs, not (isSuccess r) ]
   if fails + qcFails == 0

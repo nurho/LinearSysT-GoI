@@ -505,7 +505,11 @@ property under each of five configurations: the default, `--troot`,
    run from the initial token never leaves anything in s, so no test can
    fail on this short of a broken network. It is a check, not a fix of a
    wrong answer.
-6. **The answer→question jump** of 1995 §5 is step 3 (`docs/jump.md`).
+6. **The answer→question jump** of 1995 §5: `linsyst run --jump` and
+   `-DJUMP` (`docs/jump.md`). It does not reproduce the §5 table either.
+   With the shared question, `ack 3 3` takes 21,692 jumps instead of
+   227,640M, and `two4` takes 56.1M instead of 112.2M. The paper's 4.7M and
+   92M lie between the two machines.
 
 Not changed:
 

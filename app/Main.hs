@@ -20,6 +20,9 @@
 -- > --known-base    Section 5: don't save the base count when it is a literal
 -- > --share         run/back/trace: S reuses its result's question (Section 5;
 -- >                 the C backend's -DSHARE_SUCC)
+-- > --jump          run: the answer→question jump (Mackie 1995, Section 5;
+-- >                 the C backend's -DJUMP); also prints what the ordinary
+-- >                 run's answer journeys cost
 --
 -- The network options affect run, back, trace, net and c.
 module Main (main) where
@@ -51,9 +54,11 @@ main = do
          | otherwise     = TPaper
       opts = Options pl (has "--per-iterator") (has "--known-base")
       cfg = Config (has "--share")
-      flags = ["--tpaper", "--troot", "--tfree", "--per-iterator", "--known-base", "--share"]
+      flags = ["--tpaper", "--troot", "--tfree", "--per-iterator", "--known-base", "--share", "--jump"]
+      jumpMode = has "--jump"
       args = filter (`notElem` flags) args0
   case args of
+    ["run", file] | jumpMode -> goJump opts cfg file
     [cmd, file]      -> go opts cfg cmd file Nothing
     ["c", file, out] -> go opts cfg "c" file (Just out)
     ["cnaive", file, out] -> go opts cfg "cnaive" file (Just out)
@@ -65,7 +70,34 @@ usage = die' (unlines
   , "  --tpaper | --troot | --tfree   where the t nodes go (default --tpaper)"
   , "  --per-iterator                 one s stack per iterator (breaks two two)"
   , "  --known-base                   don't save a literal base count (Section 5)"
-  , "  --share                        S shares its question (Section 5) in run/back/trace" ])
+  , "  --share                        S shares its question (Section 5) in run/back/trace"
+  , "  --jump                         run with the answer-to-question jump (Mackie 1995)" ])
+
+-- | linsyst run --jump: the jump machine, compared with the evaluator and
+-- with the ordinary run's answer journeys.
+goJump :: Options -> Config -> FilePath -> IO ()
+goJump opts cfg file = do
+  src  <- readFile file
+  term <- orDie (parseProgram file src)
+  orDie (checkProgram term)
+  let net = compileOpts opts term
+  (n, js) <- orDie (runJump cfg fuel net)
+  putStrLn ("result " ++ show n)
+  putStrLn ("jumps " ++ show (jsJumps js) ++ " (" ++ show (jsJourneys js) ++ " answer jumps), max records "
+            ++ show (jsMaxRecords js) ++ ", max m " ++ show (jsMaxM js) ++ ", max d " ++ show (jsMaxD js))
+  putStrLn ("peak token " ++ show (jsPeakBits js) ++ " bits (" ++ show ((jsPeakBits js + 7) `div` 8)
+            ++ " bytes), not counting the records")
+  ref <- orDie (evalNat term)
+  if ref == n then putStrLn "agrees with the reference evaluator"
+              else die' ("DISAGREES with the reference evaluator: " ++ show ref)
+  case answerJourneys cfg fuel net of
+    Right (steps, nj, sj) -> do
+      putStrLn ("ordinary run: " ++ show steps ++ " jumps, " ++ show nj ++ " answer journeys of "
+                ++ show sj ++ " jumps in all")
+      let want = steps - sj + nj
+      if want == jsJumps js then putStrLn ("jumps = " ++ show steps ++ " - " ++ show sj ++ " + " ++ show nj)
+                            else die' ("jump count " ++ show (jsJumps js) ++ " is not " ++ show want)
+    Left e -> putStrLn ("ordinary run: " ++ e)
 
 die' :: String -> IO a
 die' msg = hPutStrLn stderr msg >> exitFailure

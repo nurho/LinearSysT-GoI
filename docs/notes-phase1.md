@@ -11,7 +11,16 @@ decisions taken are in `docs/faithfulness.md` and the README.
 - **The jump counts in the §5 table** (92M, 2.4M, 537M, 4.7M) cannot be
   reproduced: ours are 112M, 3.5M, 7,114M and 227,640M. Ask the author
   whether the table came from a jumping implementation or an optimised
-  network. `docs/jump.md` compares the jump machine's counts.
+  network. The jump machine (`docs/jump.md`) does not reproduce them
+  either: it gives 56M, 5,076, 11,740 and 21,692. The paper's figures lie
+  between the two machines; perhaps its implementation jumped at some
+  nodes only.
+- **The jump in C uses computed goto** (`&&label`, a GCC/Clang extension).
+  Both compilers used here (Apple clang, Debian gcc) have it.
+- **The C `-DJUMP` test covers the example list** under four network
+  options with and without `-DSHARE_SUCC`, not random programs. The
+  Haskell jump machine is tested on random programs, and the C is checked
+  against it.
 - **Per-iterator stacks.** The paper's s has one stack per iterator. That
   works on all of its examples only together with the known-base
   optimisation, and fails on a computed count (`two (λf x. iter (S 0) f
