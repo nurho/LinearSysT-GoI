@@ -14,6 +14,11 @@ code, and 0 under CPython), and one line is printed:
     result=R reps=N seconds=S warmup=W t_start=T0 t_end=T1
 (CLOCK_MONOTONIC seconds, as in bench/pi-memory).
 
+With TRACEMALLOC=1 the run is traced by tracemalloc and a second line goes
+to stderr: tracemalloc_peak=BYTES tracemalloc_current=BYTES (or
+tracemalloc=unavailable where the implementation lacks it, as PyPy may).
+Used by the memory pass of bench/lang/run.py only, never when timing.
+
 Deep recursion: the recursion limit is raised and the computation runs on a
 thread with a 1 GB stack (threading.stack_size), so ack 3 n does not
 overflow the C stack of the interpreter.
@@ -159,6 +164,14 @@ def main():
         sys.exit(USAGE)
     sys.setrecursionlimit(10 ** 8)
     threading.stack_size(1 << 30)
+    traced = os.environ.get("TRACEMALLOC") == "1"
+    if traced:
+        try:
+            import tracemalloc
+            tracemalloc.start()
+        except Exception:
+            traced = False
+            sys.stderr.write("tracemalloc=unavailable\n")
     out = []
     t = threading.Thread(target=body, args=(args, out))
     t.start()
@@ -166,6 +179,12 @@ def main():
     if not out:
         sys.exit(1)
     print(out[0])
+    if traced:
+        try:
+            cur, peak = tracemalloc.get_traced_memory()
+            sys.stderr.write("tracemalloc_peak=%d tracemalloc_current=%d\n" % (peak, cur))
+        except Exception:
+            sys.stderr.write("tracemalloc=unavailable\n")
 
 
 if __name__ == "__main__":
