@@ -84,8 +84,9 @@ stacks.
   is 8 × (8 + 3 + NTAGS) bytes: 96 for Ackermann (1 t node), 152 for
   `two4` (8).
 - **One arena per stack.** There is an arena for m, one for i, one for the
-  `sheads` blocks and one for each t node's s stack (`-DARENA` bytes each,
-  default 64 MB of address space; untouched pages are not resident).
+  `sheads` blocks and one for each t node's s stack. Each reserves
+  `-DARENA` bytes of address space (default 1 GB) with one `mmap(…,
+  MAP_NORESERVE)` at the start. Pages are committed only when touched.
 - **Copy on write.** A cell, or the `sheads` block, is changed in place
   only if it was allocated after the latest record, that is at or above its
   arena's mark. Below the mark a record may share it, so it is copied first
