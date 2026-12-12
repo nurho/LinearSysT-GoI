@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# The FPR2 Pi runs in three short commands, so nothing has to be pasted on the Pi.
+#   bash bench/lang/fpr.sh prep     install, check, calibrate, print the time estimate (~1-1.5 h)
+#   bash bench/lang/fpr.sh run      experiment A (trimmed), B (ack2, ack3, church), memory
+#   bash bench/lang/fpr.sh finish   summarise, then commit and push the results
+# Run inside tmux. Every stage can be started again: finished parts are skipped.
+set -u
+cd "$(dirname "$0")/../.." || exit 1
+ITEMS=empty,ack-2-3,ack-3-2,church-16
+LOG=bench/lang/fpr-$(date +%Y%m%d-%H%M%S)-${1:-none}.log
+
+# run.py stops after 45 minutes with status 75; start it again until it finishes
+r() { while :; do python3 bench/lang/run.py "$@"; s=$?; [ $s -eq 75 ] || return $s; done; }
+
+stage() {
+  case "$1" in
+    prep)
+      sh bench/lang/setup-pi.sh || return
+      bench/lang/check.sh || return
+      r calibrate --max-run 600 || return
+      python3 bench/lang/run.py a-core --items "$ITEMS" --repeats 5 --estimate-only
+      ;;
+    run)
+      r a-core --items "$ITEMS" --repeats 5
+      r b-ack2 --max-run 600
+      r b-ack3 --max-run 600
+      r b-church
+      r memory
+      ;;
+    finish)
+      python3 bench/lang/summarise.py || return
+      git add bench/lang/calibration.json bench/lang/fpr-*.log bench/results-*-lang-* &&
+        git commit -m "Pi results: a-core (trimmed), B ack2/ack3/church, memory" &&
+        git push
+      ;;
+    *)
+      echo "usage: bash bench/lang/fpr.sh prep|run|finish"; return 2
+      ;;
+  esac
+}
+
+[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|run|finish"; exit 2; }
+stage "$1" 2>&1 | tee "$LOG"
+s=${PIPESTATUS[0]}
+echo
+echo "== fpr.sh $1 finished with status $s (log: $LOG)"
+exit $s
