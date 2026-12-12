@@ -93,9 +93,15 @@ PER_GROUP = 4          # events besides cycles and instructions in one launch
 SUBSET = ["church-22", "store-16777216-16", "stream-16777216-16"]
 STEADY_ITEMS = ["ack-3-2", "ack-3-8", "church-20", "store-1048576-16", "stream-1048576-16"]
 # known to be far beyond any budget: never piloted (docs/jump.md)
-INFEASIBLE = {("goi-rev", "ack-3-3"): "227.6 G machine steps (docs/jump.md): hours per run",
-              ("goi-rev", "ack-3-8"): "ack 3 n on the reversible machine is infeasible for n > 2"}
-CAL_LIMIT = {("goi-rev", "ack3"): (2, "ack 3 3 is 227.6 G machine steps on the reversible machine")}
+# goi-rev ack 3 3 is 227.6 G machine steps: about 1-2 minutes on the Pi at the
+# measured 2-3 G steps/s, so it is measured in B (raise --max-run to cover it).
+INFEASIBLE = {("goi-rev", "ack-3-8"): "ack 3 n on the reversible machine is infeasible for n > 3"}
+# the memory pass samples the token at every step (5-10x slower): skip there
+MEMORY_INFEASIBLE = {("goi-rev", "ack-3-3"): "memory pass: 227.6 G steps with per-step sampling; measured on the Mac (bench/mac)"}
+CAL_LIMIT = {("goi-rev", "ack3"): (3, "ack 3 4 on the reversible machine is far beyond any budget")}
+# calibration points measured whatever the prediction says (with --max-run as
+# the timeout): the reversible machine's ack 3 3, one of the paper's programs
+FORCE_CAL = {("goi-rev", "ack3"): 3}
 
 
 def ack2_grid():
@@ -1053,7 +1059,8 @@ def script_calibrate(h):
                 if lim and p > lim[0]:
                     note = lim[1]
                     break
-                if len(pts) >= 2 and pts[-1][1] > 0.05 and pts[-2][1] > 0:
+                forced = FORCE_CAL.get((v, fam)) == p
+                if len(pts) >= 2 and pts[-1][1] > 0.05 and pts[-2][1] > 0 and not forced:
                     (p1, t1), (p2, t2) = pts[-2], pts[-1]
                     slope = math.log(max(t2, 1e-6) / max(t1, 1e-6)) / math.log(p2 / p1) if p2 != p1 else 1
                     guess = t2 * (p / p2) ** max(slope, 0.5)
@@ -1062,7 +1069,7 @@ def script_calibrate(h):
                         break
                 item = family_item(fam, p)
                 prog, args = V.parse_item(item)
-                t, ans = h.single(v, item, V.expected(prog, args), timeout=cap)
+                t, ans = h.single(v, item, V.expected(prog, args), timeout=max(cap, a.max_run) if forced else cap)
                 if t is None:
                     note = "%s: %s" % (item, ans)
                     break
@@ -1340,8 +1347,8 @@ def script_memory(h):
         prog, args = V.parse_item(item)
         if not V.runs_on(v, prog):
             continue
-        if (v, item) in INFEASIBLE:
-            h.skip("memory", a.condition, item, v, INFEASIBLE[(v, item)])
+        if (v, item) in INFEASIBLE or (v, item) in MEMORY_INFEASIBLE:
+            h.skip("memory", a.condition, item, v, INFEASIBLE.get((v, item)) or MEMORY_INFEASIBLE[(v, item)])
             continue
         if h.elapsed() > a.max_minutes * 60:
             h.log("--max-minutes reached: run the same command again to resume.")
