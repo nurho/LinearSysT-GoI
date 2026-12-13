@@ -1,0 +1,1341 @@
+free space on /: 19583 MB (need about 4000 MB with room for builds and results)
+Hit:1 http://deb.debian.org/debian bookworm InRelease
+Hit:2 http://deb.debian.org/debian-security bookworm-security InRelease
+Hit:3 http://archive.raspberrypi.com/debian bookworm InRelease
+Hit:4 http://deb.debian.org/debian bookworm-updates InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+build-essential is already the newest version (12.9).
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 78 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  icu-devtools libbsd-dev libclang-cpp13 libffi-dev libgmp-dev libgmpxx4ldbl
+  libicu-dev libllvm13 libmd-dev libncurses-dev libpfm4 libtinfo-dev
+  libxml2-dev libz3-dev llvm-13 llvm-13-dev llvm-13-linker-tools
+  llvm-13-runtime llvm-13-tools python3-yaml
+Suggested packages:
+  ghc-prof ghc-doc haskell-doc gmp-doc libgmp10-doc libmpfr-dev icu-doc
+  ncurses-doc llvm-13-doc
+The following NEW packages will be installed:
+  ghc icu-devtools libbsd-dev libclang-cpp13 libffi-dev libgmp-dev
+  libgmpxx4ldbl libicu-dev libllvm13 libmd-dev libncurses-dev libpfm4
+  libtinfo-dev libxml2-dev libz3-dev llvm-13 llvm-13-dev llvm-13-linker-tools
+  llvm-13-runtime llvm-13-tools python3-yaml
+0 upgraded, 21 newly installed, 0 to remove and 78 not upgraded.
+Need to get 192 MB of archives.
+After this operation, 1,720 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 libllvm13 arm64 1:13.0.1-11+b2 [17.5 MB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 llvm-13-runtime arm64 1:13.0.1-11+b2 [218 kB]
+Get:3 http://deb.debian.org/debian bookworm/main arm64 llvm-13-linker-tools arm64 1:13.0.1-11+b2 [1,023 kB]
+Get:4 http://deb.debian.org/debian bookworm/main arm64 libpfm4 arm64 4.13.0-1 [49.8 kB]
+Get:5 http://deb.debian.org/debian bookworm/main arm64 llvm-13 arm64 1:13.0.1-11+b2 [9,201 kB]
+Get:6 http://deb.debian.org/debian bookworm/main arm64 libgmpxx4ldbl arm64 2:6.2.1+dfsg1-1.1 [338 kB]
+Get:7 http://deb.debian.org/debian bookworm/main arm64 libgmp-dev arm64 2:6.2.1+dfsg1-1.1 [622 kB]
+Get:8 http://deb.debian.org/debian bookworm/main arm64 libffi-dev arm64 3.4.4-1 [56.0 kB]
+Get:9 http://deb.debian.org/debian bookworm/main arm64 libmd-dev arm64 1.0.4-2 [47.4 kB]
+Get:10 http://deb.debian.org/debian bookworm/main arm64 libbsd-dev arm64 0.11.7-2 [242 kB]
+Get:11 http://deb.debian.org/debian bookworm/main arm64 libncurses-dev arm64 6.4-4 [336 kB]
+Get:12 http://deb.debian.org/debian bookworm/main arm64 ghc arm64 9.0.2-4 [112 MB]
+Get:13 http://deb.debian.org/debian bookworm/main arm64 icu-devtools arm64 72.1-3+deb12u1 [192 kB]
+Get:14 http://deb.debian.org/debian bookworm/main arm64 libclang-cpp13 arm64 1:13.0.1-11+b2 [9,457 kB]
+Get:15 http://deb.debian.org/debian bookworm/main arm64 libicu-dev arm64 72.1-3+deb12u1 [10.2 MB]
+Get:16 http://deb.debian.org/debian bookworm/main arm64 libtinfo-dev arm64 6.4-4 [924 B]
+Get:17 http://deb.debian.org/debian bookworm/main arm64 libxml2-dev arm64 2.9.14+dfsg-1.3~deb12u6 [741 kB]
+Get:18 http://deb.debian.org/debian bookworm/main arm64 libz3-dev arm64 4.8.12-3.1 [90.6 kB]
+Get:19 http://deb.debian.org/debian bookworm/main arm64 python3-yaml arm64 6.0-3+b2 [108 kB]
+Get:20 http://deb.debian.org/debian bookworm/main arm64 llvm-13-tools arm64 1:13.0.1-11+b2 [366 kB]
+Get:21 http://deb.debian.org/debian bookworm/main arm64 llvm-13-dev arm64 1:13.0.1-11+b2 [28.9 MB]
+Fetched 192 MB in 11s (18.2 MB/s)
+Selecting previously unselected package libllvm13:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 216771 files and directories currently installed.)
+Preparing to unpack .../00-libllvm13_1%3a13.0.1-11+b2_arm64.deb ...
+Unpacking libllvm13:arm64 (1:13.0.1-11+b2) ...
+Selecting previously unselected package llvm-13-runtime.
+Preparing to unpack .../01-llvm-13-runtime_1%3a13.0.1-11+b2_arm64.deb ...
+Unpacking llvm-13-runtime (1:13.0.1-11+b2) ...
+Selecting previously unselected package llvm-13-linker-tools.
+Preparing to unpack .../02-llvm-13-linker-tools_1%3a13.0.1-11+b2_arm64.deb ...
+Unpacking llvm-13-linker-tools (1:13.0.1-11+b2) ...
+Selecting previously unselected package libpfm4:arm64.
+Preparing to unpack .../03-libpfm4_4.13.0-1_arm64.deb ...
+Unpacking libpfm4:arm64 (4.13.0-1) ...
+Selecting previously unselected package llvm-13.
+Preparing to unpack .../04-llvm-13_1%3a13.0.1-11+b2_arm64.deb ...
+Unpacking llvm-13 (1:13.0.1-11+b2) ...
+Selecting previously unselected package libgmpxx4ldbl:arm64.
+Preparing to unpack .../05-libgmpxx4ldbl_2%3a6.2.1+dfsg1-1.1_arm64.deb ...
+Unpacking libgmpxx4ldbl:arm64 (2:6.2.1+dfsg1-1.1) ...
+Selecting previously unselected package libgmp-dev:arm64.
+Preparing to unpack .../06-libgmp-dev_2%3a6.2.1+dfsg1-1.1_arm64.deb ...
+Unpacking libgmp-dev:arm64 (2:6.2.1+dfsg1-1.1) ...
+Selecting previously unselected package libffi-dev:arm64.
+Preparing to unpack .../07-libffi-dev_3.4.4-1_arm64.deb ...
+Unpacking libffi-dev:arm64 (3.4.4-1) ...
+Selecting previously unselected package libmd-dev:arm64.
+Preparing to unpack .../08-libmd-dev_1.0.4-2_arm64.deb ...
+Unpacking libmd-dev:arm64 (1.0.4-2) ...
+Selecting previously unselected package libbsd-dev:arm64.
+Preparing to unpack .../09-libbsd-dev_0.11.7-2_arm64.deb ...
+Unpacking libbsd-dev:arm64 (0.11.7-2) ...
+Selecting previously unselected package libncurses-dev:arm64.
+Preparing to unpack .../10-libncurses-dev_6.4-4_arm64.deb ...
+Unpacking libncurses-dev:arm64 (6.4-4) ...
+Selecting previously unselected package ghc.
+Preparing to unpack .../11-ghc_9.0.2-4_arm64.deb ...
+Unpacking ghc (9.0.2-4) ...
+Selecting previously unselected package icu-devtools.
+Preparing to unpack .../12-icu-devtools_72.1-3+deb12u1_arm64.deb ...
+Unpacking icu-devtools (72.1-3+deb12u1) ...
+Selecting previously unselected package libclang-cpp13.
+Preparing to unpack .../13-libclang-cpp13_1%3a13.0.1-11+b2_arm64.deb ...
+Unpacking libclang-cpp13 (1:13.0.1-11+b2) ...
+Selecting previously unselected package libicu-dev:arm64.
+Preparing to unpack .../14-libicu-dev_72.1-3+deb12u1_arm64.deb ...
+Unpacking libicu-dev:arm64 (72.1-3+deb12u1) ...
+Selecting previously unselected package libtinfo-dev:arm64.
+Preparing to unpack .../15-libtinfo-dev_6.4-4_arm64.deb ...
+Unpacking libtinfo-dev:arm64 (6.4-4) ...
+Selecting previously unselected package libxml2-dev:arm64.
+Preparing to unpack .../16-libxml2-dev_2.9.14+dfsg-1.3~deb12u6_arm64.deb ...
+Unpacking libxml2-dev:arm64 (2.9.14+dfsg-1.3~deb12u6) ...
+Selecting previously unselected package libz3-dev:arm64.
+Preparing to unpack .../17-libz3-dev_4.8.12-3.1_arm64.deb ...
+Unpacking libz3-dev:arm64 (4.8.12-3.1) ...
+Selecting previously unselected package python3-yaml.
+Preparing to unpack .../18-python3-yaml_6.0-3+b2_arm64.deb ...
+Unpacking python3-yaml (6.0-3+b2) ...
+Selecting previously unselected package llvm-13-tools.
+Preparing to unpack .../19-llvm-13-tools_1%3a13.0.1-11+b2_arm64.deb ...
+Unpacking llvm-13-tools (1:13.0.1-11+b2) ...
+Selecting previously unselected package llvm-13-dev.
+Preparing to unpack .../20-llvm-13-dev_1%3a13.0.1-11+b2_arm64.deb ...
+Unpacking llvm-13-dev (1:13.0.1-11+b2) ...
+Setting up libz3-dev:arm64 (4.8.12-3.1) ...
+Setting up libncurses-dev:arm64 (6.4-4) ...
+Setting up python3-yaml (6.0-3+b2) ...
+Setting up libffi-dev:arm64 (3.4.4-1) ...
+Setting up libgmpxx4ldbl:arm64 (2:6.2.1+dfsg1-1.1) ...
+Setting up libpfm4:arm64 (4.13.0-1) ...
+Setting up icu-devtools (72.1-3+deb12u1) ...
+Setting up libllvm13:arm64 (1:13.0.1-11+b2) ...
+Setting up llvm-13-runtime (1:13.0.1-11+b2) ...
+Setting up libmd-dev:arm64 (1.0.4-2) ...
+Setting up libicu-dev:arm64 (72.1-3+deb12u1) ...
+Setting up libbsd-dev:arm64 (0.11.7-2) ...
+Setting up libtinfo-dev:arm64 (6.4-4) ...
+Setting up libgmp-dev:arm64 (2:6.2.1+dfsg1-1.1) ...
+Setting up llvm-13-linker-tools (1:13.0.1-11+b2) ...
+Setting up llvm-13-tools (1:13.0.1-11+b2) ...
+Setting up libxml2-dev:arm64 (2.9.14+dfsg-1.3~deb12u6) ...
+Setting up libclang-cpp13 (1:13.0.1-11+b2) ...
+Setting up llvm-13 (1:13.0.1-11+b2) ...
+Setting up ghc (9.0.2-4) ...
+update-alternatives: using /usr/bin/runghc to provide /usr/bin/runhaskell (runhaskell) in auto mode
+update-alternatives: using /usr/bin/ghc to provide /usr/bin/haskell-compiler (haskell-compiler) in auto mode
+Setting up llvm-13-dev (1:13.0.1-11+b2) ...
+Processing triggers for systemd (252.39-1~deb12u2) ...
+Processing triggers for man-db (2.11.2-2) ...
+Processing triggers for install-info (6.8-6+b1) ...
+Processing triggers for libc-bin (2.36-9+rpt2+deb12u14) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  libghc-primitive-dev
+The following NEW packages will be installed:
+  libghc-primitive-dev libghc-vector-dev
+0 upgraded, 2 newly installed, 0 to remove and 78 not upgraded.
+Need to get 2,926 kB of archives.
+After this operation, 36.8 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 libghc-primitive-dev arm64 0.7.3.0-1+b2 [433 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 libghc-vector-dev arm64 0.12.3.1-1+b2 [2,493 kB]
+Fetched 2,926 kB in 0s (7,685 kB/s)
+Selecting previously unselected package libghc-primitive-dev.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 223989 files and directories currently installed.)
+Preparing to unpack .../libghc-primitive-dev_0.7.3.0-1+b2_arm64.deb ...
+Unpacking libghc-primitive-dev (0.7.3.0-1+b2) ...
+Selecting previously unselected package libghc-vector-dev.
+Preparing to unpack .../libghc-vector-dev_0.12.3.1-1+b2_arm64.deb ...
+Unpacking libghc-vector-dev (0.12.3.1-1+b2) ...
+Setting up libghc-primitive-dev (0.7.3.0-1+b2) ...
+Setting up libghc-vector-dev (0.12.3.1-1+b2) ...
+Processing triggers for ghc (9.0.2-4) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  ca-certificates-java default-jdk-headless default-jre default-jre-headless
+  fonts-dejavu-extra java-common libatk-wrapper-java libatk-wrapper-java-jni
+  libxxf86dga1 openjdk-17-jdk openjdk-17-jdk-headless openjdk-17-jre
+  openjdk-17-jre-headless x11-utils
+Suggested packages:
+  openjdk-17-demo openjdk-17-source visualvm fonts-ipafont-gothic
+  fonts-ipafont-mincho fonts-wqy-microhei | fonts-wqy-zenhei fonts-indic
+  mesa-utils
+The following NEW packages will be installed:
+  ca-certificates-java default-jdk default-jdk-headless default-jre
+  default-jre-headless fonts-dejavu-extra java-common libatk-wrapper-java
+  libatk-wrapper-java-jni libxxf86dga1 openjdk-17-jdk openjdk-17-jdk-headless
+  openjdk-17-jre openjdk-17-jre-headless x11-utils
+0 upgraded, 15 newly installed, 0 to remove and 78 not upgraded.
+Need to get 119 MB of archives.
+After this operation, 286 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 ca-certificates-java all 20230710~deb12u1 [11.9 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 java-common all 0.74 [6,388 B]
+Get:3 http://deb.debian.org/debian-security bookworm-security/main arm64 openjdk-17-jre-headless arm64 17.0.21.1+2-1~deb12u1 [43.0 MB]
+Get:4 http://deb.debian.org/debian bookworm/main arm64 default-jre-headless arm64 2:1.17-74 [2,932 B]
+Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 openjdk-17-jre arm64 17.0.21.1+2-1~deb12u1 [202 kB]
+Get:6 http://deb.debian.org/debian bookworm/main arm64 default-jre arm64 2:1.17-74 [1,056 B]
+Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 openjdk-17-jdk-headless arm64 17.0.21.1+2-1~deb12u1 [71.1 MB]
+Get:8 http://deb.debian.org/debian bookworm/main arm64 default-jdk-headless arm64 2:1.17-74 [1,108 B]
+Get:9 http://deb.debian.org/debian-security bookworm-security/main arm64 openjdk-17-jdk arm64 17.0.21.1+2-1~deb12u1 [2,553 kB]
+Get:10 http://deb.debian.org/debian bookworm/main arm64 default-jdk arm64 2:1.17-74 [1,068 B]
+Get:11 http://deb.debian.org/debian bookworm/main arm64 fonts-dejavu-extra all 2.37-6 [1,985 kB]
+Get:12 http://deb.debian.org/debian bookworm/main arm64 libxxf86dga1 arm64 2:1.1.5-1 [21.8 kB]
+Get:13 http://deb.debian.org/debian bookworm/main arm64 x11-utils arm64 7.7+5 [196 kB]
+Get:14 http://deb.debian.org/debian bookworm/main arm64 libatk-wrapper-java all 0.40.0-3 [63.4 kB]
+Get:15 http://deb.debian.org/debian bookworm/main arm64 libatk-wrapper-java-jni arm64 0.40.0-3 [49.4 kB]
+Fetched 119 MB in 5s (23.5 MB/s)
+Selecting previously unselected package ca-certificates-java.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 224099 files and directories currently installed.)
+Preparing to unpack .../00-ca-certificates-java_20230710~deb12u1_all.deb ...
+Unpacking ca-certificates-java (20230710~deb12u1) ...
+Selecting previously unselected package java-common.
+Preparing to unpack .../01-java-common_0.74_all.deb ...
+Unpacking java-common (0.74) ...
+Selecting previously unselected package openjdk-17-jre-headless:arm64.
+Preparing to unpack .../02-openjdk-17-jre-headless_17.0.21.1+2-1~deb12u1_arm64.deb ...
+Unpacking openjdk-17-jre-headless:arm64 (17.0.21.1+2-1~deb12u1) ...
+Selecting previously unselected package default-jre-headless.
+Preparing to unpack .../03-default-jre-headless_2%3a1.17-74_arm64.deb ...
+Unpacking default-jre-headless (2:1.17-74) ...
+Selecting previously unselected package openjdk-17-jre:arm64.
+Preparing to unpack .../04-openjdk-17-jre_17.0.21.1+2-1~deb12u1_arm64.deb ...
+Unpacking openjdk-17-jre:arm64 (17.0.21.1+2-1~deb12u1) ...
+Selecting previously unselected package default-jre.
+Preparing to unpack .../05-default-jre_2%3a1.17-74_arm64.deb ...
+Unpacking default-jre (2:1.17-74) ...
+Selecting previously unselected package openjdk-17-jdk-headless:arm64.
+Preparing to unpack .../06-openjdk-17-jdk-headless_17.0.21.1+2-1~deb12u1_arm64.deb ...
+Unpacking openjdk-17-jdk-headless:arm64 (17.0.21.1+2-1~deb12u1) ...
+Selecting previously unselected package default-jdk-headless.
+Preparing to unpack .../07-default-jdk-headless_2%3a1.17-74_arm64.deb ...
+Unpacking default-jdk-headless (2:1.17-74) ...
+Selecting previously unselected package openjdk-17-jdk:arm64.
+Preparing to unpack .../08-openjdk-17-jdk_17.0.21.1+2-1~deb12u1_arm64.deb ...
+Unpacking openjdk-17-jdk:arm64 (17.0.21.1+2-1~deb12u1) ...
+Selecting previously unselected package default-jdk.
+Preparing to unpack .../09-default-jdk_2%3a1.17-74_arm64.deb ...
+Unpacking default-jdk (2:1.17-74) ...
+Selecting previously unselected package fonts-dejavu-extra.
+Preparing to unpack .../10-fonts-dejavu-extra_2.37-6_all.deb ...
+Unpacking fonts-dejavu-extra (2.37-6) ...
+Selecting previously unselected package libxxf86dga1:arm64.
+Preparing to unpack .../11-libxxf86dga1_2%3a1.1.5-1_arm64.deb ...
+Unpacking libxxf86dga1:arm64 (2:1.1.5-1) ...
+Selecting previously unselected package x11-utils.
+Preparing to unpack .../12-x11-utils_7.7+5_arm64.deb ...
+Unpacking x11-utils (7.7+5) ...
+Selecting previously unselected package libatk-wrapper-java.
+Preparing to unpack .../13-libatk-wrapper-java_0.40.0-3_all.deb ...
+Unpacking libatk-wrapper-java (0.40.0-3) ...
+Selecting previously unselected package libatk-wrapper-java-jni:arm64.
+Preparing to unpack .../14-libatk-wrapper-java-jni_0.40.0-3_arm64.deb ...
+Unpacking libatk-wrapper-java-jni:arm64 (0.40.0-3) ...
+Setting up java-common (0.74) ...
+Setting up libxxf86dga1:arm64 (2:1.1.5-1) ...
+Setting up fonts-dejavu-extra (2.37-6) ...
+Setting up x11-utils (7.7+5) ...
+Setting up libatk-wrapper-java (0.40.0-3) ...
+Setting up ca-certificates-java (20230710~deb12u1) ...
+No JRE found. Skipping Java certificates setup.
+Setting up libatk-wrapper-java-jni:arm64 (0.40.0-3) ...
+Setting up openjdk-17-jre-headless:arm64 (17.0.21.1+2-1~deb12u1) ...
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/java to provide /usr/bin/java (java) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jpackage to provide /usr/bin/jpackage (jpackage) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/keytool to provide /usr/bin/keytool (keytool) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/rmiregistry to provide /usr/bin/rmiregistry (rmiregistry) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/lib/jexec to provide /usr/bin/jexec (jexec) in auto mode
+Processing triggers for hicolor-icon-theme (0.17-2) ...
+Processing triggers for gnome-menus (3.36.0-1.1) ...
+Processing triggers for libc-bin (2.36-9+rpt2+deb12u14) ...
+Processing triggers for man-db (2.11.2-2) ...
+Processing triggers for mailcap (3.70+nmu1) ...
+Processing triggers for fontconfig (2.14.1-4) ...
+Processing triggers for desktop-file-utils (0.26-1) ...
+Processing triggers for ca-certificates-java (20230710~deb12u1) ...
+Adding debian:ACCVRAIZ1.pem
+Adding debian:AC_RAIZ_FNMT-RCM.pem
+Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+Adding debian:Actalis_Authentication_Root_CA.pem
+Adding debian:AffirmTrust_Commercial.pem
+Adding debian:AffirmTrust_Networking.pem
+Adding debian:AffirmTrust_Premium_ECC.pem
+Adding debian:AffirmTrust_Premium.pem
+Adding debian:Amazon_Root_CA_1.pem
+Adding debian:Amazon_Root_CA_2.pem
+Adding debian:Amazon_Root_CA_3.pem
+Adding debian:Amazon_Root_CA_4.pem
+Adding debian:ANF_Secure_Server_Root_CA.pem
+Adding debian:Atos_TrustedRoot_2011.pem
+Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+Adding debian:Baltimore_CyberTrust_Root.pem
+Adding debian:BJCA_Global_Root_CA1.pem
+Adding debian:BJCA_Global_Root_CA2.pem
+Adding debian:Buypass_Class_2_Root_CA.pem
+Adding debian:Buypass_Class_3_Root_CA.pem
+Adding debian:CA_Disig_Root_R2.pem
+Adding debian:Certainly_Root_E1.pem
+Adding debian:Certainly_Root_R1.pem
+Adding debian:Certigna.pem
+Adding debian:Certigna_Root_CA.pem
+Adding debian:certSIGN_Root_CA_G2.pem
+Adding debian:certSIGN_ROOT_CA.pem
+Adding debian:Certum_EC-384_CA.pem
+Adding debian:Certum_Trusted_Network_CA_2.pem
+Adding debian:Certum_Trusted_Network_CA.pem
+Adding debian:Certum_Trusted_Root_CA.pem
+Adding debian:CFCA_EV_ROOT.pem
+Adding debian:CommScope_Public_Trust_ECC_Root-01.pem
+Adding debian:CommScope_Public_Trust_ECC_Root-02.pem
+Adding debian:CommScope_Public_Trust_RSA_Root-01.pem
+Adding debian:CommScope_Public_Trust_RSA_Root-02.pem
+Adding debian:COMODO_Certification_Authority.pem
+Adding debian:COMODO_ECC_Certification_Authority.pem
+Adding debian:COMODO_RSA_Certification_Authority.pem
+Adding debian:DigiCert_Assured_ID_Root_CA.pem
+Adding debian:DigiCert_Assured_ID_Root_G2.pem
+Adding debian:DigiCert_Assured_ID_Root_G3.pem
+Adding debian:DigiCert_Global_Root_CA.pem
+Adding debian:DigiCert_Global_Root_G2.pem
+Adding debian:DigiCert_Global_Root_G3.pem
+Adding debian:DigiCert_High_Assurance_EV_Root_CA.pem
+Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+Adding debian:DigiCert_Trusted_Root_G4.pem
+Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+Adding debian:D-TRUST_BR_Root_CA_2_2023.pem
+Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+Adding debian:D-TRUST_EV_Root_CA_2_2023.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+Adding debian:emSign_ECC_Root_CA_-_C3.pem
+Adding debian:emSign_Root_CA_-_C1.pem
+Adding debian:emSign_Root_CA_-_G1.pem
+Adding debian:Entrust.net_Premium_2048_Secure_Server_CA.pem
+Adding debian:Entrust_Root_Certification_Authority_-_EC1.pem
+Adding debian:Entrust_Root_Certification_Authority_-_G2.pem
+Adding debian:Entrust_Root_Certification_Authority.pem
+Adding debian:ePKI_Root_Certification_Authority.pem
+Adding debian:e-Szigno_Root_CA_2017.pem
+Adding debian:FIRMAPROFESIONAL_CA_ROOT-A_WEB.pem
+Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+Adding debian:GlobalSign_Root_CA.pem
+Adding debian:GlobalSign_Root_CA_-_R3.pem
+Adding debian:GlobalSign_Root_CA_-_R6.pem
+Adding debian:GlobalSign_Root_E46.pem
+Adding debian:GlobalSign_Root_R46.pem
+Adding debian:GLOBALTRUST_2020.pem
+Adding debian:Go_Daddy_Class_2_CA.pem
+Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+Adding debian:GTS_Root_R1.pem
+Adding debian:GTS_Root_R2.pem
+Adding debian:GTS_Root_R3.pem
+Adding debian:GTS_Root_R4.pem
+Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+Adding debian:HiPKI_Root_CA_-_G1.pem
+Adding debian:Hongkong_Post_Root_CA_3.pem
+Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+Adding debian:ISRG_Root_X1.pem
+Adding debian:ISRG_Root_X2.pem
+Adding debian:Izenpe.com.pem
+Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+Adding debian:NAVER_Global_Root_Certification_Authority.pem
+Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+Adding debian:QuoVadis_Root_CA_1_G3.pem
+Adding debian:QuoVadis_Root_CA_2_G3.pem
+Adding debian:QuoVadis_Root_CA_2.pem
+Adding debian:QuoVadis_Root_CA_3_G3.pem
+Adding debian:QuoVadis_Root_CA_3.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+Adding debian:Secure_Global_CA.pem
+Adding debian:SecureSign_Root_CA12.pem
+Adding debian:SecureSign_Root_CA14.pem
+Adding debian:SecureSign_Root_CA15.pem
+Adding debian:SecureTrust_CA.pem
+Adding debian:Security_Communication_ECC_RootCA1.pem
+Adding debian:Security_Communication_RootCA2.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+Adding debian:Starfield_Class_2_CA.pem
+Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+Adding debian:SwissSign_Gold_CA_-_G2.pem
+Adding debian:SZAFIR_ROOT_CA2.pem
+Adding debian:Telekom_Security_TLS_ECC_Root_2020.pem
+Adding debian:Telekom_Security_TLS_RSA_Root_2023.pem
+Adding debian:Telia_Root_CA_v2.pem
+Adding debian:TeliaSonera_Root_CA_v1.pem
+Adding debian:TrustAsia_Global_Root_CA_G3.pem
+Adding debian:TrustAsia_Global_Root_CA_G4.pem
+Adding debian:Trustwave_Global_Certification_Authority.pem
+Adding debian:Trustwave_Global_ECC_P256_Certification_Authority.pem
+Adding debian:Trustwave_Global_ECC_P384_Certification_Authority.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+Adding debian:TunTrust_Root_CA.pem
+Adding debian:TWCA_CYBER_Root_CA.pem
+Adding debian:TWCA_Global_Root_CA.pem
+Adding debian:TWCA_Root_Certification_Authority.pem
+Adding debian:UCA_Extended_Validation_Root.pem
+Adding debian:UCA_Global_G2_Root.pem
+Adding debian:USERTrust_ECC_Certification_Authority.pem
+Adding debian:USERTrust_RSA_Certification_Authority.pem
+Adding debian:vTrus_ECC_Root_CA.pem
+Adding debian:vTrus_Root_CA.pem
+Adding debian:XRamp_Global_CA_Root.pem
+done.
+Setting up openjdk-17-jre:arm64 (17.0.21.1+2-1~deb12u1) ...
+Setting up openjdk-17-jdk-headless:arm64 (17.0.21.1+2-1~deb12u1) ...
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jar to provide /usr/bin/jar (jar) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jarsigner to provide /usr/bin/jarsigner (jarsigner) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/javac to provide /usr/bin/javac (javac) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/javadoc to provide /usr/bin/javadoc (javadoc) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/javap to provide /usr/bin/javap (javap) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jcmd to provide /usr/bin/jcmd (jcmd) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jdb to provide /usr/bin/jdb (jdb) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jdeprscan to provide /usr/bin/jdeprscan (jdeprscan) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jdeps to provide /usr/bin/jdeps (jdeps) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jfr to provide /usr/bin/jfr (jfr) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jimage to provide /usr/bin/jimage (jimage) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jinfo to provide /usr/bin/jinfo (jinfo) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jlink to provide /usr/bin/jlink (jlink) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jmap to provide /usr/bin/jmap (jmap) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jmod to provide /usr/bin/jmod (jmod) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jps to provide /usr/bin/jps (jps) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jrunscript to provide /usr/bin/jrunscript (jrunscript) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jshell to provide /usr/bin/jshell (jshell) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jstack to provide /usr/bin/jstack (jstack) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jstat to provide /usr/bin/jstat (jstat) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jstatd to provide /usr/bin/jstatd (jstatd) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/serialver to provide /usr/bin/serialver (serialver) in auto mode
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jhsdb to provide /usr/bin/jhsdb (jhsdb) in auto mode
+Setting up default-jre-headless (2:1.17-74) ...
+Setting up default-jre (2:1.17-74) ...
+Setting up openjdk-17-jdk:arm64 (17.0.21.1+2-1~deb12u1) ...
+update-alternatives: using /usr/lib/jvm/java-17-openjdk-arm64/bin/jconsole to provide /usr/bin/jconsole (jconsole) in auto mode
+Setting up default-jdk-headless (2:1.17-74) ...
+Setting up default-jdk (2:1.17-74) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  cargo libclang-cpp14 libcurl3-nss libgit2-1.5 libhttp-parser2.9 libllvm14
+  libmbedtls14 libmbedx509-1 libstd-rust-1.63 libstd-rust-dev llvm-14
+  llvm-14-dev llvm-14-linker-tools llvm-14-runtime llvm-14-tools
+  nss-plugin-pem
+Suggested packages:
+  cargo-doc llvm-14-doc lld-14 clang-14
+The following NEW packages will be installed:
+  cargo libclang-cpp14 libcurl3-nss libgit2-1.5 libhttp-parser2.9 libllvm14
+  libmbedtls14 libmbedx509-1 libstd-rust-1.63 libstd-rust-dev llvm-14
+  llvm-14-dev llvm-14-linker-tools llvm-14-runtime llvm-14-tools
+  nss-plugin-pem rustc
+0 upgraded, 17 newly installed, 0 to remove and 78 not upgraded.
+Need to get 129 MB of archives.
+After this operation, 753 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 libhttp-parser2.9 arm64 2.9.4-5 [20.7 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 libmbedx509-1 arm64 2.28.3-1 [127 kB]
+Get:3 http://deb.debian.org/debian bookworm/main arm64 libmbedtls14 arm64 2.28.3-1 [156 kB]
+Get:4 http://deb.debian.org/debian-security bookworm-security/main arm64 libgit2-1.5 arm64 1.5.1+ds-1+deb12u2 [469 kB]
+Get:5 http://deb.debian.org/debian bookworm/main arm64 libllvm14 arm64 1:14.0.6-12 [19.3 MB]
+Get:6 http://deb.debian.org/debian bookworm/main arm64 libstd-rust-1.63 arm64 1.63.0+dfsg1-2 [16.2 MB]
+Get:7 http://deb.debian.org/debian bookworm/main arm64 libstd-rust-dev arm64 1.63.0+dfsg1-2 [33.9 MB]
+Get:8 http://deb.debian.org/debian bookworm/main arm64 rustc arm64 1.63.0+dfsg1-2 [2,349 kB]
+Get:9 http://deb.debian.org/debian bookworm/main arm64 cargo arm64 0.66.0+ds1-1 [2,982 kB]
+Get:10 http://deb.debian.org/debian bookworm/main arm64 libclang-cpp14 arm64 1:14.0.6-12 [9,866 kB]
+Get:11 http://deb.debian.org/debian bookworm/main arm64 nss-plugin-pem arm64 1.0.8+1-1 [50.6 kB]
+Get:12 http://deb.debian.org/debian bookworm/main arm64 libcurl3-nss arm64 7.88.1-10+deb12u15 [371 kB]
+Get:13 http://deb.debian.org/debian bookworm/main arm64 llvm-14-runtime arm64 1:14.0.6-12 [428 kB]
+Get:14 http://deb.debian.org/debian bookworm/main arm64 llvm-14-linker-tools arm64 1:14.0.6-12 [1,092 kB]
+Get:15 http://deb.debian.org/debian bookworm/main arm64 llvm-14 arm64 1:14.0.6-12 [10.0 MB]
+Get:16 http://deb.debian.org/debian bookworm/main arm64 llvm-14-tools arm64 1:14.0.6-12 [382 kB]
+Get:17 http://deb.debian.org/debian bookworm/main arm64 llvm-14-dev arm64 1:14.0.6-12 [31.6 MB]
+Fetched 129 MB in 6s (22.9 MB/s)
+Selecting previously unselected package libhttp-parser2.9:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 224682 files and directories currently installed.)
+Preparing to unpack .../00-libhttp-parser2.9_2.9.4-5_arm64.deb ...
+Unpacking libhttp-parser2.9:arm64 (2.9.4-5) ...
+Selecting previously unselected package libmbedx509-1:arm64.
+Preparing to unpack .../01-libmbedx509-1_2.28.3-1_arm64.deb ...
+Unpacking libmbedx509-1:arm64 (2.28.3-1) ...
+Selecting previously unselected package libmbedtls14:arm64.
+Preparing to unpack .../02-libmbedtls14_2.28.3-1_arm64.deb ...
+Unpacking libmbedtls14:arm64 (2.28.3-1) ...
+Selecting previously unselected package libgit2-1.5:arm64.
+Preparing to unpack .../03-libgit2-1.5_1.5.1+ds-1+deb12u2_arm64.deb ...
+Unpacking libgit2-1.5:arm64 (1.5.1+ds-1+deb12u2) ...
+Selecting previously unselected package libllvm14:arm64.
+Preparing to unpack .../04-libllvm14_1%3a14.0.6-12_arm64.deb ...
+Unpacking libllvm14:arm64 (1:14.0.6-12) ...
+Selecting previously unselected package libstd-rust-1.63:arm64.
+Preparing to unpack .../05-libstd-rust-1.63_1.63.0+dfsg1-2_arm64.deb ...
+Unpacking libstd-rust-1.63:arm64 (1.63.0+dfsg1-2) ...
+Selecting previously unselected package libstd-rust-dev:arm64.
+Preparing to unpack .../06-libstd-rust-dev_1.63.0+dfsg1-2_arm64.deb ...
+Unpacking libstd-rust-dev:arm64 (1.63.0+dfsg1-2) ...
+Selecting previously unselected package rustc.
+Preparing to unpack .../07-rustc_1.63.0+dfsg1-2_arm64.deb ...
+Unpacking rustc (1.63.0+dfsg1-2) ...
+Selecting previously unselected package cargo.
+Preparing to unpack .../08-cargo_0.66.0+ds1-1_arm64.deb ...
+Unpacking cargo (0.66.0+ds1-1) ...
+Selecting previously unselected package libclang-cpp14.
+Preparing to unpack .../09-libclang-cpp14_1%3a14.0.6-12_arm64.deb ...
+Unpacking libclang-cpp14 (1:14.0.6-12) ...
+Selecting previously unselected package nss-plugin-pem:arm64.
+Preparing to unpack .../10-nss-plugin-pem_1.0.8+1-1_arm64.deb ...
+Unpacking nss-plugin-pem:arm64 (1.0.8+1-1) ...
+Selecting previously unselected package libcurl3-nss:arm64.
+Preparing to unpack .../11-libcurl3-nss_7.88.1-10+deb12u15_arm64.deb ...
+Unpacking libcurl3-nss:arm64 (7.88.1-10+deb12u15) ...
+Selecting previously unselected package llvm-14-runtime.
+Preparing to unpack .../12-llvm-14-runtime_1%3a14.0.6-12_arm64.deb ...
+Unpacking llvm-14-runtime (1:14.0.6-12) ...
+Selecting previously unselected package llvm-14-linker-tools.
+Preparing to unpack .../13-llvm-14-linker-tools_1%3a14.0.6-12_arm64.deb ...
+Unpacking llvm-14-linker-tools (1:14.0.6-12) ...
+Selecting previously unselected package llvm-14.
+Preparing to unpack .../14-llvm-14_1%3a14.0.6-12_arm64.deb ...
+Unpacking llvm-14 (1:14.0.6-12) ...
+Selecting previously unselected package llvm-14-tools.
+Preparing to unpack .../15-llvm-14-tools_1%3a14.0.6-12_arm64.deb ...
+Unpacking llvm-14-tools (1:14.0.6-12) ...
+Selecting previously unselected package llvm-14-dev.
+Preparing to unpack .../16-llvm-14-dev_1%3a14.0.6-12_arm64.deb ...
+Unpacking llvm-14-dev (1:14.0.6-12) ...
+Setting up libmbedx509-1:arm64 (2.28.3-1) ...
+Setting up libmbedtls14:arm64 (2.28.3-1) ...
+Setting up nss-plugin-pem:arm64 (1.0.8+1-1) ...
+Setting up libllvm14:arm64 (1:14.0.6-12) ...
+Setting up libcurl3-nss:arm64 (7.88.1-10+deb12u15) ...
+Setting up llvm-14-linker-tools (1:14.0.6-12) ...
+Setting up libhttp-parser2.9:arm64 (2.9.4-5) ...
+Setting up llvm-14-tools (1:14.0.6-12) ...
+Setting up libstd-rust-1.63:arm64 (1.63.0+dfsg1-2) ...
+Setting up libstd-rust-dev:arm64 (1.63.0+dfsg1-2) ...
+Setting up llvm-14-runtime (1:14.0.6-12) ...
+Setting up libclang-cpp14 (1:14.0.6-12) ...
+Setting up rustc (1.63.0+dfsg1-2) ...
+Setting up libgit2-1.5:arm64 (1.5.1+ds-1+deb12u2) ...
+Setting up llvm-14 (1:14.0.6-12) ...
+Setting up cargo (0.66.0+ds1-1) ...
+Setting up llvm-14-dev (1:14.0.6-12) ...
+Processing triggers for systemd (252.39-1~deb12u2) ...
+Processing triggers for man-db (2.11.2-2) ...
+Processing triggers for libc-bin (2.36-9+rpt2+deb12u14) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+cargo is already the newest version (0.66.0+ds1-1).
+cargo set to manually installed.
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 78 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  pypy3-lib
+Suggested packages:
+  pypy3-doc pypy3-tk
+The following NEW packages will be installed:
+  pypy3 pypy3-lib
+0 upgraded, 2 newly installed, 0 to remove and 78 not upgraded.
+Need to get 11.0 MB of archives.
+After this operation, 72.2 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 pypy3-lib arm64 7.3.11+dfsg-2+deb12u3 [2,749 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 pypy3 arm64 7.3.11+dfsg-2+deb12u3 [8,266 kB]
+Fetched 11.0 MB in 1s (21.7 MB/s)
+Selecting previously unselected package pypy3-lib:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 227670 files and directories currently installed.)
+Preparing to unpack .../pypy3-lib_7.3.11+dfsg-2+deb12u3_arm64.deb ...
+Unpacking pypy3-lib:arm64 (7.3.11+dfsg-2+deb12u3) ...
+Setting up pypy3-lib:arm64 (7.3.11+dfsg-2+deb12u3) ...
+Selecting previously unselected package pypy3.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 228910 files and directories currently installed.)
+Preparing to unpack .../pypy3_7.3.11+dfsg-2+deb12u3_arm64.deb ...
+Unpacking pypy3 (7.3.11+dfsg-2+deb12u3) ...
+Setting up pypy3 (7.3.11+dfsg-2+deb12u3) ...
+running pypy3 rtupdate hooks for 7.3
+running pypy3 post-rtupdate hooks for 7.3
+Processing triggers for man-db (2.11.2-2) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3 is already the newest version (3.11.2-1+b1).
+python3 set to manually installed.
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 78 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-matplotlib is already the newest version (3.6.3-1+b1).
+python3-matplotlib set to manually installed.
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 78 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-image-6.6.31+rpt-rpi-2712
+  linux-image-6.6.31+rpt-rpi-v8 linux-kbuild-6.6.31+rpt lxplug-network
+  python3-v4l2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  linux-headers-6.12.119+rpt-common-rpi linux-headers-6.12.119+rpt-rpi-2712
+  linux-headers-6.12.119+rpt-rpi-v8 linux-headers-rpi-2712
+  linux-headers-rpi-v8 linux-image-6.12.119+rpt-rpi-2712
+  linux-image-6.12.119+rpt-rpi-v8 linux-image-rpi-2712 linux-image-rpi-v8
+  linux-kbuild-6.12.119+rpt linux-libc-dev
+Suggested packages:
+  linux-doc-6.12 debian-kernel-handbook
+The following NEW packages will be installed:
+  linux-headers-6.12.119+rpt-common-rpi linux-headers-6.12.119+rpt-rpi-2712
+  linux-headers-6.12.119+rpt-rpi-v8 linux-image-6.12.119+rpt-rpi-2712
+  linux-image-6.12.119+rpt-rpi-v8 linux-kbuild-6.12.119+rpt
+The following packages will be upgraded:
+  linux-headers-rpi-2712 linux-headers-rpi-v8 linux-image-rpi-2712
+  linux-image-rpi-v8 linux-libc-dev linux-perf
+6 upgraded, 6 newly installed, 0 to remove and 72 not upgraded.
+Need to get 83.8 MB of archives.
+After this operation, 133 MB of additional disk space will be used.
+Get:1 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-headers-6.12.119+rpt-common-rpi all 1:6.12.119-1+rpt1 [8,810 kB]
+Get:2 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-image-6.12.119+rpt-rpi-2712 arm64 1:6.12.119-1+rpt1 [32.9 MB]
+Get:3 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-kbuild-6.12.119+rpt arm64 1:6.12.119-1+rpt1 [1,195 kB]
+Get:4 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-headers-6.12.119+rpt-rpi-2712 arm64 1:6.12.119-1+rpt1 [1,348 kB]
+Get:5 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-image-6.12.119+rpt-rpi-v8 arm64 1:6.12.119-1+rpt1 [32.9 MB]
+Get:6 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-headers-6.12.119+rpt-rpi-v8 arm64 1:6.12.119-1+rpt1 [1,348 kB]
+Get:7 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-headers-rpi-2712 arm64 1:6.12.119-1+rpt1 [1,164 B]
+Get:8 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-headers-rpi-v8 arm64 1:6.12.119-1+rpt1 [1,160 B]
+Get:9 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-image-rpi-2712 arm64 1:6.12.119-1+rpt1 [1,432 B]
+Get:10 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-image-rpi-v8 arm64 1:6.12.119-1+rpt1 [1,432 B]
+Get:11 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-libc-dev all 1:6.12.119-1+rpt1 [2,316 kB]
+Get:12 http://archive.raspberrypi.com/debian bookworm/main arm64 linux-perf arm64 1:6.12.119-1+rpt1 [2,918 kB]
+apt-listchanges: Reading changelogs...
+Fetched 83.8 MB in 3s (28.2 MB/s)
+Selecting previously unselected package linux-headers-6.12.119+rpt-common-rpi.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 228943 files and directories currently installed.)
+Preparing to unpack .../00-linux-headers-6.12.119+rpt-common-rpi_1%3a6.12.119-1+rpt1_all.deb ...
+Unpacking linux-headers-6.12.119+rpt-common-rpi (1:6.12.119-1+rpt1) ...
+Selecting previously unselected package linux-image-6.12.119+rpt-rpi-2712.
+Preparing to unpack .../01-linux-image-6.12.119+rpt-rpi-2712_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-image-6.12.119+rpt-rpi-2712 (1:6.12.119-1+rpt1) ...
+Selecting previously unselected package linux-kbuild-6.12.119+rpt.
+Preparing to unpack .../02-linux-kbuild-6.12.119+rpt_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-kbuild-6.12.119+rpt (1:6.12.119-1+rpt1) ...
+Selecting previously unselected package linux-headers-6.12.119+rpt-rpi-2712.
+Preparing to unpack .../03-linux-headers-6.12.119+rpt-rpi-2712_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-headers-6.12.119+rpt-rpi-2712 (1:6.12.119-1+rpt1) ...
+Selecting previously unselected package linux-image-6.12.119+rpt-rpi-v8.
+Preparing to unpack .../04-linux-image-6.12.119+rpt-rpi-v8_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-image-6.12.119+rpt-rpi-v8 (1:6.12.119-1+rpt1) ...
+Selecting previously unselected package linux-headers-6.12.119+rpt-rpi-v8.
+Preparing to unpack .../05-linux-headers-6.12.119+rpt-rpi-v8_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-headers-6.12.119+rpt-rpi-v8 (1:6.12.119-1+rpt1) ...
+Preparing to unpack .../06-linux-headers-rpi-2712_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-headers-rpi-2712 (1:6.12.119-1+rpt1) over (1:6.12.115-1+rpt1) ...
+Preparing to unpack .../07-linux-headers-rpi-v8_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-headers-rpi-v8 (1:6.12.119-1+rpt1) over (1:6.12.115-1+rpt1) ...
+Preparing to unpack .../08-linux-image-rpi-2712_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-image-rpi-2712 (1:6.12.119-1+rpt1) over (1:6.12.115-1+rpt1) ...
+Preparing to unpack .../09-linux-image-rpi-v8_1%3a6.12.119-1+rpt1_arm64.deb ...
+Unpacking linux-image-rpi-v8 (1:6.12.119-1+rpt1) over (1:6.12.115-1+rpt1) ...
+Preparing to unpack .../10-linux-libc-dev_1%3a6.12.119-1+rpt1_all.deb ...
+Unpacking linux-libc-dev (1:6.12.119-1+rpt1) over (1:6.12.115-1+rpt1) ...
+Preparing to unpack .../11-linux-perf_1%3a6.12.119-1+rpt1_arm64.deb ...
+Leaving 'diversion of /usr/bin/perf to /usr/bin/perf.wrapper by linux-perf'
+Leaving 'diversion of /usr/share/bash-completion/completions/perf to /usr/share/bash-completion/completions/perf.wrapper by linux-perf'
+Leaving 'diversion of /usr/share/man/man1/perf.1.gz to /usr/share/man/man1/perf.wrapper.1.gz by linux-perf'
+Unpacking linux-perf (1:6.12.119-1+rpt1) over (1:6.12.115-1+rpt1) ...
+Setting up linux-libc-dev (1:6.12.119-1+rpt1) ...
+Setting up linux-headers-6.12.119+rpt-common-rpi (1:6.12.119-1+rpt1) ...
+Setting up linux-perf (1:6.12.119-1+rpt1) ...
+Setting up linux-image-6.12.119+rpt-rpi-2712 (1:6.12.119-1+rpt1) ...
+/etc/kernel/postinst.d/initramfs-tools:
+update-initramfs: Generating /boot/initrd.img-6.12.119+rpt-rpi-2712
+'/boot/initrd.img-6.12.119+rpt-rpi-2712' -> '/boot/firmware/initramfs_2712'
+/etc/kernel/postinst.d/z50-raspi-firmware:
+'/boot/vmlinuz-6.12.119+rpt-rpi-2712' -> '/boot/firmware/kernel_2712.img'
+Setting up linux-kbuild-6.12.119+rpt (1:6.12.119-1+rpt1) ...
+Setting up linux-image-6.12.119+rpt-rpi-v8 (1:6.12.119-1+rpt1) ...
+/etc/kernel/postinst.d/initramfs-tools:
+update-initramfs: Generating /boot/initrd.img-6.12.119+rpt-rpi-v8
+'/boot/initrd.img-6.12.119+rpt-rpi-v8' -> '/boot/firmware/initramfs8'
+/etc/kernel/postinst.d/z50-raspi-firmware:
+'/boot/vmlinuz-6.12.119+rpt-rpi-v8' -> '/boot/firmware/kernel8.img'
+Setting up linux-headers-6.12.119+rpt-rpi-v8 (1:6.12.119-1+rpt1) ...
+Setting up linux-headers-6.12.119+rpt-rpi-2712 (1:6.12.119-1+rpt1) ...
+Setting up linux-image-rpi-2712 (1:6.12.119-1+rpt1) ...
+Setting up linux-headers-rpi-2712 (1:6.12.119-1+rpt1) ...
+Setting up linux-image-rpi-v8 (1:6.12.119-1+rpt1) ...
+Setting up linux-headers-rpi-v8 (1:6.12.119-1+rpt1) ...
+Processing triggers for man-db (2.11.2-2) ...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+time is already the newest version (1.9-0.2).
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-headers-6.6.74+rpt-common-rpi
+  linux-headers-6.6.74+rpt-rpi-2712 linux-headers-6.6.74+rpt-rpi-v8
+  linux-image-6.6.31+rpt-rpi-2712 linux-image-6.6.31+rpt-rpi-v8
+  linux-image-6.6.74+rpt-rpi-2712 linux-image-6.6.74+rpt-rpi-v8
+  linux-kbuild-6.6.31+rpt linux-kbuild-6.6.74+rpt lxplug-network python3-v4l2
+  qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 72 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  avahi-utils chromium-browser chromium-browser-l10n
+  chromium-codecs-ffmpeg-extra chromium-sandbox edid-decode gir1.2-handy-1
+  gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 liba52-0.7.4
+  libbasicusageenvironment1 libc++1-16 libc++abi1-16 libcamera0.3 libcamera0.4
+  libgroupsock8 liblivemedia77 libmpeg2-4 libqt5qmlworkerscript5
+  libqt5quickcontrols2-5 libqt5quicktemplates2-5 libunwind-16 libwlroots12
+  linux-headers-6.6.31+rpt-common-rpi linux-headers-6.6.31+rpt-rpi-2712
+  linux-headers-6.6.31+rpt-rpi-v8 linux-headers-6.6.74+rpt-common-rpi
+  linux-headers-6.6.74+rpt-rpi-2712 linux-headers-6.6.74+rpt-rpi-v8
+  linux-image-6.6.31+rpt-rpi-2712 linux-image-6.6.31+rpt-rpi-v8
+  linux-image-6.6.74+rpt-rpi-2712 linux-image-6.6.74+rpt-rpi-v8
+  linux-kbuild-6.6.31+rpt linux-kbuild-6.6.74+rpt lxplug-network python3-v4l2
+  qml-module-qtgraphicaleffects qml-module-qtquick-controls2
+  qml-module-qtquick-layouts qml-module-qtquick-templates2
+  qml-module-qtquick-window2 qml-module-qtquick2
+Use 'sudo apt autoremove' to remove them.
+The following additional packages will be installed:
+  libcpufreq0
+The following NEW packages will be installed:
+  cpufrequtils libcpufreq0
+0 upgraded, 2 newly installed, 0 to remove and 72 not upgraded.
+Need to get 48.4 kB of archives.
+After this operation, 212 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 libcpufreq0 arm64 008-2 [13.7 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 cpufrequtils arm64 008-2 [34.8 kB]
+Preconfiguring packages ...
+Fetched 48.4 kB in 0s (385 kB/s)
+Selecting previously unselected package libcpufreq0.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 249685 files and directories currently installed.)
+Preparing to unpack .../libcpufreq0_008-2_arm64.deb ...
+Unpacking libcpufreq0 (008-2) ...
+Selecting previously unselected package cpufrequtils.
+Preparing to unpack .../cpufrequtils_008-2_arm64.deb ...
+Unpacking cpufrequtils (008-2) ...
+Setting up libcpufreq0 (008-2) ...
+Setting up cpufrequtils (008-2) ...
+update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults
+update-rc.d: warning: start and stop actions are no longer supported; falling back to defaults
+Processing triggers for man-db (2.11.2-2) ...
+Processing triggers for libc-bin (2.36-9+rpt2+deb12u14) ...
+
+=== versions
+cc (Debian 12.2.0-14+deb12u1) 12.2.0
+The Glorious Glasgow Haskell Compilation System, version 9.0.2
+haskell vector: yes
+openjdk version "17.0.21.1" 2026-11-17
+javac 17.0.21.1
+rustc 1.63.0
+Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) [PyPy 7.3.11 with GCC 12.2.0] 
+Python 3.11.2
+matplotlib 3.6.3
+time (GNU Time) UNKNOWN
+perf version 6.12.119
+2026/09/25 15:59:09 
+kernel: 6.12.115+rpt-rpi-2712
+governor: ondemand
+frequencies: 1500000 1600000 1700000 1800000 1900000 2000000 2100000 2200000 2300000 2400000 
+perf_event_paranoid: 2
+
+=== checks
+perf counts: ok
+power rails: ok
+sudo without a password: ok
+
+next: python3 bench/lang/check.py   (every version gives the right answer)
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+item                     goi-rev    goi-jump   c          haskell    python     pypy       java     
+ack-2-3                  ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.2s    ok 0.0s   
+ack-3-2                  ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+ack-3-3                  slow       ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+ack-2-24                 slow       ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+ack-3-8                  slow       ok 0.0s    ok 0.0s    ok 0.0s    ok 0.4s    ok 0.4s    ok 0.0s   
+church-16                ok 0.0s    ok 0.1s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.2s    ok 0.1s   
+church-17                ok 0.1s    ok 0.2s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.2s    ok 0.1s   
+church-18                ok 0.1s    ok 0.2s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.2s    ok 0.1s   
+church-19                ok 0.1s    ok 0.3s    ok 0.0s    ok 0.0s    ok 0.2s    ok 0.2s    ok 0.1s   
+church-20                ok 0.4s    ok 0.8s    ok 0.0s    ok 0.0s    ok 0.3s    ok 0.3s    ok 0.8s   
+church-21                ok 0.5s    ok 1.0s    ok 0.0s    ok 0.1s    ok 0.7s    ok 0.4s    ok 0.1s   
+church-22                ok 0.9s    ok 1.4s    ok 0.0s    ok 0.1s    ok 1.3s    ok 0.6s    ok 0.1s   
+store-16384-1            -          -          ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+store-16384-16           -          -          ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+store-16384-64           -          -          ok 0.0s    ok 0.0s    ok 0.1s    ok 0.1s    ok 0.0s   
+store-1048576-1          -          -          ok 0.0s    ok 0.0s    ok 0.1s    ok 0.2s    ok 0.1s   
+store-1048576-16         -          -          ok 0.0s    ok 0.0s    ok 0.4s    ok 0.3s    ok 0.1s   
+store-1048576-64         -          -          ok 0.0s    ok 0.0s    ok 1.3s    ok 0.9s    ok 0.1s   
+stream-16384-1           -          -          ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+stream-16384-16          -          -          ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+stream-16384-64          -          -          ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+stream-1048576-1         -          -          ok 0.0s    ok 0.0s    ok 0.1s    ok 0.1s    ok 0.1s   
+stream-1048576-16        -          -          ok 0.0s    ok 0.0s    ok 0.4s    ok 0.3s    ok 0.1s   
+stream-1048576-64        -          -          ok 0.0s    ok 0.0s    ok 1.2s    ok 0.8s    ok 0.1s   
+store-uarray-1048576-16  -          -          -          ok 0.0s    -          -          -         
+store-vector-1048576-16  -          -          -          ok 0.0s    -          -          -         
+empty                    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.0s    ok 0.1s    ok 0.0s   
+store and stream agree at 16384 bytes, k = 1 (10 runs)
+store and stream agree at 16384 bytes, k = 16 (10 runs)
+store and stream agree at 16384 bytes, k = 64 (10 runs)
+store and stream agree at 1048576 bytes, k = 1 (10 runs)
+store and stream agree at 1048576 bytes, k = 16 (12 runs)
+store and stream agree at 1048576 bytes, k = 64 (10 runs)
+STEADY mode (0.3 s after 0.1 s warm-up, ack 2 3):
+  goi-rev   ok  result=9 reps=255666 seconds=0.300001 warmup=0.100 t_start=1222.392104 t_end=1222.692105
+  goi-jump  ok  result=9 reps=351241 seconds=0.300000 warmup=0.100 t_start=1222.794185 t_end=1223.094186
+  c         ok  result=9 reps=2753908 seconds=0.300000 warmup=0.100 t_start=1223.194950 t_end=1223.494950
+  haskell   ok  result=9 reps=121405 seconds=0.300005 warmup=0.100 t_start=1223.597007 t_end=1223.897012
+  python    ok  result=9 reps=70288 seconds=0.300001 warmup=0.100 t_start=1224.022132 t_end=1224.322133
+  pypy      ok  result=9 reps=298489 seconds=0.300000 warmup=0.100 t_start=1224.511134 t_end=1224.811134
+  java      ok  result=9 reps=2423549 seconds=0.300000 warmup=0.100 t_start=1224.945406 t_end=1225.245406
+skipped rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+all answers right
+=== run.py calibrate, session 8c290523-20261212, 2026-12-12 23:33:26
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-12-lang-calibrate
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.5 ms per reading (44 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+calibrate: 7 versions x 3 families; each climbs its input until a run takes 30 s (or 90 s would be passed); about 26 min
+church 23, 24: included (goi-rev church 22 0.83 s; MemAvailable 3427205120)
+  calibrate goi-rev   ack-2-3          0.000 s
+  calibrate goi-rev   ack-2-8          0.000 s
+  calibrate goi-rev   ack-2-24         2.723 s
+  -> goi-rev ack2 inputs [34]  (ack-2-34: over 90 s)
+  calibrate goi-jump  ack-2-3          0.000 s
+  calibrate goi-jump  ack-2-8          0.000 s
+  calibrate goi-jump  ack-2-24         0.000 s
+  calibrate goi-jump  ack-2-68         0.001 s
+  calibrate goi-jump  ack-2-192        0.001 s
+  calibrate goi-jump  ack-2-543        0.008 s
+  calibrate goi-jump  ack-2-1536       0.057 s
+  calibrate goi-jump  ack-2-2172       0.114 s
+  calibrate goi-jump  ack-2-3072       0.228 s
+  calibrate goi-jump  ack-2-4344       0.460 s
+  calibrate goi-jump  ack-2-6144       0.920 s
+  calibrate goi-jump  ack-2-8689       1.840 s
+  calibrate goi-jump  ack-2-12288      3.636 s
+  calibrate goi-jump  ack-2-17378      7.359 s
+  calibrate goi-jump  ack-2-24576      14.536 s
+  calibrate goi-jump  ack-2-34756      29.446 s
+  calibrate goi-jump  ack-2-49152      58.090 s
+  -> goi-jump ack2 inputs [12288, 17378, 34756]
+  calibrate c         ack-2-3          0.000 s
+  calibrate c         ack-2-8          0.000 s
+  calibrate c         ack-2-24         0.000 s
+  calibrate c         ack-2-68         0.000 s
+  calibrate c         ack-2-192        0.000 s
+  calibrate c         ack-2-543        0.001 s
+  calibrate c         ack-2-1536       0.004 s
+  calibrate c         ack-2-4344       0.032 s
+  calibrate c         ack-2-12288      0.228 s
+  calibrate c         ack-2-17378      0.452 s
+  calibrate c         ack-2-24576      0.901 s
+  calibrate c         ack-2-34756      1.799 s
+  calibrate c         ack-2-49152      3.590 s
+  calibrate c         ack-2-69511      7.174 s
+  calibrate c         ack-2-98304      14.371 s
+  calibrate c         ack-2-139023     28.905 s
+  calibrate c         ack-2-196608     58.449 s
+  -> c ack2 inputs [49152, 69511, 139023]
+  calibrate haskell   ack-2-3          0.001 s
+  calibrate haskell   ack-2-8          0.001 s
+  calibrate haskell   ack-2-24         0.001 s
+  calibrate haskell   ack-2-68         0.001 s
+  calibrate haskell   ack-2-192        0.002 s
+  calibrate haskell   ack-2-543        0.003 s
+  calibrate haskell   ack-2-1536       0.025 s
+  calibrate haskell   ack-2-4344       0.205 s
+  calibrate haskell   ack-2-6144       0.415 s
+  calibrate haskell   ack-2-8689       0.840 s
+  calibrate haskell   ack-2-12288      1.709 s
+  calibrate haskell   ack-2-17378      3.554 s
+  calibrate haskell   ack-2-24576      7.488 s
+  calibrate haskell   ack-2-34756      16.087 s
+  calibrate haskell   ack-2-49152      34.783 s
+  -> haskell ack2 inputs [17378, 24576, 49152]
+  calibrate python    ack-2-3          0.028 s
+  calibrate python    ack-2-8          0.032 s
+  calibrate python    ack-2-24         0.032 s
+  calibrate python    ack-2-68         0.033 s
+  calibrate python    ack-2-192        0.038 s
+  calibrate python    ack-2-543        0.105 s
+  calibrate python    ack-2-768        0.182 s
+  calibrate python    ack-2-1086       0.337 s
+  calibrate python    ack-2-1536       0.652 s
+  calibrate python    ack-2-2172       1.277 s
+  calibrate python    ack-2-3072       2.546 s
+  calibrate python    ack-2-4344       5.098 s
+  calibrate python    ack-2-6144       10.310 s
+  calibrate python    ack-2-8689       20.874 s
+  calibrate python    ack-2-12288      42.402 s
+  -> python ack2 inputs [4344, 6144, 12288]
+  calibrate pypy      ack-2-3          0.083 s
+  calibrate pypy      ack-2-4          0.085 s
+  calibrate pypy      ack-2-6          0.086 s
+  calibrate pypy      ack-2-8          0.087 s
+  calibrate pypy      ack-2-12         0.086 s
+  calibrate pypy      ack-2-17         0.086 s
+  calibrate pypy      ack-2-24         0.088 s
+  calibrate pypy      ack-2-34         0.094 s
+  calibrate pypy      ack-2-48         0.096 s
+  calibrate pypy      ack-2-68         0.095 s
+  calibrate pypy      ack-2-96         0.095 s
+  calibrate pypy      ack-2-136        0.098 s
+  calibrate pypy      ack-2-192        0.100 s
+  calibrate pypy      ack-2-272        0.143 s
+  calibrate pypy      ack-2-384        0.127 s
+  calibrate pypy      ack-2-543        0.150 s
+  calibrate pypy      ack-2-768        0.218 s
+  calibrate pypy      ack-2-1086       0.355 s
+  calibrate pypy      ack-2-1536       0.633 s
+  calibrate pypy      ack-2-2172       1.535 s
+  calibrate pypy      ack-2-3072       4.246 s
+  calibrate pypy      ack-2-4344       11.582 s
+  calibrate pypy      ack-2-6144       29.433 s
+  calibrate pypy      ack-2-8689       68.159 s
+  -> pypy ack2 inputs [3072, 4344, 6144]
+  calibrate java      ack-2-3          0.060 s
+  calibrate java      ack-2-4          0.067 s
+  calibrate java      ack-2-6          0.062 s
+  calibrate java      ack-2-8          0.066 s
+  calibrate java      ack-2-12         0.068 s
+  calibrate java      ack-2-17         0.065 s
+  calibrate java      ack-2-24         0.062 s
+  calibrate java      ack-2-34         0.065 s
+  calibrate java      ack-2-48         0.063 s
+  calibrate java      ack-2-68         0.064 s
+  calibrate java      ack-2-96         0.069 s
+  calibrate java      ack-2-136        0.066 s
+  calibrate java      ack-2-192        0.065 s
+  calibrate java      ack-2-272        0.068 s
+  calibrate java      ack-2-384        0.064 s
+  calibrate java      ack-2-543        0.066 s
+  calibrate java      ack-2-768        0.068 s
+  calibrate java      ack-2-1086       0.070 s
+  calibrate java      ack-2-1536       0.072 s
+  calibrate java      ack-2-2172       0.080 s
+  calibrate java      ack-2-3072       0.093 s
+  calibrate java      ack-2-4344       0.131 s
+  calibrate java      ack-2-6144       0.173 s
+  calibrate java      ack-2-8689       0.288 s
+  calibrate java      ack-2-12288      0.518 s
+  calibrate java      ack-2-17378      1.019 s
+  calibrate java      ack-2-24576      2.036 s
+  calibrate java      ack-2-34756      3.890 s
+  calibrate java      ack-2-49152      8.450 s
+  calibrate java      ack-2-69511      22.147 s
+  calibrate java      ack-2-98304      61.623 s
+  -> java ack2 inputs [34756, 49152, 69511]
+  calibrate goi-rev   ack-3-2          0.002 s
+  calibrate goi-rev   ack-3-3          88.715 s
+  -> goi-rev ack3 inputs [3]
+  calibrate goi-jump  ack-3-2          0.000 s
+  calibrate goi-jump  ack-3-3          0.000 s
+  calibrate goi-jump  ack-3-4          0.001 s
+  calibrate goi-jump  ack-3-5          0.001 s
+  calibrate goi-jump  ack-3-6          0.002 s
+  calibrate goi-jump  ack-3-7          0.009 s
+  calibrate goi-jump  ack-3-8          0.034 s
+  calibrate goi-jump  ack-3-9          0.135 s
+  calibrate goi-jump  ack-3-10         0.539 s
+  calibrate goi-jump  ack-3-11         2.154 s
+  calibrate goi-jump  ack-3-12         8.614 s
+  calibrate goi-jump  ack-3-13         34.421 s
+  -> goi-jump ack3 inputs [12, 13]
+  calibrate c         ack-3-2          0.000 s
+  calibrate c         ack-3-3          0.000 s
+  calibrate c         ack-3-4          0.000 s
+  calibrate c         ack-3-5          0.000 s
+  calibrate c         ack-3-6          0.001 s
+  calibrate c         ack-3-7          0.001 s
+  calibrate c         ack-3-8          0.003 s
+  calibrate c         ack-3-9          0.009 s
+  calibrate c         ack-3-10         0.034 s
+  calibrate c         ack-3-11         0.134 s
+  calibrate c         ack-3-12         0.532 s
+  calibrate c         ack-3-13         2.124 s
+  calibrate c         ack-3-14         8.498 s
+  calibrate c         ack-3-15         34.204 s
+  -> c ack3 inputs [14, 15]
+  calibrate haskell   ack-3-2          0.001 s
+  calibrate haskell   ack-3-3          0.001 s
+  calibrate haskell   ack-3-4          0.001 s
+  calibrate haskell   ack-3-5          0.001 s
+  calibrate haskell   ack-3-6          0.001 s
+  calibrate haskell   ack-3-7          0.003 s
+  calibrate haskell   ack-3-8          0.006 s
+  calibrate haskell   ack-3-9          0.050 s
+  calibrate haskell   ack-3-10         0.229 s
+  calibrate haskell   ack-3-11         0.966 s
+  calibrate haskell   ack-3-12         4.115 s
+  calibrate haskell   ack-3-13         17.789 s
+  calibrate haskell   ack-3-14         88.572 s
+  -> haskell ack3 inputs [12, 13]
+  calibrate python    ack-3-2          0.032 s
+  calibrate python    ack-3-3          0.032 s
+  calibrate python    ack-3-4          0.033 s
+  calibrate python    ack-3-5          0.034 s
+  calibrate python    ack-3-6          0.049 s
+  calibrate python    ack-3-7          0.117 s
+  calibrate python    ack-3-8          0.385 s
+  calibrate python    ack-3-9          1.495 s
+  calibrate python    ack-3-10         5.962 s
+  calibrate python    ack-3-11         24.432 s
+  -> python ack3 inputs [10, 11]  (ack-3-12: over 90 s)
+  calibrate pypy      ack-3-2          0.086 s
+  calibrate pypy      ack-3-3          0.094 s
+  calibrate pypy      ack-3-4          0.095 s
+  calibrate pypy      ack-3-5          0.099 s
+  calibrate pypy      ack-3-6          0.119 s
+  calibrate pypy      ack-3-7          0.154 s
+  calibrate pypy      ack-3-8          0.372 s
+  calibrate pypy      ack-3-9          1.394 s
+  calibrate pypy      ack-3-10         6.045 s
+  calibrate pypy      ack-3-11         25.204 s
+  -> pypy ack3 inputs [10, 11]  (next input 12 predicted 93 s > 90 s)
+  calibrate java      ack-3-2          0.064 s
+  calibrate java      ack-3-3          0.062 s
+  calibrate java      ack-3-4          0.070 s
+  calibrate java      ack-3-5          0.066 s
+  calibrate java      ack-3-6          0.066 s
+  calibrate java      ack-3-7          0.068 s
+  calibrate java      ack-3-8          0.069 s
+  calibrate java      ack-3-9          0.079 s
+  calibrate java      ack-3-10         0.129 s
+  calibrate java      ack-3-11         0.307 s
+  calibrate java      ack-3-12         1.091 s
+  calibrate java      ack-3-13         4.419 s
+  calibrate java      ack-3-14         20.649 s
+  -> java ack3 inputs [13, 14]  (ack-3-15: over 90 s)
+  calibrate goi-rev   church-16        0.038 s
+  calibrate goi-rev   church-17        0.072 s
+  calibrate goi-rev   church-18        0.086 s
+  calibrate goi-rev   church-19        0.109 s
+  calibrate goi-rev   church-20        0.354 s
+  calibrate goi-rev   church-21        0.501 s
+  calibrate goi-rev   church-22        0.819 s
+  calibrate goi-rev   church-23        1.392 s
+restored the governor to ondemand
+Traceback (most recent call last):
+  File "/home/willow/LinearSysT-GoI/bench/lang/run.py", line 1548, in <module>
+    main()
+  File "/home/willow/LinearSysT-GoI/bench/lang/run.py", line 1503, in main
+    fin = script_calibrate(h)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/willow/LinearSysT-GoI/bench/lang/run.py", line 1072, in script_calibrate
+    t, ans = h.single(v, item, V.expected(prog, args), timeout=max(cap, a.max_run) if forced else cap)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/willow/LinearSysT-GoI/bench/lang/run.py", line 681, in single
+    cmd = [self.blockrun, str(n), "-" if expect is None else str(expect), "--"] + V.command(version, prog, args)
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/willow/LinearSysT-GoI/bench/lang/versions.py", line 223, in command
+    return [goi_binary(version, prog, args, extra)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/willow/LinearSysT-GoI/bench/lang/versions.py", line 212, in goi_binary
+    sh([CC, "-O2"] + flags + ["-o", exe, src])
+  File "/home/willow/LinearSysT-GoI/bench/lang/versions.py", line 140, in sh
+    raise RuntimeError("build failed: %s\n%s%s" % (" ".join(cmd), r.stdout, r.stderr[-3000:]))
+RuntimeError: build failed: cc -O2 -DSHARE_SUCC -DSTEADY -DSMAX=((1<<24)+4096) -o /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-24 /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-24.c
+/tmp/cc0T7LvS.o: in function `run_once':
+church-24.c:(.text+0x64): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x98): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0xd4): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x180): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x1e4): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x1fc): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x25c): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x2bc): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x2f0): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x32c): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.c:(.text+0x574): additional relocation overflows omitted from the output
+collect2: error: ld returned 1 exit status
+
