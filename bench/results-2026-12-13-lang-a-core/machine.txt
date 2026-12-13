@@ -1,0 +1,25 @@
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5 --estimate-only
+date: 2026-12-13 00:04:35
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3434112 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.0 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": true, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+

@@ -1,0 +1,238 @@
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 00:04:32
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+planning a-core@performance (performance): pilots of 4 items
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=1 ok=1 t_start=3095.648132 t_end=3095.648529 max_rss_kb=1024 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1260 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=1260 ok=1260 t_start=3095.651241 t_end=3096.027241 max_rss_kb=1072 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=1 ok=1 t_start=3096.067347 t_end=3096.067726 max_rss_kb=1024 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1320 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=1320 ok=1320 t_start=3096.070368 t_end=3096.489579 max_rss_kb=1088 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=1 ok=1 t_start=3096.536291 t_end=3096.536739 max_rss_kb=1024 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1117 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=1117 ok=1117 t_start=3096.539099 t_end=3096.931921 max_rss_kb=1088 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=1 ok=1 t_start=3096.954928 t_end=3096.956039 max_rss_kb=5904 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 451 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=451 ok=451 t_start=3096.959892 t_end=3097.390465 max_rss_kb=5920 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=1 ok=1 t_start=3097.425735 t_end=3097.453542 max_rss_kb=10512 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 18 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=18 ok=18 t_start=3097.459011 t_end=3097.959178 max_rss_kb=10512 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=1 ok=1 t_start=3097.962130 t_end=3098.044500 max_rss_kb=54992 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 7 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=7 ok=7 t_start=3098.077549 t_end=3098.653612 max_rss_kb=55184 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=1 ok=1 t_start=3098.693038 t_end=3098.754436 max_rss_kb=36624 result=9
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 9 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=9 ok=9 t_start=3098.758265 t_end=3099.322048 max_rss_kb=36640 result=9
+
+  ack-2-3                  A  N=20000 (fastest goi-rev 0.000298 s; slowest pypy block 1646 s)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=1 ok=1 t_start=3099.376791 t_end=3099.378631 max_rss_kb=1024 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 272 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=272 ok=272 t_start=3099.381795 t_end=3099.835582 max_rss_kb=1072 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=1 ok=1 t_start=3099.847740 t_end=3099.848116 max_rss_kb=1072 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1330 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=1330 ok=1330 t_start=3099.850747 t_end=3100.285488 max_rss_kb=1088 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=1 ok=1 t_start=3100.316652 t_end=3100.317080 max_rss_kb=1024 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1169 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=1169 ok=1169 t_start=3100.319432 t_end=3100.733502 max_rss_kb=1072 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=1 ok=1 t_start=3100.785246 t_end=3100.786336 max_rss_kb=5904 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 459 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=459 ok=459 t_start=3100.790167 t_end=3101.217561 max_rss_kb=5920 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=1 ok=1 t_start=3101.255989 t_end=3101.283911 max_rss_kb=10512 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 18 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=18 ok=18 t_start=3101.289245 t_end=3101.790918 max_rss_kb=10512 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=1 ok=1 t_start=3101.794376 t_end=3101.877276 max_rss_kb=54992 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 7 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=7 ok=7 t_start=3101.909764 t_end=3102.490786 max_rss_kb=55088 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=1 ok=1 t_start=3102.525229 t_end=3102.585244 max_rss_kb=36624 result=29
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 9 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=9 ok=9 t_start=3102.590448 t_end=3103.152056 max_rss_kb=36640 result=29
+
+  ack-3-2                  A  N=10000 (fastest goi-jump 0.000327 s; slowest pypy block 830 s)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=1 ok=1 t_start=3103.156082 t_end=3103.192234 max_rss_kb=2096 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 14 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=14 ok=14 t_start=3103.221551 t_end=3103.734831 max_rss_kb=2048 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=1 ok=1 t_start=3103.738940 t_end=3103.873342 max_rss_kb=2560 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 4 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=4 ok=4 t_start=3103.904509 t_end=3104.442771 max_rss_kb=2608 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=1 ok=1 t_start=3104.469857 t_end=3104.470735 max_rss_kb=1024 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 570 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=570 ok=570 t_start=3104.474697 t_end=3104.931495 max_rss_kb=1088 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=1 ok=1 t_start=3104.940421 t_end=3104.943652 max_rss_kb=6400 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 155 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=155 ok=155 t_start=3104.949609 t_end=3105.453577 max_rss_kb=6400 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=1 ok=1 t_start=3105.458834 t_end=3105.506396 max_rss_kb=10512 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 11 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=11 ok=11 t_start=3105.524171 t_end=3106.042466 max_rss_kb=10512 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=1 ok=1 t_start=3106.057545 t_end=3106.200597 max_rss_kb=61184 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 4 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=4 ok=4 t_start=3106.223021 t_end=3106.797307 max_rss_kb=61232 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=1 ok=1 t_start=3106.838461 t_end=3106.936698 max_rss_kb=38656 result=65536
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 6 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=6 ok=6 t_start=3106.953769 t_end=3107.542345 max_rss_kb=38688 result=65536
+
+  church-16                A  N=5000 (fastest c 0.000801 s; slowest pypy block 718 s)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty
+n=1 ok=1 t_start=3107.569483 t_end=3107.569856 max_rss_kb=1072 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1341 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty
+n=1341 ok=1341 t_start=3107.572372 t_end=3107.962012 max_rss_kb=1088 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty
+n=1 ok=1 t_start=3107.988376 t_end=3107.988729 max_rss_kb=1072 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1417 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty
+n=1417 ok=1417 t_start=3107.991306 t_end=3108.414182 max_rss_kb=1088 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+n=1 ok=1 t_start=3108.457110 t_end=3108.457527 max_rss_kb=1072 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1200 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+n=1200 ok=1200 t_start=3108.459906 t_end=3108.886286 max_rss_kb=1072 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty
+n=1 ok=1 t_start=3108.925738 t_end=3108.926806 max_rss_kb=5392 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 469 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty
+n=469 ok=469 t_start=3108.930678 t_end=3109.363239 max_rss_kb=5408 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 0 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=1 ok=1 t_start=3109.396492 t_end=3109.424250 max_rss_kb=10496 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 19 0 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=19 ok=19 t_start=3109.429777 t_end=3109.960983 max_rss_kb=10496 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 0 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=1 ok=1 t_start=3109.995171 t_end=3110.077208 max_rss_kb=54992 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 7 0 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=7 ok=7 t_start=3110.110561 t_end=3110.688754 max_rss_kb=55088 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 0 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+n=1 ok=1 t_start=3110.726075 t_end=3110.787788 max_rss_kb=36640 result=0
+
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 9 0 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+n=9 ok=9 t_start=3110.791305 t_end=3111.357712 max_rss_kb=36640 result=0
+
+  empty                    A  N=20000 (fastest goi-rev 0.000291 s; slowest pypy block 1652 s)
+estimate a-core@performance: 140 launches left in about 93 batches, 1066 min
+ESTIMATE: 1066 min in all (17.8 h); --max-minutes 45 per invocation, so about 24 invocation(s)
+restored the governor to ondemand

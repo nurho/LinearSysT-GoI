@@ -1,0 +1,13 @@
+script,job,condition,item,version,reason
+b-ack3,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack3,b-ack3@performance,performance,ack-3-12,goi-rev,no calibration for this input (beyond the points measured)
+b-ack3,b-ack3@performance,performance,ack-3-3,goi-jump,single run 0.000412 s is under 3 s: no runs under 3 s in B
+b-ack3,b-ack3@performance,performance,ack-3-3,c,single run 0.000445 s is under 3 s: no runs under 3 s in B
+b-ack3,b-ack3@performance,performance,ack-3-12,c,single run 0.532 s is under 3 s: no runs under 3 s in B
+b-ack3,b-ack3@performance,performance,ack-3-3,haskell,single run 0.00109 s is under 3 s: no runs under 3 s in B
+b-ack3,b-ack3@performance,performance,ack-3-3,python,single run 0.0322 s is under 3 s: no runs under 3 s in B
+b-ack3,b-ack3@performance,performance,ack-3-3,pypy,single run 0.0945 s is under 3 s: no runs under 3 s in B
+b-ack3,b-ack3@performance,performance,ack-3-3,java,single run 0.0621 s is under 3 s: no runs under 3 s in B
+b-ack3,b-ack3@performance,performance,ack-3-12,java,single run 1.09 s is under 3 s: no runs under 3 s in B
+b-ack3,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack3,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs

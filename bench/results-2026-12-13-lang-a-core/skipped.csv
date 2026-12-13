@@ -1,0 +1,2 @@
+script,job,condition,item,version,reason
+a-core,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs

@@ -1,0 +1,12 @@
+script,job,condition,item,version,reason
+b-church,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-church,b-church@performance,performance,church-24,goi-rev,single run 2.01 s is under 3 s: no runs under 3 s in B
+b-church,b-church@performance,performance,church,goi-rev,no input of 3 s or more (church-24 does not link: s stacks over 4 GB of .bss)
+b-church,b-church@performance,performance,church-24,c,single run 0.112 s is under 3 s: no runs under 3 s in B
+b-church,b-church@performance,performance,church,c,no input of 3 s or more (grid ends)
+b-church,b-church@performance,performance,church-24,haskell,single run 0.443 s is under 3 s: no runs under 3 s in B
+b-church,b-church@performance,performance,church,haskell,no input of 3 s or more (grid ends)
+b-church,b-church@performance,performance,church-24,pypy,single run 1.85 s is under 3 s: no runs under 3 s in B
+b-church,b-church@performance,performance,church,pypy,no input of 3 s or more (grid ends)
+b-church,b-church@performance,performance,church-24,java,single run 0.35 s is under 3 s: no runs under 3 s in B
+b-church,b-church@performance,performance,church,java,no input of 3 s or more (grid ends)

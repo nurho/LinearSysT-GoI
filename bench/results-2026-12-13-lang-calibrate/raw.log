@@ -1,0 +1,317 @@
+=== run.py calibrate, session 8c290523-20261213, 2026-12-13 00:03:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-calibrate
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+calibrate: 7 versions x 3 families; each climbs its input until a run takes 30 s (or 90 s would be passed); about 26 min
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=1 ok=1 t_start=3058.764417 t_end=3058.807911 max_rss_kb=2048 result=65536
+
+  calibrate goi-rev   church-16        0.043 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-17
+n=1 ok=1 t_start=3058.830248 t_end=3058.895658 max_rss_kb=3584 result=131072
+
+  calibrate goi-rev   church-17        0.065 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-18
+n=1 ok=1 t_start=3058.945936 t_end=3059.034949 max_rss_kb=5632 result=262144
+
+  calibrate goi-rev   church-18        0.089 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-19
+n=1 ok=1 t_start=3059.061651 t_end=3059.173956 max_rss_kb=9728 result=524288
+
+  calibrate goi-rev   church-19        0.112 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-20
+n=1 ok=1 t_start=3059.177320 t_end=3059.529481 max_rss_kb=17968 result=1048576
+
+  calibrate goi-rev   church-20        0.352 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-21
+n=1 ok=1 t_start=3059.543225 t_end=3060.031065 max_rss_kb=34304 result=2097152
+
+  calibrate goi-rev   church-21        0.488 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-22
+n=1 ok=1 t_start=3060.045495 t_end=3061.011913 max_rss_kb=67072 result=4194304
+
+  calibrate goi-rev   church-22        0.966 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-23
+n=1 ok=1 t_start=3061.047900 t_end=3062.454478 max_rss_kb=132624 result=8388608
+
+  calibrate goi-rev   church-23        1.407 s
+  -> goi-rev church inputs []  (church-24 does not link: s stacks over 4 GB of .bss)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=1 ok=1 t_start=3062.466389 t_end=3062.601039 max_rss_kb=2560 result=65536
+
+  calibrate goi-jump  church-16        0.135 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-17
+n=1 ok=1 t_start=3062.632168 t_end=3062.790961 max_rss_kb=4112 result=131072
+
+  calibrate goi-jump  church-17        0.159 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-18
+n=1 ok=1 t_start=3062.798012 t_end=3062.992171 max_rss_kb=7184 result=262144
+
+  calibrate goi-jump  church-18        0.194 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-19
+n=1 ok=1 t_start=3063.013912 t_end=3063.265737 max_rss_kb=13328 result=524288
+
+  calibrate goi-jump  church-19        0.252 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-20
+n=1 ok=1 t_start=3063.279904 t_end=3064.029512 max_rss_kb=25616 result=1048576
+
+  calibrate goi-jump  church-20        0.750 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-21
+n=1 ok=1 t_start=3064.045862 t_end=3065.080680 max_rss_kb=50192 result=2097152
+
+  calibrate goi-jump  church-21        1.035 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-22
+n=1 ok=1 t_start=3065.111656 t_end=3066.485950 max_rss_kb=99344 result=4194304
+
+  calibrate goi-jump  church-22        1.374 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-23
+n=1 ok=1 t_start=3069.572101 t_end=3072.115246 max_rss_kb=197648 result=8388608
+
+  calibrate goi-jump  church-23        2.543 s
+  -> goi-jump church inputs [24]  (church-24 not built for the GoI versions (see goi-rev))
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=1 ok=1 t_start=3072.142919 t_end=3072.143779 max_rss_kb=1072 result=65536
+
+  calibrate c         church-16        0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 17
+n=1 ok=1 t_start=3072.145854 t_end=3072.147135 max_rss_kb=1088 result=131072
+
+  calibrate c         church-17        0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 18
+n=1 ok=1 t_start=3072.151059 t_end=3072.153225 max_rss_kb=1024 result=262144
+
+  calibrate c         church-18        0.002 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 19
+n=1 ok=1 t_start=3072.156098 t_end=3072.159989 max_rss_kb=1024 result=524288
+
+  calibrate c         church-19        0.004 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 20
+n=1 ok=1 t_start=3072.167821 t_end=3072.175432 max_rss_kb=1024 result=1048576
+
+  calibrate c         church-20        0.008 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 21
+n=1 ok=1 t_start=3072.185020 t_end=3072.203223 max_rss_kb=11264 result=2097152
+
+  calibrate c         church-21        0.018 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 22
+n=1 ok=1 t_start=3072.218572 t_end=3072.247167 max_rss_kb=1024 result=4194304
+
+  calibrate c         church-22        0.029 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 23
+n=1 ok=1 t_start=3072.252085 t_end=3072.313059 max_rss_kb=15408 result=8388608
+
+  calibrate c         church-23        0.061 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 24
+n=1 ok=1 t_start=3072.317712 t_end=3072.429331 max_rss_kb=1024 result=16777216
+
+  calibrate c         church-24        0.112 s
+  -> c church inputs []
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=1 ok=1 t_start=3072.438378 t_end=3072.441474 max_rss_kb=6400 result=65536
+
+  calibrate haskell   church-16        0.003 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 17
+n=1 ok=1 t_start=3072.447674 t_end=3072.452261 max_rss_kb=6400 result=131072
+
+  calibrate haskell   church-17        0.005 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 18
+n=1 ok=1 t_start=3072.456990 t_end=3072.466312 max_rss_kb=6400 result=262144
+
+  calibrate haskell   church-18        0.009 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 19
+n=1 ok=1 t_start=3072.474525 t_end=3072.490657 max_rss_kb=6928 result=524288
+
+  calibrate haskell   church-19        0.016 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 20
+n=1 ok=1 t_start=3072.508215 t_end=3072.537794 max_rss_kb=6928 result=1048576
+
+  calibrate haskell   church-20        0.030 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 21
+n=1 ok=1 t_start=3072.541783 t_end=3072.597371 max_rss_kb=6928 result=2097152
+
+  calibrate haskell   church-21        0.056 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 22
+n=1 ok=1 t_start=3072.607368 t_end=3072.719172 max_rss_kb=6928 result=4194304
+
+  calibrate haskell   church-22        0.112 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 23
+n=1 ok=1 t_start=3072.722979 t_end=3072.915664 max_rss_kb=6912 result=8388608
+
+  calibrate haskell   church-23        0.193 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 24
+n=1 ok=1 t_start=3072.938682 t_end=3073.381220 max_rss_kb=6928 result=16777216
+
+  calibrate haskell   church-24        0.443 s
+  -> haskell church inputs []
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=1 ok=1 t_start=3073.440456 t_end=3073.487612 max_rss_kb=10512 result=65536
+
+  calibrate python    church-16        0.047 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 17
+n=1 ok=1 t_start=3073.506013 t_end=3073.572672 max_rss_kb=10512 result=131072
+
+  calibrate python    church-17        0.067 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 18
+n=1 ok=1 t_start=3073.621670 t_end=3073.726760 max_rss_kb=10512 result=262144
+
+  calibrate python    church-18        0.105 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 19
+n=1 ok=1 t_start=3073.737335 t_end=3073.918196 max_rss_kb=10512 result=524288
+
+  calibrate python    church-19        0.181 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 20
+n=1 ok=1 t_start=3073.953028 t_end=3074.288962 max_rss_kb=10512 result=1048576
+
+  calibrate python    church-20        0.336 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 21
+n=1 ok=1 t_start=3074.318877 t_end=3075.070402 max_rss_kb=10512 result=2097152
+
+  calibrate python    church-21        0.752 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 22
+n=1 ok=1 t_start=3075.084617 t_end=3076.332515 max_rss_kb=10512 result=4194304
+
+  calibrate python    church-22        1.248 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 23
+n=1 ok=1 t_start=3076.350467 t_end=3079.012667 max_rss_kb=10496 result=8388608
+
+  calibrate python    church-23        2.662 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=3079.016471 t_end=3083.976740 max_rss_kb=10512 result=16777216
+
+  calibrate python    church-24        4.960 s
+  -> python church inputs [24]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=1 ok=1 t_start=3084.101145 t_end=3084.246817 max_rss_kb=61696 result=65536
+
+  calibrate pypy      church-16        0.146 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 17
+n=1 ok=1 t_start=3084.266775 t_end=3084.432757 max_rss_kb=62256 result=131072
+
+  calibrate pypy      church-17        0.166 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 18
+n=1 ok=1 t_start=3084.482610 t_end=3084.671280 max_rss_kb=62768 result=262144
+
+  calibrate pypy      church-18        0.189 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 19
+n=1 ok=1 t_start=3084.698390 t_end=3084.911021 max_rss_kb=62720 result=524288
+
+  calibrate pypy      church-19        0.213 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 20
+n=1 ok=1 t_start=3084.914147 t_end=3085.171074 max_rss_kb=62720 result=1048576
+
+  calibrate pypy      church-20        0.257 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 21
+n=1 ok=1 t_start=3085.180065 t_end=3085.607368 max_rss_kb=63232 result=2097152
+
+  calibrate pypy      church-21        0.427 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 22
+n=1 ok=1 t_start=3085.646128 t_end=3086.214169 max_rss_kb=62720 result=4194304
+
+  calibrate pypy      church-22        0.568 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 23
+n=1 ok=1 t_start=3086.261892 t_end=3087.443282 max_rss_kb=63744 result=8388608
+
+  calibrate pypy      church-23        1.181 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=3087.477771 t_end=3089.326034 max_rss_kb=61184 result=16777216
+
+  calibrate pypy      church-24        1.848 s
+  -> pypy church inputs []
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=1 ok=1 t_start=3089.461893 t_end=3089.562580 max_rss_kb=38688 result=65536
+
+  calibrate java      church-16        0.101 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 17
+n=1 ok=1 t_start=3089.577383 t_end=3089.689942 max_rss_kb=40224 result=131072
+
+  calibrate java      church-17        0.113 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 18
+n=1 ok=1 t_start=3089.692916 t_end=3089.834448 max_rss_kb=43808 result=262144
+
+  calibrate java      church-18        0.142 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 19
+n=1 ok=1 t_start=3089.858501 t_end=3090.002859 max_rss_kb=49952 result=524288
+
+  calibrate java      church-19        0.144 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 20
+n=1 ok=1 t_start=3090.024137 t_end=3090.175241 max_rss_kb=54576 result=1048576
+
+  calibrate java      church-20        0.151 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 21
+n=1 ok=1 t_start=3090.189698 t_end=3090.334942 max_rss_kb=54544 result=2097152
+
+  calibrate java      church-21        0.145 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 22
+n=1 ok=1 t_start=3090.355264 t_end=3090.536928 max_rss_kb=55088 result=4194304
+
+  calibrate java      church-22        0.182 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 23
+n=1 ok=1 t_start=3090.571004 t_end=3090.848491 max_rss_kb=54576 result=8388608
+
+  calibrate java      church-23        0.277 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 24
+n=1 ok=1 t_start=3090.886856 t_end=3091.236379 max_rss_kb=55584 result=16777216
+
+  calibrate java      church-24        0.350 s
+  -> java church inputs []
+calibration saved in /home/willow/LinearSysT-GoI/bench/lang/calibration.json
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-calibrate. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-calibrate
+restored the governor to ondemand

@@ -1,0 +1,142 @@
+=== run.py memory, session 8c290523-20261213, 2026-12-13 07:17:25
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.3 ms per reading (43 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+memory: 170 instrumented runs
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+9
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=4 peak_d_words=5 peak_token_bits=642 peak_token_bytes=81 peak_rss_kb=1024 capped=0
+stacksplit ntags=1 peak_i_entries=2 peak_s_entries=2 peak_is_entries=3 s0_entries=2 s0_words=4
+writestats m_bits=722 i_push_words=317 i_update_words=884 s_push_words=298 d_push_words=39 d_update_words=123 total_words=1661 total_bytes=13379
+
+  memory goi-rev   ack-2-3                ok max RSS 1024 kB  memstats.peak_token_bytes=81
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+29
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=6 peak_d_words=15 peak_token_bits=1410 peak_token_bytes=177 peak_rss_kb=1024 capped=0
+stacksplit ntags=1 peak_i_entries=2 peak_s_entries=3 peak_is_entries=4 s0_entries=3 s0_words=6
+writestats m_bits=825668 i_push_words=379764 i_update_words=1040323 s_push_words=363232 d_push_words=33065 d_update_words=132139 total_words=1948523 total_bytes=15691393
+
+  memory goi-rev   ack-3-2                ok max RSS 1024 kB  memstats.peak_token_bytes=177
+  skip goi-rev ack-3-3: memory pass: 227.6 G steps with per-step sampling; measured on the Mac (bench/mac)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+51
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=4 peak_d_words=26 peak_token_bits=1986 peak_token_bytes=249 peak_rss_kb=1024 capped=0
+stacksplit ntags=1 peak_i_entries=2 peak_s_entries=2 peak_is_entries=3 s0_entries=2 s0_words=4
+writestats m_bits=1677721186 i_push_words=771751717 i_update_words=2113928672 s_push_words=738197282 d_push_words=67108871 d_update_words=268435409 total_words=3959421951 total_bytes=31885090757
+
+  memory goi-rev   ack-2-24               ok max RSS 1024 kB  memstats.peak_token_bytes=249
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+65536
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=65577 peak_d_words=2 peak_token_bits=4196997 peak_token_bytes=524625 peak_rss_kb=2112 capped=0
+stacksplit ntags=8 peak_i_entries=1 peak_s_entries=65554 peak_is_entries=65554 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535
+writestats m_bits=31252360 i_push_words=18529254 i_update_words=20636168 s_push_words=17475797 d_push_words=2106915 d_update_words=2172451 total_words=60920585 total_bytes=491271225
+
+  memory goi-rev   church-16              ok max RSS 2112 kB  memstats.peak_token_bytes=524625
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-17.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+131072
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=131113 peak_d_words=2 peak_token_bits=8391301 peak_token_bytes=1048913 peak_rss_kb=3600 capped=0
+stacksplit ntags=10 peak_i_entries=1 peak_s_entries=131090 peak_is_entries=131090 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535 s8_entries=1 s8_words=2 s9_entries=65536 s9_words=65536
+writestats m_bits=35970972 i_push_words=19184614 i_update_words=21422600 s_push_words=18065621 d_push_words=2237987 d_update_words=2369059 total_words=63279881 total_bytes=510735420
+
+  memory goi-rev   church-17              ok max RSS 3600 kB  memstats.peak_token_bytes=1048913
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-18.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+262144
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=262185 peak_d_words=2 peak_token_bits=16779909 peak_token_bytes=2097489 peak_rss_kb=5696 capped=0
+stacksplit ntags=12 peak_i_entries=1 peak_s_entries=262162 peak_is_entries=262162 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535 s8_entries=1 s8_words=2 s9_entries=1 s9_words=1 s10_entries=2 s10_words=4 s11_entries=196608 s11_words=196608
+writestats m_bits=46194588 i_push_words=23509990 i_update_words=26272264 s_push_words=22128853 d_push_words=2762275 d_update_words=3024419 total_words=77697801 total_bytes=627356732
+
+  memory goi-rev   church-18              ok max RSS 5696 kB  memstats.peak_token_bytes=2097489
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-19.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+524288
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=524329 peak_d_words=2 peak_token_bits=33557125 peak_token_bytes=4194641 peak_rss_kb=9744 capped=0
+stacksplit ntags=12 peak_i_entries=1 peak_s_entries=524306 peak_is_entries=524306 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535 s8_entries=1 s8_words=2 s9_entries=1 s9_words=1 s10_entries=3 s10_words=6 s11_entries=458752 s11_words=458752
+writestats m_bits=61923228 i_push_words=29801446 i_update_words=33088008 s_push_words=28158165 d_push_words=3286563 d_update_words=3810851 total_words=98145033 total_bytes=792900668
+
+  memory goi-rev   church-19              ok max RSS 9744 kB  memstats.peak_token_bytes=4194641
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-20.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+1048576
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=1048617 peak_d_words=2 peak_token_bits=67111557 peak_token_bytes=8388945 peak_rss_kb=17936 capped=0
+stacksplit ntags=14 peak_i_entries=1 peak_s_entries=1048594 peak_is_entries=1048594 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535 s8_entries=1 s8_words=2 s9_entries=1 s9_words=1 s10_entries=2 s10_words=4 s11_entries=3 s11_words=3 s12_entries=4 s12_words=8 s13_entries=983040 s13_words=983040
+writestats m_bits=174907292 i_push_words=89701350 i_update_words=99803656 s_push_words=84650197 d_push_words=10102307 d_update_words=11150883 total_words=295408393 total_bytes=2385130556
+
+  memory goi-rev   church-20              ok max RSS 17936 kB  memstats.peak_token_bytes=8388945
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-21.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+2097152
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=2097193 peak_d_words=2 peak_token_bits=134220421 peak_token_bytes=16777553 peak_rss_kb=34352 capped=0
+stacksplit ntags=16 peak_i_entries=1 peak_s_entries=2097170 peak_is_entries=2097170 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535 s8_entries=1 s8_words=2 s9_entries=1 s9_words=1 s10_entries=2 s10_words=4 s11_entries=3 s11_words=3 s12_entries=4 s12_words=8 s13_entries=983040 s13_words=983040 s14_entries=1 s14_words=2 s15_entries=1048576 s15_words=1048576
+writestats m_bits=272687004 i_push_words=100187110 i_update_words=112386568 s_push_words=94087381 d_push_words=12199459 d_update_words=14296611 total_words=333157129 total_bytes=2699342908
+
+  memory goi-rev   church-21              ok max RSS 34352 kB  memstats.peak_token_bytes=16777553
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-22.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+4194304
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=4194346 peak_d_words=2 peak_token_bits=268438211 peak_token_bytes=33554777 peak_rss_kb=67104 capped=0
+stacksplit ntags=14 peak_i_entries=1 peak_s_entries=4194322 peak_is_entries=4194322 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535 s8_entries=1 s8_words=2 s9_entries=1 s9_words=1 s10_entries=1 s10_words=2 s11_entries=3 s11_words=3 s12_entries=6 s12_words=12 s13_entries=4128768 s13_words=4128768
+writestats m_bits=364699548 i_push_words=159169510 i_update_words=175301128 s_push_words=151103701 d_push_words=16131619 d_update_words=20325923 total_words=522031881 total_bytes=4221842492
+
+  memory goi-rev   church-22              ok max RSS 67104 kB  memstats.peak_token_bytes=33554777
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-23.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+8388608
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=8388650 peak_d_words=2 peak_token_bits=536873667 peak_token_bytes=67109209 peak_rss_kb=132656 capped=0
+stacksplit ntags=16 peak_i_entries=1 peak_s_entries=8388626 peak_is_entries=8388626 s0_entries=1 s0_words=2 s1_entries=1 s1_words=1 s2_entries=2 s2_words=4 s3_entries=3 s3_words=3 s4_entries=4 s4_words=8 s5_entries=15 s5_words=15 s6_entries=16 s6_words=32 s7_entries=65535 s7_words=65535 s8_entries=1 s8_words=2 s9_entries=1 s9_words=1 s10_entries=1 s10_words=2 s11_entries=3 s11_words=3 s12_entries=6 s12_words=12 s13_entries=4128768 s13_words=4128768 s14_entries=1 s14_words=2 s15_entries=4194304 s15_words=4194304
+writestats m_bits=751886236 i_push_words=201112550 i_update_words=225632776 s_push_words=188852437 d_push_words=24520227 d_update_words=32908835 total_words=673026825 total_bytes=5478200380
+
+  memory goi-rev   church-23              ok max RSS 132656 kB  memstats.peak_token_bytes=67109209
+restored the governor to ondemand

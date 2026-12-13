@@ -1,0 +1,904 @@
+=== run.py calibrate, session 8c290523-20261212, 2026-12-12 23:33:26
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-12-lang-calibrate
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.5 ms per reading (44 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+calibrate: 7 versions x 3 families; each climbs its input until a run takes 30 s (or 90 s would be passed); about 26 min
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-22
+n=1 ok=1 t_start=1229.804263 t_end=1230.636640 max_rss_kb=67072 result=4194304
+
+church 23, 24: included (goi-rev church 22 0.83 s; MemAvailable 3427205120)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=1 ok=1 t_start=1230.670784 t_end=1230.671171 max_rss_kb=1024 result=9
+
+  calibrate goi-rev   ack-2-3          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 19 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-8
+n=1 ok=1 t_start=1230.821359 t_end=1230.821792 max_rss_kb=1072 result=19
+
+  calibrate goi-rev   ack-2-8          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 51 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-24
+n=1 ok=1 t_start=1230.971346 t_end=1233.694593 max_rss_kb=1024 result=51
+
+  calibrate goi-rev   ack-2-24         2.723 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 71 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-34
+
+  -> goi-rev ack2 inputs [34]  (ack-2-34: over 90 s)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=1 ok=1 t_start=1323.898843 t_end=1323.899243 max_rss_kb=1024 result=9
+
+  calibrate goi-jump  ack-2-3          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 19 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-8
+n=1 ok=1 t_start=1324.330506 t_end=1324.330927 max_rss_kb=1072 result=19
+
+  calibrate goi-jump  ack-2-8          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 51 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-24
+n=1 ok=1 t_start=1324.333585 t_end=1324.333984 max_rss_kb=1024 result=51
+
+  calibrate goi-jump  ack-2-24         0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-68
+n=1 ok=1 t_start=1324.765436 t_end=1324.765976 max_rss_kb=1024 result=139
+
+  calibrate goi-jump  ack-2-68         0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 387 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-192
+n=1 ok=1 t_start=1325.197105 t_end=1325.198424 max_rss_kb=1024 result=387
+
+  calibrate goi-jump  ack-2-192        0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1089 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-543
+n=1 ok=1 t_start=1325.631812 t_end=1325.639425 max_rss_kb=1024 result=1089
+
+  calibrate goi-jump  ack-2-543        0.008 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 3075 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-1536
+n=1 ok=1 t_start=1326.076069 t_end=1326.133475 max_rss_kb=1024 result=3075
+
+  calibrate goi-jump  ack-2-1536       0.057 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4347 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-2172
+n=1 ok=1 t_start=1326.568322 t_end=1326.682434 max_rss_kb=1536 result=4347
+
+  calibrate goi-jump  ack-2-2172       0.114 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 6147 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3072
+n=1 ok=1 t_start=1327.160345 t_end=1327.388494 max_rss_kb=1536 result=6147
+
+  calibrate goi-jump  ack-2-3072       0.228 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8691 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-4344
+n=1 ok=1 t_start=1327.853075 t_end=1328.313529 max_rss_kb=1536 result=8691
+
+  calibrate goi-jump  ack-2-4344       0.460 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 12291 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-6144
+n=1 ok=1 t_start=1328.744328 t_end=1329.664525 max_rss_kb=2048 result=12291
+
+  calibrate goi-jump  ack-2-6144       0.920 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 17381 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-8689
+n=1 ok=1 t_start=1330.137220 t_end=1331.977341 max_rss_kb=2560 result=17381
+
+  calibrate goi-jump  ack-2-8689       1.840 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 24579 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-12288
+n=1 ok=1 t_start=1332.430275 t_end=1336.066200 max_rss_kb=3072 result=24579
+
+  calibrate goi-jump  ack-2-12288      3.636 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 34759 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-17378
+n=1 ok=1 t_start=1336.522541 t_end=1343.881439 max_rss_kb=3584 result=34759
+
+  calibrate goi-jump  ack-2-17378      7.359 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 49155 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-24576
+n=1 ok=1 t_start=1344.319528 t_end=1358.855262 max_rss_kb=5120 result=49155
+
+  calibrate goi-jump  ack-2-24576      14.536 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 69515 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-34756
+n=1 ok=1 t_start=1359.315839 t_end=1388.762148 max_rss_kb=6144 result=69515
+
+  calibrate goi-jump  ack-2-34756      29.446 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 98307 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-49152
+n=1 ok=1 t_start=1389.213167 t_end=1447.302969 max_rss_kb=8752 result=98307
+
+  calibrate goi-jump  ack-2-49152      58.090 s
+  -> goi-jump ack2 inputs [12288, 17378, 34756]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=1 ok=1 t_start=1447.339209 t_end=1447.339651 max_rss_kb=1024 result=9
+
+  calibrate c         ack-2-3          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 19 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 8
+n=1 ok=1 t_start=1447.342098 t_end=1447.342526 max_rss_kb=1024 result=19
+
+  calibrate c         ack-2-8          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 51 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 24
+n=1 ok=1 t_start=1447.345079 t_end=1447.345558 max_rss_kb=1024 result=51
+
+  calibrate c         ack-2-24         0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 68
+n=1 ok=1 t_start=1447.348097 t_end=1447.348532 max_rss_kb=1072 result=139
+
+  calibrate c         ack-2-68         0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 387 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 192
+n=1 ok=1 t_start=1447.351011 t_end=1447.351477 max_rss_kb=1024 result=387
+
+  calibrate c         ack-2-192        0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1089 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 543
+n=1 ok=1 t_start=1447.353894 t_end=1447.354748 max_rss_kb=1024 result=1089
+
+  calibrate c         ack-2-543        0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 3075 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 1536
+n=1 ok=1 t_start=1447.356792 t_end=1447.360825 max_rss_kb=1072 result=3075
+
+  calibrate c         ack-2-1536       0.004 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8691 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 4344
+n=1 ok=1 t_start=1447.367021 t_end=1447.399246 max_rss_kb=1072 result=8691
+
+  calibrate c         ack-2-4344       0.032 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 24579 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 12288
+n=1 ok=1 t_start=1447.432557 t_end=1447.660674 max_rss_kb=1024 result=24579
+
+  calibrate c         ack-2-12288      0.228 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 34759 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 17378
+n=1 ok=1 t_start=1447.698233 t_end=1448.150474 max_rss_kb=1536 result=34759
+
+  calibrate c         ack-2-17378      0.452 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 49155 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 24576
+n=1 ok=1 t_start=1448.164190 t_end=1449.064893 max_rss_kb=1584 result=49155
+
+  calibrate c         ack-2-24576      0.901 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 69515 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 34756
+n=1 ok=1 t_start=1449.080205 t_end=1450.879121 max_rss_kb=1584 result=69515
+
+  calibrate c         ack-2-34756      1.799 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 98307 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 49152
+n=1 ok=1 t_start=1450.896239 t_end=1454.486126 max_rss_kb=2048 result=98307
+
+  calibrate c         ack-2-49152      3.590 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139025 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 69511
+n=1 ok=1 t_start=1454.512379 t_end=1461.686638 max_rss_kb=2560 result=139025
+
+  calibrate c         ack-2-69511      7.174 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 196611 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 98304
+n=1 ok=1 t_start=1461.729280 t_end=1476.100710 max_rss_kb=3120 result=196611
+
+  calibrate c         ack-2-98304      14.371 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 278049 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 139023
+n=1 ok=1 t_start=1476.147475 t_end=1505.052390 max_rss_kb=4144 result=278049
+
+  calibrate c         ack-2-139023     28.905 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 393219 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 196608
+n=1 ok=1 t_start=1505.067889 t_end=1563.517242 max_rss_kb=5120 result=393219
+
+  calibrate c         ack-2-196608     58.449 s
+  -> c ack2 inputs [49152, 69511, 139023]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=1 ok=1 t_start=1563.546164 t_end=1563.547319 max_rss_kb=5920 result=9
+
+  calibrate haskell   ack-2-3          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 19 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 8
+n=1 ok=1 t_start=1563.551151 t_end=1563.552392 max_rss_kb=5920 result=19
+
+  calibrate haskell   ack-2-8          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 51 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 24
+n=1 ok=1 t_start=1563.556314 t_end=1563.557420 max_rss_kb=5920 result=51
+
+  calibrate haskell   ack-2-24         0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 68
+n=1 ok=1 t_start=1563.561402 t_end=1563.562498 max_rss_kb=5904 result=139
+
+  calibrate haskell   ack-2-68         0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 387 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 192
+n=1 ok=1 t_start=1563.566492 t_end=1563.568388 max_rss_kb=5920 result=387
+
+  calibrate haskell   ack-2-192        0.002 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1089 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 543
+n=1 ok=1 t_start=1563.572928 t_end=1563.575478 max_rss_kb=5904 result=1089
+
+  calibrate haskell   ack-2-543        0.003 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 3075 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 1536
+n=1 ok=1 t_start=1563.578031 t_end=1563.603490 max_rss_kb=6928 result=3075
+
+  calibrate haskell   ack-2-1536       0.025 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8691 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 4344
+n=1 ok=1 t_start=1563.611522 t_end=1563.816146 max_rss_kb=7440 result=8691
+
+  calibrate haskell   ack-2-4344       0.205 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 12291 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 6144
+n=1 ok=1 t_start=1563.827203 t_end=1564.241897 max_rss_kb=7424 result=12291
+
+  calibrate haskell   ack-2-6144       0.415 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 17381 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 8689
+n=1 ok=1 t_start=1564.293191 t_end=1565.132932 max_rss_kb=7440 result=17381
+
+  calibrate haskell   ack-2-8689       0.840 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 24579 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 12288
+n=1 ok=1 t_start=1565.159175 t_end=1566.868478 max_rss_kb=7936 result=24579
+
+  calibrate haskell   ack-2-12288      1.709 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 34759 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 17378
+n=1 ok=1 t_start=1566.875097 t_end=1570.428937 max_rss_kb=7936 result=34759
+
+  calibrate haskell   ack-2-17378      3.554 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 49155 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 24576
+n=1 ok=1 t_start=1570.441151 t_end=1577.928721 max_rss_kb=8976 result=49155
+
+  calibrate haskell   ack-2-24576      7.488 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 69515 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 34756
+n=1 ok=1 t_start=1577.944491 t_end=1594.031209 max_rss_kb=10000 result=69515
+
+  calibrate haskell   ack-2-34756      16.087 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 98307 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 49152
+n=1 ok=1 t_start=1594.062499 t_end=1628.845311 max_rss_kb=10000 result=98307
+
+  calibrate haskell   ack-2-49152      34.783 s
+  -> haskell ack2 inputs [17378, 24576, 49152]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=1 ok=1 t_start=1628.950095 t_end=1628.977752 max_rss_kb=10496 result=9
+
+  calibrate python    ack-2-3          0.028 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 19 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 8
+n=1 ok=1 t_start=1628.983510 t_end=1629.015230 max_rss_kb=10512 result=19
+
+  calibrate python    ack-2-8          0.032 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 51 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 24
+n=1 ok=1 t_start=1629.049027 t_end=1629.080864 max_rss_kb=10512 result=51
+
+  calibrate python    ack-2-24         0.032 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 68
+n=1 ok=1 t_start=1629.114543 t_end=1629.147384 max_rss_kb=10496 result=139
+
+  calibrate python    ack-2-68         0.033 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 387 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 192
+n=1 ok=1 t_start=1629.180059 t_end=1629.217922 max_rss_kb=10512 result=387
+
+  calibrate python    ack-2-192        0.038 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1089 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 543
+n=1 ok=1 t_start=1629.245583 t_end=1629.350455 max_rss_kb=10512 result=1089
+
+  calibrate python    ack-2-543        0.105 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1539 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 768
+n=1 ok=1 t_start=1629.361220 t_end=1629.543108 max_rss_kb=10512 result=1539
+
+  calibrate python    ack-2-768        0.182 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2175 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 1086
+n=1 ok=1 t_start=1629.577003 t_end=1629.913766 max_rss_kb=11024 result=2175
+
+  calibrate python    ack-2-1086       0.337 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 3075 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 1536
+n=1 ok=1 t_start=1629.942877 t_end=1630.594887 max_rss_kb=11024 result=3075
+
+  calibrate python    ack-2-1536       0.652 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4347 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 2172
+n=1 ok=1 t_start=1630.608628 t_end=1631.885245 max_rss_kb=11024 result=4347
+
+  calibrate python    ack-2-2172       1.277 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 6147 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3072
+n=1 ok=1 t_start=1631.924596 t_end=1634.471006 max_rss_kb=11008 result=6147
+
+  calibrate python    ack-2-3072       2.546 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8691 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 4344
+n=1 ok=1 t_start=1634.490556 t_end=1639.588897 max_rss_kb=11488 result=8691
+
+  calibrate python    ack-2-4344       5.098 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 12291 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 6144
+n=1 ok=1 t_start=1639.606929 t_end=1649.916742 max_rss_kb=12000 result=12291
+
+  calibrate python    ack-2-6144       10.310 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 17381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 8689
+n=1 ok=1 t_start=1649.924130 t_end=1670.798260 max_rss_kb=13024 result=17381
+
+  calibrate python    ack-2-8689       20.874 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 24579 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 12288
+n=1 ok=1 t_start=1670.843019 t_end=1713.245182 max_rss_kb=14544 result=24579
+
+  calibrate python    ack-2-12288      42.402 s
+  -> python ack2 inputs [4344, 6144, 12288]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=1 ok=1 t_start=1713.381690 t_end=1713.464742 max_rss_kb=55152 result=9
+
+  calibrate pypy      ack-2-3          0.083 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 11 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 4
+n=1 ok=1 t_start=1713.497157 t_end=1713.582260 max_rss_kb=55152 result=11
+
+  calibrate pypy      ack-2-4          0.085 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 15 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 6
+n=1 ok=1 t_start=1713.612701 t_end=1713.698755 max_rss_kb=55152 result=15
+
+  calibrate pypy      ack-2-6          0.086 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 19 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 8
+n=1 ok=1 t_start=1713.728326 t_end=1713.815448 max_rss_kb=55152 result=19
+
+  calibrate pypy      ack-2-8          0.087 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 27 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 12
+n=1 ok=1 t_start=1713.843967 t_end=1713.930108 max_rss_kb=55152 result=27
+
+  calibrate pypy      ack-2-12         0.086 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 37 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 17
+n=1 ok=1 t_start=1713.959720 t_end=1714.046215 max_rss_kb=55152 result=37
+
+  calibrate pypy      ack-2-17         0.086 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 51 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 24
+n=1 ok=1 t_start=1714.075301 t_end=1714.163148 max_rss_kb=55136 result=51
+
+  calibrate pypy      ack-2-24         0.088 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 71 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 34
+n=1 ok=1 t_start=1714.190829 t_end=1714.284485 max_rss_kb=56224 result=71
+
+  calibrate pypy      ack-2-34         0.094 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 99 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 48
+n=1 ok=1 t_start=1714.306439 t_end=1714.402074 max_rss_kb=56736 result=99
+
+  calibrate pypy      ack-2-48         0.096 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 68
+n=1 ok=1 t_start=1714.422056 t_end=1714.517240 max_rss_kb=56736 result=139
+
+  calibrate pypy      ack-2-68         0.095 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 195 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 96
+n=1 ok=1 t_start=1714.537678 t_end=1714.632546 max_rss_kb=56736 result=195
+
+  calibrate pypy      ack-2-96         0.095 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 275 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 136
+n=1 ok=1 t_start=1714.653279 t_end=1714.750958 max_rss_kb=57248 result=275
+
+  calibrate pypy      ack-2-136        0.098 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 387 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 192
+n=1 ok=1 t_start=1714.768956 t_end=1714.868880 max_rss_kb=57248 result=387
+
+  calibrate pypy      ack-2-192        0.100 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 547 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 272
+n=1 ok=1 t_start=1714.884520 t_end=1715.027189 max_rss_kb=66944 result=547
+
+  calibrate pypy      ack-2-272        0.143 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 771 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 384
+n=1 ok=1 t_start=1715.050271 t_end=1715.176791 max_rss_kb=58768 result=771
+
+  calibrate pypy      ack-2-384        0.127 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1089 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 543
+n=1 ok=1 t_start=1715.216023 t_end=1715.365907 max_rss_kb=64384 result=1089
+
+  calibrate pypy      ack-2-543        0.150 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1539 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 768
+n=1 ok=1 t_start=1715.381625 t_end=1715.599767 max_rss_kb=61840 result=1539
+
+  calibrate pypy      ack-2-768        0.218 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2175 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 1086
+n=1 ok=1 t_start=1715.647401 t_end=1716.002767 max_rss_kb=62352 result=2175
+
+  calibrate pypy      ack-2-1086       0.355 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 3075 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 1536
+n=1 ok=1 t_start=1716.013296 t_end=1716.646509 max_rss_kb=62880 result=3075
+
+  calibrate pypy      ack-2-1536       0.633 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4347 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 2172
+n=1 ok=1 t_start=1716.678971 t_end=1718.213554 max_rss_kb=65440 result=4347
+
+  calibrate pypy      ack-2-2172       1.535 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 6147 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3072
+n=1 ok=1 t_start=1718.244749 t_end=1722.490649 max_rss_kb=72848 result=6147
+
+  calibrate pypy      ack-2-3072       4.246 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8691 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 4344
+n=1 ok=1 t_start=1722.511138 t_end=1734.093324 max_rss_kb=81120 result=8691
+
+  calibrate pypy      ack-2-4344       11.582 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 12291 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 6144
+n=1 ok=1 t_start=1734.128839 t_end=1763.561802 max_rss_kb=87392 result=12291
+
+  calibrate pypy      ack-2-6144       29.433 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 17381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 8689
+n=1 ok=1 t_start=1763.600097 t_end=1831.759212 max_rss_kb=94896 result=17381
+
+  calibrate pypy      ack-2-8689       68.159 s
+  -> pypy ack2 inputs [3072, 4344, 6144]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=1 ok=1 t_start=1831.894968 t_end=1831.955119 max_rss_kb=36640 result=9
+
+  calibrate java      ack-2-3          0.060 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 11 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 4
+n=1 ok=1 t_start=1831.960373 t_end=1832.027069 max_rss_kb=36640 result=11
+
+  calibrate java      ack-2-4          0.067 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 15 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 6
+n=1 ok=1 t_start=1832.075818 t_end=1832.137792 max_rss_kb=36624 result=15
+
+  calibrate java      ack-2-6          0.062 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 19 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 8
+n=1 ok=1 t_start=1832.141264 t_end=1832.206926 max_rss_kb=36640 result=19
+
+  calibrate java      ack-2-8          0.066 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 27 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 12
+n=1 ok=1 t_start=1832.256757 t_end=1832.324330 max_rss_kb=36640 result=27
+
+  calibrate java      ack-2-12         0.068 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 37 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 17
+n=1 ok=1 t_start=1832.372237 t_end=1832.437063 max_rss_kb=36640 result=37
+
+  calibrate java      ack-2-17         0.065 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 51 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 24
+n=1 ok=1 t_start=1832.487714 t_end=1832.549354 max_rss_kb=36640 result=51
+
+  calibrate java      ack-2-24         0.062 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 71 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 34
+n=1 ok=1 t_start=1832.553115 t_end=1832.617870 max_rss_kb=36640 result=71
+
+  calibrate java      ack-2-34         0.065 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 99 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 48
+n=1 ok=1 t_start=1832.668564 t_end=1832.731228 max_rss_kb=36640 result=99
+
+  calibrate java      ack-2-48         0.063 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 68
+n=1 ok=1 t_start=1832.733980 t_end=1832.797898 max_rss_kb=36640 result=139
+
+  calibrate java      ack-2-68         0.064 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 195 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 96
+n=1 ok=1 t_start=1832.849512 t_end=1832.918661 max_rss_kb=36640 result=195
+
+  calibrate java      ack-2-96         0.069 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 275 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 136
+n=1 ok=1 t_start=1832.964995 t_end=1833.030926 max_rss_kb=36624 result=275
+
+  calibrate java      ack-2-136        0.066 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 387 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 192
+n=1 ok=1 t_start=1833.080407 t_end=1833.145396 max_rss_kb=36640 result=387
+
+  calibrate java      ack-2-192        0.065 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 547 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 272
+n=1 ok=1 t_start=1833.195862 t_end=1833.263539 max_rss_kb=36640 result=547
+
+  calibrate java      ack-2-272        0.068 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 771 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 384
+n=1 ok=1 t_start=1833.311313 t_end=1833.375398 max_rss_kb=36624 result=771
+
+  calibrate java      ack-2-384        0.064 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1089 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 543
+n=1 ok=1 t_start=1833.426787 t_end=1833.492815 max_rss_kb=36640 result=1089
+
+  calibrate java      ack-2-543        0.066 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1539 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 768
+n=1 ok=1 t_start=1833.542253 t_end=1833.610530 max_rss_kb=36640 result=1539
+
+  calibrate java      ack-2-768        0.068 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2175 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 1086
+n=1 ok=1 t_start=1833.657755 t_end=1833.728131 max_rss_kb=36624 result=2175
+
+  calibrate java      ack-2-1086       0.070 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 3075 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 1536
+n=1 ok=1 t_start=1833.773329 t_end=1833.845727 max_rss_kb=36624 result=3075
+
+  calibrate java      ack-2-1536       0.072 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4347 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 2172
+n=1 ok=1 t_start=1833.888810 t_end=1833.968674 max_rss_kb=36640 result=4347
+
+  calibrate java      ack-2-2172       0.080 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 6147 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3072
+n=1 ok=1 t_start=1834.004355 t_end=1834.096914 max_rss_kb=36640 result=6147
+
+  calibrate java      ack-2-3072       0.093 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8691 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 4344
+n=1 ok=1 t_start=1834.119917 t_end=1834.251084 max_rss_kb=37152 result=8691
+
+  calibrate java      ack-2-4344       0.131 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 12291 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 6144
+n=1 ok=1 t_start=1834.285490 t_end=1834.458604 max_rss_kb=37136 result=12291
+
+  calibrate java      ack-2-6144       0.173 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 17381 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 8689
+n=1 ok=1 t_start=1834.501121 t_end=1834.788911 max_rss_kb=36624 result=17381
+
+  calibrate java      ack-2-8689       0.288 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 24579 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 12288
+n=1 ok=1 t_start=1834.816911 t_end=1835.335049 max_rss_kb=36624 result=24579
+
+  calibrate java      ack-2-12288      0.518 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 34759 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 17378
+n=1 ok=1 t_start=1835.350392 t_end=1836.369476 max_rss_kb=37136 result=34759
+
+  calibrate java      ack-2-17378      1.019 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 49155 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 24576
+n=1 ok=1 t_start=1836.383901 t_end=1838.420149 max_rss_kb=37648 result=49155
+
+  calibrate java      ack-2-24576      2.036 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 69515 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 34756
+n=1 ok=1 t_start=1838.449782 t_end=1842.340214 max_rss_kb=38144 result=69515
+
+  calibrate java      ack-2-34756      3.890 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 98307 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 49152
+n=1 ok=1 t_start=1842.366393 t_end=1850.816393 max_rss_kb=38672 result=98307
+
+  calibrate java      ack-2-49152      8.450 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 139025 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 69511
+n=1 ok=1 t_start=1850.833739 t_end=1872.981076 max_rss_kb=39696 result=139025
+
+  calibrate java      ack-2-69511      22.147 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 196611 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 98304
+n=1 ok=1 t_start=1873.003929 t_end=1934.627112 max_rss_kb=40720 result=196611
+
+  calibrate java      ack-2-98304      61.623 s
+  -> java ack2 inputs [34756, 49152, 69511]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=1 ok=1 t_start=1934.636169 t_end=1934.637906 max_rss_kb=1024 result=29
+
+  calibrate goi-rev   ack-3-2          0.002 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=1934.787032 t_end=2023.502386 max_rss_kb=1024 result=61
+
+  calibrate goi-rev   ack-3-3          88.715 s
+  -> goi-rev ack3 inputs [3]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=1 ok=1 t_start=2023.515073 t_end=2023.515487 max_rss_kb=1024 result=29
+
+  calibrate goi-jump  ack-3-2          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-3
+n=1 ok=1 t_start=2023.518147 t_end=2023.518559 max_rss_kb=1024 result=61
+
+  calibrate goi-jump  ack-3-3          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 125 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-4
+n=1 ok=1 t_start=2023.946570 t_end=2023.947117 max_rss_kb=1072 result=125
+
+  calibrate goi-jump  ack-3-4          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 253 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-5
+n=1 ok=1 t_start=2024.379274 t_end=2024.380223 max_rss_kb=1024 result=253
+
+  calibrate goi-jump  ack-3-5          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 509 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-6
+n=1 ok=1 t_start=2024.812650 t_end=2024.815146 max_rss_kb=1024 result=509
+
+  calibrate goi-jump  ack-3-6          0.002 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1021 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-7
+n=1 ok=1 t_start=2025.243956 t_end=2025.252779 max_rss_kb=1072 result=1021
+
+  calibrate goi-jump  ack-3-7          0.009 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2045 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-8
+n=1 ok=1 t_start=2025.261216 t_end=2025.295373 max_rss_kb=1024 result=2045
+
+  calibrate goi-jump  ack-3-8          0.034 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4093 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-9
+n=1 ok=1 t_start=2025.752382 t_end=2025.887398 max_rss_kb=1536 result=4093
+
+  calibrate goi-jump  ack-3-9          0.135 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-10
+n=1 ok=1 t_start=2026.344842 t_end=2026.883683 max_rss_kb=1536 result=8189
+
+  calibrate goi-jump  ack-3-10         0.539 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-11
+n=1 ok=1 t_start=2027.336475 t_end=2029.490521 max_rss_kb=2048 result=16381
+
+  calibrate goi-jump  ack-3-11         2.154 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=2029.926980 t_end=2038.540572 max_rss_kb=3584 result=32765
+
+  calibrate goi-jump  ack-3-12         8.614 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=2038.969282 t_end=2073.389980 max_rss_kb=6144 result=65533
+
+  calibrate goi-jump  ack-3-13         34.421 s
+  -> goi-jump ack3 inputs [12, 13]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=1 ok=1 t_start=2073.440915 t_end=2073.441373 max_rss_kb=1024 result=29
+
+  calibrate c         ack-3-2          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 3
+n=1 ok=1 t_start=2073.443806 t_end=2073.444251 max_rss_kb=1024 result=61
+
+  calibrate c         ack-3-3          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 125 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 4
+n=1 ok=1 t_start=2073.446714 t_end=2073.447138 max_rss_kb=1024 result=125
+
+  calibrate c         ack-3-4          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 253 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 5
+n=1 ok=1 t_start=2073.449749 t_end=2073.450228 max_rss_kb=1072 result=253
+
+  calibrate c         ack-3-5          0.000 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 509 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 6
+n=1 ok=1 t_start=2073.452703 t_end=2073.453261 max_rss_kb=1024 result=509
+
+  calibrate c         ack-3-6          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1021 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 7
+n=1 ok=1 t_start=2073.455595 t_end=2073.456534 max_rss_kb=1072 result=1021
+
+  calibrate c         ack-3-7          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2045 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 8
+n=1 ok=1 t_start=2073.460578 t_end=2073.463079 max_rss_kb=1024 result=2045
+
+  calibrate c         ack-3-8          0.003 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4093 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 9
+n=1 ok=1 t_start=2073.467537 t_end=2073.476666 max_rss_kb=1024 result=4093
+
+  calibrate c         ack-3-9          0.009 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 10
+n=1 ok=1 t_start=2073.484830 t_end=2073.518743 max_rss_kb=1024 result=8189
+
+  calibrate c         ack-3-10         0.034 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 11
+n=1 ok=1 t_start=2073.550267 t_end=2073.683868 max_rss_kb=1072 result=16381
+
+  calibrate c         ack-3-11         0.134 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 12
+n=1 ok=1 t_start=2073.715846 t_end=2074.247797 max_rss_kb=1536 result=32765
+
+  calibrate c         ack-3-12         0.532 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 13
+n=1 ok=1 t_start=2074.281303 t_end=2076.405592 max_rss_kb=1536 result=65533
+
+  calibrate c         ack-3-13         2.124 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=2076.447042 t_end=2084.945238 max_rss_kb=2608 result=131069
+
+  calibrate c         ack-3-14         8.498 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=2084.950304 t_end=2119.153914 max_rss_kb=3584 result=262141
+
+  calibrate c         ack-3-15         34.204 s
+  -> c ack3 inputs [14, 15]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=1 ok=1 t_start=2119.172381 t_end=2119.173498 max_rss_kb=5920 result=29
+
+  calibrate haskell   ack-3-2          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 3
+n=1 ok=1 t_start=2119.177470 t_end=2119.178564 max_rss_kb=5920 result=61
+
+  calibrate haskell   ack-3-3          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 125 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 4
+n=1 ok=1 t_start=2119.182639 t_end=2119.183752 max_rss_kb=5904 result=125
+
+  calibrate haskell   ack-3-4          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 253 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 5
+n=1 ok=1 t_start=2119.187743 t_end=2119.188901 max_rss_kb=5904 result=253
+
+  calibrate haskell   ack-3-5          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 509 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 6
+n=1 ok=1 t_start=2119.192856 t_end=2119.194222 max_rss_kb=5904 result=509
+
+  calibrate haskell   ack-3-6          0.001 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1021 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 7
+n=1 ok=1 t_start=2119.200419 t_end=2119.203060 max_rss_kb=5920 result=1021
+
+  calibrate haskell   ack-3-7          0.003 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2045 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 8
+n=1 ok=1 t_start=2119.205551 t_end=2119.211627 max_rss_kb=6432 result=2045
+
+  calibrate haskell   ack-3-8          0.006 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4093 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 9
+n=1 ok=1 t_start=2119.214733 t_end=2119.264986 max_rss_kb=6928 result=4093
+
+  calibrate haskell   ack-3-9          0.050 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 10
+n=1 ok=1 t_start=2119.280300 t_end=2119.509703 max_rss_kb=7440 result=8189
+
+  calibrate haskell   ack-3-10         0.229 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 11
+n=1 ok=1 t_start=2119.546094 t_end=2120.511666 max_rss_kb=7440 result=16381
+
+  calibrate haskell   ack-3-11         0.966 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=2120.548391 t_end=2124.663014 max_rss_kb=7952 result=32765
+
+  calibrate haskell   ack-3-12         4.115 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=2124.714613 t_end=2142.503364 max_rss_kb=8976 result=65533
+
+  calibrate haskell   ack-3-13         17.789 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 14
+n=1 ok=1 t_start=2142.532803 t_end=2231.104309 max_rss_kb=11024 result=131069
+
+  calibrate haskell   ack-3-14         88.572 s
+  -> haskell ack3 inputs [12, 13]
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=1 ok=1 t_start=2231.112743 t_end=2231.144435 max_rss_kb=10512 result=29
+
+  calibrate python    ack-3-2          0.032 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 3
+n=1 ok=1 t_start=2231.178272 t_end=2231.210507 max_rss_kb=10512 result=61
+
+  calibrate python    ack-3-3          0.032 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 125 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 4
+n=1 ok=1 t_start=2231.243759 t_end=2231.276709 max_rss_kb=10512 result=125
+
+  calibrate python    ack-3-4          0.033 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 253 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 5
+n=1 ok=1 t_start=2231.309275 t_end=2231.343235 max_rss_kb=10512 result=253
+
+  calibrate python    ack-3-5          0.034 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 509 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 6
+n=1 ok=1 t_start=2231.374828 t_end=2231.424263 max_rss_kb=10512 result=509
+
+  calibrate python    ack-3-6          0.049 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1021 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 7
+n=1 ok=1 t_start=2231.440412 t_end=2231.557333 max_rss_kb=10496 result=1021
+
+  calibrate python    ack-3-7          0.117 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2045 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 8
+n=1 ok=1 t_start=2231.606114 t_end=2231.991525 max_rss_kb=11024 result=2045
+
+  calibrate python    ack-3-8          0.385 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4093 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 9
+n=1 ok=1 t_start=2232.022093 t_end=2233.516752 max_rss_kb=11024 result=4093
+
+  calibrate python    ack-3-9          1.495 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=2233.524467 t_end=2239.486599 max_rss_kb=11488 result=8189
+
+  calibrate python    ack-3-10         5.962 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=2239.491208 t_end=2263.923128 max_rss_kb=13024 result=16381
+
+  calibrate python    ack-3-11         24.432 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+
+  -> python ack3 inputs [10, 11]  (ack-3-12: over 90 s)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=1 ok=1 t_start=2353.978160 t_end=2354.063726 max_rss_kb=55136 result=29
+
+  calibrate pypy      ack-3-2          0.086 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 3
+n=1 ok=1 t_start=2354.093693 t_end=2354.188186 max_rss_kb=56224 result=61
+
+  calibrate pypy      ack-3-3          0.094 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 125 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 4
+n=1 ok=1 t_start=2354.209319 t_end=2354.304298 max_rss_kb=56720 result=125
+
+  calibrate pypy      ack-3-4          0.095 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 253 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 5
+n=1 ok=1 t_start=2354.324915 t_end=2354.423807 max_rss_kb=56720 result=253
+
+  calibrate pypy      ack-3-5          0.099 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 509 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 6
+n=1 ok=1 t_start=2354.440527 t_end=2354.559819 max_rss_kb=58272 result=509
+
+  calibrate pypy      ack-3-6          0.119 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1021 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 7
+n=1 ok=1 t_start=2354.606163 t_end=2354.759764 max_rss_kb=60320 result=1021
+
+  calibrate pypy      ack-3-7          0.154 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2045 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 8
+n=1 ok=1 t_start=2354.771794 t_end=2355.143506 max_rss_kb=61856 result=2045
+
+  calibrate pypy      ack-3-8          0.372 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4093 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 9
+n=1 ok=1 t_start=2355.187767 t_end=2356.582068 max_rss_kb=61840 result=4093
+
+  calibrate pypy      ack-3-9          1.394 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=2356.603938 t_end=2362.648741 max_rss_kb=63392 result=8189
+
+  calibrate pypy      ack-3-10         6.045 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=2362.670459 t_end=2387.874078 max_rss_kb=64416 result=16381
+
+  calibrate pypy      ack-3-11         25.204 s
+  -> pypy ack3 inputs [10, 11]  (next input 12 predicted 93 s > 90 s)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=1 ok=1 t_start=2387.892061 t_end=2387.956179 max_rss_kb=36640 result=29
+
+  calibrate java      ack-3-2          0.064 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 3
+n=1 ok=1 t_start=2388.007500 t_end=2388.069628 max_rss_kb=36640 result=61
+
+  calibrate java      ack-3-3          0.062 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 125 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 4
+n=1 ok=1 t_start=2388.072942 t_end=2388.142592 max_rss_kb=36640 result=125
+
+  calibrate java      ack-3-4          0.070 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 253 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 5
+n=1 ok=1 t_start=2388.188438 t_end=2388.254266 max_rss_kb=36624 result=253
+
+  calibrate java      ack-3-5          0.066 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 509 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 6
+n=1 ok=1 t_start=2388.303980 t_end=2388.369543 max_rss_kb=36624 result=509
+
+  calibrate java      ack-3-6          0.066 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1021 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 7
+n=1 ok=1 t_start=2388.419426 t_end=2388.487901 max_rss_kb=36640 result=1021
+
+  calibrate java      ack-3-7          0.068 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2045 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 8
+n=1 ok=1 t_start=2388.534906 t_end=2388.603972 max_rss_kb=36640 result=2045
+
+  calibrate java      ack-3-8          0.069 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4093 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 9
+n=1 ok=1 t_start=2388.650372 t_end=2388.729387 max_rss_kb=36640 result=4093
+
+  calibrate java      ack-3-9          0.079 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 10
+n=1 ok=1 t_start=2388.765935 t_end=2388.895130 max_rss_kb=36640 result=8189
+
+  calibrate java      ack-3-10         0.129 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 11
+n=1 ok=1 t_start=2388.931486 t_end=2389.238745 max_rss_kb=36624 result=16381
+
+  calibrate java      ack-3-11         0.307 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 12
+n=1 ok=1 t_start=2389.247208 t_end=2390.337820 max_rss_kb=37136 result=32765
+
+  calibrate java      ack-3-12         1.091 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=2390.362877 t_end=2394.782307 max_rss_kb=37632 result=65533
+
+  calibrate java      ack-3-13         4.419 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=2394.829305 t_end=2415.478113 max_rss_kb=39168 result=131069
+
+  calibrate java      ack-3-14         20.649 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 15
+
+  -> java ack3 inputs [13, 14]  (ack-3-15: over 90 s)
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=1 ok=1 t_start=2505.524677 t_end=2505.562387 max_rss_kb=2048 result=65536
+
+  calibrate goi-rev   church-16        0.038 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131072 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-17
+n=1 ok=1 t_start=2505.590247 t_end=2505.661805 max_rss_kb=3584 result=131072
+
+  calibrate goi-rev   church-17        0.072 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262144 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-18
+n=1 ok=1 t_start=2505.705907 t_end=2505.791435 max_rss_kb=5680 result=262144
+
+  calibrate goi-rev   church-18        0.086 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 524288 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-19
+n=1 ok=1 t_start=2505.821608 t_end=2505.930721 max_rss_kb=9728 result=524288
+
+  calibrate goi-rev   church-19        0.109 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 1048576 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-20
+n=1 ok=1 t_start=2505.937218 t_end=2506.290769 max_rss_kb=17920 result=1048576
+
+  calibrate goi-rev   church-20        0.354 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 2097152 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-21
+n=1 ok=1 t_start=2506.303133 t_end=2506.804392 max_rss_kb=34304 result=2097152
+
+  calibrate goi-rev   church-21        0.501 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 4194304 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-22
+n=1 ok=1 t_start=2506.808500 t_end=2507.627650 max_rss_kb=67072 result=4194304
+
+  calibrate goi-rev   church-22        0.819 s
+$ /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8388608 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-23
+n=1 ok=1 t_start=2510.248549 t_end=2511.640295 max_rss_kb=132624 result=8388608
+
+  calibrate goi-rev   church-23        1.392 s
+restored the governor to ondemand

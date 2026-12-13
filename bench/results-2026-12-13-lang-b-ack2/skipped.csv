@@ -1,0 +1,19 @@
+script,job,condition,item,version,reason
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack2,b-ack2@performance,performance,ack-2-24,goi-rev,single run 2.72 s is under 3 s: no runs under 3 s in B
+b-ack2,b-ack2@performance,performance,ack-2-49152,goi-rev,no calibration for this input (ack-2-34: over 90 s)
+b-ack2,b-ack2@performance,performance,ack-2-24,goi-jump,single run 0.000399 s is under 3 s: no runs under 3 s in B
+b-ack2,b-ack2@performance,performance,ack-2-24,c,single run 0.000479 s is under 3 s: no runs under 3 s in B
+b-ack2,b-ack2@performance,performance,ack-2-24,haskell,single run 0.00111 s is under 3 s: no runs under 3 s in B
+b-ack2,b-ack2@performance,performance,ack-2-24,python,single run 0.0318 s is under 3 s: no runs under 3 s in B
+b-ack2,b-ack2@performance,performance,ack-2-49152,python,no calibration for this input (beyond the points measured)
+b-ack2,b-ack2@performance,performance,ack-2-24,pypy,single run 0.0878 s is under 3 s: no runs under 3 s in B
+b-ack2,b-ack2@performance,performance,ack-2-49152,pypy,no calibration for this input (beyond the points measured)
+b-ack2,b-ack2@performance,performance,ack-2-24,java,single run 0.0616 s is under 3 s: no runs under 3 s in B
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+b-ack2,all,,*,rust,build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs

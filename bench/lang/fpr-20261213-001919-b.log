@@ -1,0 +1,1421 @@
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 00:19:19
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+ack2: like-for-like inputs [49152, 24]
+  skip goi-rev ack-2-24: single run 2.72 s is under 3 s: no runs under 3 s in B
+  skip goi-rev ack-2-49152: no calibration for this input (ack-2-34: over 90 s)
+  skip goi-jump ack-2-24: single run 0.000399 s is under 3 s: no runs under 3 s in B
+  skip c ack-2-24: single run 0.000479 s is under 3 s: no runs under 3 s in B
+  skip haskell ack-2-24: single run 0.00111 s is under 3 s: no runs under 3 s in B
+  skip python ack-2-24: single run 0.0318 s is under 3 s: no runs under 3 s in B
+  skip python ack-2-49152: no calibration for this input (beyond the points measured)
+  skip pypy ack-2-24: single run 0.0878 s is under 3 s: no runs under 3 s in B
+  skip pypy ack-2-49152: no calibration for this input (beyond the points measured)
+  skip java ack-2-24: single run 0.0616 s is under 3 s: no runs under 3 s in B
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+estimate b-ack2@performance: 200 launches left in about 7 batches, 75 min
+ESTIMATE: 75 min in all (1.2 h); --max-minutes 45 per invocation, so about 2 invocation(s)
+condition performance: already set
+batch b-ack2@performance-1: 31 launches, about 694 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 java      ack-2-34756            3.834107 s
+  single r1 python    ack-2-6144             10.258252 s
+  single r1 c         ack-2-69511            7.204567 s
+  single r1 goi-jump  ack-2-12288            3.633307 s
+  single r1 python    ack-2-4344             5.104370 s
+  single r1 pypy      ack-2-4344             11.527534 s
+  single r1 c         ack-2-139023           29.101158 s
+  single r1 pypy      ack-2-3072             4.171129 s
+  single r1 python    ack-2-12288            42.332903 s
+  single r1 goi-jump  ack-2-34756            29.461078 s
+  single r1 goi-rev   ack-2-34               248.210851 s timeout
+  single r1 java      ack-2-49152            7.961798 s
+  single r1 haskell   ack-2-24576            7.611508 s
+  single r1 java      ack-2-69511            20.890213 s
+  single r1 goi-jump  ack-2-49152            58.051486 s
+  single r1 haskell   ack-2-49152            34.943045 s
+  single r1 haskell   ack-2-17378            3.566215 s
+  single r1 pypy      ack-2-6144             29.606451 s
+  single r1 c         ack-2-49152            3.596873 s
+  single r1 goi-jump  ack-2-17378            7.359677 s
+  single r2 c         ack-2-69511            7.208561 s
+  single r2 goi-jump  ack-2-49152            58.052446 s
+  single r2 haskell   ack-2-24576            7.554929 s
+  single r2 c         ack-2-49152            3.597590 s
+  single r2 goi-jump  ack-2-12288            3.631045 s
+  single r2 goi-jump  ack-2-34756            29.470991 s
+  single r2 python    ack-2-12288            42.318716 s
+  single r2 python    ack-2-4344             5.107964 s
+  single r2 pypy      ack-2-4344             11.654971 s
+  single r2 java      ack-2-49152            8.449057 s
+  single r2 c         ack-2-139023           29.101624 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack2@performance-2: 31 launches, about 698 s (15 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r2 pypy      ack-2-3072             4.174902 s
+  single r2 java      ack-2-34756            4.825362 s
+  single r2 goi-rev   ack-2-34               248.221184 s timeout
+  single r2 haskell   ack-2-49152            34.921974 s
+  single r2 python    ack-2-6144             10.265490 s
+  single r2 haskell   ack-2-17378            3.630537 s
+  single r2 goi-jump  ack-2-17378            7.351047 s
+  single r2 pypy      ack-2-6144             29.602418 s
+  single r2 java      ack-2-69511            20.815609 s
+  single r3 haskell   ack-2-24576            7.608079 s
+  single r3 pypy      ack-2-3072             4.169561 s
+  single r3 goi-jump  ack-2-49152            58.050875 s
+  single r3 pypy      ack-2-4344             11.690607 s
+  single r3 c         ack-2-69511            7.205296 s
+  single r3 c         ack-2-49152            3.595525 s
+  single r3 haskell   ack-2-17378            3.591064 s
+  single r3 java      ack-2-49152            8.086476 s
+  single r3 goi-jump  ack-2-17378            7.361031 s
+  single r3 haskell   ack-2-49152            35.014050 s
+  single r3 java      ack-2-34756            4.120907 s
+  single r3 java      ack-2-69511            20.880673 s
+  single r3 goi-jump  ack-2-12288            3.631335 s
+  single r3 pypy      ack-2-6144             29.468214 s
+  single r3 c         ack-2-139023           29.090384 s
+  single r3 python    ack-2-12288            42.315690 s
+  single r3 python    ack-2-6144             10.271548 s
+  single r3 goi-jump  ack-2-34756            29.382947 s
+  single r3 goi-rev   ack-2-34               248.229915 s timeout
+  single r3 python    ack-2-4344             5.123124 s
+  single r4 c         ack-2-139023           29.115295 s
+  single r4 java      ack-2-69511            23.764455 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 00:52:33
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate b-ack2@performance: 141 launches left in about 5 batches, 54 min
+ESTIMATE: 54 min in all (0.9 h); --max-minutes 45 per invocation, so about 2 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack2@performance-3: 28 launches, about 707 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 goi-rev   ack-2-34               248.213797 s timeout
+  single r2 goi-rev   ack-2-34               248.216582 s timeout
+  single r3 goi-rev   ack-2-34               248.211287 s timeout
+  single r4 java      ack-2-34756            4.120622 s
+  single r4 c         ack-2-49152            3.600464 s
+  single r4 goi-jump  ack-2-12288            3.632337 s
+  single r4 haskell   ack-2-24576            7.597321 s
+  single r4 haskell   ack-2-17378            3.569897 s
+  single r4 python    ack-2-12288            42.341166 s
+  single r4 goi-jump  ack-2-17378            7.358637 s
+  single r4 goi-rev   ack-2-34               248.226182 s timeout
+  single r4 goi-jump  ack-2-49152            58.056634 s
+  single r4 goi-jump  ack-2-34756            29.439088 s
+  single r4 python    ack-2-4344             5.089913 s
+  single r4 java      ack-2-49152            9.943956 s
+  single r4 pypy      ack-2-3072             4.205503 s
+  single r4 pypy      ack-2-6144             29.437454 s
+  single r4 haskell   ack-2-49152            35.161922 s
+  single r4 python    ack-2-6144             10.296327 s
+  single r4 pypy      ack-2-4344             11.707297 s
+  single r4 c         ack-2-69511            7.208180 s
+  single r5 c         ack-2-139023           29.108617 s
+  single r5 python    ack-2-4344             5.095270 s
+  single r5 goi-rev   ack-2-34               248.228287 s timeout
+  single r5 java      ack-2-49152            8.486263 s
+  single r5 pypy      ack-2-4344             11.640324 s
+  single r5 python    ack-2-6144             10.203425 s
+  single r5 haskell   ack-2-49152            34.916010 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack2@performance-4: 33 launches, about 712 s (29 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r5 c         ack-2-49152            3.598762 s
+  single r5 goi-jump  ack-2-17378            7.373237 s
+  single r5 goi-jump  ack-2-34756            29.485441 s
+  single r5 haskell   ack-2-17378            3.568474 s
+  single r5 python    ack-2-12288            42.387655 s
+  single r5 java      ack-2-34756            4.117074 s
+  single r5 goi-jump  ack-2-12288            3.632384 s
+  single r5 haskell   ack-2-24576            7.650967 s
+  single r5 pypy      ack-2-6144             29.278707 s
+  single r5 goi-jump  ack-2-49152            58.053598 s
+  single r5 java      ack-2-69511            21.309619 s
+  single r5 pypy      ack-2-3072             4.201169 s
+  single r5 c         ack-2-69511            7.217727 s
+  single r6 c         ack-2-69511            7.216012 s
+  single r6 goi-jump  ack-2-12288            3.630774 s
+  single r6 c         ack-2-139023           29.080745 s
+  single r6 haskell   ack-2-49152            35.564613 s
+  single r6 python    ack-2-12288            42.218386 s
+  single r6 goi-jump  ack-2-49152            58.062422 s
+  single r6 java      ack-2-34756            4.075905 s
+  single r6 goi-jump  ack-2-34756            29.418913 s
+  single r6 haskell   ack-2-17378            3.599913 s
+  single r6 goi-jump  ack-2-17378            7.356543 s
+  single r6 haskell   ack-2-24576            7.588758 s
+  single r6 pypy      ack-2-3072             4.174413 s
+  single r6 pypy      ack-2-4344             11.566992 s
+  single r6 java      ack-2-69511            19.058268 s
+  single r6 python    ack-2-6144             10.260607 s
+  single r6 python    ack-2-4344             5.084902 s
+  single r6 goi-rev   ack-2-34               248.213355 s timeout
+  single r6 java      ack-2-49152            8.439572 s
+  single r6 c         ack-2-49152            3.596612 s
+  single r6 pypy      ack-2-6144             29.955996 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 01:36:28
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate b-ack2@performance: 86 launches left in about 4 batches, 36 min
+ESTIMATE: 36 min in all (0.6 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack2@performance-5: 25 launches, about 701 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 goi-rev   ack-2-34               248.213036 s timeout
+  single r2 goi-rev   ack-2-34               248.224788 s timeout
+  single r3 goi-rev   ack-2-34               248.224925 s timeout
+  single r4 goi-rev   ack-2-34               248.227449 s timeout
+  single r5 goi-rev   ack-2-34               248.220204 s timeout
+  single r6 goi-rev   ack-2-34               248.229134 s timeout
+  single r7 c         ack-2-69511            7.207287 s
+  single r7 goi-jump  ack-2-17378            7.353806 s
+  single r7 java      ack-2-49152            8.397791 s
+  single r7 haskell   ack-2-17378            3.570992 s
+  single r7 c         ack-2-49152            3.599908 s
+  single r7 python    ack-2-4344             5.117787 s
+  single r7 java      ack-2-69511            19.946557 s
+  single r7 goi-jump  ack-2-12288            3.633098 s
+  single r7 goi-jump  ack-2-34756            29.414217 s
+  single r7 pypy      ack-2-4344             11.675143 s
+  single r7 python    ack-2-6144             10.261757 s
+  single r7 c         ack-2-139023           29.089718 s
+  single r7 java      ack-2-34756            4.106959 s
+  single r7 pypy      ack-2-3072             4.193646 s
+  single r7 pypy      ack-2-6144             29.522939 s
+  single r7 haskell   ack-2-24576            7.546142 s
+  single r7 haskell   ack-2-49152            35.574076 s
+  single r7 goi-rev   ack-2-34               248.223028 s timeout
+  single r7 goi-jump  ack-2-49152            58.078404 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 02:11:56
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate b-ack2@performance: 68 launches left in about 3 batches, 30 min
+ESTIMATE: 30 min in all (0.5 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack2@performance-6: 24 launches, about 741 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 goi-rev   ack-2-34               248.218015 s timeout
+  single r2 goi-rev   ack-2-34               248.221974 s timeout
+  single r3 goi-rev   ack-2-34               248.217701 s timeout
+  single r4 goi-rev   ack-2-34               248.215773 s timeout
+  single r5 goi-rev   ack-2-34               248.216548 s timeout
+  single r6 goi-rev   ack-2-34               248.217586 s timeout
+  single r7 goi-rev   ack-2-34               248.217913 s timeout
+  single r7 python    ack-2-12288            42.348262 s
+  single r8 haskell   ack-2-24576            7.556627 s
+  single r8 haskell   ack-2-49152            35.176424 s
+  single r8 goi-rev   ack-2-34               248.225329 s timeout
+  single r8 c         ack-2-69511            7.206257 s
+  single r8 c         ack-2-49152            3.597796 s
+  single r8 c         ack-2-139023           29.058466 s
+  single r8 java      ack-2-49152            8.349614 s
+  single r8 pypy      ack-2-4344             11.675283 s
+  single r8 java      ack-2-34756            4.133612 s
+  single r8 java      ack-2-69511            22.756175 s
+  single r8 goi-jump  ack-2-17378            7.346315 s
+  single r8 goi-jump  ack-2-12288            3.632746 s
+  single r8 pypy      ack-2-3072             4.226432 s
+  single r8 haskell   ack-2-17378            3.589408 s
+  single r8 pypy      ack-2-6144             29.880489 s
+  single r8 goi-jump  ack-2-49152            58.073442 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 02:51:31
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate b-ack2@performance: 52 launches left in about 3 batches, 25 min
+ESTIMATE: 25 min in all (0.4 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack2@performance-7: 21 launches, about 731 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 goi-rev   ack-2-34               248.209333 s timeout
+  single r2 goi-rev   ack-2-34               248.229119 s timeout
+  single r3 goi-rev   ack-2-34               248.213614 s timeout
+  single r4 goi-rev   ack-2-34               248.217263 s timeout
+  single r5 goi-rev   ack-2-34               248.217811 s timeout
+  single r6 goi-rev   ack-2-34               248.214097 s timeout
+  single r7 goi-rev   ack-2-34               248.228153 s timeout
+  single r8 goi-rev   ack-2-34               248.214735 s timeout
+  single r8 python    ack-2-12288            42.553001 s
+  single r8 python    ack-2-6144             10.269091 s
+  single r8 python    ack-2-4344             5.105773 s
+  single r8 goi-jump  ack-2-34756            29.427136 s
+  single r9 c         ack-2-49152            3.598041 s
+  single r9 java      ack-2-49152            7.974864 s
+  single r9 goi-jump  ack-2-12288            3.631987 s
+  single r9 python    ack-2-6144             10.277229 s
+  single r9 haskell   ack-2-49152            34.943337 s
+  single r9 goi-jump  ack-2-34756            29.451868 s
+  single r9 pypy      ack-2-6144             29.463012 s
+  single r9 python    ack-2-4344             5.094784 s
+  single r9 goi-jump  ack-2-49152            58.042558 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 03:30:54
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate b-ack2@performance: 39 launches left in about 2 batches, 19 min
+ESTIMATE: 19 min in all (0.3 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack2@performance-8: 24 launches, about 700 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 goi-rev   ack-2-34               248.221056 s timeout
+  single r2 goi-rev   ack-2-34               248.212526 s timeout
+  single r3 goi-rev   ack-2-34               248.220119 s timeout
+  single r4 goi-rev   ack-2-34               248.226639 s timeout
+  single r5 goi-rev   ack-2-34               248.224057 s timeout
+  single r6 goi-rev   ack-2-34               248.228450 s timeout
+  single r7 goi-rev   ack-2-34               248.217663 s timeout
+  single r8 goi-rev   ack-2-34               248.216012 s timeout
+  single r9 python    ack-2-12288            42.476383 s
+  single r9 java      ack-2-69511            21.045629 s
+  single r9 goi-rev   ack-2-34               248.230935 s timeout
+  single r9 c         ack-2-69511            7.196023 s
+  single r9 java      ack-2-34756            4.111299 s
+  single r9 haskell   ack-2-24576            7.542297 s
+  single r9 goi-jump  ack-2-17378            7.360121 s
+  single r9 haskell   ack-2-17378            3.578791 s
+  single r9 pypy      ack-2-4344             11.683530 s
+  single r9 pypy      ack-2-3072             4.142127 s
+  single r9 c         ack-2-139023           29.027135 s
+  single r10 goi-jump  ack-2-34756            29.450085 s
+  single r10 c         ack-2-49152            3.600168 s
+  single r10 c         ack-2-69511            7.203043 s
+  single r10 haskell   ack-2-17378            3.582373 s
+  single r10 python    ack-2-6144             10.225101 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 04:13:11
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate b-ack2@performance: 24 launches left in about 2 batches, 15 min
+ESTIMATE: 15 min in all (0.3 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack2@performance-9: 19 launches, about 715 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 goi-rev   ack-2-34               248.224207 s timeout
+  single r2 goi-rev   ack-2-34               248.226232 s timeout
+  single r3 goi-rev   ack-2-34               248.217988 s timeout
+  single r4 goi-rev   ack-2-34               248.229117 s timeout
+  single r5 goi-rev   ack-2-34               248.219857 s timeout
+  single r6 goi-rev   ack-2-34               248.223242 s timeout
+  single r7 goi-rev   ack-2-34               248.219705 s timeout
+  single r8 goi-rev   ack-2-34               248.230750 s timeout
+  single r9 goi-rev   ack-2-34               248.208818 s timeout
+  single r10 pypy      ack-2-3072             4.193279 s
+  single r10 goi-jump  ack-2-12288            3.632974 s
+  single r10 goi-jump  ack-2-17378            7.354912 s
+  single r10 java      ack-2-34756            4.030912 s
+  single r10 java      ack-2-69511            22.808382 s
+  single r10 haskell   ack-2-49152            35.369736 s
+  single r10 c         ack-2-139023           29.012889 s
+  single r10 haskell   ack-2-24576            7.566521 s
+  single r10 python    ack-2-12288            42.421854 s
+  single r10 goi-jump  ack-2-49152            58.033789 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack2, session 8c290523-20261213, 2026-12-13 04:55:45
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate b-ack2@performance: 14 launches left in about 1 batches, 10 min
+ESTIMATE: 10 min in all (0.2 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack2@performance-10: 14 launches, about 595 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 goi-rev   ack-2-34               248.209656 s timeout
+  single r2 goi-rev   ack-2-34               248.211444 s timeout
+  single r3 goi-rev   ack-2-34               248.215900 s timeout
+  single r4 goi-rev   ack-2-34               248.209911 s timeout
+  single r5 goi-rev   ack-2-34               248.216156 s timeout
+  single r6 goi-rev   ack-2-34               248.222282 s timeout
+  single r7 goi-rev   ack-2-34               248.214183 s timeout
+  single r8 goi-rev   ack-2-34               248.217626 s timeout
+  single r9 goi-rev   ack-2-34               248.209455 s timeout
+  single r10 pypy      ack-2-4344             11.712167 s
+  single r10 pypy      ack-2-6144             29.296240 s
+  single r10 java      ack-2-49152            9.686002 s
+  single r10 goi-rev   ack-2-34               248.224712 s timeout
+  single r10 python    ack-2-4344             5.114231 s
+  idle after: settle 30 s, measure 10 s
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack2
+restored the governor to ondemand
+=== run.py b-ack3, session 8c290523-20261213, 2026-12-13 05:39:42
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+ack3: like-for-like inputs [12, 3]
+  skip goi-rev ack-3-12: no calibration for this input (beyond the points measured)
+  skip goi-jump ack-3-3: single run 0.000412 s is under 3 s: no runs under 3 s in B
+  skip c ack-3-3: single run 0.000445 s is under 3 s: no runs under 3 s in B
+  skip c ack-3-12: single run 0.532 s is under 3 s: no runs under 3 s in B
+  skip haskell ack-3-3: single run 0.00109 s is under 3 s: no runs under 3 s in B
+  skip python ack-3-3: single run 0.0322 s is under 3 s: no runs under 3 s in B
+  skip pypy ack-3-3: single run 0.0945 s is under 3 s: no runs under 3 s in B
+  skip java ack-3-3: single run 0.0621 s is under 3 s: no runs under 3 s in B
+  skip java ack-3-12: single run 1.09 s is under 3 s: no runs under 3 s in B
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+estimate b-ack3@performance: 150 launches left in about 9 batches, 94 min
+ESTIMATE: 94 min in all (1.6 h); --max-minutes 45 per invocation, so about 3 invocation(s)
+condition performance: already set
+batch b-ack3@performance-1: 20 launches, about 724 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 python    ack-3-11               24.396225 s
+  single r1 c         ack-3-14               8.526163 s
+  single r1 java      ack-3-13               4.488672 s
+  single r1 goi-jump  ack-3-12               8.604919 s
+  single r1 goi-rev   ack-3-3                88.060887 s
+  single r1 pypy      ack-3-11               24.792254 s
+  single r1 haskell   ack-3-13               17.896104 s
+  single r1 python    ack-3-12               99.895972 s
+  single r1 goi-jump  ack-3-13               34.428302 s
+  single r1 haskell   ack-3-12               4.146037 s
+  single r1 pypy      ack-3-10               5.884183 s
+  single r1 pypy      ack-3-12               99.705872 s
+  single r1 c         ack-3-15               34.332677 s
+  single r1 python    ack-3-10               6.004051 s
+  single r1 java      ack-3-14               20.629082 s
+  single r2 java      ack-3-13               4.432536 s
+  single r2 pypy      ack-3-10               5.887302 s
+  single r2 python    ack-3-11               24.299970 s
+  single r2 java      ack-3-14               20.277128 s
+  single r2 pypy      ack-3-12               99.688143 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-2: 22 launches, about 704 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r2 c         ack-3-15               34.303759 s
+  single r2 python    ack-3-12               100.191643 s
+  single r2 goi-jump  ack-3-12               8.610136 s
+  single r2 haskell   ack-3-13               17.885615 s
+  single r2 goi-jump  ack-3-13               34.427785 s
+  single r2 haskell   ack-3-12               4.145346 s
+  single r2 goi-rev   ack-3-3                88.108693 s
+  single r2 pypy      ack-3-11               25.043591 s
+  single r2 c         ack-3-14               8.529055 s
+  single r2 python    ack-3-10               5.947048 s
+  single r3 python    ack-3-10               5.996257 s
+  single r3 pypy      ack-3-10               5.906117 s
+  single r3 goi-jump  ack-3-12               8.602009 s
+  single r3 pypy      ack-3-11               24.988240 s
+  single r3 java      ack-3-13               4.541443 s
+  single r3 haskell   ack-3-12               4.140823 s
+  single r3 python    ack-3-11               24.282836 s
+  single r3 c         ack-3-15               34.261619 s
+  single r3 goi-rev   ack-3-3                88.460870 s
+  single r3 goi-jump  ack-3-13               34.430831 s
+  single r3 haskell   ack-3-13               17.898815 s
+  single r3 java      ack-3-14               20.718909 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-3: 17 launches, about 728 s (24 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r3 pypy      ack-3-12               100.348510 s
+  single r3 python    ack-3-12               99.836836 s
+  single r3 c         ack-3-14               8.519922 s
+  single r4 pypy      ack-3-10               5.907295 s
+  single r4 python    ack-3-10               5.959440 s
+  single r4 c         ack-3-14               8.524531 s
+  single r4 python    ack-3-11               24.252970 s
+  single r4 java      ack-3-13               4.449589 s
+  single r4 java      ack-3-14               20.712289 s
+  single r4 pypy      ack-3-12               99.124343 s
+  single r4 python    ack-3-12               100.092720 s
+  single r4 goi-jump  ack-3-13               34.428182 s
+  single r4 haskell   ack-3-12               4.133870 s
+  single r4 goi-jump  ack-3-12               8.611477 s
+  single r4 pypy      ack-3-11               25.208665 s
+  single r4 haskell   ack-3-13               17.835612 s
+  single r4 goi-rev   ack-3-3                88.201553 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack3, session 8c290523-20261213, 2026-12-13 06:16:26
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate b-ack3@performance: 91 launches left in about 5 batches, 56 min
+ESTIMATE: 56 min in all (0.9 h); --max-minutes 45 per invocation, so about 2 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack3@performance-4: 19 launches, about 726 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r4 c         ack-3-15               34.267789 s
+  single r5 goi-jump  ack-3-13               34.432026 s
+  single r5 haskell   ack-3-12               4.168591 s
+  single r5 python    ack-3-10               5.959446 s
+  single r5 pypy      ack-3-12               99.103237 s
+  single r5 goi-rev   ack-3-3                88.042245 s
+  single r5 c         ack-3-14               8.525743 s
+  single r5 python    ack-3-11               24.156689 s
+  single r5 c         ack-3-15               34.355654 s
+  single r5 java      ack-3-13               4.443615 s
+  single r5 goi-jump  ack-3-12               8.601660 s
+  single r5 haskell   ack-3-13               17.862669 s
+  single r5 python    ack-3-12               99.901512 s
+  single r5 pypy      ack-3-10               5.963745 s
+  single r5 java      ack-3-14               20.529858 s
+  single r5 pypy      ack-3-11               25.097211 s
+  single r6 python    ack-3-11               24.176981 s
+  single r6 haskell   ack-3-12               4.138691 s
+  single r6 python    ack-3-12               99.775689 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-5: 18 launches, about 691 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r6 java      ack-3-13               4.411812 s
+  single r6 goi-jump  ack-3-12               8.602641 s
+  single r6 goi-jump  ack-3-13               34.437363 s
+  single r6 pypy      ack-3-12               99.865897 s
+  single r6 python    ack-3-10               5.999011 s
+  single r6 c         ack-3-15               34.261911 s
+  single r6 pypy      ack-3-10               5.995264 s
+  single r6 haskell   ack-3-13               17.869747 s
+  single r6 c         ack-3-14               8.526424 s
+  single r6 goi-rev   ack-3-3                88.075450 s
+  single r6 java      ack-3-14               20.901741 s
+  single r6 pypy      ack-3-11               25.329149 s
+  single r7 python    ack-3-12               99.968695 s
+  single r7 c         ack-3-14               8.524168 s
+  single r7 java      ack-3-13               4.461127 s
+  single r7 python    ack-3-10               5.985127 s
+  single r7 pypy      ack-3-12               99.731145 s
+  single r7 goi-jump  ack-3-13               34.429489 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-6: 20 launches, about 756 s (24 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r7 java      ack-3-14               20.546445 s
+  single r7 haskell   ack-3-13               17.833953 s
+  single r7 haskell   ack-3-12               4.129377 s
+  single r7 pypy      ack-3-11               25.931820 s
+  single r7 goi-rev   ack-3-3                86.926669 s
+  single r7 pypy      ack-3-10               5.921165 s
+  single r7 goi-jump  ack-3-12               8.610723 s
+  single r7 python    ack-3-11               24.229353 s
+  single r7 c         ack-3-15               34.293221 s
+  single r8 pypy      ack-3-11               25.187756 s
+  single r8 goi-jump  ack-3-12               8.608884 s
+  single r8 pypy      ack-3-10               5.908093 s
+  single r8 c         ack-3-14               8.532138 s
+  single r8 python    ack-3-12               99.888357 s
+  single r8 python    ack-3-11               24.249886 s
+  single r8 goi-jump  ack-3-13               34.429079 s
+  single r8 goi-rev   ack-3-3                86.749193 s
+  single r8 haskell   ack-3-13               17.791540 s
+  single r8 java      ack-3-14               20.568026 s
+  single r8 pypy      ack-3-12               100.046460 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack3, session 8c290523-20261213, 2026-12-13 06:53:26
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate b-ack3@performance: 34 launches left in about 2 batches, 20 min
+ESTIMATE: 20 min in all (0.3 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack3@performance-7: 20 launches, about 717 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r8 c         ack-3-15               34.276481 s
+  single r8 haskell   ack-3-12               4.144109 s
+  single r8 java      ack-3-13               4.488703 s
+  single r8 python    ack-3-10               5.973621 s
+  single r9 pypy      ack-3-10               5.920729 s
+  single r9 c         ack-3-14               8.521172 s
+  single r9 java      ack-3-14               21.004016 s
+  single r9 haskell   ack-3-12               4.148024 s
+  single r9 python    ack-3-10               5.957553 s
+  single r9 pypy      ack-3-11               24.887298 s
+  single r9 c         ack-3-15               34.285093 s
+  single r9 pypy      ack-3-12               99.236975 s
+  single r9 python    ack-3-11               24.220932 s
+  single r9 java      ack-3-13               4.444010 s
+  single r9 haskell   ack-3-13               17.897416 s
+  single r9 goi-jump  ack-3-13               34.430822 s
+  single r9 goi-jump  ack-3-12               8.610995 s
+  single r9 python    ack-3-12               99.876706 s
+  single r9 goi-rev   ack-3-3                88.017917 s
+  single r10 pypy      ack-3-12               102.287144 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-8: 14 launches, about 476 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r10 goi-rev   ack-3-3                88.070411 s
+  single r10 c         ack-3-15               34.256543 s
+  single r10 pypy      ack-3-11               25.150867 s
+  single r10 pypy      ack-3-10               5.915665 s
+  single r10 java      ack-3-13               4.442113 s
+  single r10 haskell   ack-3-13               18.221063 s
+  single r10 goi-jump  ack-3-13               34.430481 s
+  single r10 haskell   ack-3-12               4.154830 s
+  single r10 python    ack-3-10               5.953045 s
+  single r10 goi-jump  ack-3-12               8.607563 s
+  single r10 java      ack-3-14               20.602790 s
+  single r10 python    ack-3-12               99.965264 s
+  single r10 c         ack-3-14               8.526698 s
+  single r10 python    ack-3-11               24.249303 s
+  idle after: settle 30 s, measure 10 s
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+restored the governor to ondemand
+=== run.py b-church, session 8c290523-20261213, 2026-12-13 07:13:43
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-church
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+church: like-for-like inputs [24]
+  skip goi-rev church-24: single run 2.01 s is under 3 s: no runs under 3 s in B
+  skip goi-rev church: no input of 3 s or more (church-24 does not link: s stacks over 4 GB of .bss)
+  skip c church-24: single run 0.112 s is under 3 s: no runs under 3 s in B
+  skip c church: no input of 3 s or more (grid ends)
+  skip haskell church-24: single run 0.443 s is under 3 s: no runs under 3 s in B
+  skip haskell church: no input of 3 s or more (grid ends)
+  skip pypy church-24: single run 1.85 s is under 3 s: no runs under 3 s in B
+  skip pypy church: no input of 3 s or more (grid ends)
+  skip java church-24: single run 0.35 s is under 3 s: no runs under 3 s in B
+  skip java church: no input of 3 s or more (grid ends)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+estimate b-church@performance: 20 launches left in about 1 batches, 3 min
+ESTIMATE: 3 min in all (0.1 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: already set
+batch b-church@performance-1: 20 launches, about 206 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  single r1 python    church-24              5.008853 s
+  single r1 goi-jump  church-24              6.169593 s
+  single r2 python    church-24              5.038169 s
+  single r2 goi-jump  church-24              6.164255 s
+  single r3 goi-jump  church-24              6.163666 s
+  single r3 python    church-24              5.003629 s
+  single r4 python    church-24              5.024396 s
+  single r4 goi-jump  church-24              6.166689 s
+  single r5 goi-jump  church-24              6.171944 s
+  single r5 python    church-24              5.045881 s
+  single r6 goi-jump  church-24              6.114185 s
+  single r6 python    church-24              5.004380 s
+  single r7 python    church-24              5.013712 s
+  single r7 goi-jump  church-24              6.176661 s
+  single r8 goi-jump  church-24              6.167093 s
+  single r8 python    church-24              5.022715 s
+  single r9 goi-jump  church-24              6.163710 s
+  single r9 python    church-24              5.005413 s
+  single r10 python    church-24              5.005776 s
+  single r10 goi-jump  church-24              6.167033 s
+  idle after: settle 30 s, measure 10 s
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-church. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-church
+restored the governor to ondemand
+=== run.py memory, session 8c290523-20261213, 2026-12-13 07:17:25
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.3 ms per reading (43 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+memory: 170 instrumented runs
+  memory goi-rev   ack-2-3                ok max RSS 1024 kB  memstats.peak_token_bytes=81
+  memory goi-rev   ack-3-2                ok max RSS 1024 kB  memstats.peak_token_bytes=177
+  skip goi-rev ack-3-3: memory pass: 227.6 G steps with per-step sampling; measured on the Mac (bench/mac)
+  memory goi-rev   ack-2-24               ok max RSS 1024 kB  memstats.peak_token_bytes=249
+  memory goi-rev   church-16              ok max RSS 2112 kB  memstats.peak_token_bytes=524625
+  memory goi-rev   church-17              ok max RSS 3600 kB  memstats.peak_token_bytes=1048913
+  memory goi-rev   church-18              ok max RSS 5696 kB  memstats.peak_token_bytes=2097489
+  memory goi-rev   church-19              ok max RSS 9744 kB  memstats.peak_token_bytes=4194641
+  memory goi-rev   church-20              ok max RSS 17936 kB  memstats.peak_token_bytes=8388945
+  memory goi-rev   church-21              ok max RSS 34352 kB  memstats.peak_token_bytes=16777553
+  memory goi-rev   church-22              ok max RSS 67104 kB  memstats.peak_token_bytes=33554777
+  memory goi-rev   church-23              ok max RSS 132656 kB  memstats.peak_token_bytes=67109209
+restored the governor to ondemand
+Traceback (most recent call last):
+  File "/home/willow/LinearSysT-GoI/bench/lang/run.py", line 1552, in <module>
+    main()
+  File "/home/willow/LinearSysT-GoI/bench/lang/run.py", line 1533, in main
+    fin = script_memory(h)
+          ^^^^^^^^^^^^^^^^
+  File "/home/willow/LinearSysT-GoI/bench/lang/run.py", line 1364, in script_memory
+    cmd = V.command(v, prog, args, extra=("-DMEMSTATS", "-DSTACKSPLIT", "-DWRITESTATS"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/willow/LinearSysT-GoI/bench/lang/versions.py", line 223, in command
+    return [goi_binary(version, prog, args, extra)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/willow/LinearSysT-GoI/bench/lang/versions.py", line 212, in goi_binary
+    sh([CC, "-O2"] + flags + ["-o", exe, src])
+  File "/home/willow/LinearSysT-GoI/bench/lang/versions.py", line 140, in sh
+    raise RuntimeError("build failed: %s\n%s%s" % (" ".join(cmd), r.stdout, r.stderr[-3000:]))
+RuntimeError: build failed: cc -O2 -DSHARE_SUCC -DSTEADY -DSMAX=((1<<24)+4096) -DMEMSTATS -DSTACKSPLIT -DWRITESTATS -o /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c
+/tmp/cclQnBQJ.o: in function `mem_sample':
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x30): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+/tmp/cclQnBQJ.o: in function `run_once':
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x21c): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x248): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x288): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x2bc): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x2ec): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x388): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x414): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x46c): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x4a8): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against `.bss'
+church-24.DMEMSTATS_DSTACKSPLIT_DWRITESTATS.c:(.text+0x4dc): additional relocation overflows omitted from the output
+collect2: error: ld returned 1 exit status
+

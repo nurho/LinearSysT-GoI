@@ -1,0 +1,161 @@
+=== run.py b-church, session 8c290523-20261213, 2026-12-13 07:13:43
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-church
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+church: like-for-like inputs [24]
+  skip goi-rev church-24: single run 2.01 s is under 3 s: no runs under 3 s in B
+  skip goi-rev church: no input of 3 s or more (church-24 does not link: s stacks over 4 GB of .bss)
+  skip c church-24: single run 0.112 s is under 3 s: no runs under 3 s in B
+  skip c church: no input of 3 s or more (grid ends)
+  skip haskell church-24: single run 0.443 s is under 3 s: no runs under 3 s in B
+  skip haskell church: no input of 3 s or more (grid ends)
+  skip pypy church-24: single run 1.85 s is under 3 s: no runs under 3 s in B
+  skip pypy church: no input of 3 s or more (grid ends)
+  skip java church-24: single run 0.35 s is under 3 s: no runs under 3 s in B
+  skip java church: no input of 3 s or more (grid ends)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+estimate b-church@performance: 20 launches left in about 1 batches, 3 min
+ESTIMATE: 3 min in all (0.1 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: already set
+batch b-church@performance-1: 20 launches, about 206 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-5kwex1yc/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-5kwex1yc/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28887.280668 t_end=28892.289521 max_rss_kb=10496 result=16777216
+
+  single r1 python    church-24              5.008853 s
+$ /usr/bin/time -v -o /tmp/lang-hj_x7s9t/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-hj_x7s9t/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28896.360607 t_end=28902.530200 max_rss_kb=394272 result=16777216
+
+  single r1 goi-jump  church-24              6.169593 s
+$ /usr/bin/time -v -o /tmp/lang-gey57xzk/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-gey57xzk/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28903.620652 t_end=28908.658821 max_rss_kb=10512 result=16777216
+
+  single r2 python    church-24              5.038169 s
+$ /usr/bin/time -v -o /tmp/lang-tp914o0k/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-tp914o0k/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28909.748645 t_end=28915.912900 max_rss_kb=394272 result=16777216
+
+  single r2 goi-jump  church-24              6.164255 s
+$ /usr/bin/time -v -o /tmp/lang-v9b7lbd7/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-v9b7lbd7/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28917.024613 t_end=28923.188279 max_rss_kb=394256 result=16777216
+
+  single r3 goi-jump  church-24              6.163666 s
+$ /usr/bin/time -v -o /tmp/lang-78lu8pqg/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-78lu8pqg/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28924.284627 t_end=28929.288256 max_rss_kb=10512 result=16777216
+
+  single r3 python    church-24              5.003629 s
+$ /usr/bin/time -v -o /tmp/lang-dhk_bidn/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-dhk_bidn/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28930.404644 t_end=28935.429040 max_rss_kb=10512 result=16777216
+
+  single r4 python    church-24              5.024396 s
+$ /usr/bin/time -v -o /tmp/lang-n9o3yeb0/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-n9o3yeb0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28936.524657 t_end=28942.691346 max_rss_kb=394272 result=16777216
+
+  single r4 goi-jump  church-24              6.166689 s
+$ /usr/bin/time -v -o /tmp/lang-uvg1tgei/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-uvg1tgei/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28943.780668 t_end=28949.952612 max_rss_kb=394256 result=16777216
+
+  single r5 goi-jump  church-24              6.171944 s
+$ /usr/bin/time -v -o /tmp/lang-qe_m7x7g/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-qe_m7x7g/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28951.052662 t_end=28956.098543 max_rss_kb=10512 result=16777216
+
+  single r5 python    church-24              5.045881 s
+$ /usr/bin/time -v -o /tmp/lang-rqgfptju/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-rqgfptju/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28957.196623 t_end=28963.310808 max_rss_kb=394272 result=16777216
+
+  single r6 goi-jump  church-24              6.114185 s
+$ /usr/bin/time -v -o /tmp/lang-vp12lfk3/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-vp12lfk3/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28964.408612 t_end=28969.412992 max_rss_kb=10496 result=16777216
+
+  single r6 python    church-24              5.004380 s
+$ /usr/bin/time -v -o /tmp/lang-7gt14g8x/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-7gt14g8x/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28970.520703 t_end=28975.534415 max_rss_kb=10512 result=16777216
+
+  single r7 python    church-24              5.013712 s
+$ /usr/bin/time -v -o /tmp/lang-7m7ig0zw/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-7m7ig0zw/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28976.636656 t_end=28982.813317 max_rss_kb=394272 result=16777216
+
+  single r7 goi-jump  church-24              6.176661 s
+$ /usr/bin/time -v -o /tmp/lang-ds8sgaux/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ds8sgaux/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28983.908648 t_end=28990.075741 max_rss_kb=394272 result=16777216
+
+  single r8 goi-jump  church-24              6.167093 s
+$ /usr/bin/time -v -o /tmp/lang-muaz9_lz/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-muaz9_lz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=28991.184652 t_end=28996.207367 max_rss_kb=10512 result=16777216
+
+  single r8 python    church-24              5.022715 s
+$ /usr/bin/time -v -o /tmp/lang-ngjytwvb/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-ngjytwvb/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=28997.308633 t_end=29003.472343 max_rss_kb=394272 result=16777216
+
+  single r9 goi-jump  church-24              6.163710 s
+$ /usr/bin/time -v -o /tmp/lang-4ko2gak6/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-4ko2gak6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=29004.576622 t_end=29009.582035 max_rss_kb=10512 result=16777216
+
+  single r9 python    church-24              5.005413 s
+$ /usr/bin/time -v -o /tmp/lang-1f9_pn38/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-1f9_pn38/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+n=1 ok=1 t_start=29010.672646 t_end=29015.678422 max_rss_kb=10512 result=16777216
+
+  single r10 python    church-24              5.005776 s
+$ /usr/bin/time -v -o /tmp/lang-e1_pp03k/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-e1_pp03k/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16777216 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24
+n=1 ok=1 t_start=29016.776667 t_end=29022.943700 max_rss_kb=394256 result=16777216
+
+  single r10 goi-jump  church-24              6.167033 s
+  idle after: settle 30 s, measure 10 s
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-church. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-church
+restored the governor to ondemand

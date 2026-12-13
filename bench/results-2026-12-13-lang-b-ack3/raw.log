@@ -1,0 +1,835 @@
+=== run.py b-ack3, session 8c290523-20261213, 2026-12-13 05:39:42
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+ack3: like-for-like inputs [12, 3]
+  skip goi-rev ack-3-12: no calibration for this input (beyond the points measured)
+  skip goi-jump ack-3-3: single run 0.000412 s is under 3 s: no runs under 3 s in B
+  skip c ack-3-3: single run 0.000445 s is under 3 s: no runs under 3 s in B
+  skip c ack-3-12: single run 0.532 s is under 3 s: no runs under 3 s in B
+  skip haskell ack-3-3: single run 0.00109 s is under 3 s: no runs under 3 s in B
+  skip python ack-3-3: single run 0.0322 s is under 3 s: no runs under 3 s in B
+  skip pypy ack-3-3: single run 0.0945 s is under 3 s: no runs under 3 s in B
+  skip java ack-3-3: single run 0.0621 s is under 3 s: no runs under 3 s in B
+  skip java ack-3-12: single run 1.09 s is under 3 s: no runs under 3 s in B
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+estimate b-ack3@performance: 150 launches left in about 9 batches, 94 min
+ESTIMATE: 94 min in all (1.6 h); --max-minutes 45 per invocation, so about 3 invocation(s)
+condition performance: already set
+batch b-ack3@performance-1: 20 launches, about 724 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-wt3fuf36/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-wt3fuf36/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=23246.112666 t_end=23270.508891 max_rss_kb=13024 result=16381
+
+  single r1 python    ack-3-11               24.396225 s
+$ /usr/bin/time -v -o /tmp/lang-_j7iws59/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-_j7iws59/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=23271.612642 t_end=23280.138805 max_rss_kb=2560 result=131069
+
+  single r1 c         ack-3-14               8.526163 s
+$ /usr/bin/time -v -o /tmp/lang-kfq_eaiy/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-kfq_eaiy/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=23281.292772 t_end=23285.781444 max_rss_kb=37632 result=65533
+
+  single r1 java      ack-3-13               4.488672 s
+$ /usr/bin/time -v -o /tmp/lang-oip6pqk_/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-oip6pqk_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=23286.884650 t_end=23295.489569 max_rss_kb=3584 result=32765
+
+  single r1 goi-jump  ack-3-12               8.604919 s
+$ /usr/bin/time -v -o /tmp/lang-x0a5ekr2/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-x0a5ekr2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=23296.604656 t_end=23384.665543 max_rss_kb=1024 result=61
+
+  single r1 goi-rev   ack-3-3                88.060887 s
+$ /usr/bin/time -v -o /tmp/lang-zpyxr9gw/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-zpyxr9gw/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=23385.884642 t_end=23410.676896 max_rss_kb=64720 result=16381
+
+  single r1 pypy      ack-3-11               24.792254 s
+$ /usr/bin/time -v -o /tmp/lang-bct2g_mg/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-bct2g_mg/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=23411.780638 t_end=23429.676742 max_rss_kb=8976 result=65533
+
+  single r1 haskell   ack-3-13               17.896104 s
+$ /usr/bin/time -v -o /tmp/lang-2nycy8g2/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-2nycy8g2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=23430.796635 t_end=23530.692607 max_rss_kb=15584 result=32765
+
+  single r1 python    ack-3-12               99.895972 s
+$ /usr/bin/time -v -o /tmp/lang-dctwln8l/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-dctwln8l/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=23531.796663 t_end=23566.224965 max_rss_kb=6144 result=65533
+
+  single r1 goi-jump  ack-3-13               34.428302 s
+$ /usr/bin/time -v -o /tmp/lang-4si6eoud/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-4si6eoud/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=23567.320637 t_end=23571.466674 max_rss_kb=7952 result=32765
+
+  single r1 haskell   ack-3-12               4.146037 s
+$ /usr/bin/time -v -o /tmp/lang-lwul6xz9/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-lwul6xz9/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=23572.560649 t_end=23578.444832 max_rss_kb=63696 result=8189
+
+  single r1 pypy      ack-3-10               5.884183 s
+$ /usr/bin/time -v -o /tmp/lang-kq_astxf/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-kq_astxf/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=23579.548652 t_end=23679.254524 max_rss_kb=69840 result=32765
+
+  single r1 pypy      ack-3-12               99.705872 s
+$ /usr/bin/time -v -o /tmp/lang-7lh5ya5j/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-7lh5ya5j/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=23680.348649 t_end=23714.681326 max_rss_kb=3632 result=262141
+
+  single r1 c         ack-3-15               34.332677 s
+$ /usr/bin/time -v -o /tmp/lang-6k_z7jmt/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-6k_z7jmt/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=23715.772673 t_end=23721.776724 max_rss_kb=11488 result=8189
+
+  single r1 python    ack-3-10               6.004051 s
+$ /usr/bin/time -v -o /tmp/lang-q_gydylp/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-q_gydylp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=23722.876636 t_end=23743.505718 max_rss_kb=39184 result=131069
+
+  single r1 java      ack-3-14               20.629082 s
+$ /usr/bin/time -v -o /tmp/lang-o42dpai1/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-o42dpai1/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=23744.600653 t_end=23749.033189 max_rss_kb=37648 result=65533
+
+  single r2 java      ack-3-13               4.432536 s
+$ /usr/bin/time -v -o /tmp/lang-di_aiigb/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-di_aiigb/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=23750.124632 t_end=23756.011934 max_rss_kb=63696 result=8189
+
+  single r2 pypy      ack-3-10               5.887302 s
+$ /usr/bin/time -v -o /tmp/lang-l49r0j24/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-l49r0j24/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=23757.112651 t_end=23781.412621 max_rss_kb=13024 result=16381
+
+  single r2 python    ack-3-11               24.299970 s
+$ /usr/bin/time -v -o /tmp/lang-g0fzkiov/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-g0fzkiov/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=23782.520648 t_end=23802.797776 max_rss_kb=39184 result=131069
+
+  single r2 java      ack-3-14               20.277128 s
+$ /usr/bin/time -v -o /tmp/lang-tt4s2wha/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-tt4s2wha/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=23803.908634 t_end=23903.596777 max_rss_kb=70176 result=32765
+
+  single r2 pypy      ack-3-12               99.688143 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-2: 22 launches, about 704 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-glnlk71k/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-glnlk71k/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=23984.908659 t_end=24019.212418 max_rss_kb=3584 result=262141
+
+  single r2 c         ack-3-15               34.303759 s
+$ /usr/bin/time -v -o /tmp/lang-5n6je1jz/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-5n6je1jz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=24020.300664 t_end=24120.492307 max_rss_kb=15568 result=32765
+
+  single r2 python    ack-3-12               100.191643 s
+$ /usr/bin/time -v -o /tmp/lang-2325_jv6/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-2325_jv6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=24121.572647 t_end=24130.182783 max_rss_kb=3584 result=32765
+
+  single r2 goi-jump  ack-3-12               8.610136 s
+$ /usr/bin/time -v -o /tmp/lang-51yceu42/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-51yceu42/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=24131.268660 t_end=24149.154275 max_rss_kb=8960 result=65533
+
+  single r2 haskell   ack-3-13               17.885615 s
+$ /usr/bin/time -v -o /tmp/lang-qjtkq6c2/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-qjtkq6c2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=24150.240655 t_end=24184.668440 max_rss_kb=6144 result=65533
+
+  single r2 goi-jump  ack-3-13               34.427785 s
+$ /usr/bin/time -v -o /tmp/lang-fxtom4v5/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-fxtom4v5/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=24185.756641 t_end=24189.901987 max_rss_kb=7952 result=32765
+
+  single r2 haskell   ack-3-12               4.145346 s
+$ /usr/bin/time -v -o /tmp/lang-gbvcgbvv/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-gbvcgbvv/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=24190.988647 t_end=24279.097340 max_rss_kb=1024 result=61
+
+  single r2 goi-rev   ack-3-3                88.108693 s
+$ /usr/bin/time -v -o /tmp/lang-_fw_tnbr/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-_fw_tnbr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=24280.184657 t_end=24305.228248 max_rss_kb=65392 result=16381
+
+  single r2 pypy      ack-3-11               25.043591 s
+$ /usr/bin/time -v -o /tmp/lang-vizxmonh/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-vizxmonh/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=24306.324655 t_end=24314.853710 max_rss_kb=2560 result=131069
+
+  single r2 c         ack-3-14               8.529055 s
+$ /usr/bin/time -v -o /tmp/lang-5ye9uud9/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-5ye9uud9/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=24315.972649 t_end=24321.919697 max_rss_kb=11488 result=8189
+
+  single r2 python    ack-3-10               5.947048 s
+$ /usr/bin/time -v -o /tmp/lang-wsmq0gs0/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-wsmq0gs0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=24323.016587 t_end=24329.012844 max_rss_kb=11488 result=8189
+
+  single r3 python    ack-3-10               5.996257 s
+$ /usr/bin/time -v -o /tmp/lang-lyhdl7n_/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-lyhdl7n_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=24330.124627 t_end=24336.030744 max_rss_kb=64208 result=8189
+
+  single r3 pypy      ack-3-10               5.906117 s
+$ /usr/bin/time -v -o /tmp/lang-4a9i4k9b/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-4a9i4k9b/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=24337.160633 t_end=24345.762642 max_rss_kb=3632 result=32765
+
+  single r3 goi-jump  ack-3-12               8.602009 s
+$ /usr/bin/time -v -o /tmp/lang-oc58sal5/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-oc58sal5/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=24346.876622 t_end=24371.864862 max_rss_kb=64720 result=16381
+
+  single r3 pypy      ack-3-11               24.988240 s
+$ /usr/bin/time -v -o /tmp/lang-qej59qzw/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-qej59qzw/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=24372.956630 t_end=24377.498073 max_rss_kb=37648 result=65533
+
+  single r3 java      ack-3-13               4.541443 s
+$ /usr/bin/time -v -o /tmp/lang-_u7kshtx/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-_u7kshtx/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=24378.604632 t_end=24382.745455 max_rss_kb=7952 result=32765
+
+  single r3 haskell   ack-3-12               4.140823 s
+$ /usr/bin/time -v -o /tmp/lang-guzjxcts/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-guzjxcts/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=24383.844627 t_end=24408.127463 max_rss_kb=13024 result=16381
+
+  single r3 python    ack-3-11               24.282836 s
+$ /usr/bin/time -v -o /tmp/lang-16dup2fh/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-16dup2fh/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=24409.252603 t_end=24443.514222 max_rss_kb=3632 result=262141
+
+  single r3 c         ack-3-15               34.261619 s
+$ /usr/bin/time -v -o /tmp/lang-0rz45p45/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-0rz45p45/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=24444.612606 t_end=24533.073476 max_rss_kb=1024 result=61
+
+  single r3 goi-rev   ack-3-3                88.460870 s
+$ /usr/bin/time -v -o /tmp/lang-ksiggmb2/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-ksiggmb2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=24534.180639 t_end=24568.611470 max_rss_kb=6144 result=65533
+
+  single r3 goi-jump  ack-3-13               34.430831 s
+$ /usr/bin/time -v -o /tmp/lang-syl2vwsh/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-syl2vwsh/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=24569.728615 t_end=24587.627430 max_rss_kb=8976 result=65533
+
+  single r3 haskell   ack-3-13               17.898815 s
+$ /usr/bin/time -v -o /tmp/lang-mfnn8sjr/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-mfnn8sjr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=24588.736616 t_end=24609.455525 max_rss_kb=39184 result=131069
+
+  single r3 java      ack-3-14               20.718909 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-3: 17 launches, about 728 s (24 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-xwe6jlst/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-xwe6jlst/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=24690.732632 t_end=24791.081142 max_rss_kb=69840 result=32765
+
+  single r3 pypy      ack-3-12               100.348510 s
+$ /usr/bin/time -v -o /tmp/lang-gabu_o7y/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-gabu_o7y/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=24792.176624 t_end=24892.013460 max_rss_kb=15584 result=32765
+
+  single r3 python    ack-3-12               99.836836 s
+$ /usr/bin/time -v -o /tmp/lang-vieeam0m/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-vieeam0m/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=24893.120608 t_end=24901.640530 max_rss_kb=2560 result=131069
+
+  single r3 c         ack-3-14               8.519922 s
+$ /usr/bin/time -v -o /tmp/lang-m_r9vqg1/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-m_r9vqg1/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=24902.748651 t_end=24908.655946 max_rss_kb=63792 result=8189
+
+  single r4 pypy      ack-3-10               5.907295 s
+$ /usr/bin/time -v -o /tmp/lang-166tmu9r/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-166tmu9r/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=24909.764651 t_end=24915.724091 max_rss_kb=11488 result=8189
+
+  single r4 python    ack-3-10               5.959440 s
+$ /usr/bin/time -v -o /tmp/lang-5fkuo8_e/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-5fkuo8_e/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=24916.828651 t_end=24925.353182 max_rss_kb=2608 result=131069
+
+  single r4 c         ack-3-14               8.524531 s
+$ /usr/bin/time -v -o /tmp/lang-hdzfsihd/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-hdzfsihd/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=24926.460652 t_end=24950.713622 max_rss_kb=13024 result=16381
+
+  single r4 python    ack-3-11               24.252970 s
+$ /usr/bin/time -v -o /tmp/lang-rq7z543w/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-rq7z543w/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=24951.824713 t_end=24956.274302 max_rss_kb=37632 result=65533
+
+  single r4 java      ack-3-13               4.449589 s
+$ /usr/bin/time -v -o /tmp/lang-d7tak81t/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-d7tak81t/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=24957.368640 t_end=24978.080929 max_rss_kb=39168 result=131069
+
+  single r4 java      ack-3-14               20.712289 s
+$ /usr/bin/time -v -o /tmp/lang-ivhim8bu/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-ivhim8bu/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=24979.188625 t_end=25078.312968 max_rss_kb=70864 result=32765
+
+  single r4 pypy      ack-3-12               99.124343 s
+$ /usr/bin/time -v -o /tmp/lang-31wrhwms/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-31wrhwms/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=25079.400650 t_end=25179.493370 max_rss_kb=15584 result=32765
+
+  single r4 python    ack-3-12               100.092720 s
+$ /usr/bin/time -v -o /tmp/lang-0lud2_e2/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-0lud2_e2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=25180.592655 t_end=25215.020837 max_rss_kb=6144 result=65533
+
+  single r4 goi-jump  ack-3-13               34.428182 s
+$ /usr/bin/time -v -o /tmp/lang-z1treqs2/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-z1treqs2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=25216.124644 t_end=25220.258514 max_rss_kb=7952 result=32765
+
+  single r4 haskell   ack-3-12               4.133870 s
+$ /usr/bin/time -v -o /tmp/lang-9gbeg9kg/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-9gbeg9kg/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=25221.376657 t_end=25229.988134 max_rss_kb=3584 result=32765
+
+  single r4 goi-jump  ack-3-12               8.611477 s
+$ /usr/bin/time -v -o /tmp/lang-kohh26n3/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-kohh26n3/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=25231.096639 t_end=25256.305304 max_rss_kb=64720 result=16381
+
+  single r4 pypy      ack-3-11               25.208665 s
+$ /usr/bin/time -v -o /tmp/lang-u_tqn717/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-u_tqn717/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=25257.404655 t_end=25275.240267 max_rss_kb=8976 result=65533
+
+  single r4 haskell   ack-3-13               17.835612 s
+$ /usr/bin/time -v -o /tmp/lang-15pek750/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-15pek750/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=25276.352652 t_end=25364.554205 max_rss_kb=1024 result=61
+
+  single r4 goi-rev   ack-3-3                88.201553 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack3, session 8c290523-20261213, 2026-12-13 06:16:26
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate b-ack3@performance: 91 launches left in about 5 batches, 56 min
+ESTIMATE: 56 min in all (0.9 h); --max-minutes 45 per invocation, so about 2 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack3@performance-4: 19 launches, about 726 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-yutyn28k/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-yutyn28k/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=25450.276670 t_end=25484.544459 max_rss_kb=3632 result=262141
+
+  single r4 c         ack-3-15               34.267789 s
+$ /usr/bin/time -v -o /tmp/lang-hig8str0/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-hig8str0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=25485.644655 t_end=25520.076681 max_rss_kb=6144 result=65533
+
+  single r5 goi-jump  ack-3-13               34.432026 s
+$ /usr/bin/time -v -o /tmp/lang-te7_net9/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-te7_net9/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=25521.180686 t_end=25525.349277 max_rss_kb=7952 result=32765
+
+  single r5 haskell   ack-3-12               4.168591 s
+$ /usr/bin/time -v -o /tmp/lang-s8rhgph_/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-s8rhgph_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=25526.492645 t_end=25532.452091 max_rss_kb=11488 result=8189
+
+  single r5 python    ack-3-10               5.959446 s
+$ /usr/bin/time -v -o /tmp/lang-yww84r4q/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-yww84r4q/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=25533.664658 t_end=25632.767895 max_rss_kb=69968 result=32765
+
+  single r5 pypy      ack-3-12               99.103237 s
+$ /usr/bin/time -v -o /tmp/lang-ndmd21ra/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ndmd21ra/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=25633.876671 t_end=25721.918916 max_rss_kb=1024 result=61
+
+  single r5 goi-rev   ack-3-3                88.042245 s
+$ /usr/bin/time -v -o /tmp/lang-5kcdtxm2/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-5kcdtxm2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=25723.020641 t_end=25731.546384 max_rss_kb=2560 result=131069
+
+  single r5 c         ack-3-14               8.525743 s
+$ /usr/bin/time -v -o /tmp/lang-8r8paw3r/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-8r8paw3r/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=25732.664672 t_end=25756.821361 max_rss_kb=13008 result=16381
+
+  single r5 python    ack-3-11               24.156689 s
+$ /usr/bin/time -v -o /tmp/lang-vrsr4167/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-vrsr4167/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=25757.920633 t_end=25792.276287 max_rss_kb=3584 result=262141
+
+  single r5 c         ack-3-15               34.355654 s
+$ /usr/bin/time -v -o /tmp/lang-lqjhewdb/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-lqjhewdb/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=25793.432653 t_end=25797.876268 max_rss_kb=37648 result=65533
+
+  single r5 java      ack-3-13               4.443615 s
+$ /usr/bin/time -v -o /tmp/lang-fo880jjp/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-fo880jjp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=25798.988645 t_end=25807.590305 max_rss_kb=3584 result=32765
+
+  single r5 goi-jump  ack-3-12               8.601660 s
+$ /usr/bin/time -v -o /tmp/lang-zm77b3wi/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-zm77b3wi/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=25808.692655 t_end=25826.555324 max_rss_kb=8976 result=65533
+
+  single r5 haskell   ack-3-13               17.862669 s
+$ /usr/bin/time -v -o /tmp/lang-14wzxo6e/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-14wzxo6e/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=25827.656653 t_end=25927.558165 max_rss_kb=15584 result=32765
+
+  single r5 python    ack-3-12               99.901512 s
+$ /usr/bin/time -v -o /tmp/lang-byit94x8/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-byit94x8/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=25928.644639 t_end=25934.608384 max_rss_kb=63696 result=8189
+
+  single r5 pypy      ack-3-10               5.963745 s
+$ /usr/bin/time -v -o /tmp/lang-p5evmrl6/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-p5evmrl6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=25935.712660 t_end=25956.242518 max_rss_kb=39184 result=131069
+
+  single r5 java      ack-3-14               20.529858 s
+$ /usr/bin/time -v -o /tmp/lang-k6pg_sqw/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-k6pg_sqw/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=25957.344642 t_end=25982.441853 max_rss_kb=64720 result=16381
+
+  single r5 pypy      ack-3-11               25.097211 s
+$ /usr/bin/time -v -o /tmp/lang-a8uqkflz/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-a8uqkflz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=25983.544624 t_end=26007.721605 max_rss_kb=13024 result=16381
+
+  single r6 python    ack-3-11               24.176981 s
+$ /usr/bin/time -v -o /tmp/lang-jtwovj39/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-jtwovj39/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=26008.808622 t_end=26012.947313 max_rss_kb=7952 result=32765
+
+  single r6 haskell   ack-3-12               4.138691 s
+$ /usr/bin/time -v -o /tmp/lang-oef13a07/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-oef13a07/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=26014.056628 t_end=26113.832317 max_rss_kb=15568 result=32765
+
+  single r6 python    ack-3-12               99.775689 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-5: 18 launches, about 691 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-68puo_ye/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-68puo_ye/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=26195.148606 t_end=26199.560418 max_rss_kb=37632 result=65533
+
+  single r6 java      ack-3-13               4.411812 s
+$ /usr/bin/time -v -o /tmp/lang-wk6bjv8m/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-wk6bjv8m/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=26200.648610 t_end=26209.251251 max_rss_kb=3632 result=32765
+
+  single r6 goi-jump  ack-3-12               8.602641 s
+$ /usr/bin/time -v -o /tmp/lang-wb65c6mi/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-wb65c6mi/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=26210.364600 t_end=26244.801963 max_rss_kb=6144 result=65533
+
+  single r6 goi-jump  ack-3-13               34.437363 s
+$ /usr/bin/time -v -o /tmp/lang-9x7xxtde/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-9x7xxtde/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=26245.916610 t_end=26345.782507 max_rss_kb=69840 result=32765
+
+  single r6 pypy      ack-3-12               99.865897 s
+$ /usr/bin/time -v -o /tmp/lang-7ji5rwy7/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-7ji5rwy7/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=26346.884615 t_end=26352.883626 max_rss_kb=11488 result=8189
+
+  single r6 python    ack-3-10               5.999011 s
+$ /usr/bin/time -v -o /tmp/lang-6tpgvd9v/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-6tpgvd9v/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=26353.996611 t_end=26388.258522 max_rss_kb=3584 result=262141
+
+  single r6 c         ack-3-15               34.261911 s
+$ /usr/bin/time -v -o /tmp/lang-81ze2iwj/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-81ze2iwj/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=26389.372603 t_end=26395.367867 max_rss_kb=63792 result=8189
+
+  single r6 pypy      ack-3-10               5.995264 s
+$ /usr/bin/time -v -o /tmp/lang-8d4ov7z2/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-8d4ov7z2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=26396.480610 t_end=26414.350357 max_rss_kb=8976 result=65533
+
+  single r6 haskell   ack-3-13               17.869747 s
+$ /usr/bin/time -v -o /tmp/lang-vv9baz3n/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-vv9baz3n/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=26415.440622 t_end=26423.967046 max_rss_kb=2560 result=131069
+
+  single r6 c         ack-3-14               8.526424 s
+$ /usr/bin/time -v -o /tmp/lang-s795fimv/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-s795fimv/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=26425.064625 t_end=26513.140075 max_rss_kb=1024 result=61
+
+  single r6 goi-rev   ack-3-3                88.075450 s
+$ /usr/bin/time -v -o /tmp/lang-ce_b5t7e/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-ce_b5t7e/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=26514.244625 t_end=26535.146366 max_rss_kb=39168 result=131069
+
+  single r6 java      ack-3-14               20.901741 s
+$ /usr/bin/time -v -o /tmp/lang-2cefl3a6/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-2cefl3a6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=26536.252621 t_end=26561.581770 max_rss_kb=64720 result=16381
+
+  single r6 pypy      ack-3-11               25.329149 s
+$ /usr/bin/time -v -o /tmp/lang-vrxa9lm3/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-vrxa9lm3/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=26562.684650 t_end=26662.653345 max_rss_kb=15584 result=32765
+
+  single r7 python    ack-3-12               99.968695 s
+$ /usr/bin/time -v -o /tmp/lang-yqrl2c7x/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-yqrl2c7x/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=26663.736664 t_end=26672.260832 max_rss_kb=2560 result=131069
+
+  single r7 c         ack-3-14               8.524168 s
+$ /usr/bin/time -v -o /tmp/lang-if4658h8/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-if4658h8/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=26673.352653 t_end=26677.813780 max_rss_kb=37632 result=65533
+
+  single r7 java      ack-3-13               4.461127 s
+$ /usr/bin/time -v -o /tmp/lang-_3x5wp1x/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-_3x5wp1x/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=26678.924669 t_end=26684.909796 max_rss_kb=11472 result=8189
+
+  single r7 python    ack-3-10               5.985127 s
+$ /usr/bin/time -v -o /tmp/lang-inqta9qq/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-inqta9qq/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=26686.012677 t_end=26785.743822 max_rss_kb=69840 result=32765
+
+  single r7 pypy      ack-3-12               99.731145 s
+$ /usr/bin/time -v -o /tmp/lang-fplt12d7/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-fplt12d7/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=26786.856650 t_end=26821.286139 max_rss_kb=6144 result=65533
+
+  single r7 goi-jump  ack-3-13               34.429489 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-6: 20 launches, about 756 s (24 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-2z__jqlo/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-2z__jqlo/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=26902.560646 t_end=26923.107091 max_rss_kb=39184 result=131069
+
+  single r7 java      ack-3-14               20.546445 s
+$ /usr/bin/time -v -o /tmp/lang-mb6cfn_w/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-mb6cfn_w/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=26924.232640 t_end=26942.066593 max_rss_kb=8960 result=65533
+
+  single r7 haskell   ack-3-13               17.833953 s
+$ /usr/bin/time -v -o /tmp/lang-od9d54q0/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-od9d54q0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=26943.160636 t_end=26947.290013 max_rss_kb=7952 result=32765
+
+  single r7 haskell   ack-3-12               4.129377 s
+$ /usr/bin/time -v -o /tmp/lang-22cqltg3/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-22cqltg3/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=26948.404634 t_end=26974.336454 max_rss_kb=64720 result=16381
+
+  single r7 pypy      ack-3-11               25.931820 s
+$ /usr/bin/time -v -o /tmp/lang-hepcjsr_/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-hepcjsr_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=26975.440656 t_end=27062.367325 max_rss_kb=1072 result=61
+
+  single r7 goi-rev   ack-3-3                86.926669 s
+$ /usr/bin/time -v -o /tmp/lang-vr6y78eb/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-vr6y78eb/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=27063.472647 t_end=27069.393812 max_rss_kb=63696 result=8189
+
+  single r7 pypy      ack-3-10               5.921165 s
+$ /usr/bin/time -v -o /tmp/lang-_642w8u6/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-_642w8u6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=27070.532626 t_end=27079.143349 max_rss_kb=3584 result=32765
+
+  single r7 goi-jump  ack-3-12               8.610723 s
+$ /usr/bin/time -v -o /tmp/lang-vy8i53no/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-vy8i53no/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=27080.244634 t_end=27104.473987 max_rss_kb=13024 result=16381
+
+  single r7 python    ack-3-11               24.229353 s
+$ /usr/bin/time -v -o /tmp/lang-lyldli4_/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-lyldli4_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=27105.584637 t_end=27139.877858 max_rss_kb=3632 result=262141
+
+  single r7 c         ack-3-15               34.293221 s
+$ /usr/bin/time -v -o /tmp/lang-8gly9kzb/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-8gly9kzb/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=27140.968630 t_end=27166.156386 max_rss_kb=64816 result=16381
+
+  single r8 pypy      ack-3-11               25.187756 s
+$ /usr/bin/time -v -o /tmp/lang-rrxz_z22/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-rrxz_z22/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=27167.248653 t_end=27175.857537 max_rss_kb=3632 result=32765
+
+  single r8 goi-jump  ack-3-12               8.608884 s
+$ /usr/bin/time -v -o /tmp/lang-dn3otrhz/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-dn3otrhz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=27176.956675 t_end=27182.864768 max_rss_kb=63792 result=8189
+
+  single r8 pypy      ack-3-10               5.908093 s
+$ /usr/bin/time -v -o /tmp/lang-fircc5v3/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-fircc5v3/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=27183.952652 t_end=27192.484790 max_rss_kb=2560 result=131069
+
+  single r8 c         ack-3-14               8.532138 s
+$ /usr/bin/time -v -o /tmp/lang-6h7s6i7i/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-6h7s6i7i/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=27193.584680 t_end=27293.473037 max_rss_kb=15584 result=32765
+
+  single r8 python    ack-3-12               99.888357 s
+$ /usr/bin/time -v -o /tmp/lang-eet8d1_t/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-eet8d1_t/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=27294.580644 t_end=27318.830530 max_rss_kb=13024 result=16381
+
+  single r8 python    ack-3-11               24.249886 s
+$ /usr/bin/time -v -o /tmp/lang-18dmj9l6/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-18dmj9l6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=27319.936649 t_end=27354.365728 max_rss_kb=6144 result=65533
+
+  single r8 goi-jump  ack-3-13               34.429079 s
+$ /usr/bin/time -v -o /tmp/lang-oottk2b9/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-oottk2b9/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=27355.472626 t_end=27442.221819 max_rss_kb=1024 result=61
+
+  single r8 goi-rev   ack-3-3                86.749193 s
+$ /usr/bin/time -v -o /tmp/lang-_nw0swdc/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-_nw0swdc/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=27443.328643 t_end=27461.120183 max_rss_kb=8960 result=65533
+
+  single r8 haskell   ack-3-13               17.791540 s
+$ /usr/bin/time -v -o /tmp/lang-7cw2vlig/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-7cw2vlig/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=27462.228636 t_end=27482.796662 max_rss_kb=39184 result=131069
+
+  single r8 java      ack-3-14               20.568026 s
+$ /usr/bin/time -v -o /tmp/lang-e5rzidoy/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-e5rzidoy/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=27483.916632 t_end=27583.963092 max_rss_kb=69840 result=32765
+
+  single r8 pypy      ack-3-12               100.046460 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py b-ack3, session 8c290523-20261213, 2026-12-13 06:53:26
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+skip rust: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+error[E0658]: use of unstable library feature 'bench_black_box'
+  --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:20:5
+   |
+20 | use std::hint::black_box;
+   |     ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:132:13
+    |
+132 |     let v = black_box(v);
+    |             ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:186:16
+    |
+186 |     let zero = black_box(0u64);
+    |                ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:17
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                 ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:194:36
+    |
+194 |                 black_box(once(&a, black_box(0)));
+    |                                    ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error[E0658]: use of unstable library feature 'bench_black_box'
+   --> /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs:199:34
+    |
+199 |                 let r = once(&a, black_box(0));
+    |                                  ^^^^^^^^^
+    |
+    = note: see issue #64102 <https://github.com/rust-lang/rust/issues/64102> for more information
+
+error: aborting due to 6 previous errors
+
+For more information about this error, try `rustc --explain E0658`.
+
+  skip rust *: build failed: rustc -C opt-level=3 -o /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang /home/willow/LinearSysT-GoI/bench/lang/rust/lang.rs
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate b-ack3@performance: 34 launches left in about 2 batches, 20 min
+ESTIMATE: 20 min in all (0.3 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch b-ack3@performance-7: 20 launches, about 717 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-qm3vi8lk/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-qm3vi8lk/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=27669.668695 t_end=27703.945176 max_rss_kb=3584 result=262141
+
+  single r8 c         ack-3-15               34.276481 s
+$ /usr/bin/time -v -o /tmp/lang-gh448cd8/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-gh448cd8/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=27705.044650 t_end=27709.188759 max_rss_kb=7952 result=32765
+
+  single r8 haskell   ack-3-12               4.144109 s
+$ /usr/bin/time -v -o /tmp/lang-psteng5m/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-psteng5m/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=27710.340652 t_end=27714.829355 max_rss_kb=36352 result=65533
+
+  single r8 java      ack-3-13               4.488703 s
+$ /usr/bin/time -v -o /tmp/lang-kxveaoa1/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-kxveaoa1/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=27715.960656 t_end=27721.934277 max_rss_kb=11488 result=8189
+
+  single r8 python    ack-3-10               5.973621 s
+$ /usr/bin/time -v -o /tmp/lang-cpcdrryl/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-cpcdrryl/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=27723.140629 t_end=27729.061358 max_rss_kb=63696 result=8189
+
+  single r9 pypy      ack-3-10               5.920729 s
+$ /usr/bin/time -v -o /tmp/lang-_6oxbppe/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-_6oxbppe/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=27730.160613 t_end=27738.681785 max_rss_kb=2560 result=131069
+
+  single r9 c         ack-3-14               8.521172 s
+$ /usr/bin/time -v -o /tmp/lang-y3idfw6p/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-y3idfw6p/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=27739.788624 t_end=27760.792640 max_rss_kb=39184 result=131069
+
+  single r9 java      ack-3-14               21.004016 s
+$ /usr/bin/time -v -o /tmp/lang-ah2wze4j/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-ah2wze4j/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=27761.912602 t_end=27766.060626 max_rss_kb=7952 result=32765
+
+  single r9 haskell   ack-3-12               4.148024 s
+$ /usr/bin/time -v -o /tmp/lang-j2qknc8p/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-j2qknc8p/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=27767.160618 t_end=27773.118171 max_rss_kb=11488 result=8189
+
+  single r9 python    ack-3-10               5.957553 s
+$ /usr/bin/time -v -o /tmp/lang-wqi91azj/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-wqi91azj/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=27774.216618 t_end=27799.103916 max_rss_kb=64720 result=16381
+
+  single r9 pypy      ack-3-11               24.887298 s
+$ /usr/bin/time -v -o /tmp/lang-5zfpnv3g/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-5zfpnv3g/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=27800.200620 t_end=27834.485713 max_rss_kb=3584 result=262141
+
+  single r9 c         ack-3-15               34.285093 s
+$ /usr/bin/time -v -o /tmp/lang-_26pc11g/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-_26pc11g/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=27835.580600 t_end=27934.817575 max_rss_kb=69840 result=32765
+
+  single r9 pypy      ack-3-12               99.236975 s
+$ /usr/bin/time -v -o /tmp/lang-tfn1gm5n/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-tfn1gm5n/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=27935.924613 t_end=27960.145545 max_rss_kb=13008 result=16381
+
+  single r9 python    ack-3-11               24.220932 s
+$ /usr/bin/time -v -o /tmp/lang-ox6vuu4t/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-ox6vuu4t/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=27961.240625 t_end=27965.684635 max_rss_kb=37648 result=65533
+
+  single r9 java      ack-3-13               4.444010 s
+$ /usr/bin/time -v -o /tmp/lang-kwrj43uu/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-kwrj43uu/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=27966.792620 t_end=27984.690036 max_rss_kb=8976 result=65533
+
+  single r9 haskell   ack-3-13               17.897416 s
+$ /usr/bin/time -v -o /tmp/lang-y2mleldl/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-y2mleldl/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=27985.784612 t_end=28020.215434 max_rss_kb=6144 result=65533
+
+  single r9 goi-jump  ack-3-13               34.430822 s
+$ /usr/bin/time -v -o /tmp/lang-qcyhlbmm/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-qcyhlbmm/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=28021.324613 t_end=28029.935608 max_rss_kb=3584 result=32765
+
+  single r9 goi-jump  ack-3-12               8.610995 s
+$ /usr/bin/time -v -o /tmp/lang-f84mpucp/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-f84mpucp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=28031.032619 t_end=28130.909325 max_rss_kb=15584 result=32765
+
+  single r9 python    ack-3-12               99.876706 s
+$ /usr/bin/time -v -o /tmp/lang-r33jkiy0/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-r33jkiy0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=28132.016647 t_end=28220.034564 max_rss_kb=1024 result=61
+
+  single r9 goi-rev   ack-3-3                88.017917 s
+$ /usr/bin/time -v -o /tmp/lang-3lnn5shz/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-3lnn5shz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=28221.132649 t_end=28323.419793 max_rss_kb=69840 result=32765
+
+  single r10 pypy      ack-3-12               102.287144 s
+  idle after: settle 30 s, measure 10 s
+batch b-ack3@performance-8: 14 launches, about 476 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-e1pde9l6/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-e1pde9l6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 61 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-3
+n=1 ok=1 t_start=28404.720655 t_end=28492.791066 max_rss_kb=1072 result=61
+
+  single r10 goi-rev   ack-3-3                88.070411 s
+$ /usr/bin/time -v -o /tmp/lang-pzso7nla/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-pzso7nla/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 262141 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 15
+n=1 ok=1 t_start=28493.892638 t_end=28528.149181 max_rss_kb=3584 result=262141
+
+  single r10 c         ack-3-15               34.256543 s
+$ /usr/bin/time -v -o /tmp/lang-bbv6xqbg/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-bbv6xqbg/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=28529.260635 t_end=28554.411502 max_rss_kb=64816 result=16381
+
+  single r10 pypy      ack-3-11               25.150867 s
+$ /usr/bin/time -v -o /tmp/lang-gbdugo07/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-gbdugo07/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=28555.504647 t_end=28561.420312 max_rss_kb=63696 result=8189
+
+  single r10 pypy      ack-3-10               5.915665 s
+$ /usr/bin/time -v -o /tmp/lang-6tbo4zu4/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-6tbo4zu4/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+n=1 ok=1 t_start=28562.532639 t_end=28566.974752 max_rss_kb=37648 result=65533
+
+  single r10 java      ack-3-13               4.442113 s
+$ /usr/bin/time -v -o /tmp/lang-hfeznwx6/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-hfeznwx6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 13
+n=1 ok=1 t_start=28568.072639 t_end=28586.293702 max_rss_kb=8960 result=65533
+
+  single r10 haskell   ack-3-13               18.221063 s
+$ /usr/bin/time -v -o /tmp/lang-nqfbihbq/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-nqfbihbq/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 65533 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-13
+n=1 ok=1 t_start=28587.388639 t_end=28621.819120 max_rss_kb=6192 result=65533
+
+  single r10 goi-jump  ack-3-13               34.430481 s
+$ /usr/bin/time -v -o /tmp/lang-ka3y2y8j/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-ka3y2y8j/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12
+n=1 ok=1 t_start=28622.916647 t_end=28627.071477 max_rss_kb=7952 result=32765
+
+  single r10 haskell   ack-3-12               4.154830 s
+$ /usr/bin/time -v -o /tmp/lang-k48ne2dw/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-k48ne2dw/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 8189 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+n=1 ok=1 t_start=28628.184609 t_end=28634.137654 max_rss_kb=11472 result=8189
+
+  single r10 python    ack-3-10               5.953045 s
+$ /usr/bin/time -v -o /tmp/lang-343a7lvv/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-343a7lvv/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12
+n=1 ok=1 t_start=28635.244654 t_end=28643.852217 max_rss_kb=3632 result=32765
+
+  single r10 goi-jump  ack-3-12               8.607563 s
+$ /usr/bin/time -v -o /tmp/lang-abh_2igr/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-abh_2igr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 14
+n=1 ok=1 t_start=28644.944643 t_end=28665.547433 max_rss_kb=39184 result=131069
+
+  single r10 java      ack-3-14               20.602790 s
+$ /usr/bin/time -v -o /tmp/lang-grn1jo8g/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-grn1jo8g/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 32765 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 12
+n=1 ok=1 t_start=28666.656636 t_end=28766.621900 max_rss_kb=15584 result=32765
+
+  single r10 python    ack-3-12               99.965264 s
+$ /usr/bin/time -v -o /tmp/lang-dehfdk4l/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-dehfdk4l/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 131069 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+n=1 ok=1 t_start=28767.708640 t_end=28776.235338 max_rss_kb=2560 result=131069
+
+  single r10 c         ack-3-14               8.526698 s
+$ /usr/bin/time -v -o /tmp/lang-30uqi_ti/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-30uqi_ti/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 1 16381 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 11
+n=1 ok=1 t_start=28777.340643 t_end=28801.589946 max_rss_kb=13024 result=16381
+
+  single r10 python    ack-3-11               24.249303 s
+  idle after: settle 30 s, measure 10 s
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-b-ack3
+restored the governor to ondemand

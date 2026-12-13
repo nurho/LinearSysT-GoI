@@ -1,0 +1,115 @@
+{
+ "jobs": {
+  "b-church@performance": {
+   "name": "b-church@performance",
+   "condition": "performance",
+   "kind": "single",
+   "units": [
+    {
+     "item": "church-24",
+     "version": "goi-jump",
+     "n": 1,
+     "t": 4.58442613046449,
+     "expected": 16777216,
+     "shared": true
+    },
+    {
+     "item": "church-24",
+     "version": "python",
+     "n": 1,
+     "t": 4.960269000000153,
+     "expected": 16777216,
+     "shared": true
+    }
+   ],
+   "order": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     1
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "rounds": 10
+  }
+ },
+ "batches": {
+  "b-church@performance": [
+   "b-church@performance-1"
+  ]
+ }
+}
