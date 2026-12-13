@@ -21,11 +21,13 @@ stage() {
       python3 bench/lang/run.py a-core --items "$ITEMS" --repeats 5 --estimate-only
       ;;
     run)
-      r a-core --items "$ITEMS" --repeats 5
+      # B and memory first (about 4-5 h), then A, whose interleaved rounds each
+      # finish whole: if time runs out, the completed rounds are still usable
       r b-ack2 --max-run 600
       r b-ack3 --max-run 600
       r b-church
       r memory
+      r a-core --items "$ITEMS" --repeats 5
       ;;
     finish)
       python3 bench/lang/summarise.py || return
