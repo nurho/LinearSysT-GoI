@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # The FPR2 Pi runs in three short commands, so nothing has to be pasted on the Pi.
 #   bash bench/lang/fpr.sh prep     install, check, calibrate, print the time estimate (~1-1.5 h)
-#   bash bench/lang/fpr.sh run      experiment A (trimmed), B (ack2, ack3, church), memory
+#   bash bench/lang/fpr.sh b        experiment B (ack2, ack3, church) and memory, then push them (~4-5 h)
+#   bash bench/lang/fpr.sh a        experiment A (trimmed), then push it (~18 h)
+#   bash bench/lang/fpr.sh run      b then a in one go
 #   bash bench/lang/fpr.sh finish   summarise, then commit and push the results
 # Run inside tmux. Every stage can be started again: finished parts are skipped.
 set -u
@@ -12,6 +14,12 @@ LOG=bench/lang/fpr-$(date +%Y%m%d-%H%M%S)-${1:-none}.log
 # run.py stops after 45 minutes with status 75; start it again until it finishes
 r() { while :; do python3 bench/lang/run.py "$@"; s=$?; [ $s -eq 75 ] || return $s; done; }
 
+# commit and push the result folders, calibration and logs so far
+push() {
+  git add bench/lang/calibration.json bench/lang/fpr-*.log bench/results-*-lang-* 2>/dev/null
+  git commit -q -m "$1" && git push -q && echo "pushed: $1"
+}
+
 stage() {
   case "$1" in
     prep)
@@ -19,6 +27,17 @@ stage() {
       bench/lang/check.sh || return
       r calibrate --max-run 600 || return
       python3 bench/lang/run.py a-core --items "$ITEMS" --repeats 5 --estimate-only
+      ;;
+    b)
+      r b-ack2 --max-run 600 || return
+      r b-ack3 --max-run 600 || return
+      r b-church || return
+      r memory || return
+      push "Pi results: B (ack2, ack3, church) and memory"
+      ;;
+    a)
+      r a-core --items "$ITEMS" --repeats 5 || return
+      push "Pi results: A (trimmed)"
       ;;
     run)
       # B and memory first (about 4-5 h), then A, whose interleaved rounds each
@@ -36,12 +55,12 @@ stage() {
         git push
       ;;
     *)
-      echo "usage: bash bench/lang/fpr.sh prep|run|finish"; return 2
+      echo "usage: bash bench/lang/fpr.sh prep|b|a|run|finish"; return 2
       ;;
   esac
 }
 
-[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|run|finish"; exit 2; }
+[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|run|finish"; exit 2; }
 stage "$1" 2>&1 | tee "$LOG"
 s=${PIPESTATUS[0]}
 echo
