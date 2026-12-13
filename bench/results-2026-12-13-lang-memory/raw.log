@@ -140,3 +140,1216 @@ writestats m_bits=751886236 i_push_words=201112550 i_update_words=225632776 s_pu
 
   memory goi-rev   church-23              ok max RSS 132656 kB  memstats.peak_token_bytes=67109209
 restored the governor to ondemand
+=== run.py memory, session 8c290523-20261213, 2026-12-13 13:52:13
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+memory: 192 instrumented runs
+  skip goi-rev ack-3-3: memory pass: 227.6 G steps with per-step sampling; measured on the Mac (bench/mac)
+  skip goi-rev church-24: church-24 does not link: s stacks over 4 GB of .bss
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+0
+memstats peak_m_bits=0 peak_i_words=0 peak_s_words=0 peak_d_words=1 peak_token_bits=64 peak_token_bytes=8 peak_rss_kb=1072 capped=0
+stacksplit ntags=1 peak_i_entries=0 peak_s_entries=0 peak_is_entries=0 s0_entries=0 s0_words=0
+writestats m_bits=0 i_push_words=0 i_update_words=0 s_push_words=0 d_push_words=1 d_update_words=1 total_words=2 total_bytes=16
+
+  memory goi-rev   empty                  ok max RSS 1072 kB  memstats.peak_token_bytes=8
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-34.DMEMSTATS_DSTACKSPLIT_DWRITESTATS
+
+  memory goi-rev   ack-2-34               timeout 600 s max RSS None kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3.DMEMSTATS_DWRITESTATS
+9
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=4 peak_d_words=5 peak_token_bits=642 peak_token_bytes=81 peak_rss_kb=1024 capped=0
+jumpstats peak_records=5 record_bytes=96 peak_arena_bytes=304
+writestats m_bits=115 i_push_words=54 i_update_words=139 s_push_words=48 d_push_words=8 d_update_words=8 total_words=257 total_bytes=2071
+jumpwrites arena_write_bytes=3304 record_write_bytes=672
+
+  memory goi-jump  ack-2-3                ok max RSS 1024 kB  memstats.peak_token_bytes=81
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2.DMEMSTATS_DWRITESTATS
+29
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=6 peak_d_words=15 peak_token_bits=1410 peak_token_bytes=177 peak_rss_kb=1024 capped=0
+jumpstats peak_records=15 record_bytes=96 peak_arena_bytes=888
+writestats m_bits=1193 i_push_words=593 i_update_words=1497 s_push_words=566 d_push_words=29 d_update_words=29 total_words=2714 total_bytes=21862
+jumpwrites arena_write_bytes=34160 record_write_bytes=2688
+
+  memory goi-jump  ack-3-2                ok max RSS 1024 kB  memstats.peak_token_bytes=177
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-3.DMEMSTATS_DWRITESTATS
+61
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=6 peak_d_words=31 peak_token_bits=2434 peak_token_bytes=305 peak_rss_kb=1024 capped=0
+jumpstats peak_records=31 record_bytes=96 peak_arena_bytes=1784
+writestats m_bits=5099 i_push_words=2546 i_update_words=6395 s_push_words=2488 d_push_words=60 d_update_words=60 total_words=11549 total_bytes=93030
+jumpwrites arena_write_bytes=144520 record_write_bytes=5664
+
+  memory goi-jump  ack-3-3                ok max RSS 1024 kB  memstats.peak_token_bytes=305
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-24.DMEMSTATS_DWRITESTATS
+51
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=4 peak_d_words=26 peak_token_bits=1986 peak_token_bytes=249 peak_rss_kb=1024 capped=0
+jumpstats peak_records=26 record_bytes=96 peak_arena_bytes=1480
+writestats m_bits=2761 i_push_words=1377 i_update_words=3457 s_push_words=1350 d_push_words=29 d_update_words=29 total_words=6242 total_bytes=50282
+jumpwrites arena_write_bytes=78064 record_write_bytes=2688
+
+  memory goi-jump  ack-2-24               ok max RSS 1024 kB  memstats.peak_token_bytes=249
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16.DMEMSTATS_DWRITESTATS
+65536
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=65577 peak_d_words=2 peak_token_bits=4196997 peak_token_bytes=524625 peak_rss_kb=2560 capped=0
+jumpstats peak_records=2 record_bytes=152 peak_arena_bytes=1573504
+writestats m_bits=15626180 i_push_words=9264627 i_update_words=10318084 s_push_words=8770666 d_push_words=1053458 d_update_words=1053458 total_words=30460293 total_bytes=245635617
+jumpwrites arena_write_bytes=510358840 record_write_bytes=85043544
+
+  memory goi-jump  church-16              ok max RSS 2560 kB  memstats.peak_token_bytes=524625
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-17.DMEMSTATS_DWRITESTATS
+131072
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=131113 peak_d_words=2 peak_token_bits=8391301 peak_token_bytes=1048913 peak_rss_kb=4128 capped=0
+jumpstats peak_records=2 record_bytes=168 peak_arena_bytes=3146400
+writestats m_bits=17985486 i_push_words=9592307 i_update_words=10711300 s_push_words=9098346 d_push_words=1118994 d_update_words=1118994 total_words=31639941 total_bytes=255367714
+jumpwrites arena_write_bytes=557544952 record_write_bytes=105005544
+
+  memory goi-jump  church-17              ok max RSS 4128 kB  memstats.peak_token_bytes=1048913
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-18.DMEMSTATS_DWRITESTATS
+262144
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=262185 peak_d_words=2 peak_token_bits=16779909 peak_token_bytes=2097489 peak_rss_kb=7200 capped=0
+jumpstats peak_records=2 record_bytes=184 peak_arena_bytes=6292160
+writestats m_bits=23097294 i_push_words=11754995 i_update_words=13136132 s_push_words=11195498 d_push_words=1381138 d_update_words=1381138 total_words=38848901 total_bytes=313678370
+jumpwrites arena_write_bytes=700675608 record_write_bytes=151181944
+
+  memory goi-jump  church-18              ok max RSS 7200 kB  memstats.peak_token_bytes=2097489
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-19.DMEMSTATS_DWRITESTATS
+524288
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=524329 peak_d_words=2 peak_token_bits=33557125 peak_token_bytes=4194641 peak_rss_kb=13344 capped=0
+jumpstats peak_records=2 record_bytes=184 peak_arena_bytes=12583616
+writestats m_bits=30961614 i_push_words=14900723 i_update_words=16544004 s_push_words=14341226 d_push_words=1643282 d_update_words=1643282 total_words=49072517 total_bytes=396450338
+jumpwrites arena_write_bytes=914585112 record_write_bytes=199416440
+
+  memory goi-jump  church-19              ok max RSS 13344 kB  memstats.peak_token_bytes=4194641
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-20.DMEMSTATS_DWRITESTATS
+1048576
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=1048617 peak_d_words=2 peak_token_bits=67111557 peak_token_bytes=8388945 peak_rss_kb=25632 capped=0
+jumpstats peak_records=2 record_bytes=200 peak_arena_bytes=25166560
+writestats m_bits=87453646 i_push_words=44850675 i_update_words=49901828 s_push_words=42849386 d_push_words=5051154 d_update_words=5051154 total_words=147704197 total_bytes=1192565282
+jumpwrites arena_write_bytes=2664658488 record_write_bytes=609973000
+
+  memory goi-jump  church-20              ok max RSS 25632 kB  memstats.peak_token_bytes=8388945
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-21.DMEMSTATS_DWRITESTATS
+2097152
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=2097193 peak_d_words=2 peak_token_bits=134220421 peak_token_bytes=16777553 peak_rss_kb=50224 capped=0
+jumpstats peak_records=2 record_bytes=216 peak_arena_bytes=50332416
+writestats m_bits=136343502 i_push_words=50093555 i_update_words=56193284 s_push_words=48092266 d_push_words=6099730 d_update_words=6099730 total_words=166578565 total_bytes=1349671458
+jumpwrites arena_write_bytes=3597891160 record_write_bytes=885263256
+
+  memory goi-jump  church-21              ok max RSS 50224 kB  memstats.peak_token_bytes=16777553
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-22.DMEMSTATS_DWRITESTATS
+4194304
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=4194346 peak_d_words=2 peak_token_bits=268438211 peak_token_bytes=33554777 peak_rss_kb=99360 capped=0
+jumpstats peak_records=2 record_bytes=200 peak_arena_bytes=100664032
+writestats m_bits=182349774 i_push_words=79584755 i_update_words=87650564 s_push_words=77649002 d_push_words=8065810 d_update_words=8065810 total_words=261015941 total_bytes=2110921250
+jumpwrites arena_write_bytes=5197493816 record_write_bytes=1226011400
+
+  memory goi-jump  church-22              ok max RSS 99360 kB  memstats.peak_token_bytes=33554777
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-23.DMEMSTATS_DWRITESTATS
+8388608
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=8388650 peak_d_words=2 peak_token_bits=536873667 peak_token_bytes=67109209 peak_rss_kb=197680 capped=0
+jumpstats peak_records=2 record_bytes=216 peak_arena_bytes=201327360
+writestats m_bits=375943118 i_push_words=100556275 i_update_words=112816388 s_push_words=98620522 d_push_words=12260114 d_update_words=12260114 total_words=336513413 total_bytes=2739100194
+jumpwrites arena_write_bytes=8898967128 record_write_bytes=2230061976
+
+  memory goi-jump  church-23              ok max RSS 197680 kB  memstats.peak_token_bytes=67109209
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-24.DMEMSTATS_DWRITESTATS
+16777216
+memstats peak_m_bits=5 peak_i_words=2 peak_s_words=16777264 peak_d_words=2 peak_token_bits=1073744963 peak_token_bytes=134218121 peak_rss_kb=394288 capped=0
+jumpstats peak_records=2 record_bytes=216 peak_arena_bytes=402654008
+writestats m_bits=799305678 i_push_words=350313971 i_update_words=381579524 s_push_words=343069802 d_push_words=31265554 d_update_words=31265554 total_words=1137494405 total_bytes=9199868450
+jumpwrites arena_write_bytes=23000741464 record_write_bytes=5188619160
+
+  memory goi-jump  church-24              ok max RSS 394288 kB  memstats.peak_token_bytes=134218121
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty.DMEMSTATS_DWRITESTATS
+0
+memstats peak_m_bits=0 peak_i_words=0 peak_s_words=0 peak_d_words=1 peak_token_bits=64 peak_token_bytes=8 peak_rss_kb=1024 capped=0
+jumpstats peak_records=1 record_bytes=96 peak_arena_bytes=8
+writestats m_bits=0 i_push_words=0 i_update_words=0 s_push_words=0 d_push_words=1 d_update_words=1 total_words=2 total_bytes=16
+jumpwrites arena_write_bytes=8 record_write_bytes=96
+
+  memory goi-jump  empty                  ok max RSS 1024 kB  memstats.peak_token_bytes=8
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-12288.DMEMSTATS_DWRITESTATS
+24579
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=4 peak_d_words=12290 peak_token_bits=786882 peak_token_bytes=98361 peak_rss_kb=3072 capped=0
+jumpstats peak_records=12290 record_bytes=96 peak_arena_bytes=688264
+writestats m_bits=604200985 i_push_words=302100489 i_update_words=755257369 s_push_words=302088198 d_push_words=12293 d_update_words=12293 total_words=1359470642 total_bytes=10951290260
+jumpwrites arena_write_bytes=16918020784 record_write_bytes=1180032
+
+  memory goi-jump  ack-2-12288            ok max RSS 3072 kB  memstats.peak_token_bytes=98361
+$ /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-12.DMEMSTATS_DWRITESTATS
+32765
+memstats peak_m_bits=2 peak_i_words=4 peak_s_words=6 peak_d_words=16383 peak_token_bits=1048962 peak_token_bytes=131121 peak_rss_kb=3632 capped=0
+jumpstats peak_records=16383 record_bytes=96 peak_arena_bytes=917496
+writestats m_bits=1431459197 i_push_words=715729595 i_update_words=1789340365 s_push_words=715696842 d_push_words=32755 d_update_words=32755 total_words=3220832312 total_bytes=25945590896
+jumpwrites arena_write_bytes=40081905504 record_write_bytes=3144384
+
+  memory goi-jump  ack-3-12               ok max RSS 3632 kB  memstats.peak_token_bytes=131121
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+9
+
+  memory c         ack-2-3                ok max RSS 1072 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+29
+
+  memory c         ack-3-2                ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 3
+61
+
+  memory c         ack-3-3                ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 24
+51
+
+  memory c         ack-2-24               ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+65536
+
+  memory c         church-16              ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 17
+131072
+
+  memory c         church-17              ok max RSS 1072 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 18
+262144
+
+  memory c         church-18              ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 19
+524288
+
+  memory c         church-19              ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 20
+1048576
+
+  memory c         church-20              ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 21
+2097152
+
+  memory c         church-21              ok max RSS 11264 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 22
+4194304
+
+  memory c         church-22              ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 23
+8388608
+
+  memory c         church-23              ok max RSS 15408 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 24
+16777216
+
+  memory c         church-24              ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+0
+
+  memory c         empty                  ok max RSS 1024 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang store 16777216 16
+5110056659757039616
+
+  memory c         store-16777216-16      ok max RSS 16896 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang stream 16777216 16
+5110056659757039616
+
+  memory c         stream-16777216-16     ok max RSS 1072 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang store 268435456 16
+13372022180259299328
+
+  memory c         store-268435456-16     ok max RSS 262656 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang stream 268435456 16
+13372022180259299328
+
+  memory c         stream-268435456-16    ok max RSS 1072 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 49152
+98307
+
+  memory c         ack-2-49152            ok max RSS 2096 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 14
+131069
+
+  memory c         ack-3-14               ok max RSS 2560 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3 +RTS -s -RTS
+9
+          63,264 bytes allocated in the heap
+           2,480 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          26,096 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         0 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.000s  (  0.000s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.001s  (  0.000s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    419,945,833 bytes per MUT second
+
+  Productivity  30.3% of total user, 30.4% of total elapsed
+
+
+  memory haskell   ack-2-3                ok max RSS 5920 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=26096
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2 +RTS -s -RTS
+29
+          63,304 bytes allocated in the heap
+           2,480 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          26,096 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         0 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.000s  (  0.000s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.000s  (  0.000s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    472,611,892 bytes per MUT second
+
+  Productivity  28.4% of total user, 28.6% of total elapsed
+
+
+  memory haskell   ack-3-2                ok max RSS 5904 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=26096
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 3 +RTS -s -RTS
+61
+          96,072 bytes allocated in the heap
+           2,480 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          26,096 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         0 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.000s  (  0.000s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.000s  (  0.000s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    700,406,806 bytes per MUT second
+
+  Productivity  29.9% of total user, 30.1% of total elapsed
+
+
+  memory haskell   ack-3-3                ok max RSS 5920 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=26096
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 24 +RTS -s -RTS
+51
+          96,408 bytes allocated in the heap
+           2,480 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          26,096 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         0 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.000s  (  0.000s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.000s  (  0.000s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    704,664,727 bytes per MUT second
+
+  Productivity  30.3% of total user, 30.5% of total elapsed
+
+
+  memory haskell   ack-2-24               ok max RSS 5920 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=26096
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16 +RTS -s -RTS
+65536
+       1,108,568 bytes allocated in the heap
+           6,536 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         1 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0004s    0.0004s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.003s  (  0.003s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.003s  (  0.003s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    428,376,947 bytes per MUT second
+
+  Productivity  81.4% of total user, 82.1% of total elapsed
+
+
+  memory haskell   church-16              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 17 +RTS -s -RTS
+131072
+       2,157,184 bytes allocated in the heap
+           8,840 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         2 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.003s  (  0.003s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.004s  (  0.004s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    641,756,996 bytes per MUT second
+
+  Productivity  90.4% of total user, 90.8% of total elapsed
+
+
+  memory haskell   church-17              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 18 +RTS -s -RTS
+262144
+       4,254,416 bytes allocated in the heap
+           8,968 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         4 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.007s  (  0.007s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.007s  (  0.007s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    601,585,802 bytes per MUT second
+
+  Productivity  95.0% of total user, 95.1% of total elapsed
+
+
+  memory haskell   church-18              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 19 +RTS -s -RTS
+524288
+       8,448,752 bytes allocated in the heap
+          12,576 bytes copied during GC
+          43,536 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         7 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0001s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.016s  (  0.016s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.016s  (  0.016s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    532,687,607 bytes per MUT second
+
+  Productivity  97.1% of total user, 97.1% of total elapsed
+
+
+  memory haskell   church-19              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 20 +RTS -s -RTS
+1048576
+      16,837,512 bytes allocated in the heap
+          12,960 bytes copied during GC
+          43,536 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0        15 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.027s  (  0.027s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.028s  (  0.028s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    616,995,987 bytes per MUT second
+
+  Productivity  97.9% of total user, 97.8% of total elapsed
+
+
+  memory haskell   church-20              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 21 +RTS -s -RTS
+2097152
+      42,035,976 bytes allocated in the heap
+          13,896 bytes copied during GC
+          43,536 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0        39 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.054s  (  0.054s elapsed)
+  GC      time    0.001s  (  0.001s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.055s  (  0.055s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    773,981,438 bytes per MUT second
+
+  Productivity  98.8% of total user, 98.8% of total elapsed
+
+
+  memory haskell   church-21              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 22 +RTS -s -RTS
+4194304
+      67,201,928 bytes allocated in the heap
+          11,848 bytes copied during GC
+          43,536 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0        63 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.111s  (  0.111s elapsed)
+  GC      time    0.001s  (  0.001s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.112s  (  0.112s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    605,532,376 bytes per MUT second
+
+  Productivity  99.4% of total user, 99.4% of total elapsed
+
+
+  memory haskell   church-22              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 23 +RTS -s -RTS
+8388608
+     134,310,792 bytes allocated in the heap
+          13,896 bytes copied during GC
+          43,536 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       127 colls,     0 par    0.001s   0.001s     0.0000s    0.0002s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.195s  (  0.195s elapsed)
+  GC      time    0.001s  (  0.001s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.196s  (  0.196s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    688,432,983 bytes per MUT second
+
+  Productivity  99.5% of total user, 99.5% of total elapsed
+
+
+  memory haskell   church-23              ok max RSS 6912 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 24 +RTS -s -RTS
+16777216
+     268,528,624 bytes allocated in the heap
+          18,120 bytes copied during GC
+          43,536 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       255 colls,     0 par    0.001s   0.001s     0.0000s    0.0000s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.456s  (  0.456s elapsed)
+  GC      time    0.001s  (  0.001s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.457s  (  0.457s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    588,935,703 bytes per MUT second
+
+  Productivity  99.8% of total user, 99.7% of total elapsed
+
+
+  memory haskell   church-24              ok max RSS 6928 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty +RTS -s -RTS
+0
+          54,384 bytes allocated in the heap
+           2,480 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          26,096 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         0 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.000s  (  0.000s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.000s  (  0.000s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    511,180,667 bytes per MUT second
+
+  Productivity  24.3% of total user, 24.4% of total elapsed
+
+
+  memory haskell   empty                  ok max RSS 5408 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=26096
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang store 16777216 16 +RTS -s -RTS
+5110056659757039616
+     234,948,144 bytes allocated in the heap
+     294,591,568 bytes copied during GC
+      75,856,352 bytes maximum residency (8 sample(s))
+       1,209,888 bytes maximum slop
+             150 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       220 colls,     0 par    0.142s   0.142s     0.0006s    0.0022s
+  Gen  1         8 colls,     0 par    0.137s   0.137s     0.0171s    0.0652s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.085s  (  0.085s elapsed)
+  GC      time    0.279s  (  0.279s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.364s  (  0.364s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    2,762,050,237 bytes per MUT second
+
+  Productivity  23.4% of total user, 23.3% of total elapsed
+
+
+  memory haskell   store-16777216-16      ok max RSS 159488 kB  ghc.max_residency_bytes=75856352  ghc.max_slop_bytes=1209888
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang stream 16777216 16 +RTS -s -RTS
+5110056659757039616
+          67,928 bytes allocated in the heap
+           2,480 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          26,096 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         0 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0002s    0.0002s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.070s  (  0.070s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.070s  (  0.071s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    968,740 bytes per MUT second
+
+  Productivity  99.5% of total user, 99.5% of total elapsed
+
+
+  memory haskell   stream-16777216-16     ok max RSS 5904 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=26096
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang store-uarray 16777216 16 +RTS -s -RTS
+5110056659757039616
+     251,726,920 bytes allocated in the heap
+          18,488 bytes copied during GC
+      16,780,136 bytes maximum residency (2 sample(s))
+       1,041,560 bytes maximum slop
+              19 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       226 colls,     0 par    0.001s   0.001s     0.0000s    0.0000s
+  Gen  1         2 colls,     0 par    0.001s   0.001s     0.0003s    0.0003s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.082s  (  0.082s elapsed)
+  GC      time    0.001s  (  0.001s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.083s  (  0.084s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    3,067,564,168 bytes per MUT second
+
+  Productivity  98.4% of total user, 98.3% of total elapsed
+
+
+  memory haskell   store-uarray-16777216-16 ok max RSS 23296 kB  ghc.max_residency_bytes=16780136  ghc.max_slop_bytes=1041560
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang store-vector 16777216 16 +RTS -s -RTS
+5110056659757039616
+      16,846,312 bytes allocated in the heap
+           7,016 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          30,192 bytes maximum slop
+              19 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         1 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.000s     0.0004s    0.0004s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.056s  (  0.056s elapsed)
+  GC      time    0.000s  (  0.000s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.056s  (  0.056s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    303,191,776 bytes per MUT second
+
+  Productivity  99.1% of total user, 99.1% of total elapsed
+
+
+  memory haskell   store-vector-16777216-16 ok max RSS 22288 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang store 268435456 16 +RTS -s -RTS
+13372022180259299328
+   3,758,164,144 bytes allocated in the heap
+   5,211,363,312 bytes copied during GC
+   1,155,442,944 bytes maximum residency (12 sample(s))
+      18,347,776 bytes maximum slop
+            2699 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      3621 colls,     0 par    2.558s   2.646s     0.0007s    0.0068s
+  Gen  1        12 colls,     0 par    2.801s   8.638s     0.7198s    5.7961s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    1.436s  (  2.663s elapsed)
+  GC      time    5.359s  ( 11.283s elapsed)
+  EXIT    time    0.000s  (  0.002s elapsed)
+  Total   time    6.795s  ( 13.948s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    2,617,096,170 bytes per MUT second
+
+  Productivity  21.1% of total user, 19.1% of total elapsed
+
+
+  memory haskell   store-268435456-16     ok max RSS 2724080 kB  ghc.max_residency_bytes=1155442944  ghc.max_slop_bytes=18347776
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang stream 268435456 16 +RTS -s -RTS
+13372022180259299328
+          68,568 bytes allocated in the heap
+           2,480 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          26,096 bytes maximum slop
+               2 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         0 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.000s   0.001s     0.0011s    0.0011s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    1.120s  (  1.134s elapsed)
+  GC      time    0.000s  (  0.001s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    1.121s  (  1.135s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    61,199 bytes per MUT second
+
+  Productivity 100.0% of total user, 99.9% of total elapsed
+
+
+  memory haskell   stream-268435456-16    ok max RSS 5248 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=26096
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang store-uarray 268435456 16 +RTS -s -RTS
+13372022180259299328
+   4,026,601,160 bytes allocated in the heap
+         127,704 bytes copied during GC
+     268,438,376 bytes maximum residency (2 sample(s))
+       1,041,560 bytes maximum slop
+             259 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      3639 colls,     0 par    0.008s   0.009s     0.0000s    0.0000s
+  Gen  1         2 colls,     0 par    0.005s   0.005s     0.0023s    0.0043s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    1.305s  (  1.304s elapsed)
+  GC      time    0.012s  (  0.013s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    1.317s  (  1.317s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    3,086,471,102 bytes per MUT second
+
+  Productivity  99.1% of total user, 99.0% of total elapsed
+
+
+  memory haskell   store-uarray-268435456-16 ok max RSS 268976 kB  ghc.max_residency_bytes=268438376  ghc.max_slop_bytes=1041560
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang store-vector 268435456 16 +RTS -s -RTS
+13372022180259299328
+     268,505,192 bytes allocated in the heap
+           7,016 bytes copied during GC
+          43,536 bytes maximum residency (1 sample(s))
+          30,192 bytes maximum slop
+             259 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0         1 colls,     0 par    0.000s   0.000s     0.0000s    0.0000s
+  Gen  1         1 colls,     0 par    0.004s   0.004s     0.0043s    0.0043s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.895s  (  0.897s elapsed)
+  GC      time    0.004s  (  0.004s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.900s  (  0.902s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    299,839,987 bytes per MUT second
+
+  Productivity  99.5% of total user, 99.5% of total elapsed
+
+
+  memory haskell   store-vector-268435456-16 ok max RSS 267472 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 17378 +RTS -s -RTS
+34759
+   4,995,972,288 bytes allocated in the heap
+          79,784 bytes copied during GC
+         296,880 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               3 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      4763 colls,     0 par    0.364s   0.365s     0.0001s    0.0002s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0002s    0.0003s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    3.211s  (  3.211s elapsed)
+  GC      time    0.364s  (  0.366s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    3.575s  (  3.577s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    1,555,861,467 bytes per MUT second
+
+  Productivity  89.8% of total user, 89.8% of total elapsed
+
+
+  memory haskell   ack-2-17378            ok max RSS 7824 kB  ghc.max_residency_bytes=296880  ghc.max_slop_bytes=30192
+$ /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 12 +RTS -s -RTS
+32765
+   5,881,821,440 bytes allocated in the heap
+          90,176 bytes copied during GC
+          43,536 bytes maximum residency (2 sample(s))
+          30,192 bytes maximum slop
+               3 MiB total memory in use (0 MB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      5608 colls,     0 par    0.368s   0.370s     0.0001s    0.0002s
+  Gen  1         2 colls,     0 par    0.000s   0.000s     0.0002s    0.0003s
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    3.785s  (  3.785s elapsed)
+  GC      time    0.368s  (  0.370s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    4.154s  (  4.155s elapsed)
+
+  %GC     time       0.0%  (0.0% elapsed)
+
+  Alloc rate    1,553,779,809 bytes per MUT second
+
+  Productivity  91.1% of total user, 91.1% of total elapsed
+
+
+  memory haskell   ack-3-12               ok max RSS 7328 kB  ghc.max_residency_bytes=43536  ghc.max_slop_bytes=30192
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+9
+tracemalloc_peak=4211 tracemalloc_current=3110
+
+  memory python    ack-2-3                ok max RSS 10960 kB  py.tracemalloc_peak=4211
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+29
+tracemalloc_peak=4211 tracemalloc_current=3111
+
+  memory python    ack-3-2                ok max RSS 10992 kB  py.tracemalloc_peak=4211
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 3
+61
+tracemalloc_peak=4211 tracemalloc_current=3111
+
+  memory python    ack-3-3                ok max RSS 10992 kB  py.tracemalloc_peak=4211
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 24
+51
+tracemalloc_peak=4211 tracemalloc_current=3111
+
+  memory python    ack-2-24               ok max RSS 10992 kB  py.tracemalloc_peak=4211
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+65536
+tracemalloc_peak=9740 tracemalloc_current=3450
+
+  memory python    church-16              ok max RSS 10992 kB  py.tracemalloc_peak=9740
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 17
+131072
+tracemalloc_peak=10740 tracemalloc_current=3563
+
+  memory python    church-17              ok max RSS 10992 kB  py.tracemalloc_peak=10740
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 18
+262144
+tracemalloc_peak=11404 tracemalloc_current=3723
+
+  memory python    church-18              ok max RSS 10992 kB  py.tracemalloc_peak=11404
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 19
+524288
+tracemalloc_peak=11732 tracemalloc_current=3779
+
+  memory python    church-19              ok max RSS 10992 kB  py.tracemalloc_peak=11732
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 20
+1048576
+tracemalloc_peak=12308 tracemalloc_current=3892
+
+  memory python    church-20              ok max RSS 10992 kB  py.tracemalloc_peak=12308
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 21
+2097152
+tracemalloc_peak=13356 tracemalloc_current=4052
+
+  memory python    church-21              ok max RSS 10992 kB  py.tracemalloc_peak=13356
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 22
+4194304
+tracemalloc_peak=13052 tracemalloc_current=4052
+
+  memory python    church-22              ok max RSS 10992 kB  py.tracemalloc_peak=13052
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 23
+8388608
+tracemalloc_peak=14052 tracemalloc_current=4164
+
+  memory python    church-23              ok max RSS 10992 kB  py.tracemalloc_peak=14052
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+16777216
+tracemalloc_peak=14044 tracemalloc_current=4269
+
+  memory python    church-24              ok max RSS 10992 kB  py.tracemalloc_peak=14044
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+0
+tracemalloc_peak=4211 tracemalloc_current=3110
+
+  memory python    empty                  ok max RSS 10448 kB  py.tracemalloc_peak=4211
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py store 16777216 16
+5110056659757039616
+tracemalloc_peak=92629436 tracemalloc_current=3128
+
+  memory python    store-16777216-16      ok max RSS 387712 kB  py.tracemalloc_peak=92629436
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py stream 16777216 16
+5110056659757039616
+tracemalloc_peak=4211 tracemalloc_current=3128
+
+  memory python    stream-16777216-16     ok max RSS 10992 kB  py.tracemalloc_peak=4211
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py store 268435456 16
+
+  memory python    store-268435456-16     timeout 600 s max RSS None kB
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py stream 268435456 16
+
+  memory python    stream-268435456-16    timeout 600 s max RSS None kB
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 4344
+
+  memory python    ack-2-4344             timeout 600 s max RSS None kB
+--max-minutes reached: run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py memory, session 8c290523-20261213, 2026-12-13 14:41:14
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+memory: 192 instrumented runs
+  skip goi-rev ack-3-3: memory pass: 227.6 G steps with per-step sampling; measured on the Mac (bench/mac)
+  skip goi-rev church-24: church-24 does not link: s stacks over 4 GB of .bss
+$ python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+
+  memory python    ack-3-10               timeout 600 s max RSS None kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+9
+tracemalloc=unavailable
+
+  memory pypy      ack-2-3                ok max RSS 55408 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+29
+tracemalloc=unavailable
+
+  memory pypy      ack-3-2                ok max RSS 55568 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 3
+61
+tracemalloc=unavailable
+
+  memory pypy      ack-3-3                ok max RSS 56576 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 24
+51
+tracemalloc=unavailable
+
+  memory pypy      ack-2-24               ok max RSS 55600 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+65536
+tracemalloc=unavailable
+
+  memory pypy      church-16              ok max RSS 62256 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 17
+131072
+tracemalloc=unavailable
+
+  memory pypy      church-17              ok max RSS 62272 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 18
+262144
+tracemalloc=unavailable
+
+  memory pypy      church-18              ok max RSS 60224 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 19
+524288
+tracemalloc=unavailable
+
+  memory pypy      church-19              ok max RSS 63296 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 20
+1048576
+tracemalloc=unavailable
+
+  memory pypy      church-20              ok max RSS 63808 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 21
+2097152
+tracemalloc=unavailable
+
+  memory pypy      church-21              ok max RSS 64320 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 22
+4194304
+tracemalloc=unavailable
+
+  memory pypy      church-22              ok max RSS 62784 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 23
+8388608
+tracemalloc=unavailable
+
+  memory pypy      church-23              ok max RSS 64832 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 24
+16777216
+tracemalloc=unavailable
+
+  memory pypy      church-24              ok max RSS 62272 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+0
+tracemalloc=unavailable
+
+  memory pypy      empty                  ok max RSS 55600 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py store 16777216 16
+5110056659757039616
+tracemalloc=unavailable
+
+  memory pypy      store-16777216-16      ok max RSS 297264 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py stream 16777216 16
+5110056659757039616
+tracemalloc=unavailable
+
+  memory pypy      stream-16777216-16     ok max RSS 59696 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py store 268435456 16
+13372022180259299328
+tracemalloc=unavailable
+
+  memory pypy      store-268435456-16     ok max RSS 3470512 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py stream 268435456 16
+13372022180259299328
+tracemalloc=unavailable
+
+  memory pypy      stream-268435456-16    ok max RSS 59152 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3072
+6147
+tracemalloc=unavailable
+
+  memory pypy      ack-2-3072             ok max RSS 76112 kB
+$ pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 10
+8189
+tracemalloc=unavailable
+
+  memory pypy      ack-3-10               ok max RSS 63856 kB
+$ java -Xlog:gc:file=/tmp/langmem-bmgkpw3q/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+9
+
+  memory java      ack-2-3                ok max RSS 33824 kB
+$ java -Xlog:gc:file=/tmp/langmem-6h_bblul/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+29
+
+  memory java      ack-3-2                ok max RSS 35904 kB
+$ java -Xlog:gc:file=/tmp/langmem-mx810qnl/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 3
+61
+
+  memory java      ack-3-3                ok max RSS 35984 kB
+$ java -Xlog:gc:file=/tmp/langmem-5u7l_1oy/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 24
+51
+
+  memory java      ack-2-24               ok max RSS 35984 kB
+$ java -Xlog:gc:file=/tmp/langmem-aiq0tjcn/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+65536
+
+  memory java      church-16              ok max RSS 38064 kB
+$ java -Xlog:gc:file=/tmp/langmem-rwpvcyyc/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 17
+131072
+
+  memory java      church-17              ok max RSS 39600 kB
+$ java -Xlog:gc:file=/tmp/langmem-612w_qct/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 18
+262144
+
+  memory java      church-18              ok max RSS 43216 kB
+$ java -Xlog:gc:file=/tmp/langmem-1v7ymslh/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 19
+524288
+
+  memory java      church-19              ok max RSS 49328 kB
+$ java -Xlog:gc:file=/tmp/langmem-z6xlhm2t/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 20
+1048576
+
+  memory java      church-20              ok max RSS 53936 kB  java.max_committed_mb=61  java.max_heap_after_gc_mb=0  java.max_heap_before_gc_mb=17
+$ java -Xlog:gc:file=/tmp/langmem-s9s12avl/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 21
+2097152
+
+  memory java      church-21              ok max RSS 53936 kB  java.max_committed_mb=61  java.max_heap_after_gc_mb=0  java.max_heap_before_gc_mb=17
+$ java -Xlog:gc:file=/tmp/langmem-83py5zlk/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 22
+4194304
+
+  memory java      church-22              ok max RSS 54448 kB  java.max_committed_mb=61  java.max_heap_after_gc_mb=0  java.max_heap_before_gc_mb=17
+$ java -Xlog:gc:file=/tmp/langmem-y8st73pt/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 23
+8388608
+
+  memory java      church-23              ok max RSS 53952 kB  java.max_committed_mb=61  java.max_heap_after_gc_mb=0  java.max_heap_before_gc_mb=17
+$ java -Xlog:gc:file=/tmp/langmem-8rbpsxgq/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 24
+16777216
+
+  memory java      church-24              ok max RSS 55488 kB  java.max_committed_mb=61  java.max_heap_after_gc_mb=0  java.max_heap_before_gc_mb=17
+$ java -Xlog:gc:file=/tmp/langmem-e43ke7wx/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+0
+
+  memory java      empty                  ok max RSS 36016 kB
+$ java -Xlog:gc:file=/tmp/langmem-lu0smgyj/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang store 16777216 16
+5110056659757039616
+
+  memory java      store-16777216-16      ok max RSS 52400 kB  java.max_committed_mb=61  java.max_heap_after_gc_mb=0  java.max_heap_before_gc_mb=1
+$ java -Xlog:gc:file=/tmp/langmem-778yof4x/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang stream 16777216 16
+5110056659757039616
+
+  memory java      stream-16777216-16     ok max RSS 36592 kB
+$ java -Xlog:gc:file=/tmp/langmem-a5d_iv2e/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang store 268435456 16
+13372022180259299328
+
+  memory java      store-268435456-16     ok max RSS 300224 kB  java.max_committed_mb=61  java.max_heap_after_gc_mb=0  java.max_heap_before_gc_mb=1
+$ java -Xlog:gc:file=/tmp/langmem-11bp9tia/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang stream 268435456 16
+13372022180259299328
+
+  memory java      stream-268435456-16    ok max RSS 36544 kB
+$ java -Xlog:gc:file=/tmp/langmem-7xst38be/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 34756
+69515
+
+  memory java      ack-2-34756            ok max RSS 38064 kB
+$ java -Xlog:gc:file=/tmp/langmem-a8uaxdkq/gc.log -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 13
+65533
+
+  memory java      ack-3-13               ok max RSS 37568 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang ack 2 3
+9
+
+  memory rust      ack-2-3                ok max RSS 1552 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang ack 3 2
+29
+
+  memory rust      ack-3-2                ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang ack 3 3
+61
+
+  memory rust      ack-3-3                ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang ack 2 24
+51
+
+  memory rust      ack-2-24               ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 16
+65536
+
+  memory rust      church-16              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 17
+131072
+
+  memory rust      church-17              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 18
+262144
+
+  memory rust      church-18              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 19
+524288
+
+  memory rust      church-19              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 20
+1048576
+
+  memory rust      church-20              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 21
+2097152
+
+  memory rust      church-21              ok max RSS 1600 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 22
+4194304
+
+  memory rust      church-22              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 23
+8388608
+
+  memory rust      church-23              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang church 24
+16777216
+
+  memory rust      church-24              ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang empty
+0
+
+  memory rust      empty                  ok max RSS 1600 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang store 16777216 16
+5110056659757039616
+
+  memory rust      store-16777216-16      ok max RSS 17456 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang stream 16777216 16
+5110056659757039616
+
+  memory rust      stream-16777216-16     ok max RSS 1616 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang store 268435456 16
+13372022180259299328
+
+  memory rust      store-268435456-16     ok max RSS 263216 kB
+$ /home/willow/LinearSysT-GoI/bench/lang/build/rust/lang stream 268435456 16
+13372022180259299328
+
+  memory rust      stream-268435456-16    ok max RSS 1600 kB
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory
+restored the governor to ondemand

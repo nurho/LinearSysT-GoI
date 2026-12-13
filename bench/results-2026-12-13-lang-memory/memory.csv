@@ -517,3 +517,1738 @@ church-23,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.m_bits,751886236
 church-23,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.s_push_words,188852437
 church-23,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.total_bytes,5478200380
 church-23,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.total_words,673026825
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,invol_cs,2
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,major_faults,1
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.capped,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.peak_d_words,1
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.peak_i_words,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.peak_m_bits,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.peak_rss_kb,1072
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.peak_s_words,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.peak_token_bits,64
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,memstats.peak_token_bytes,8
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,minor_faults,47
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,result,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,stacksplit.ntags,1
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,stacksplit.peak_i_entries,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,stacksplit.peak_is_entries,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,stacksplit.peak_s_entries,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,stacksplit.s0_entries,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,stacksplit.s0_words,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,sys_s,0.00
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,time_max_rss_kb,1072
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,user_s,0.00
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,vol_cs,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.d_push_words,1
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.d_update_words,1
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.i_push_words,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.i_update_words,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.m_bits,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.s_push_words,0
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.total_bytes,16
+empty,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,ok,writestats.total_words,2
+ack-2-34,goi-rev,MEMSTATS+STACKSPLIT+WRITESTATS,timeout 600 s,,
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,2
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,304
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,5
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,96
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,3304
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,672
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,5
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,4
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,2
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,1024
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,4
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,642
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,81
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,52
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,9
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,1024
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,0.00
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,8
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,8
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,54
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,139
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,115
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,48
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,2071
+ack-2-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,257
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,2
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,888
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,15
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,96
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,34160
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,2688
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,15
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,4
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,2
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,1024
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,6
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,1410
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,177
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,51
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,29
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,1024
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,0.00
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,29
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,29
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,593
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,1497
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,1193
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,566
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,21862
+ack-3-2,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,2714
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,2
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,1784
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,31
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,96
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,144520
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,5664
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,31
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,4
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,2
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,1024
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,6
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,2434
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,305
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,51
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,61
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,1024
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,0.00
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,60
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,60
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,2546
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,6395
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,5099
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,2488
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,93030
+ack-3-3,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,11549
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,2
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,1480
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,26
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,96
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,78064
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,2688
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,26
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,4
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,2
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,1024
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,4
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,1986
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,249
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,52
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,51
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,1024
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,0.00
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,29
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,29
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,1377
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,3457
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,2761
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,1350
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,50282
+ack-2-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,6242
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,11
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,1573504
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,152
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,510358840
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,85043544
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,2560
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,65577
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,4196997
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,524625
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,153
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,65536
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,2560
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,1.14
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,1053458
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,1053458
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,9264627
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,10318084
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,15626180
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,8770666
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,245635617
+church-16,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,30460293
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,16
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,3146400
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,168
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,557544952
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,105005544
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,4128
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,131113
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,8391301
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,1048913
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,251
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,131072
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,4128
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,1.37
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,1118994
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,1118994
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,9592307
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,10711300
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,17985486
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,9098346
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,255367714
+church-17,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,31639941
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,23
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,6292160
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,184
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,700675608
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,151181944
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,7200
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,262185
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,16779909
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,2097489
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,445
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,262144
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,7200
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,1.89
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,1381138
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,1381138
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,11754995
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,13136132
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,23097294
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,11195498
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,313678370
+church-18,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,38848901
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,32
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,12583616
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,184
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,914585112
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,199416440
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,13344
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,524329
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,33557125
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,4194641
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,833
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,524288
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,13344
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,2.48
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,4
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,1643282
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,1643282
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,14900723
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,16544004
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,30961614
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,14341226
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,396450338
+church-19,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,49072517
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,136
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,25166560
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,200
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,2664658488
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,609973000
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,25632
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,1048617
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,67111557
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,8388945
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,1599
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,1048576
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,25632
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,7.68
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,5051154
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,5051154
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,44850675
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,49901828
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,87453646
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,42849386
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,1192565282
+church-20,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,147704197
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,166
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,50332416
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,216
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,3597891160
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,885263256
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,50224
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,2097193
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,134220421
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,16777553
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,3140
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,2097152
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.01
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,50224
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,11.31
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,4
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,6099730
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,6099730
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,50093555
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,56193284
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,136343502
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,48092266
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,1349671458
+church-21,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,166578565
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,188
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,100664032
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,200
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,5197493816
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,1226011400
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,99360
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,4194346
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,268438211
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,33554777
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,6206
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,4194304
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,99360
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,14.77
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,8065810
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,8065810
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,79584755
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,87650564
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,182349774
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,77649002
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,2110921250
+church-22,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,261015941
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,393
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,201327360
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,216
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,8898967128
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,2230061976
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,197680
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,8388650
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,536873667
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,67109209
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,12352
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,8388608
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.01
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,197680
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,27.61
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,1
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,12260114
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,12260114
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,100556275
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,112816388
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,375943118
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,98620522
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,2739100194
+church-23,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,336513413
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,852
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,402654008
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,2
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,216
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,23000741464
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,5188619160
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,2
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,2
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,5
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,394288
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,16777264
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,1073744963
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,134218121
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,24640
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,16777216
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.03
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,394288
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,67.90
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,31265554
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,31265554
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,350313971
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,381579524
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,799305678
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,343069802
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,9199868450
+church-24,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,1137494405
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,2
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,8
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,1
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,96
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,8
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,96
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,1
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,1024
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,64
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,8
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,49
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,1024
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,0.00
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,1
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,1
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,0
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,16
+empty,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,2
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,497
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,688264
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,12290
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,96
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,16918020784
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,1180032
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,12290
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,4
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,2
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,3072
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,4
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,786882
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,98361
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,173
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,24579
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,3072
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,30.51
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,2
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,12293
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,12293
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,302100489
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,755257369
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,604200985
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,302088198
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,10951290260
+ack-2-12288,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,1359470642
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,invol_cs,1094
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_arena_bytes,917496
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.peak_records,16383
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpstats.record_bytes,96
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.arena_write_bytes,40081905504
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,jumpwrites.record_write_bytes,3144384
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,major_faults,1
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.capped,0
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_d_words,16383
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_i_words,4
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_m_bits,2
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_rss_kb,3632
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_s_words,6
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bits,1048962
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,memstats.peak_token_bytes,131121
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,minor_faults,209
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,result,32765
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,sys_s,0.00
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,time_max_rss_kb,3632
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,user_s,72.28
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,vol_cs,1
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_push_words,32755
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.d_update_words,32755
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_push_words,715729595
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.i_update_words,1789340365
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.m_bits,1431459197
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.s_push_words,715696842
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_bytes,25945590896
+ack-3-12,goi-jump,"MEMSTATS+WRITESTATS (records, arena)",ok,writestats.total_words,3220832312
+ack-2-3,c,rss,ok,invol_cs,3
+ack-2-3,c,rss,ok,major_faults,1
+ack-2-3,c,rss,ok,minor_faults,51
+ack-2-3,c,rss,ok,result,9
+ack-2-3,c,rss,ok,sys_s,0.00
+ack-2-3,c,rss,ok,time_max_rss_kb,1072
+ack-2-3,c,rss,ok,user_s,0.00
+ack-2-3,c,rss,ok,vol_cs,0
+ack-3-2,c,rss,ok,invol_cs,3
+ack-3-2,c,rss,ok,major_faults,0
+ack-3-2,c,rss,ok,minor_faults,52
+ack-3-2,c,rss,ok,result,29
+ack-3-2,c,rss,ok,sys_s,0.00
+ack-3-2,c,rss,ok,time_max_rss_kb,1024
+ack-3-2,c,rss,ok,user_s,0.00
+ack-3-2,c,rss,ok,vol_cs,0
+ack-3-3,c,rss,ok,invol_cs,3
+ack-3-3,c,rss,ok,major_faults,0
+ack-3-3,c,rss,ok,minor_faults,51
+ack-3-3,c,rss,ok,result,61
+ack-3-3,c,rss,ok,sys_s,0.00
+ack-3-3,c,rss,ok,time_max_rss_kb,1024
+ack-3-3,c,rss,ok,user_s,0.00
+ack-3-3,c,rss,ok,vol_cs,0
+ack-2-24,c,rss,ok,invol_cs,3
+ack-2-24,c,rss,ok,major_faults,0
+ack-2-24,c,rss,ok,minor_faults,52
+ack-2-24,c,rss,ok,result,51
+ack-2-24,c,rss,ok,sys_s,0.00
+ack-2-24,c,rss,ok,time_max_rss_kb,1024
+ack-2-24,c,rss,ok,user_s,0.00
+ack-2-24,c,rss,ok,vol_cs,0
+church-16,c,rss,ok,invol_cs,3
+church-16,c,rss,ok,major_faults,0
+church-16,c,rss,ok,minor_faults,52
+church-16,c,rss,ok,result,65536
+church-16,c,rss,ok,sys_s,0.00
+church-16,c,rss,ok,time_max_rss_kb,1024
+church-16,c,rss,ok,user_s,0.00
+church-16,c,rss,ok,vol_cs,1
+church-17,c,rss,ok,invol_cs,2
+church-17,c,rss,ok,major_faults,0
+church-17,c,rss,ok,minor_faults,51
+church-17,c,rss,ok,result,131072
+church-17,c,rss,ok,sys_s,0.00
+church-17,c,rss,ok,time_max_rss_kb,1072
+church-17,c,rss,ok,user_s,0.00
+church-17,c,rss,ok,vol_cs,1
+church-18,c,rss,ok,invol_cs,3
+church-18,c,rss,ok,major_faults,0
+church-18,c,rss,ok,minor_faults,53
+church-18,c,rss,ok,result,262144
+church-18,c,rss,ok,sys_s,0.00
+church-18,c,rss,ok,time_max_rss_kb,1024
+church-18,c,rss,ok,user_s,0.00
+church-18,c,rss,ok,vol_cs,2
+church-19,c,rss,ok,invol_cs,2
+church-19,c,rss,ok,major_faults,0
+church-19,c,rss,ok,minor_faults,52
+church-19,c,rss,ok,result,524288
+church-19,c,rss,ok,sys_s,0.00
+church-19,c,rss,ok,time_max_rss_kb,1024
+church-19,c,rss,ok,user_s,0.00
+church-19,c,rss,ok,vol_cs,2
+church-20,c,rss,ok,invol_cs,3
+church-20,c,rss,ok,major_faults,0
+church-20,c,rss,ok,minor_faults,53
+church-20,c,rss,ok,result,1048576
+church-20,c,rss,ok,sys_s,0.00
+church-20,c,rss,ok,time_max_rss_kb,1024
+church-20,c,rss,ok,user_s,0.00
+church-20,c,rss,ok,vol_cs,2
+church-21,c,rss,ok,invol_cs,3
+church-21,c,rss,ok,major_faults,0
+church-21,c,rss,ok,minor_faults,692
+church-21,c,rss,ok,result,2097152
+church-21,c,rss,ok,sys_s,0.00
+church-21,c,rss,ok,time_max_rss_kb,11264
+church-21,c,rss,ok,user_s,0.01
+church-21,c,rss,ok,vol_cs,2
+church-22,c,rss,ok,invol_cs,3
+church-22,c,rss,ok,major_faults,0
+church-22,c,rss,ok,minor_faults,51
+church-22,c,rss,ok,result,4194304
+church-22,c,rss,ok,sys_s,0.00
+church-22,c,rss,ok,time_max_rss_kb,1024
+church-22,c,rss,ok,user_s,0.02
+church-22,c,rss,ok,vol_cs,2
+church-23,c,rss,ok,invol_cs,4
+church-23,c,rss,ok,major_faults,0
+church-23,c,rss,ok,minor_faults,947
+church-23,c,rss,ok,result,8388608
+church-23,c,rss,ok,sys_s,0.00
+church-23,c,rss,ok,time_max_rss_kb,15408
+church-23,c,rss,ok,user_s,0.05
+church-23,c,rss,ok,vol_cs,2
+church-24,c,rss,ok,invol_cs,11
+church-24,c,rss,ok,major_faults,0
+church-24,c,rss,ok,minor_faults,51
+church-24,c,rss,ok,result,16777216
+church-24,c,rss,ok,sys_s,0.00
+church-24,c,rss,ok,time_max_rss_kb,1024
+church-24,c,rss,ok,user_s,0.11
+church-24,c,rss,ok,vol_cs,2
+empty,c,rss,ok,invol_cs,3
+empty,c,rss,ok,major_faults,0
+empty,c,rss,ok,minor_faults,51
+empty,c,rss,ok,result,0
+empty,c,rss,ok,sys_s,0.00
+empty,c,rss,ok,time_max_rss_kb,1024
+empty,c,rss,ok,user_s,0.00
+empty,c,rss,ok,vol_cs,0
+store-16777216-16,c,rss,ok,invol_cs,5
+store-16777216-16,c,rss,ok,major_faults,0
+store-16777216-16,c,rss,ok,minor_faults,1077
+store-16777216-16,c,rss,ok,result,5110056659757039616
+store-16777216-16,c,rss,ok,sys_s,0.00
+store-16777216-16,c,rss,ok,time_max_rss_kb,16896
+store-16777216-16,c,rss,ok,user_s,0.04
+store-16777216-16,c,rss,ok,vol_cs,2
+stream-16777216-16,c,rss,ok,invol_cs,5
+stream-16777216-16,c,rss,ok,major_faults,0
+stream-16777216-16,c,rss,ok,minor_faults,51
+stream-16777216-16,c,rss,ok,result,5110056659757039616
+stream-16777216-16,c,rss,ok,sys_s,0.00
+stream-16777216-16,c,rss,ok,time_max_rss_kb,1072
+stream-16777216-16,c,rss,ok,user_s,0.04
+stream-16777216-16,c,rss,ok,vol_cs,2
+store-268435456-16,c,rss,ok,invol_cs,18
+store-268435456-16,c,rss,ok,major_faults,0
+store-268435456-16,c,rss,ok,minor_faults,16437
+store-268435456-16,c,rss,ok,result,13372022180259299328
+store-268435456-16,c,rss,ok,sys_s,0.03
+store-268435456-16,c,rss,ok,time_max_rss_kb,262656
+store-268435456-16,c,rss,ok,user_s,0.71
+store-268435456-16,c,rss,ok,vol_cs,2
+stream-268435456-16,c,rss,ok,invol_cs,19
+stream-268435456-16,c,rss,ok,major_faults,0
+stream-268435456-16,c,rss,ok,minor_faults,52
+stream-268435456-16,c,rss,ok,result,13372022180259299328
+stream-268435456-16,c,rss,ok,sys_s,0.00
+stream-268435456-16,c,rss,ok,time_max_rss_kb,1072
+stream-268435456-16,c,rss,ok,user_s,0.67
+stream-268435456-16,c,rss,ok,vol_cs,2
+ack-2-49152,c,rss,ok,invol_cs,74
+ack-2-49152,c,rss,ok,major_faults,0
+ack-2-49152,c,rss,ok,minor_faults,115
+ack-2-49152,c,rss,ok,result,98307
+ack-2-49152,c,rss,ok,sys_s,0.00
+ack-2-49152,c,rss,ok,time_max_rss_kb,2096
+ack-2-49152,c,rss,ok,user_s,3.58
+ack-2-49152,c,rss,ok,vol_cs,2
+ack-3-14,c,rss,ok,invol_cs,133
+ack-3-14,c,rss,ok,major_faults,0
+ack-3-14,c,rss,ok,minor_faults,138
+ack-3-14,c,rss,ok,result,131069
+ack-3-14,c,rss,ok,sys_s,0.00
+ack-3-14,c,rss,ok,time_max_rss_kb,2560
+ack-3-14,c,rss,ok,user_s,8.49
+ack-3-14,c,rss,ok,vol_cs,4
+ack-2-3,haskell,+RTS -s,ok,ghc.bytes_allocated,63264
+ack-2-3,haskell,+RTS -s,ok,ghc.bytes_copied,2480
+ack-2-3,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+ack-2-3,haskell,+RTS -s,ok,ghc.gen0_collections,0
+ack-2-3,haskell,+RTS -s,ok,ghc.gen1_collections,1
+ack-2-3,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+ack-2-3,haskell,+RTS -s,ok,ghc.max_slop_bytes,26096
+ack-2-3,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+ack-2-3,haskell,+RTS -s,ok,invol_cs,2
+ack-2-3,haskell,+RTS -s,ok,major_faults,0
+ack-2-3,haskell,+RTS -s,ok,minor_faults,173
+ack-2-3,haskell,+RTS -s,ok,result,9
+ack-2-3,haskell,+RTS -s,ok,sys_s,0.00
+ack-2-3,haskell,+RTS -s,ok,time_max_rss_kb,5920
+ack-2-3,haskell,+RTS -s,ok,user_s,0.00
+ack-2-3,haskell,+RTS -s,ok,vol_cs,0
+ack-3-2,haskell,+RTS -s,ok,ghc.bytes_allocated,63304
+ack-3-2,haskell,+RTS -s,ok,ghc.bytes_copied,2480
+ack-3-2,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+ack-3-2,haskell,+RTS -s,ok,ghc.gen0_collections,0
+ack-3-2,haskell,+RTS -s,ok,ghc.gen1_collections,1
+ack-3-2,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+ack-3-2,haskell,+RTS -s,ok,ghc.max_slop_bytes,26096
+ack-3-2,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+ack-3-2,haskell,+RTS -s,ok,invol_cs,2
+ack-3-2,haskell,+RTS -s,ok,major_faults,0
+ack-3-2,haskell,+RTS -s,ok,minor_faults,172
+ack-3-2,haskell,+RTS -s,ok,result,29
+ack-3-2,haskell,+RTS -s,ok,sys_s,0.00
+ack-3-2,haskell,+RTS -s,ok,time_max_rss_kb,5904
+ack-3-2,haskell,+RTS -s,ok,user_s,0.00
+ack-3-2,haskell,+RTS -s,ok,vol_cs,0
+ack-3-3,haskell,+RTS -s,ok,ghc.bytes_allocated,96072
+ack-3-3,haskell,+RTS -s,ok,ghc.bytes_copied,2480
+ack-3-3,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+ack-3-3,haskell,+RTS -s,ok,ghc.gen0_collections,0
+ack-3-3,haskell,+RTS -s,ok,ghc.gen1_collections,1
+ack-3-3,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+ack-3-3,haskell,+RTS -s,ok,ghc.max_slop_bytes,26096
+ack-3-3,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+ack-3-3,haskell,+RTS -s,ok,invol_cs,2
+ack-3-3,haskell,+RTS -s,ok,major_faults,0
+ack-3-3,haskell,+RTS -s,ok,minor_faults,174
+ack-3-3,haskell,+RTS -s,ok,result,61
+ack-3-3,haskell,+RTS -s,ok,sys_s,0.00
+ack-3-3,haskell,+RTS -s,ok,time_max_rss_kb,5920
+ack-3-3,haskell,+RTS -s,ok,user_s,0.00
+ack-3-3,haskell,+RTS -s,ok,vol_cs,0
+ack-2-24,haskell,+RTS -s,ok,ghc.bytes_allocated,96408
+ack-2-24,haskell,+RTS -s,ok,ghc.bytes_copied,2480
+ack-2-24,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+ack-2-24,haskell,+RTS -s,ok,ghc.gen0_collections,0
+ack-2-24,haskell,+RTS -s,ok,ghc.gen1_collections,1
+ack-2-24,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+ack-2-24,haskell,+RTS -s,ok,ghc.max_slop_bytes,26096
+ack-2-24,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+ack-2-24,haskell,+RTS -s,ok,invol_cs,2
+ack-2-24,haskell,+RTS -s,ok,major_faults,0
+ack-2-24,haskell,+RTS -s,ok,minor_faults,173
+ack-2-24,haskell,+RTS -s,ok,result,51
+ack-2-24,haskell,+RTS -s,ok,sys_s,0.00
+ack-2-24,haskell,+RTS -s,ok,time_max_rss_kb,5920
+ack-2-24,haskell,+RTS -s,ok,user_s,0.00
+ack-2-24,haskell,+RTS -s,ok,vol_cs,0
+church-16,haskell,+RTS -s,ok,ghc.bytes_allocated,1108568
+church-16,haskell,+RTS -s,ok,ghc.bytes_copied,6536
+church-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+church-16,haskell,+RTS -s,ok,ghc.gen0_collections,1
+church-16,haskell,+RTS -s,ok,ghc.gen1_collections,1
+church-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-16,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-16,haskell,+RTS -s,ok,invol_cs,2
+church-16,haskell,+RTS -s,ok,major_faults,0
+church-16,haskell,+RTS -s,ok,minor_faults,235
+church-16,haskell,+RTS -s,ok,result,65536
+church-16,haskell,+RTS -s,ok,sys_s,0.00
+church-16,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-16,haskell,+RTS -s,ok,user_s,0.00
+church-16,haskell,+RTS -s,ok,vol_cs,0
+church-17,haskell,+RTS -s,ok,ghc.bytes_allocated,2157184
+church-17,haskell,+RTS -s,ok,ghc.bytes_copied,8840
+church-17,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+church-17,haskell,+RTS -s,ok,ghc.gen0_collections,2
+church-17,haskell,+RTS -s,ok,ghc.gen1_collections,1
+church-17,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-17,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-17,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-17,haskell,+RTS -s,ok,invol_cs,2
+church-17,haskell,+RTS -s,ok,major_faults,0
+church-17,haskell,+RTS -s,ok,minor_faults,237
+church-17,haskell,+RTS -s,ok,result,131072
+church-17,haskell,+RTS -s,ok,sys_s,0.00
+church-17,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-17,haskell,+RTS -s,ok,user_s,0.00
+church-17,haskell,+RTS -s,ok,vol_cs,0
+church-18,haskell,+RTS -s,ok,ghc.bytes_allocated,4254416
+church-18,haskell,+RTS -s,ok,ghc.bytes_copied,8968
+church-18,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+church-18,haskell,+RTS -s,ok,ghc.gen0_collections,4
+church-18,haskell,+RTS -s,ok,ghc.gen1_collections,1
+church-18,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-18,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-18,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-18,haskell,+RTS -s,ok,invol_cs,2
+church-18,haskell,+RTS -s,ok,major_faults,0
+church-18,haskell,+RTS -s,ok,minor_faults,235
+church-18,haskell,+RTS -s,ok,result,262144
+church-18,haskell,+RTS -s,ok,sys_s,0.00
+church-18,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-18,haskell,+RTS -s,ok,user_s,0.00
+church-18,haskell,+RTS -s,ok,vol_cs,0
+church-19,haskell,+RTS -s,ok,ghc.bytes_allocated,8448752
+church-19,haskell,+RTS -s,ok,ghc.bytes_copied,12576
+church-19,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+church-19,haskell,+RTS -s,ok,ghc.gen0_collections,7
+church-19,haskell,+RTS -s,ok,ghc.gen1_collections,2
+church-19,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-19,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-19,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-19,haskell,+RTS -s,ok,invol_cs,3
+church-19,haskell,+RTS -s,ok,major_faults,0
+church-19,haskell,+RTS -s,ok,minor_faults,239
+church-19,haskell,+RTS -s,ok,result,524288
+church-19,haskell,+RTS -s,ok,sys_s,0.00
+church-19,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-19,haskell,+RTS -s,ok,user_s,0.01
+church-19,haskell,+RTS -s,ok,vol_cs,0
+church-20,haskell,+RTS -s,ok,ghc.bytes_allocated,16837512
+church-20,haskell,+RTS -s,ok,ghc.bytes_copied,12960
+church-20,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+church-20,haskell,+RTS -s,ok,ghc.gen0_collections,15
+church-20,haskell,+RTS -s,ok,ghc.gen1_collections,2
+church-20,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-20,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-20,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-20,haskell,+RTS -s,ok,invol_cs,4
+church-20,haskell,+RTS -s,ok,major_faults,0
+church-20,haskell,+RTS -s,ok,minor_faults,237
+church-20,haskell,+RTS -s,ok,result,1048576
+church-20,haskell,+RTS -s,ok,sys_s,0.00
+church-20,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-20,haskell,+RTS -s,ok,user_s,0.02
+church-20,haskell,+RTS -s,ok,vol_cs,0
+church-21,haskell,+RTS -s,ok,ghc.bytes_allocated,42035976
+church-21,haskell,+RTS -s,ok,ghc.bytes_copied,13896
+church-21,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.001
+church-21,haskell,+RTS -s,ok,ghc.gen0_collections,39
+church-21,haskell,+RTS -s,ok,ghc.gen1_collections,2
+church-21,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-21,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-21,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-21,haskell,+RTS -s,ok,invol_cs,4
+church-21,haskell,+RTS -s,ok,major_faults,0
+church-21,haskell,+RTS -s,ok,minor_faults,237
+church-21,haskell,+RTS -s,ok,result,2097152
+church-21,haskell,+RTS -s,ok,sys_s,0.00
+church-21,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-21,haskell,+RTS -s,ok,user_s,0.05
+church-21,haskell,+RTS -s,ok,vol_cs,0
+church-22,haskell,+RTS -s,ok,ghc.bytes_allocated,67201928
+church-22,haskell,+RTS -s,ok,ghc.bytes_copied,11848
+church-22,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.001
+church-22,haskell,+RTS -s,ok,ghc.gen0_collections,63
+church-22,haskell,+RTS -s,ok,ghc.gen1_collections,2
+church-22,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-22,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-22,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-22,haskell,+RTS -s,ok,invol_cs,4
+church-22,haskell,+RTS -s,ok,major_faults,0
+church-22,haskell,+RTS -s,ok,minor_faults,238
+church-22,haskell,+RTS -s,ok,result,4194304
+church-22,haskell,+RTS -s,ok,sys_s,0.00
+church-22,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-22,haskell,+RTS -s,ok,user_s,0.11
+church-22,haskell,+RTS -s,ok,vol_cs,0
+church-23,haskell,+RTS -s,ok,ghc.bytes_allocated,134310792
+church-23,haskell,+RTS -s,ok,ghc.bytes_copied,13896
+church-23,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.001
+church-23,haskell,+RTS -s,ok,ghc.gen0_collections,127
+church-23,haskell,+RTS -s,ok,ghc.gen1_collections,2
+church-23,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-23,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-23,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-23,haskell,+RTS -s,ok,invol_cs,11
+church-23,haskell,+RTS -s,ok,major_faults,0
+church-23,haskell,+RTS -s,ok,minor_faults,238
+church-23,haskell,+RTS -s,ok,result,8388608
+church-23,haskell,+RTS -s,ok,sys_s,0.00
+church-23,haskell,+RTS -s,ok,time_max_rss_kb,6912
+church-23,haskell,+RTS -s,ok,user_s,0.19
+church-23,haskell,+RTS -s,ok,vol_cs,0
+church-24,haskell,+RTS -s,ok,ghc.bytes_allocated,268528624
+church-24,haskell,+RTS -s,ok,ghc.bytes_copied,18120
+church-24,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.001
+church-24,haskell,+RTS -s,ok,ghc.gen0_collections,255
+church-24,haskell,+RTS -s,ok,ghc.gen1_collections,2
+church-24,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+church-24,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+church-24,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+church-24,haskell,+RTS -s,ok,invol_cs,15
+church-24,haskell,+RTS -s,ok,major_faults,0
+church-24,haskell,+RTS -s,ok,minor_faults,237
+church-24,haskell,+RTS -s,ok,result,16777216
+church-24,haskell,+RTS -s,ok,sys_s,0.00
+church-24,haskell,+RTS -s,ok,time_max_rss_kb,6928
+church-24,haskell,+RTS -s,ok,user_s,0.45
+church-24,haskell,+RTS -s,ok,vol_cs,0
+empty,haskell,+RTS -s,ok,ghc.bytes_allocated,54384
+empty,haskell,+RTS -s,ok,ghc.bytes_copied,2480
+empty,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+empty,haskell,+RTS -s,ok,ghc.gen0_collections,0
+empty,haskell,+RTS -s,ok,ghc.gen1_collections,1
+empty,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+empty,haskell,+RTS -s,ok,ghc.max_slop_bytes,26096
+empty,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+empty,haskell,+RTS -s,ok,invol_cs,2
+empty,haskell,+RTS -s,ok,major_faults,0
+empty,haskell,+RTS -s,ok,minor_faults,169
+empty,haskell,+RTS -s,ok,result,0
+empty,haskell,+RTS -s,ok,sys_s,0.00
+empty,haskell,+RTS -s,ok,time_max_rss_kb,5408
+empty,haskell,+RTS -s,ok,user_s,0.00
+empty,haskell,+RTS -s,ok,vol_cs,0
+store-16777216-16,haskell,+RTS -s,ok,ghc.bytes_allocated,234948144
+store-16777216-16,haskell,+RTS -s,ok,ghc.bytes_copied,294591568
+store-16777216-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.279
+store-16777216-16,haskell,+RTS -s,ok,ghc.gen0_collections,220
+store-16777216-16,haskell,+RTS -s,ok,ghc.gen1_collections,8
+store-16777216-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,75856352
+store-16777216-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,1209888
+store-16777216-16,haskell,+RTS -s,ok,ghc.total_memory_mb,150
+store-16777216-16,haskell,+RTS -s,ok,invol_cs,17
+store-16777216-16,haskell,+RTS -s,ok,major_faults,0
+store-16777216-16,haskell,+RTS -s,ok,minor_faults,9767
+store-16777216-16,haskell,+RTS -s,ok,result,5110056659757039616
+store-16777216-16,haskell,+RTS -s,ok,sys_s,0.02
+store-16777216-16,haskell,+RTS -s,ok,time_max_rss_kb,159488
+store-16777216-16,haskell,+RTS -s,ok,user_s,0.34
+store-16777216-16,haskell,+RTS -s,ok,vol_cs,0
+stream-16777216-16,haskell,+RTS -s,ok,ghc.bytes_allocated,67928
+stream-16777216-16,haskell,+RTS -s,ok,ghc.bytes_copied,2480
+stream-16777216-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+stream-16777216-16,haskell,+RTS -s,ok,ghc.gen0_collections,0
+stream-16777216-16,haskell,+RTS -s,ok,ghc.gen1_collections,1
+stream-16777216-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+stream-16777216-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,26096
+stream-16777216-16,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+stream-16777216-16,haskell,+RTS -s,ok,invol_cs,2
+stream-16777216-16,haskell,+RTS -s,ok,major_faults,0
+stream-16777216-16,haskell,+RTS -s,ok,minor_faults,174
+stream-16777216-16,haskell,+RTS -s,ok,result,5110056659757039616
+stream-16777216-16,haskell,+RTS -s,ok,sys_s,0.00
+stream-16777216-16,haskell,+RTS -s,ok,time_max_rss_kb,5904
+stream-16777216-16,haskell,+RTS -s,ok,user_s,0.06
+stream-16777216-16,haskell,+RTS -s,ok,vol_cs,0
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.bytes_allocated,251726920
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.bytes_copied,18488
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.001
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.gen0_collections,226
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.gen1_collections,2
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,16780136
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,1041560
+store-uarray-16777216-16,haskell,+RTS -s,ok,ghc.total_memory_mb,19
+store-uarray-16777216-16,haskell,+RTS -s,ok,invol_cs,7
+store-uarray-16777216-16,haskell,+RTS -s,ok,major_faults,0
+store-uarray-16777216-16,haskell,+RTS -s,ok,minor_faults,1265
+store-uarray-16777216-16,haskell,+RTS -s,ok,result,5110056659757039616
+store-uarray-16777216-16,haskell,+RTS -s,ok,sys_s,0.00
+store-uarray-16777216-16,haskell,+RTS -s,ok,time_max_rss_kb,23296
+store-uarray-16777216-16,haskell,+RTS -s,ok,user_s,0.07
+store-uarray-16777216-16,haskell,+RTS -s,ok,vol_cs,0
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.bytes_allocated,16846312
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.bytes_copied,7016
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.000
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.gen0_collections,1
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.gen1_collections,1
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+store-vector-16777216-16,haskell,+RTS -s,ok,ghc.total_memory_mb,19
+store-vector-16777216-16,haskell,+RTS -s,ok,invol_cs,2
+store-vector-16777216-16,haskell,+RTS -s,ok,major_faults,0
+store-vector-16777216-16,haskell,+RTS -s,ok,minor_faults,1201
+store-vector-16777216-16,haskell,+RTS -s,ok,result,5110056659757039616
+store-vector-16777216-16,haskell,+RTS -s,ok,sys_s,0.00
+store-vector-16777216-16,haskell,+RTS -s,ok,time_max_rss_kb,22288
+store-vector-16777216-16,haskell,+RTS -s,ok,user_s,0.05
+store-vector-16777216-16,haskell,+RTS -s,ok,vol_cs,0
+store-268435456-16,haskell,+RTS -s,ok,ghc.bytes_allocated,3758164144
+store-268435456-16,haskell,+RTS -s,ok,ghc.bytes_copied,5211363312
+store-268435456-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,11.283
+store-268435456-16,haskell,+RTS -s,ok,ghc.gen0_collections,3621
+store-268435456-16,haskell,+RTS -s,ok,ghc.gen1_collections,12
+store-268435456-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,1155442944
+store-268435456-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,18347776
+store-268435456-16,haskell,+RTS -s,ok,ghc.total_memory_mb,2699
+store-268435456-16,haskell,+RTS -s,ok,invol_cs,586
+store-268435456-16,haskell,+RTS -s,ok,major_faults,548
+store-268435456-16,haskell,+RTS -s,ok,minor_faults,181444
+store-268435456-16,haskell,+RTS -s,ok,result,13372022180259299328
+store-268435456-16,haskell,+RTS -s,ok,sys_s,0.70
+store-268435456-16,haskell,+RTS -s,ok,time_max_rss_kb,2724080
+store-268435456-16,haskell,+RTS -s,ok,user_s,6.13
+store-268435456-16,haskell,+RTS -s,ok,vol_cs,668
+stream-268435456-16,haskell,+RTS -s,ok,ghc.bytes_allocated,68568
+stream-268435456-16,haskell,+RTS -s,ok,ghc.bytes_copied,2480
+stream-268435456-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.001
+stream-268435456-16,haskell,+RTS -s,ok,ghc.gen0_collections,0
+stream-268435456-16,haskell,+RTS -s,ok,ghc.gen1_collections,1
+stream-268435456-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+stream-268435456-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,26096
+stream-268435456-16,haskell,+RTS -s,ok,ghc.total_memory_mb,2
+stream-268435456-16,haskell,+RTS -s,ok,invol_cs,25
+stream-268435456-16,haskell,+RTS -s,ok,major_faults,5
+stream-268435456-16,haskell,+RTS -s,ok,minor_faults,173
+stream-268435456-16,haskell,+RTS -s,ok,result,13372022180259299328
+stream-268435456-16,haskell,+RTS -s,ok,sys_s,0.00
+stream-268435456-16,haskell,+RTS -s,ok,time_max_rss_kb,5248
+stream-268435456-16,haskell,+RTS -s,ok,user_s,1.12
+stream-268435456-16,haskell,+RTS -s,ok,vol_cs,10
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.bytes_allocated,4026601160
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.bytes_copied,127704
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.013
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.gen0_collections,3639
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.gen1_collections,2
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,268438376
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,1041560
+store-uarray-268435456-16,haskell,+RTS -s,ok,ghc.total_memory_mb,259
+store-uarray-268435456-16,haskell,+RTS -s,ok,invol_cs,21
+store-uarray-268435456-16,haskell,+RTS -s,ok,major_faults,0
+store-uarray-268435456-16,haskell,+RTS -s,ok,minor_faults,16625
+store-uarray-268435456-16,haskell,+RTS -s,ok,result,13372022180259299328
+store-uarray-268435456-16,haskell,+RTS -s,ok,sys_s,0.05
+store-uarray-268435456-16,haskell,+RTS -s,ok,time_max_rss_kb,268976
+store-uarray-268435456-16,haskell,+RTS -s,ok,user_s,1.26
+store-uarray-268435456-16,haskell,+RTS -s,ok,vol_cs,0
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.bytes_allocated,268505192
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.bytes_copied,7016
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.004
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.gen0_collections,1
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.gen1_collections,1
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+store-vector-268435456-16,haskell,+RTS -s,ok,ghc.total_memory_mb,259
+store-vector-268435456-16,haskell,+RTS -s,ok,invol_cs,20
+store-vector-268435456-16,haskell,+RTS -s,ok,major_faults,0
+store-vector-268435456-16,haskell,+RTS -s,ok,minor_faults,16561
+store-vector-268435456-16,haskell,+RTS -s,ok,result,13372022180259299328
+store-vector-268435456-16,haskell,+RTS -s,ok,sys_s,0.06
+store-vector-268435456-16,haskell,+RTS -s,ok,time_max_rss_kb,267472
+store-vector-268435456-16,haskell,+RTS -s,ok,user_s,0.83
+store-vector-268435456-16,haskell,+RTS -s,ok,vol_cs,1
+ack-2-17378,haskell,+RTS -s,ok,ghc.bytes_allocated,4995972288
+ack-2-17378,haskell,+RTS -s,ok,ghc.bytes_copied,79784
+ack-2-17378,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.366
+ack-2-17378,haskell,+RTS -s,ok,ghc.gen0_collections,4763
+ack-2-17378,haskell,+RTS -s,ok,ghc.gen1_collections,2
+ack-2-17378,haskell,+RTS -s,ok,ghc.max_residency_bytes,296880
+ack-2-17378,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+ack-2-17378,haskell,+RTS -s,ok,ghc.total_memory_mb,3
+ack-2-17378,haskell,+RTS -s,ok,invol_cs,67
+ack-2-17378,haskell,+RTS -s,ok,major_faults,1
+ack-2-17378,haskell,+RTS -s,ok,minor_faults,296
+ack-2-17378,haskell,+RTS -s,ok,result,34759
+ack-2-17378,haskell,+RTS -s,ok,sys_s,0.00
+ack-2-17378,haskell,+RTS -s,ok,time_max_rss_kb,7824
+ack-2-17378,haskell,+RTS -s,ok,user_s,3.56
+ack-2-17378,haskell,+RTS -s,ok,vol_cs,1
+ack-3-12,haskell,+RTS -s,ok,ghc.bytes_allocated,5881821440
+ack-3-12,haskell,+RTS -s,ok,ghc.bytes_copied,90176
+ack-3-12,haskell,+RTS -s,ok,ghc.gc_elapsed_s,0.370
+ack-3-12,haskell,+RTS -s,ok,ghc.gen0_collections,5608
+ack-3-12,haskell,+RTS -s,ok,ghc.gen1_collections,2
+ack-3-12,haskell,+RTS -s,ok,ghc.max_residency_bytes,43536
+ack-3-12,haskell,+RTS -s,ok,ghc.max_slop_bytes,30192
+ack-3-12,haskell,+RTS -s,ok,ghc.total_memory_mb,3
+ack-3-12,haskell,+RTS -s,ok,invol_cs,75
+ack-3-12,haskell,+RTS -s,ok,major_faults,0
+ack-3-12,haskell,+RTS -s,ok,minor_faults,297
+ack-3-12,haskell,+RTS -s,ok,result,32765
+ack-3-12,haskell,+RTS -s,ok,sys_s,0.01
+ack-3-12,haskell,+RTS -s,ok,time_max_rss_kb,7328
+ack-3-12,haskell,+RTS -s,ok,user_s,4.14
+ack-3-12,haskell,+RTS -s,ok,vol_cs,0
+ack-2-3,python,tracemalloc,ok,invol_cs,8
+ack-2-3,python,tracemalloc,ok,major_faults,19
+ack-2-3,python,tracemalloc,ok,minor_faults,499
+ack-2-3,python,tracemalloc,ok,py.tracemalloc_current,3110
+ack-2-3,python,tracemalloc,ok,py.tracemalloc_peak,4211
+ack-2-3,python,tracemalloc,ok,result,9
+ack-2-3,python,tracemalloc,ok,sys_s,0.00
+ack-2-3,python,tracemalloc,ok,time_max_rss_kb,10960
+ack-2-3,python,tracemalloc,ok,user_s,0.03
+ack-2-3,python,tracemalloc,ok,vol_cs,90
+ack-3-2,python,tracemalloc,ok,invol_cs,8
+ack-3-2,python,tracemalloc,ok,major_faults,0
+ack-3-2,python,tracemalloc,ok,minor_faults,504
+ack-3-2,python,tracemalloc,ok,py.tracemalloc_current,3111
+ack-3-2,python,tracemalloc,ok,py.tracemalloc_peak,4211
+ack-3-2,python,tracemalloc,ok,result,29
+ack-3-2,python,tracemalloc,ok,sys_s,0.00
+ack-3-2,python,tracemalloc,ok,time_max_rss_kb,10992
+ack-3-2,python,tracemalloc,ok,user_s,0.03
+ack-3-2,python,tracemalloc,ok,vol_cs,4
+ack-3-3,python,tracemalloc,ok,invol_cs,8
+ack-3-3,python,tracemalloc,ok,major_faults,0
+ack-3-3,python,tracemalloc,ok,minor_faults,504
+ack-3-3,python,tracemalloc,ok,py.tracemalloc_current,3111
+ack-3-3,python,tracemalloc,ok,py.tracemalloc_peak,4211
+ack-3-3,python,tracemalloc,ok,result,61
+ack-3-3,python,tracemalloc,ok,sys_s,0.00
+ack-3-3,python,tracemalloc,ok,time_max_rss_kb,10992
+ack-3-3,python,tracemalloc,ok,user_s,0.03
+ack-3-3,python,tracemalloc,ok,vol_cs,4
+ack-2-24,python,tracemalloc,ok,invol_cs,11
+ack-2-24,python,tracemalloc,ok,major_faults,0
+ack-2-24,python,tracemalloc,ok,minor_faults,502
+ack-2-24,python,tracemalloc,ok,py.tracemalloc_current,3111
+ack-2-24,python,tracemalloc,ok,py.tracemalloc_peak,4211
+ack-2-24,python,tracemalloc,ok,result,51
+ack-2-24,python,tracemalloc,ok,sys_s,0.00
+ack-2-24,python,tracemalloc,ok,time_max_rss_kb,10992
+ack-2-24,python,tracemalloc,ok,user_s,0.03
+ack-2-24,python,tracemalloc,ok,vol_cs,3
+church-16,python,tracemalloc,ok,invol_cs,19
+church-16,python,tracemalloc,ok,major_faults,0
+church-16,python,tracemalloc,ok,minor_faults,506
+church-16,python,tracemalloc,ok,py.tracemalloc_current,3450
+church-16,python,tracemalloc,ok,py.tracemalloc_peak,9740
+church-16,python,tracemalloc,ok,result,65536
+church-16,python,tracemalloc,ok,sys_s,0.00
+church-16,python,tracemalloc,ok,time_max_rss_kb,10992
+church-16,python,tracemalloc,ok,user_s,0.14
+church-16,python,tracemalloc,ok,vol_cs,8
+church-17,python,tracemalloc,ok,invol_cs,17
+church-17,python,tracemalloc,ok,major_faults,0
+church-17,python,tracemalloc,ok,minor_faults,508
+church-17,python,tracemalloc,ok,py.tracemalloc_current,3563
+church-17,python,tracemalloc,ok,py.tracemalloc_peak,10740
+church-17,python,tracemalloc,ok,result,131072
+church-17,python,tracemalloc,ok,sys_s,0.00
+church-17,python,tracemalloc,ok,time_max_rss_kb,10992
+church-17,python,tracemalloc,ok,user_s,0.27
+church-17,python,tracemalloc,ok,vol_cs,9
+church-18,python,tracemalloc,ok,invol_cs,28
+church-18,python,tracemalloc,ok,major_faults,0
+church-18,python,tracemalloc,ok,minor_faults,504
+church-18,python,tracemalloc,ok,py.tracemalloc_current,3723
+church-18,python,tracemalloc,ok,py.tracemalloc_peak,11404
+church-18,python,tracemalloc,ok,result,262144
+church-18,python,tracemalloc,ok,sys_s,0.00
+church-18,python,tracemalloc,ok,time_max_rss_kb,10992
+church-18,python,tracemalloc,ok,user_s,0.50
+church-18,python,tracemalloc,ok,vol_cs,9
+church-19,python,tracemalloc,ok,invol_cs,33
+church-19,python,tracemalloc,ok,major_faults,0
+church-19,python,tracemalloc,ok,minor_faults,505
+church-19,python,tracemalloc,ok,py.tracemalloc_current,3779
+church-19,python,tracemalloc,ok,py.tracemalloc_peak,11732
+church-19,python,tracemalloc,ok,result,524288
+church-19,python,tracemalloc,ok,sys_s,0.00
+church-19,python,tracemalloc,ok,time_max_rss_kb,10992
+church-19,python,tracemalloc,ok,user_s,0.98
+church-19,python,tracemalloc,ok,vol_cs,8
+church-20,python,tracemalloc,ok,invol_cs,43
+church-20,python,tracemalloc,ok,major_faults,0
+church-20,python,tracemalloc,ok,minor_faults,505
+church-20,python,tracemalloc,ok,py.tracemalloc_current,3892
+church-20,python,tracemalloc,ok,py.tracemalloc_peak,12308
+church-20,python,tracemalloc,ok,result,1048576
+church-20,python,tracemalloc,ok,sys_s,0.00
+church-20,python,tracemalloc,ok,time_max_rss_kb,10992
+church-20,python,tracemalloc,ok,user_s,1.94
+church-20,python,tracemalloc,ok,vol_cs,7
+church-21,python,tracemalloc,ok,invol_cs,95
+church-21,python,tracemalloc,ok,major_faults,0
+church-21,python,tracemalloc,ok,minor_faults,506
+church-21,python,tracemalloc,ok,py.tracemalloc_current,4052
+church-21,python,tracemalloc,ok,py.tracemalloc_peak,13356
+church-21,python,tracemalloc,ok,result,2097152
+church-21,python,tracemalloc,ok,sys_s,0.00
+church-21,python,tracemalloc,ok,time_max_rss_kb,10992
+church-21,python,tracemalloc,ok,user_s,4.71
+church-21,python,tracemalloc,ok,vol_cs,9
+church-22,python,tracemalloc,ok,invol_cs,137
+church-22,python,tracemalloc,ok,major_faults,0
+church-22,python,tracemalloc,ok,minor_faults,504
+church-22,python,tracemalloc,ok,py.tracemalloc_current,4052
+church-22,python,tracemalloc,ok,py.tracemalloc_peak,13052
+church-22,python,tracemalloc,ok,result,4194304
+church-22,python,tracemalloc,ok,sys_s,0.00
+church-22,python,tracemalloc,ok,time_max_rss_kb,10992
+church-22,python,tracemalloc,ok,user_s,7.81
+church-22,python,tracemalloc,ok,vol_cs,8
+church-23,python,tracemalloc,ok,invol_cs,262
+church-23,python,tracemalloc,ok,major_faults,0
+church-23,python,tracemalloc,ok,minor_faults,517
+church-23,python,tracemalloc,ok,py.tracemalloc_current,4164
+church-23,python,tracemalloc,ok,py.tracemalloc_peak,14052
+church-23,python,tracemalloc,ok,result,8388608
+church-23,python,tracemalloc,ok,sys_s,0.00
+church-23,python,tracemalloc,ok,time_max_rss_kb,10992
+church-23,python,tracemalloc,ok,user_s,16.89
+church-23,python,tracemalloc,ok,vol_cs,21
+church-24,python,tracemalloc,ok,invol_cs,532
+church-24,python,tracemalloc,ok,major_faults,0
+church-24,python,tracemalloc,ok,minor_faults,507
+church-24,python,tracemalloc,ok,py.tracemalloc_current,4269
+church-24,python,tracemalloc,ok,py.tracemalloc_peak,14044
+church-24,python,tracemalloc,ok,result,16777216
+church-24,python,tracemalloc,ok,sys_s,0.00
+church-24,python,tracemalloc,ok,time_max_rss_kb,10992
+church-24,python,tracemalloc,ok,user_s,31.54
+church-24,python,tracemalloc,ok,vol_cs,10
+empty,python,tracemalloc,ok,invol_cs,9
+empty,python,tracemalloc,ok,major_faults,0
+empty,python,tracemalloc,ok,minor_faults,502
+empty,python,tracemalloc,ok,py.tracemalloc_current,3110
+empty,python,tracemalloc,ok,py.tracemalloc_peak,4211
+empty,python,tracemalloc,ok,result,0
+empty,python,tracemalloc,ok,sys_s,0.00
+empty,python,tracemalloc,ok,time_max_rss_kb,10448
+empty,python,tracemalloc,ok,user_s,0.03
+empty,python,tracemalloc,ok,vol_cs,4
+store-16777216-16,python,tracemalloc,ok,invol_cs,948
+store-16777216-16,python,tracemalloc,ok,major_faults,0
+store-16777216-16,python,tracemalloc,ok,minor_faults,26132
+store-16777216-16,python,tracemalloc,ok,py.tracemalloc_current,3128
+store-16777216-16,python,tracemalloc,ok,py.tracemalloc_peak,92629436
+store-16777216-16,python,tracemalloc,ok,result,5110056659757039616
+store-16777216-16,python,tracemalloc,ok,sys_s,0.06
+store-16777216-16,python,tracemalloc,ok,time_max_rss_kb,387712
+store-16777216-16,python,tracemalloc,ok,user_s,64.90
+store-16777216-16,python,tracemalloc,ok,vol_cs,8
+stream-16777216-16,python,tracemalloc,ok,invol_cs,882
+stream-16777216-16,python,tracemalloc,ok,major_faults,0
+stream-16777216-16,python,tracemalloc,ok,minor_faults,504
+stream-16777216-16,python,tracemalloc,ok,py.tracemalloc_current,3128
+stream-16777216-16,python,tracemalloc,ok,py.tracemalloc_peak,4211
+stream-16777216-16,python,tracemalloc,ok,result,5110056659757039616
+stream-16777216-16,python,tracemalloc,ok,sys_s,0.00
+stream-16777216-16,python,tracemalloc,ok,time_max_rss_kb,10992
+stream-16777216-16,python,tracemalloc,ok,user_s,62.97
+stream-16777216-16,python,tracemalloc,ok,vol_cs,8
+store-268435456-16,python,tracemalloc,timeout 600 s,,
+stream-268435456-16,python,tracemalloc,timeout 600 s,,
+ack-2-4344,python,tracemalloc,timeout 600 s,,
+ack-3-10,python,tracemalloc,timeout 600 s,,
+ack-2-3,pypy,tracemalloc,ok,invol_cs,6
+ack-2-3,pypy,tracemalloc,ok,major_faults,49
+ack-2-3,pypy,tracemalloc,ok,minor_faults,1967
+ack-2-3,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+ack-2-3,pypy,tracemalloc,ok,result,9
+ack-2-3,pypy,tracemalloc,ok,sys_s,0.00
+ack-2-3,pypy,tracemalloc,ok,time_max_rss_kb,55408
+ack-2-3,pypy,tracemalloc,ok,user_s,0.08
+ack-2-3,pypy,tracemalloc,ok,vol_cs,117
+ack-3-2,pypy,tracemalloc,ok,invol_cs,6
+ack-3-2,pypy,tracemalloc,ok,major_faults,0
+ack-3-2,pypy,tracemalloc,ok,minor_faults,1950
+ack-3-2,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+ack-3-2,pypy,tracemalloc,ok,result,29
+ack-3-2,pypy,tracemalloc,ok,sys_s,0.00
+ack-3-2,pypy,tracemalloc,ok,time_max_rss_kb,55568
+ack-3-2,pypy,tracemalloc,ok,user_s,0.08
+ack-3-2,pypy,tracemalloc,ok,vol_cs,0
+ack-3-3,pypy,tracemalloc,ok,invol_cs,27
+ack-3-3,pypy,tracemalloc,ok,major_faults,0
+ack-3-3,pypy,tracemalloc,ok,minor_faults,2027
+ack-3-3,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+ack-3-3,pypy,tracemalloc,ok,result,61
+ack-3-3,pypy,tracemalloc,ok,sys_s,0.00
+ack-3-3,pypy,tracemalloc,ok,time_max_rss_kb,56576
+ack-3-3,pypy,tracemalloc,ok,user_s,0.08
+ack-3-3,pypy,tracemalloc,ok,vol_cs,24
+ack-2-24,pypy,tracemalloc,ok,invol_cs,8
+ack-2-24,pypy,tracemalloc,ok,major_faults,0
+ack-2-24,pypy,tracemalloc,ok,minor_faults,1949
+ack-2-24,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+ack-2-24,pypy,tracemalloc,ok,result,51
+ack-2-24,pypy,tracemalloc,ok,sys_s,0.00
+ack-2-24,pypy,tracemalloc,ok,time_max_rss_kb,55600
+ack-2-24,pypy,tracemalloc,ok,user_s,0.08
+ack-2-24,pypy,tracemalloc,ok,vol_cs,4
+church-16,pypy,tracemalloc,ok,invol_cs,49
+church-16,pypy,tracemalloc,ok,major_faults,0
+church-16,pypy,tracemalloc,ok,minor_faults,2340
+church-16,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-16,pypy,tracemalloc,ok,result,65536
+church-16,pypy,tracemalloc,ok,sys_s,0.00
+church-16,pypy,tracemalloc,ok,time_max_rss_kb,62256
+church-16,pypy,tracemalloc,ok,user_s,0.16
+church-16,pypy,tracemalloc,ok,vol_cs,44
+church-17,pypy,tracemalloc,ok,invol_cs,13
+church-17,pypy,tracemalloc,ok,major_faults,0
+church-17,pypy,tracemalloc,ok,minor_faults,2344
+church-17,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-17,pypy,tracemalloc,ok,result,131072
+church-17,pypy,tracemalloc,ok,sys_s,0.02
+church-17,pypy,tracemalloc,ok,time_max_rss_kb,62272
+church-17,pypy,tracemalloc,ok,user_s,0.15
+church-17,pypy,tracemalloc,ok,vol_cs,5
+church-18,pypy,tracemalloc,ok,invol_cs,15
+church-18,pypy,tracemalloc,ok,major_faults,0
+church-18,pypy,tracemalloc,ok,minor_faults,2204
+church-18,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-18,pypy,tracemalloc,ok,result,262144
+church-18,pypy,tracemalloc,ok,sys_s,0.01
+church-18,pypy,tracemalloc,ok,time_max_rss_kb,60224
+church-18,pypy,tracemalloc,ok,user_s,0.13
+church-18,pypy,tracemalloc,ok,vol_cs,5
+church-19,pypy,tracemalloc,ok,invol_cs,15
+church-19,pypy,tracemalloc,ok,major_faults,0
+church-19,pypy,tracemalloc,ok,minor_faults,2399
+church-19,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-19,pypy,tracemalloc,ok,result,524288
+church-19,pypy,tracemalloc,ok,sys_s,0.00
+church-19,pypy,tracemalloc,ok,time_max_rss_kb,63296
+church-19,pypy,tracemalloc,ok,user_s,0.20
+church-19,pypy,tracemalloc,ok,vol_cs,5
+church-20,pypy,tracemalloc,ok,invol_cs,49
+church-20,pypy,tracemalloc,ok,major_faults,0
+church-20,pypy,tracemalloc,ok,minor_faults,2428
+church-20,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-20,pypy,tracemalloc,ok,result,1048576
+church-20,pypy,tracemalloc,ok,sys_s,0.01
+church-20,pypy,tracemalloc,ok,time_max_rss_kb,63808
+church-20,pypy,tracemalloc,ok,user_s,0.24
+church-20,pypy,tracemalloc,ok,vol_cs,36
+church-21,pypy,tracemalloc,ok,invol_cs,29
+church-21,pypy,tracemalloc,ok,major_faults,0
+church-21,pypy,tracemalloc,ok,minor_faults,2472
+church-21,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-21,pypy,tracemalloc,ok,result,2097152
+church-21,pypy,tracemalloc,ok,sys_s,0.01
+church-21,pypy,tracemalloc,ok,time_max_rss_kb,64320
+church-21,pypy,tracemalloc,ok,user_s,0.41
+church-21,pypy,tracemalloc,ok,vol_cs,11
+church-22,pypy,tracemalloc,ok,invol_cs,14
+church-22,pypy,tracemalloc,ok,major_faults,0
+church-22,pypy,tracemalloc,ok,minor_faults,2375
+church-22,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-22,pypy,tracemalloc,ok,result,4194304
+church-22,pypy,tracemalloc,ok,sys_s,0.00
+church-22,pypy,tracemalloc,ok,time_max_rss_kb,62784
+church-22,pypy,tracemalloc,ok,user_s,0.56
+church-22,pypy,tracemalloc,ok,vol_cs,5
+church-23,pypy,tracemalloc,ok,invol_cs,63
+church-23,pypy,tracemalloc,ok,major_faults,0
+church-23,pypy,tracemalloc,ok,minor_faults,2489
+church-23,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-23,pypy,tracemalloc,ok,result,8388608
+church-23,pypy,tracemalloc,ok,sys_s,0.01
+church-23,pypy,tracemalloc,ok,time_max_rss_kb,64832
+church-23,pypy,tracemalloc,ok,user_s,1.16
+church-23,pypy,tracemalloc,ok,vol_cs,35
+church-24,pypy,tracemalloc,ok,invol_cs,109
+church-24,pypy,tracemalloc,ok,major_faults,0
+church-24,pypy,tracemalloc,ok,minor_faults,2338
+church-24,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+church-24,pypy,tracemalloc,ok,result,16777216
+church-24,pypy,tracemalloc,ok,sys_s,0.00
+church-24,pypy,tracemalloc,ok,time_max_rss_kb,62272
+church-24,pypy,tracemalloc,ok,user_s,1.82
+church-24,pypy,tracemalloc,ok,vol_cs,83
+empty,pypy,tracemalloc,ok,invol_cs,6
+empty,pypy,tracemalloc,ok,major_faults,0
+empty,pypy,tracemalloc,ok,minor_faults,1948
+empty,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+empty,pypy,tracemalloc,ok,result,0
+empty,pypy,tracemalloc,ok,sys_s,0.01
+empty,pypy,tracemalloc,ok,time_max_rss_kb,55600
+empty,pypy,tracemalloc,ok,user_s,0.07
+empty,pypy,tracemalloc,ok,vol_cs,0
+store-16777216-16,pypy,tracemalloc,ok,invol_cs,101
+store-16777216-16,pypy,tracemalloc,ok,major_faults,0
+store-16777216-16,pypy,tracemalloc,ok,minor_faults,17020
+store-16777216-16,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+store-16777216-16,pypy,tracemalloc,ok,result,5110056659757039616
+store-16777216-16,pypy,tracemalloc,ok,sys_s,0.01
+store-16777216-16,pypy,tracemalloc,ok,time_max_rss_kb,297264
+store-16777216-16,pypy,tracemalloc,ok,user_s,3.82
+store-16777216-16,pypy,tracemalloc,ok,vol_cs,42
+stream-16777216-16,pypy,tracemalloc,ok,invol_cs,66
+stream-16777216-16,pypy,tracemalloc,ok,major_faults,0
+stream-16777216-16,pypy,tracemalloc,ok,minor_faults,2204
+stream-16777216-16,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+stream-16777216-16,pypy,tracemalloc,ok,result,5110056659757039616
+stream-16777216-16,pypy,tracemalloc,ok,sys_s,0.01
+stream-16777216-16,pypy,tracemalloc,ok,time_max_rss_kb,59696
+stream-16777216-16,pypy,tracemalloc,ok,user_s,3.18
+stream-16777216-16,pypy,tracemalloc,ok,vol_cs,26
+store-268435456-16,pypy,tracemalloc,ok,invol_cs,911
+store-268435456-16,pypy,tracemalloc,ok,major_faults,90
+store-268435456-16,pypy,tracemalloc,ok,minor_faults,333445
+store-268435456-16,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+store-268435456-16,pypy,tracemalloc,ok,result,13372022180259299328
+store-268435456-16,pypy,tracemalloc,ok,sys_s,0.88
+store-268435456-16,pypy,tracemalloc,ok,time_max_rss_kb,3470512
+store-268435456-16,pypy,tracemalloc,ok,user_s,69.96
+store-268435456-16,pypy,tracemalloc,ok,vol_cs,128
+stream-268435456-16,pypy,tracemalloc,ok,invol_cs,587
+stream-268435456-16,pypy,tracemalloc,ok,major_faults,165
+stream-268435456-16,pypy,tracemalloc,ok,minor_faults,2220
+stream-268435456-16,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+stream-268435456-16,pypy,tracemalloc,ok,result,13372022180259299328
+stream-268435456-16,pypy,tracemalloc,ok,sys_s,0.01
+stream-268435456-16,pypy,tracemalloc,ok,time_max_rss_kb,59152
+stream-268435456-16,pypy,tracemalloc,ok,user_s,49.71
+stream-268435456-16,pypy,tracemalloc,ok,vol_cs,388
+ack-2-3072,pypy,tracemalloc,ok,invol_cs,61
+ack-2-3072,pypy,tracemalloc,ok,major_faults,1
+ack-2-3072,pypy,tracemalloc,ok,minor_faults,3304
+ack-2-3072,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+ack-2-3072,pypy,tracemalloc,ok,result,6147
+ack-2-3072,pypy,tracemalloc,ok,sys_s,0.01
+ack-2-3072,pypy,tracemalloc,ok,time_max_rss_kb,76112
+ack-2-3072,pypy,tracemalloc,ok,user_s,4.17
+ack-2-3072,pypy,tracemalloc,ok,vol_cs,6
+ack-3-10,pypy,tracemalloc,ok,invol_cs,79
+ack-3-10,pypy,tracemalloc,ok,major_faults,0
+ack-3-10,pypy,tracemalloc,ok,minor_faults,2497
+ack-3-10,pypy,tracemalloc,ok,py.tracemalloc,unavailable
+ack-3-10,pypy,tracemalloc,ok,result,8189
+ack-3-10,pypy,tracemalloc,ok,sys_s,0.03
+ack-3-10,pypy,tracemalloc,ok,time_max_rss_kb,63856
+ack-3-10,pypy,tracemalloc,ok,user_s,5.78
+ack-3-10,pypy,tracemalloc,ok,vol_cs,4
+ack-2-3,java,-Xlog:gc,ok,invol_cs,105
+ack-2-3,java,-Xlog:gc,ok,java.gc_pauses,0
+ack-2-3,java,-Xlog:gc,ok,major_faults,208
+ack-2-3,java,-Xlog:gc,ok,minor_faults,1134
+ack-2-3,java,-Xlog:gc,ok,result,9
+ack-2-3,java,-Xlog:gc,ok,sys_s,0.01
+ack-2-3,java,-Xlog:gc,ok,time_max_rss_kb,33824
+ack-2-3,java,-Xlog:gc,ok,user_s,0.04
+ack-2-3,java,-Xlog:gc,ok,vol_cs,411
+ack-3-2,java,-Xlog:gc,ok,invol_cs,170
+ack-3-2,java,-Xlog:gc,ok,java.gc_pauses,0
+ack-3-2,java,-Xlog:gc,ok,major_faults,4
+ack-3-2,java,-Xlog:gc,ok,minor_faults,1638
+ack-3-2,java,-Xlog:gc,ok,result,29
+ack-3-2,java,-Xlog:gc,ok,sys_s,0.00
+ack-3-2,java,-Xlog:gc,ok,time_max_rss_kb,35904
+ack-3-2,java,-Xlog:gc,ok,user_s,0.05
+ack-3-2,java,-Xlog:gc,ok,vol_cs,227
+ack-3-3,java,-Xlog:gc,ok,invol_cs,179
+ack-3-3,java,-Xlog:gc,ok,java.gc_pauses,0
+ack-3-3,java,-Xlog:gc,ok,major_faults,0
+ack-3-3,java,-Xlog:gc,ok,minor_faults,1616
+ack-3-3,java,-Xlog:gc,ok,result,61
+ack-3-3,java,-Xlog:gc,ok,sys_s,0.00
+ack-3-3,java,-Xlog:gc,ok,time_max_rss_kb,35984
+ack-3-3,java,-Xlog:gc,ok,user_s,0.05
+ack-3-3,java,-Xlog:gc,ok,vol_cs,236
+ack-2-24,java,-Xlog:gc,ok,invol_cs,191
+ack-2-24,java,-Xlog:gc,ok,java.gc_pauses,0
+ack-2-24,java,-Xlog:gc,ok,major_faults,0
+ack-2-24,java,-Xlog:gc,ok,minor_faults,1614
+ack-2-24,java,-Xlog:gc,ok,result,51
+ack-2-24,java,-Xlog:gc,ok,sys_s,0.00
+ack-2-24,java,-Xlog:gc,ok,time_max_rss_kb,35984
+ack-2-24,java,-Xlog:gc,ok,user_s,0.05
+ack-2-24,java,-Xlog:gc,ok,vol_cs,250
+church-16,java,-Xlog:gc,ok,invol_cs,194
+church-16,java,-Xlog:gc,ok,java.gc_pauses,0
+church-16,java,-Xlog:gc,ok,major_faults,1
+church-16,java,-Xlog:gc,ok,minor_faults,1757
+church-16,java,-Xlog:gc,ok,result,65536
+church-16,java,-Xlog:gc,ok,sys_s,0.01
+church-16,java,-Xlog:gc,ok,time_max_rss_kb,38064
+church-16,java,-Xlog:gc,ok,user_s,0.07
+church-16,java,-Xlog:gc,ok,vol_cs,256
+church-17,java,-Xlog:gc,ok,invol_cs,228
+church-17,java,-Xlog:gc,ok,java.gc_pauses,0
+church-17,java,-Xlog:gc,ok,major_faults,0
+church-17,java,-Xlog:gc,ok,minor_faults,1835
+church-17,java,-Xlog:gc,ok,result,131072
+church-17,java,-Xlog:gc,ok,sys_s,0.01
+church-17,java,-Xlog:gc,ok,time_max_rss_kb,39600
+church-17,java,-Xlog:gc,ok,user_s,0.07
+church-17,java,-Xlog:gc,ok,vol_cs,298
+church-18,java,-Xlog:gc,ok,invol_cs,265
+church-18,java,-Xlog:gc,ok,java.gc_pauses,0
+church-18,java,-Xlog:gc,ok,major_faults,0
+church-18,java,-Xlog:gc,ok,minor_faults,2054
+church-18,java,-Xlog:gc,ok,result,262144
+church-18,java,-Xlog:gc,ok,sys_s,0.01
+church-18,java,-Xlog:gc,ok,time_max_rss_kb,43216
+church-18,java,-Xlog:gc,ok,user_s,0.11
+church-18,java,-Xlog:gc,ok,vol_cs,325
+church-19,java,-Xlog:gc,ok,invol_cs,346
+church-19,java,-Xlog:gc,ok,java.gc_pauses,0
+church-19,java,-Xlog:gc,ok,major_faults,0
+church-19,java,-Xlog:gc,ok,minor_faults,2447
+church-19,java,-Xlog:gc,ok,result,524288
+church-19,java,-Xlog:gc,ok,sys_s,0.00
+church-19,java,-Xlog:gc,ok,time_max_rss_kb,49328
+church-19,java,-Xlog:gc,ok,user_s,0.12
+church-19,java,-Xlog:gc,ok,vol_cs,414
+church-20,java,-Xlog:gc,ok,invol_cs,233
+church-20,java,-Xlog:gc,ok,java.gc_pauses,1
+church-20,java,-Xlog:gc,ok,java.max_committed_mb,61
+church-20,java,-Xlog:gc,ok,java.max_heap_after_gc_mb,0
+church-20,java,-Xlog:gc,ok,java.max_heap_before_gc_mb,17
+church-20,java,-Xlog:gc,ok,java.pause_ms_total,1.421
+church-20,java,-Xlog:gc,ok,major_faults,0
+church-20,java,-Xlog:gc,ok,minor_faults,2753
+church-20,java,-Xlog:gc,ok,result,1048576
+church-20,java,-Xlog:gc,ok,sys_s,0.01
+church-20,java,-Xlog:gc,ok,time_max_rss_kb,53936
+church-20,java,-Xlog:gc,ok,user_s,0.12
+church-20,java,-Xlog:gc,ok,vol_cs,275
+church-21,java,-Xlog:gc,ok,invol_cs,298
+church-21,java,-Xlog:gc,ok,java.gc_pauses,3
+church-21,java,-Xlog:gc,ok,java.max_committed_mb,61
+church-21,java,-Xlog:gc,ok,java.max_heap_after_gc_mb,0
+church-21,java,-Xlog:gc,ok,java.max_heap_before_gc_mb,17
+church-21,java,-Xlog:gc,ok,java.pause_ms_total,3.324
+church-21,java,-Xlog:gc,ok,major_faults,0
+church-21,java,-Xlog:gc,ok,minor_faults,2753
+church-21,java,-Xlog:gc,ok,result,2097152
+church-21,java,-Xlog:gc,ok,sys_s,0.01
+church-21,java,-Xlog:gc,ok,time_max_rss_kb,53936
+church-21,java,-Xlog:gc,ok,user_s,0.12
+church-21,java,-Xlog:gc,ok,vol_cs,374
+church-22,java,-Xlog:gc,ok,invol_cs,224
+church-22,java,-Xlog:gc,ok,java.gc_pauses,5
+church-22,java,-Xlog:gc,ok,java.max_committed_mb,61
+church-22,java,-Xlog:gc,ok,java.max_heap_after_gc_mb,0
+church-22,java,-Xlog:gc,ok,java.max_heap_before_gc_mb,17
+church-22,java,-Xlog:gc,ok,java.pause_ms_total,4.891
+church-22,java,-Xlog:gc,ok,major_faults,0
+church-22,java,-Xlog:gc,ok,minor_faults,2790
+church-22,java,-Xlog:gc,ok,result,4194304
+church-22,java,-Xlog:gc,ok,sys_s,0.01
+church-22,java,-Xlog:gc,ok,time_max_rss_kb,54448
+church-22,java,-Xlog:gc,ok,user_s,0.17
+church-22,java,-Xlog:gc,ok,vol_cs,277
+church-23,java,-Xlog:gc,ok,invol_cs,352
+church-23,java,-Xlog:gc,ok,java.gc_pauses,11
+church-23,java,-Xlog:gc,ok,java.max_committed_mb,61
+church-23,java,-Xlog:gc,ok,java.max_heap_after_gc_mb,0
+church-23,java,-Xlog:gc,ok,java.max_heap_before_gc_mb,17
+church-23,java,-Xlog:gc,ok,java.pause_ms_total,10.223
+church-23,java,-Xlog:gc,ok,major_faults,0
+church-23,java,-Xlog:gc,ok,minor_faults,2756
+church-23,java,-Xlog:gc,ok,result,8388608
+church-23,java,-Xlog:gc,ok,sys_s,0.01
+church-23,java,-Xlog:gc,ok,time_max_rss_kb,53952
+church-23,java,-Xlog:gc,ok,user_s,0.27
+church-23,java,-Xlog:gc,ok,vol_cs,445
+church-24,java,-Xlog:gc,ok,invol_cs,368
+church-24,java,-Xlog:gc,ok,java.gc_pauses,22
+church-24,java,-Xlog:gc,ok,java.max_committed_mb,61
+church-24,java,-Xlog:gc,ok,java.max_heap_after_gc_mb,0
+church-24,java,-Xlog:gc,ok,java.max_heap_before_gc_mb,17
+church-24,java,-Xlog:gc,ok,java.pause_ms_total,15.169
+church-24,java,-Xlog:gc,ok,major_faults,0
+church-24,java,-Xlog:gc,ok,minor_faults,2830
+church-24,java,-Xlog:gc,ok,result,16777216
+church-24,java,-Xlog:gc,ok,sys_s,0.01
+church-24,java,-Xlog:gc,ok,time_max_rss_kb,55488
+church-24,java,-Xlog:gc,ok,user_s,0.34
+church-24,java,-Xlog:gc,ok,vol_cs,424
+empty,java,-Xlog:gc,ok,invol_cs,200
+empty,java,-Xlog:gc,ok,java.gc_pauses,0
+empty,java,-Xlog:gc,ok,major_faults,0
+empty,java,-Xlog:gc,ok,minor_faults,1614
+empty,java,-Xlog:gc,ok,result,0
+empty,java,-Xlog:gc,ok,sys_s,0.01
+empty,java,-Xlog:gc,ok,time_max_rss_kb,36016
+empty,java,-Xlog:gc,ok,user_s,0.05
+empty,java,-Xlog:gc,ok,vol_cs,258
+store-16777216-16,java,-Xlog:gc,ok,invol_cs,203
+store-16777216-16,java,-Xlog:gc,ok,java.gc_pauses,1
+store-16777216-16,java,-Xlog:gc,ok,java.max_committed_mb,61
+store-16777216-16,java,-Xlog:gc,ok,java.max_heap_after_gc_mb,0
+store-16777216-16,java,-Xlog:gc,ok,java.max_heap_before_gc_mb,1
+store-16777216-16,java,-Xlog:gc,ok,java.pause_ms_total,1.109
+store-16777216-16,java,-Xlog:gc,ok,major_faults,0
+store-16777216-16,java,-Xlog:gc,ok,minor_faults,2640
+store-16777216-16,java,-Xlog:gc,ok,result,5110056659757039616
+store-16777216-16,java,-Xlog:gc,ok,sys_s,0.01
+store-16777216-16,java,-Xlog:gc,ok,time_max_rss_kb,52400
+store-16777216-16,java,-Xlog:gc,ok,user_s,0.10
+store-16777216-16,java,-Xlog:gc,ok,vol_cs,263
+stream-16777216-16,java,-Xlog:gc,ok,invol_cs,230
+stream-16777216-16,java,-Xlog:gc,ok,java.gc_pauses,0
+stream-16777216-16,java,-Xlog:gc,ok,major_faults,2
+stream-16777216-16,java,-Xlog:gc,ok,minor_faults,1643
+stream-16777216-16,java,-Xlog:gc,ok,result,5110056659757039616
+stream-16777216-16,java,-Xlog:gc,ok,sys_s,0.01
+stream-16777216-16,java,-Xlog:gc,ok,time_max_rss_kb,36592
+stream-16777216-16,java,-Xlog:gc,ok,user_s,0.11
+stream-16777216-16,java,-Xlog:gc,ok,vol_cs,294
+store-268435456-16,java,-Xlog:gc,ok,invol_cs,191
+store-268435456-16,java,-Xlog:gc,ok,java.gc_pauses,2
+store-268435456-16,java,-Xlog:gc,ok,java.max_committed_mb,61
+store-268435456-16,java,-Xlog:gc,ok,java.max_heap_after_gc_mb,0
+store-268435456-16,java,-Xlog:gc,ok,java.max_heap_before_gc_mb,1
+store-268435456-16,java,-Xlog:gc,ok,java.pause_ms_total,2.496
+store-268435456-16,java,-Xlog:gc,ok,major_faults,0
+store-268435456-16,java,-Xlog:gc,ok,minor_faults,18143
+store-268435456-16,java,-Xlog:gc,ok,result,13372022180259299328
+store-268435456-16,java,-Xlog:gc,ok,sys_s,0.04
+store-268435456-16,java,-Xlog:gc,ok,time_max_rss_kb,300224
+store-268435456-16,java,-Xlog:gc,ok,user_s,0.77
+store-268435456-16,java,-Xlog:gc,ok,vol_cs,222
+stream-268435456-16,java,-Xlog:gc,ok,invol_cs,331
+stream-268435456-16,java,-Xlog:gc,ok,java.gc_pauses,0
+stream-268435456-16,java,-Xlog:gc,ok,major_faults,0
+stream-268435456-16,java,-Xlog:gc,ok,minor_faults,1644
+stream-268435456-16,java,-Xlog:gc,ok,result,13372022180259299328
+stream-268435456-16,java,-Xlog:gc,ok,sys_s,0.01
+stream-268435456-16,java,-Xlog:gc,ok,time_max_rss_kb,36544
+stream-268435456-16,java,-Xlog:gc,ok,user_s,0.74
+stream-268435456-16,java,-Xlog:gc,ok,vol_cs,388
+ack-2-34756,java,-Xlog:gc,ok,invol_cs,348
+ack-2-34756,java,-Xlog:gc,ok,java.gc_pauses,0
+ack-2-34756,java,-Xlog:gc,ok,major_faults,0
+ack-2-34756,java,-Xlog:gc,ok,minor_faults,1741
+ack-2-34756,java,-Xlog:gc,ok,result,69515
+ack-2-34756,java,-Xlog:gc,ok,sys_s,0.00
+ack-2-34756,java,-Xlog:gc,ok,time_max_rss_kb,38064
+ack-2-34756,java,-Xlog:gc,ok,user_s,4.08
+ack-2-34756,java,-Xlog:gc,ok,vol_cs,353
+ack-3-13,java,-Xlog:gc,ok,invol_cs,372
+ack-3-13,java,-Xlog:gc,ok,java.gc_pauses,0
+ack-3-13,java,-Xlog:gc,ok,major_faults,0
+ack-3-13,java,-Xlog:gc,ok,minor_faults,1711
+ack-3-13,java,-Xlog:gc,ok,result,65533
+ack-3-13,java,-Xlog:gc,ok,sys_s,0.00
+ack-3-13,java,-Xlog:gc,ok,time_max_rss_kb,37568
+ack-3-13,java,-Xlog:gc,ok,user_s,4.46
+ack-3-13,java,-Xlog:gc,ok,vol_cs,382
+ack-2-3,rust,rss,ok,invol_cs,3
+ack-2-3,rust,rss,ok,major_faults,2
+ack-2-3,rust,rss,ok,minor_faults,64
+ack-2-3,rust,rss,ok,result,9
+ack-2-3,rust,rss,ok,sys_s,0.00
+ack-2-3,rust,rss,ok,time_max_rss_kb,1552
+ack-2-3,rust,rss,ok,user_s,0.00
+ack-2-3,rust,rss,ok,vol_cs,9
+ack-3-2,rust,rss,ok,invol_cs,3
+ack-3-2,rust,rss,ok,major_faults,0
+ack-3-2,rust,rss,ok,minor_faults,62
+ack-3-2,rust,rss,ok,result,29
+ack-3-2,rust,rss,ok,sys_s,0.00
+ack-3-2,rust,rss,ok,time_max_rss_kb,1616
+ack-3-2,rust,rss,ok,user_s,0.00
+ack-3-2,rust,rss,ok,vol_cs,0
+ack-3-3,rust,rss,ok,invol_cs,3
+ack-3-3,rust,rss,ok,major_faults,0
+ack-3-3,rust,rss,ok,minor_faults,62
+ack-3-3,rust,rss,ok,result,61
+ack-3-3,rust,rss,ok,sys_s,0.00
+ack-3-3,rust,rss,ok,time_max_rss_kb,1616
+ack-3-3,rust,rss,ok,user_s,0.00
+ack-3-3,rust,rss,ok,vol_cs,0
+ack-2-24,rust,rss,ok,invol_cs,3
+ack-2-24,rust,rss,ok,major_faults,0
+ack-2-24,rust,rss,ok,minor_faults,61
+ack-2-24,rust,rss,ok,result,51
+ack-2-24,rust,rss,ok,sys_s,0.00
+ack-2-24,rust,rss,ok,time_max_rss_kb,1616
+ack-2-24,rust,rss,ok,user_s,0.00
+ack-2-24,rust,rss,ok,vol_cs,0
+church-16,rust,rss,ok,invol_cs,2
+church-16,rust,rss,ok,major_faults,0
+church-16,rust,rss,ok,minor_faults,61
+church-16,rust,rss,ok,result,65536
+church-16,rust,rss,ok,sys_s,0.00
+church-16,rust,rss,ok,time_max_rss_kb,1616
+church-16,rust,rss,ok,user_s,0.00
+church-16,rust,rss,ok,vol_cs,1
+church-17,rust,rss,ok,invol_cs,1
+church-17,rust,rss,ok,major_faults,0
+church-17,rust,rss,ok,minor_faults,62
+church-17,rust,rss,ok,result,131072
+church-17,rust,rss,ok,sys_s,0.00
+church-17,rust,rss,ok,time_max_rss_kb,1616
+church-17,rust,rss,ok,user_s,0.00
+church-17,rust,rss,ok,vol_cs,2
+church-18,rust,rss,ok,invol_cs,3
+church-18,rust,rss,ok,major_faults,0
+church-18,rust,rss,ok,minor_faults,62
+church-18,rust,rss,ok,result,262144
+church-18,rust,rss,ok,sys_s,0.00
+church-18,rust,rss,ok,time_max_rss_kb,1616
+church-18,rust,rss,ok,user_s,0.00
+church-18,rust,rss,ok,vol_cs,2
+church-19,rust,rss,ok,invol_cs,4
+church-19,rust,rss,ok,major_faults,0
+church-19,rust,rss,ok,minor_faults,62
+church-19,rust,rss,ok,result,524288
+church-19,rust,rss,ok,sys_s,0.00
+church-19,rust,rss,ok,time_max_rss_kb,1616
+church-19,rust,rss,ok,user_s,0.01
+church-19,rust,rss,ok,vol_cs,2
+church-20,rust,rss,ok,invol_cs,4
+church-20,rust,rss,ok,major_faults,0
+church-20,rust,rss,ok,minor_faults,62
+church-20,rust,rss,ok,result,1048576
+church-20,rust,rss,ok,sys_s,0.00
+church-20,rust,rss,ok,time_max_rss_kb,1616
+church-20,rust,rss,ok,user_s,0.01
+church-20,rust,rss,ok,vol_cs,2
+church-21,rust,rss,ok,invol_cs,10
+church-21,rust,rss,ok,major_faults,0
+church-21,rust,rss,ok,minor_faults,62
+church-21,rust,rss,ok,result,2097152
+church-21,rust,rss,ok,sys_s,0.00
+church-21,rust,rss,ok,time_max_rss_kb,1600
+church-21,rust,rss,ok,user_s,0.03
+church-21,rust,rss,ok,vol_cs,2
+church-22,rust,rss,ok,invol_cs,4
+church-22,rust,rss,ok,major_faults,0
+church-22,rust,rss,ok,minor_faults,62
+church-22,rust,rss,ok,result,4194304
+church-22,rust,rss,ok,sys_s,0.00
+church-22,rust,rss,ok,time_max_rss_kb,1616
+church-22,rust,rss,ok,user_s,0.07
+church-22,rust,rss,ok,vol_cs,2
+church-23,rust,rss,ok,invol_cs,9
+church-23,rust,rss,ok,major_faults,0
+church-23,rust,rss,ok,minor_faults,62
+church-23,rust,rss,ok,result,8388608
+church-23,rust,rss,ok,sys_s,0.00
+church-23,rust,rss,ok,time_max_rss_kb,1616
+church-23,rust,rss,ok,user_s,0.15
+church-23,rust,rss,ok,vol_cs,2
+church-24,rust,rss,ok,invol_cs,13
+church-24,rust,rss,ok,major_faults,0
+church-24,rust,rss,ok,minor_faults,61
+church-24,rust,rss,ok,result,16777216
+church-24,rust,rss,ok,sys_s,0.00
+church-24,rust,rss,ok,time_max_rss_kb,1616
+church-24,rust,rss,ok,user_s,0.29
+church-24,rust,rss,ok,vol_cs,2
+empty,rust,rss,ok,invol_cs,3
+empty,rust,rss,ok,major_faults,0
+empty,rust,rss,ok,minor_faults,62
+empty,rust,rss,ok,result,0
+empty,rust,rss,ok,sys_s,0.00
+empty,rust,rss,ok,time_max_rss_kb,1600
+empty,rust,rss,ok,user_s,0.00
+empty,rust,rss,ok,vol_cs,0
+store-16777216-16,rust,rss,ok,invol_cs,5
+store-16777216-16,rust,rss,ok,major_faults,0
+store-16777216-16,rust,rss,ok,minor_faults,1087
+store-16777216-16,rust,rss,ok,result,5110056659757039616
+store-16777216-16,rust,rss,ok,sys_s,0.00
+store-16777216-16,rust,rss,ok,time_max_rss_kb,17456
+store-16777216-16,rust,rss,ok,user_s,0.04
+store-16777216-16,rust,rss,ok,vol_cs,2
+stream-16777216-16,rust,rss,ok,invol_cs,4
+stream-16777216-16,rust,rss,ok,major_faults,0
+stream-16777216-16,rust,rss,ok,minor_faults,62
+stream-16777216-16,rust,rss,ok,result,5110056659757039616
+stream-16777216-16,rust,rss,ok,sys_s,0.00
+stream-16777216-16,rust,rss,ok,time_max_rss_kb,1616
+stream-16777216-16,rust,rss,ok,user_s,0.05
+stream-16777216-16,rust,rss,ok,vol_cs,2
+store-268435456-16,rust,rss,ok,invol_cs,25
+store-268435456-16,rust,rss,ok,major_faults,0
+store-268435456-16,rust,rss,ok,minor_faults,16446
+store-268435456-16,rust,rss,ok,result,13372022180259299328
+store-268435456-16,rust,rss,ok,sys_s,0.05
+store-268435456-16,rust,rss,ok,time_max_rss_kb,263216
+store-268435456-16,rust,rss,ok,user_s,0.78
+store-268435456-16,rust,rss,ok,vol_cs,2
+stream-268435456-16,rust,rss,ok,invol_cs,21
+stream-268435456-16,rust,rss,ok,major_faults,0
+stream-268435456-16,rust,rss,ok,minor_faults,62
+stream-268435456-16,rust,rss,ok,result,13372022180259299328
+stream-268435456-16,rust,rss,ok,sys_s,0.00
+stream-268435456-16,rust,rss,ok,time_max_rss_kb,1600
+stream-268435456-16,rust,rss,ok,user_s,0.78
+stream-268435456-16,rust,rss,ok,vol_cs,2
