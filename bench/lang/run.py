@@ -97,7 +97,8 @@ STEADY_ITEMS = ["ack-3-2", "ack-3-8", "church-20", "store-1048576-16", "stream-1
 # measured 2-3 G steps/s, so it is measured in B (raise --max-run to cover it).
 INFEASIBLE = {("goi-rev", "ack-3-8"): "ack 3 n on the reversible machine is infeasible for n > 3"}
 # the memory pass samples the token at every step (5-10x slower): skip there
-MEMORY_INFEASIBLE = {("goi-rev", "ack-3-3"): "memory pass: 227.6 G steps with per-step sampling; measured on the Mac (bench/mac)"}
+MEMORY_INFEASIBLE = {("goi-rev", "ack-3-3"): "memory pass: 227.6 G steps with per-step sampling; measured on the Mac (bench/mac)",
+                     ("goi-rev", "church-24"): "church-24 does not link: s stacks over 4 GB of .bss"}
 CAL_LIMIT = {("goi-rev", "ack3"): (3, "ack 3 4 on the reversible machine is far beyond any budget"),
              # church-24's static s stacks pass 4 GB of .bss, which the default
              # AArch64 code model cannot address (the link fails); stop at 23

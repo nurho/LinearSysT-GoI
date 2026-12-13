@@ -17,7 +17,16 @@
 //! (std::thread::Builder::stack_size).
 
 use std::env;
-use std::hint::black_box;
+// std::hint::black_box is unstable before Rust 1.66, which is older than the
+// Pi's apt rustc; a volatile read is the stable way to hide a value from the
+// optimiser. The value is moved out bit for bit and the original forgotten, so
+// nothing is dropped twice.
+#[inline(never)]
+fn black_box<T>(x: T) -> T {
+    let r = unsafe { std::ptr::read_volatile(&x) };
+    std::mem::forget(x);
+    r
+}
 use std::process::exit;
 use std::rc::Rc;
 

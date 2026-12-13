@@ -3,6 +3,7 @@
 #   bash bench/lang/fpr.sh prep     install, check, calibrate, print the time estimate (~1-1.5 h)
 #   bash bench/lang/fpr.sh b        experiment B (ack2, ack3, church) and memory, then push them (~4-5 h)
 #   bash bench/lang/fpr.sh a        experiment A (trimmed), then push it (~18 h)
+#   bash bench/lang/fpr.sh rest     the memory pass, push, then experiment A, push
 #   bash bench/lang/fpr.sh run      b then a in one go
 #   bash bench/lang/fpr.sh finish   summarise, then commit and push the results
 # Run inside tmux. Every stage can be started again: finished parts are skipped.
@@ -35,6 +36,13 @@ stage() {
       r memory || return
       push "Pi results: B (ack2, ack3, church) and memory"
       ;;
+    rest)
+      # after B: finish the memory pass, push, then A, push
+      r memory || return
+      push "Pi results: memory"
+      r a-core --items "$ITEMS" --repeats 5 || return
+      push "Pi results: A (trimmed)"
+      ;;
     a)
       r a-core --items "$ITEMS" --repeats 5 || return
       push "Pi results: A (trimmed)"
@@ -55,12 +63,12 @@ stage() {
         git push
       ;;
     *)
-      echo "usage: bash bench/lang/fpr.sh prep|b|a|run|finish"; return 2
+      echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|run|finish"; return 2
       ;;
   esac
 }
 
-[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|run|finish"; exit 2; }
+[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|run|finish"; exit 2; }
 stage "$1" 2>&1 | tee "$LOG"
 s=${PIPESTATUS[0]}
 echo
