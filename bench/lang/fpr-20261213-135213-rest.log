@@ -165,3 +165,674 @@ memory: 192 instrumented runs
   memory rust      stream-268435456-16    ok max RSS 1600 kB
 finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-memory
 restored the governor to ondemand
+pushed: Pi results: memory
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 14:54:10
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 140 launches left in about 93 batches, 1066 min
+ESTIMATE: 1066 min in all (17.8 h); --max-minutes 45 per invocation, so about 24 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-1: 7 launches, about 2308 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 haskell   ack-3-2                10.166740 s
+  block r1 c         church-16              4.229177 s
+  block r1 haskell   ack-2-3                20.235659 s
+  block r1 python    church-16              236.651326 s
+  block r1 haskell   empty                  19.561164 s
+  block r1 python    ack-3-2                280.552843 s
+  block r1 pypy      ack-2-3                1658.506680 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 15:33:01
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 133 launches left in about 89 batches, 1023 min
+ESTIMATE: 1023 min in all (17.0 h); --max-minutes 45 per invocation, so about 23 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-2: 6 launches, about 692 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 c         empty                  7.946743 s
+  block r1 goi-rev   empty                  6.116394 s
+  block r1 c         ack-3-2                3.961715 s
+  block r1 python    ack-2-3                562.071819 s
+  block r1 haskell   church-16              16.547498 s
+  block r1 c         ack-2-3                7.918574 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-3: 3 launches, about 1922 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 python    empty                  560.510712 s
+  block r1 goi-rev   ack-3-2                16.994887 s
+  block r1 java      ack-2-3                1241.104135 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 16:16:21
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 124 launches left in about 85 batches, 976 min
+ESTIMATE: 976 min in all (16.3 h); --max-minutes 45 per invocation, so about 22 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-4: 5 launches, about 967 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 goi-jump  ack-3-2                3.515228 s
+  block r1 goi-rev   church-16              179.872181 s
+  block r1 goi-jump  ack-2-3                6.896049 s
+  block r1 goi-jump  empty                  6.507832 s
+  block r1 goi-jump  church-16              673.041042 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-5: 1 launches, about 1350 s (16 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 java      empty                  1242.332628 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 16:54:27
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 118 launches left in about 82 batches, 936 min
+ESTIMATE: 936 min in all (15.6 h); --max-minutes 45 per invocation, so about 21 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-6: 1 launches, about 809 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 pypy      church-16              722.092101 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-7: 1 launches, about 1743 s (14 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 pypy      empty                  1652.454577 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 17:36:52
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 116 launches left in about 78 batches, 891 min
+ESTIMATE: 891 min in all (14.8 h); --max-minutes 45 per invocation, so about 20 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-8: 2 launches, about 928 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 goi-rev   ack-2-3                6.366772 s
+  block r1 pypy      ack-3-2                827.203621 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-9: 2 launches, about 1207 s (15 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r1 java      church-16              487.113119 s
+  block r1 java      ack-3-2                618.539775 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 18:12:03
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 112 launches left in about 75 batches, 854 min
+ESTIMATE: 854 min in all (14.2 h); --max-minutes 45 per invocation, so about 19 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-10: 1 launches, about 921 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 pypy      ack-3-2                826.662775 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-11: 2 launches, about 819 s (15 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 haskell   ack-3-2                10.053763 s
+  block r2 pypy      church-16              720.399726 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 18:40:51
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 109 launches left in about 72 batches, 823 min
+ESTIMATE: 823 min in all (13.7 h); --max-minutes 45 per invocation, so about 19 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-12: 1 launches, about 1344 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 java      ack-2-3                1234.166371 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 19:02:54
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 108 launches left in about 70 batches, 799 min
+ESTIMATE: 799 min in all (13.3 h); --max-minutes 45 per invocation, so about 18 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-13: 2 launches, about 2017 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 python    ack-3-2                279.786268 s
+  block r2 pypy      ack-2-3                1652.155320 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 19:36:35
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 106 launches left in about 67 batches, 763 min
+ESTIMATE: 763 min in all (12.7 h); --max-minutes 45 per invocation, so about 17 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-14: 6 launches, about 854 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 python    ack-2-3                559.046134 s
+  block r2 goi-rev   empty                  6.122105 s
+  block r2 goi-jump  empty                  6.390727 s
+  block r2 goi-jump  ack-3-2                3.560402 s
+  block r2 c         church-16              4.235478 s
+  block r2 goi-rev   church-16              177.912096 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-15: 4 launches, about 1167 s (14 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 python    empty                  558.862966 s
+  block r2 goi-jump  ack-2-3                6.877954 s
+  block r2 goi-rev   ack-3-2                16.972424 s
+  block r2 java      church-16              487.288405 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 20:10:01
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 96 launches left in about 64 batches, 727 min
+ESTIMATE: 727 min in all (12.1 h); --max-minutes 45 per invocation, so about 17 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-16: 1 launches, about 764 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 goi-jump  church-16              673.017837 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-17: 6 launches, about 1004 s (13 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 python    church-16              236.009779 s
+  block r2 goi-rev   ack-2-3                6.385404 s
+  block r2 haskell   empty                  19.092965 s
+  block r2 haskell   church-16              16.546501 s
+  block r2 c         empty                  7.894811 s
+  block r2 java      ack-3-2                619.176169 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 20:39:14
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 89 launches left in about 61 batches, 696 min
+ESTIMATE: 696 min in all (11.6 h); --max-minutes 45 per invocation, so about 16 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-18: 1 launches, about 1743 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 pypy      empty                  1648.730228 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 21:08:12
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 88 launches left in about 58 batches, 664 min
+ESTIMATE: 664 min in all (11.1 h); --max-minutes 45 per invocation, so about 15 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-19: 4 launches, about 1383 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r2 c         ack-3-2                3.953805 s
+  block r2 haskell   ack-2-3                20.038819 s
+  block r2 c         ack-2-3                7.923892 s
+  block r2 java      empty                  1233.154890 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-20: 2 launches, about 926 s (23 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 c         ack-3-2                3.866099 s
+  block r3 pypy      ack-3-2                828.155267 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 21:46:03
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 82 launches left in about 55 batches, 624 min
+ESTIMATE: 624 min in all (10.4 h); --max-minutes 45 per invocation, so about 14 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-21: 4 launches, about 925 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 c         empty                  7.680610 s
+  block r3 haskell   church-16              16.467029 s
+  block r3 goi-rev   church-16              180.666438 s
+  block r3 java      ack-3-2                618.427149 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-22: 1 launches, about 1344 s (15 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 java      ack-2-3                1230.595745 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 22:23:10
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 77 launches left in about 51 batches, 584 min
+ESTIMATE: 584 min in all (9.7 h); --max-minutes 45 per invocation, so about 13 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-23: 3 launches, about 777 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 c         ack-2-3                7.684827 s
+  block r3 c         church-16              4.178640 s
+  block r3 goi-jump  church-16              672.959637 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-24: 2 launches, about 1138 s (13 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 java      church-16              487.006208 s
+  block r3 python    ack-2-3                558.045373 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 22:54:53
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 72 launches left in about 48 batches, 550 min
+ESTIMATE: 550 min in all (9.2 h); --max-minutes 45 per invocation, so about 13 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-25: 5 launches, about 2278 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 python    ack-3-2                279.543309 s
+  block r3 python    church-16              235.982103 s
+  block r3 goi-rev   empty                  6.015346 s
+  block r3 goi-rev   ack-3-2                16.876700 s
+  block r3 pypy      ack-2-3                1650.696847 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 23:32:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 67 launches left in about 45 batches, 509 min
+ESTIMATE: 509 min in all (8.5 h); --max-minutes 45 per invocation, so about 12 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-26: 1 launches, about 1743 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 pypy      empty                  1651.281033 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 00:01:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 66 launches left in about 42 batches, 477 min
+ESTIMATE: 477 min in all (8.0 h); --max-minutes 45 per invocation, so about 11 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-27: 1 launches, about 1350 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 java      empty                  1231.040269 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-28: 3 launches, about 1376 s (22 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 goi-jump  empty                  6.361258 s
+  block r3 python    empty                  557.478280 s
+  block r3 pypy      church-16              720.429571 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 00:46:42
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 62 launches left in about 38 batches, 429 min
+ESTIMATE: 429 min in all (7.1 h); --max-minutes 45 per invocation, so about 10 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-29: 8 launches, about 804 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r3 goi-jump  ack-2-3                6.761196 s
+  block r3 haskell   ack-2-3                19.968507 s
+  block r3 haskell   empty                  19.328458 s
+  block r3 goi-rev   ack-2-3                6.341983 s
+  block r3 goi-jump  ack-3-2                3.470375 s
+  block r3 haskell   ack-3-2                9.907004 s
+  block r4 haskell   ack-2-3                19.699779 s
+  block r4 java      ack-3-2                619.188020 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-30: 3 launches, about 935 s (13 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 python    ack-3-2                279.774160 s
+  block r4 c         empty                  7.861236 s
+  block r4 python    ack-2-3                559.584578 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-31: 5 launches, about 832 s (29 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 goi-rev   empty                  6.113452 s
+  block r4 goi-jump  ack-3-2                3.518034 s
+  block r4 c         ack-3-2                3.988479 s
+  block r4 goi-jump  empty                  6.461467 s
+  block r4 pypy      church-16              719.429687 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 01:29:19
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 46 launches left in about 34 batches, 384 min
+ESTIMATE: 384 min in all (6.4 h); --max-minutes 45 per invocation, so about 9 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-32: 1 launches, about 1344 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 java      ack-2-3                1233.353798 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-33: 1 launches, about 764 s (22 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 goi-jump  church-16              672.991212 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 02:03:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 44 launches left in about 31 batches, 348 min
+ESTIMATE: 348 min in all (5.8 h); --max-minutes 45 per invocation, so about 8 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-34: 6 launches, about 860 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 c         ack-2-3                7.905854 s
+  block r4 java      church-16              488.348200 s
+  block r4 haskell   empty                  19.010196 s
+  block r4 goi-rev   ack-2-3                6.390170 s
+  block r4 goi-jump  ack-2-3                6.890500 s
+  block r4 python    church-16              236.386827 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-35: 4 launches, about 1128 s (14 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 goi-rev   ack-3-2                16.980641 s
+  block r4 c         church-16              4.239879 s
+  block r4 goi-rev   church-16              183.634946 s
+  block r4 pypy      ack-3-2                829.191473 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 02:36:53
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 34 launches left in about 28 batches, 313 min
+ESTIMATE: 313 min in all (5.2 h); --max-minutes 45 per invocation, so about 7 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-36: 4 launches, about 2325 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 haskell   church-16              16.572105 s
+  block r4 haskell   ack-3-2                10.010268 s
+  block r4 python    empty                  558.044552 s
+  block r4 pypy      ack-2-3                1651.218026 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 03:15:41
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 30 launches left in about 24 batches, 270 min
+ESTIMATE: 270 min in all (4.5 h); --max-minutes 45 per invocation, so about 6 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-37: 1 launches, about 1743 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 pypy      empty                  1649.917997 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 03:44:39
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 29 launches left in about 21 batches, 238 min
+ESTIMATE: 238 min in all (4.0 h); --max-minutes 45 per invocation, so about 6 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-38: 1 launches, about 1350 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r4 java      empty                  1232.095381 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 04:06:39
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 28 launches left in about 19 batches, 214 min
+ESTIMATE: 214 min in all (3.6 h); --max-minutes 45 per invocation, so about 5 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-39: 9 launches, about 1407 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 python    church-16              236.426230 s
+  block r5 haskell   church-16              16.569090 s
+  block r5 haskell   ack-2-3                20.149731 s
+  block r5 goi-jump  ack-2-3                6.920068 s
+  block r5 c         church-16              4.235051 s
+  block r5 goi-jump  empty                  6.424005 s
+  block r5 goi-rev   church-16              179.829858 s
+  block r5 c         empty                  7.870420 s
+  block r5 pypy      ack-3-2                827.000731 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 04:30:02
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 19 launches left in about 17 batches, 189 min
+ESTIMATE: 189 min in all (3.1 h); --max-minutes 45 per invocation, so about 5 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-40: 2 launches, about 1741 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 goi-jump  ack-3-2                3.518365 s
+  block r5 pypy      ack-2-3                1651.082873 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 04:59:06
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 17 launches left in about 14 batches, 157 min
+ESTIMATE: 157 min in all (2.6 h); --max-minutes 45 per invocation, so about 4 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-41: 1 launches, about 1344 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 java      ack-2-3                1234.351289 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-42: 2 launches, about 774 s (22 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 haskell   ack-3-2                10.108572 s
+  block r5 goi-jump  church-16              672.986834 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 05:33:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 14 launches left in about 11 batches, 120 min
+ESTIMATE: 120 min in all (2.0 h); --max-minutes 45 per invocation, so about 3 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-43: 2 launches, about 720 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 c         ack-3-2                3.985544 s
+  block r5 java      ack-3-2                619.669981 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-44: 4 launches, about 876 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 python    ack-3-2                279.842881 s
+  block r5 goi-rev   ack-2-3                6.412909 s
+  block r5 c         ack-2-3                7.956968 s
+  block r5 java      church-16              487.441301 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 06:00:14
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 8 launches left in about 8 batches, 92 min
+ESTIMATE: 92 min in all (1.5 h); --max-minutes 45 per invocation, so about 3 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-45: 3 launches, about 1926 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 haskell   empty                  19.590707 s
+  block r5 python    ack-2-3                558.957269 s
+  block r5 java      empty                  1232.515765 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 06:31:56
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 5 launches left in about 5 batches, 57 min
+ESTIMATE: 57 min in all (0.9 h); --max-minutes 45 per invocation, so about 2 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-46: 3 launches, about 1768 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 goi-rev   ack-3-2                16.998780 s
+  block r5 goi-rev   empty                  6.095236 s
+  block r5 pypy      empty                  1650.528566 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 07:01:20
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 2 launches left in about 3 batches, 26 min
+ESTIMATE: 26 min in all (0.4 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-47: 2 launches, about 1369 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+  block r5 python    empty                  557.991290 s
+  block r5 pypy      church-16              719.966434 s
+  idle after: settle 30 s, measure 10 s
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+restored the governor to ondemand

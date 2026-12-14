@@ -23,3 +23,753 @@ cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; avai
 boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
 settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": true, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
 
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 14:54:20
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3564640 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.1 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 15:33:06
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3611808 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.1 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 16:16:26
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3616752 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 16:54:33
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3603696 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 17:36:57
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3542848 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 18:12:09
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3535904 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 18:40:56
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3539984 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.0 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 19:02:59
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3521872 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.1 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 19:36:41
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3546064 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.1 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 20:10:06
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3538176 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 20:39:19
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3534112 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 21:08:17
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3526832 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.0 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 21:46:08
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3536576 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 22:23:15
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3534032 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 22:54:58
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3529680 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261213 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-13 23:33:00
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3533360 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 00:02:00
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3526416 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.0 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 00:46:48
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3532848 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 01:29:24
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3539168 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.0 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 02:04:00
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3538224 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.1 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 02:36:58
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3529536 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.0 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 03:15:46
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3524000 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 03:44:44
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3521008 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 04:06:45
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3536672 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 04:30:07
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3542144 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 04:59:12
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3530400 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 23.0 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 05:34:00
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3533152 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 06:00:19
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3524736 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 06:32:01
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3529888 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+
+session: 8c290523-20261214 (boot id 8c290523-82d6-427c-b7c6-5daf163242aa)
+script: a-core; arguments: a-core --items empty,ack-2-3,ack-3-2,church-16 --repeats 5
+date: 2026-12-14 07:01:25
+uname: Linux raspberrypi 6.12.115+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.115-1+rpt1 (2026-11-03) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4142848 kB
+MemAvailable:    3531664 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-rev,goi-jump,c,haskell,python,pypy,java,rust
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.8 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-8c290523-82d6-427c-b7c6-5daf163242aa.txt))
+settings: {"script": "a-core", "quick": false, "out": null, "versions": "goi-rev,goi-jump,c,haskell,python,pypy,java,rust", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 5, "target": 3.0, "block_budget": 1800.0, "min_run": 3.0, "items": "empty,ack-2-3,ack-3-2,church-16", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+

@@ -236,3 +236,1093 @@ n=9 ok=9 t_start=3110.791305 t_end=3111.357712 max_rss_kb=36640 result=0
 estimate a-core@performance: 140 launches left in about 93 batches, 1066 min
 ESTIMATE: 1066 min in all (17.8 h); --max-minutes 45 per invocation, so about 24 invocation(s)
 restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 14:54:10
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 140 launches left in about 93 batches, 1066 min
+ESTIMATE: 1066 min in all (17.8 h); --max-minutes 45 per invocation, so about 24 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-1: 7 launches, about 2308 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-5qb2o_zf/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-5qb2o_zf/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=10000 ok=10000 t_start=56521.276653 t_end=56531.443393 max_rss_kb=5824 result=29
+
+  block r1 haskell   ack-3-2                10.166740 s
+$ /usr/bin/time -v -o /tmp/lang-15ig19bj/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-15ig19bj/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=5000 ok=5000 t_start=56532.556641 t_end=56536.785818 max_rss_kb=1104 result=65536
+
+  block r1 c         church-16              4.229177 s
+$ /usr/bin/time -v -o /tmp/lang-bcxxfqrp/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-bcxxfqrp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=20000 ok=20000 t_start=56537.896651 t_end=56558.132310 max_rss_kb=5328 result=9
+
+  block r1 haskell   ack-2-3                20.235659 s
+$ /usr/bin/time -v -o /tmp/lang-pn7qd6af/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-pn7qd6af/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=56559.280628 t_end=56795.931954 max_rss_kb=10448 result=65536
+
+  block r1 python    church-16              236.651326 s
+$ /usr/bin/time -v -o /tmp/lang-s5biqrgu/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-s5biqrgu/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty
+n=20000 ok=20000 t_start=56797.032662 t_end=56816.593826 max_rss_kb=5376 result=0
+
+  block r1 haskell   empty                  19.561164 s
+$ /usr/bin/time -v -o /tmp/lang-aefudvfq/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-aefudvfq/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=56817.700640 t_end=57098.253483 max_rss_kb=10416 result=29
+
+  block r1 python    ack-3-2                280.552843 s
+$ /usr/bin/time -v -o /tmp/lang-si81vtcq/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-si81vtcq/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=57099.480637 t_end=58757.987317 max_rss_kb=55248 result=9
+
+  block r1 pypy      ack-2-3                1658.506680 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 15:33:01
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 133 launches left in about 89 batches, 1023 min
+ESTIMATE: 1023 min in all (17.0 h); --max-minutes 45 per invocation, so about 23 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-2: 6 launches, about 692 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-wcyqdujh/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-wcyqdujh/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+n=20000 ok=20000 t_start=58846.568666 t_end=58854.515409 max_rss_kb=1104 result=0
+
+  block r1 c         empty                  7.946743 s
+$ /usr/bin/time -v -o /tmp/lang-lap_6x6q/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-lap_6x6q/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty
+n=20000 ok=20000 t_start=58855.624563 t_end=58861.740957 max_rss_kb=1104 result=0
+
+  block r1 goi-rev   empty                  6.116394 s
+$ /usr/bin/time -v -o /tmp/lang-hnwv5ude/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-hnwv5ude/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=10000 ok=10000 t_start=58862.840643 t_end=58866.802358 max_rss_kb=1104 result=29
+
+  block r1 c         ack-3-2                3.961715 s
+$ /usr/bin/time -v -o /tmp/lang-idqc4f75/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-idqc4f75/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=58867.940616 t_end=59430.012435 max_rss_kb=10416 result=9
+
+  block r1 python    ack-2-3                562.071819 s
+$ /usr/bin/time -v -o /tmp/lang-cr37a6bl/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-cr37a6bl/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=5000 ok=5000 t_start=59431.116645 t_end=59447.664143 max_rss_kb=6352 result=65536
+
+  block r1 haskell   church-16              16.547498 s
+$ /usr/bin/time -v -o /tmp/lang-s8vzt26k/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-s8vzt26k/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=20000 ok=20000 t_start=59448.756649 t_end=59456.675223 max_rss_kb=1120 result=9
+
+  block r1 c         ack-2-3                7.918574 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-3: 3 launches, about 1922 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-05guqod0/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-05guqod0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=59538.032610 t_end=60098.543322 max_rss_kb=9888 result=0
+
+  block r1 python    empty                  560.510712 s
+$ /usr/bin/time -v -o /tmp/lang-63q1i4__/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-63q1i4__/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=10000 ok=10000 t_start=60099.644607 t_end=60116.639494 max_rss_kb=1104 result=29
+
+  block r1 goi-rev   ack-3-2                16.994887 s
+$ /usr/bin/time -v -o /tmp/lang-yepx5kz3/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-yepx5kz3/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=20000 ok=20000 t_start=60117.788771 t_end=61358.892906 max_rss_kb=36096 result=9
+
+  block r1 java      ack-2-3                1241.104135 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 16:16:21
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 124 launches left in about 85 batches, 976 min
+ESTIMATE: 976 min in all (16.3 h); --max-minutes 45 per invocation, so about 22 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-4: 5 launches, about 967 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-1k4_s184/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-1k4_s184/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=10000 ok=10000 t_start=61447.296655 t_end=61450.811883 max_rss_kb=1104 result=29
+
+  block r1 goi-jump  ack-3-2                3.515228 s
+$ /usr/bin/time -v -o /tmp/lang-uj_ua8gt/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-uj_ua8gt/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=5000 ok=5000 t_start=61451.924577 t_end=61631.796758 max_rss_kb=2144 result=65536
+
+  block r1 goi-rev   church-16              179.872181 s
+$ /usr/bin/time -v -o /tmp/lang-mce_vi2x/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-mce_vi2x/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=20000 ok=20000 t_start=61632.896650 t_end=61639.792699 max_rss_kb=1104 result=9
+
+  block r1 goi-jump  ack-2-3                6.896049 s
+$ /usr/bin/time -v -o /tmp/lang-6308_qxk/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-6308_qxk/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty
+n=20000 ok=20000 t_start=61640.892651 t_end=61647.400483 max_rss_kb=1104 result=0
+
+  block r1 goi-jump  empty                  6.507832 s
+$ /usr/bin/time -v -o /tmp/lang-5ghc_ev7/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-5ghc_ev7/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=5000 ok=5000 t_start=61648.496628 t_end=62321.537670 max_rss_kb=2656 result=65536
+
+  block r1 goi-jump  church-16              673.041042 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-5: 1 launches, about 1350 s (16 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-kb_fwhh0/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-kb_fwhh0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+n=20000 ok=20000 t_start=62402.992664 t_end=63645.325292 max_rss_kb=36032 result=0
+
+  block r1 java      empty                  1242.332628 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 16:54:27
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 118 launches left in about 82 batches, 936 min
+ESTIMATE: 936 min in all (15.6 h); --max-minutes 45 per invocation, so about 21 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-6: 1 launches, about 809 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-os_to8qp/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-os_to8qp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=63733.632649 t_end=64455.724750 max_rss_kb=61696 result=65536
+
+  block r1 pypy      church-16              722.092101 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-7: 1 launches, about 1743 s (14 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-nf4e29fh/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-nf4e29fh/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=64537.108689 t_end=66189.563266 max_rss_kb=55008 result=0
+
+  block r1 pypy      empty                  1652.454577 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 17:36:52
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 116 launches left in about 78 batches, 891 min
+ESTIMATE: 891 min in all (14.8 h); --max-minutes 45 per invocation, so about 20 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-8: 2 launches, about 928 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-811jz4rg/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-811jz4rg/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=20000 ok=20000 t_start=66278.292582 t_end=66284.659354 max_rss_kb=1104 result=9
+
+  block r1 goi-rev   ack-2-3                6.366772 s
+$ /usr/bin/time -v -o /tmp/lang-5dwcuiql/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-5dwcuiql/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=66285.860642 t_end=67113.064263 max_rss_kb=54720 result=29
+
+  block r1 pypy      ack-3-2                827.203621 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-9: 2 launches, about 1207 s (15 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-0jmz71bc/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-0jmz71bc/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=5000 ok=5000 t_start=67194.524640 t_end=67681.637759 max_rss_kb=39104 result=65536
+
+  block r1 java      church-16              487.113119 s
+$ /usr/bin/time -v -o /tmp/lang-ps8lux94/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-ps8lux94/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=10000 ok=10000 t_start=67682.776727 t_end=68301.316502 max_rss_kb=36032 result=29
+
+  block r1 java      ack-3-2                618.539775 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 18:12:03
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 112 launches left in about 75 batches, 854 min
+ESTIMATE: 854 min in all (14.2 h); --max-minutes 45 per invocation, so about 19 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-10: 1 launches, about 921 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-uqjaxrxz/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-uqjaxrxz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=68389.568657 t_end=69216.231432 max_rss_kb=54720 result=29
+
+  block r2 pypy      ack-3-2                826.662775 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-11: 2 launches, about 819 s (15 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-pbi9b_7_/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-pbi9b_7_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=10000 ok=10000 t_start=69297.612559 t_end=69307.666322 max_rss_kb=5888 result=29
+
+  block r2 haskell   ack-3-2                10.053763 s
+$ /usr/bin/time -v -o /tmp/lang-x4qu97vj/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-x4qu97vj/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=69308.792645 t_end=70029.192371 max_rss_kb=61904 result=65536
+
+  block r2 pypy      church-16              720.399726 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 18:40:51
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 109 launches left in about 72 batches, 823 min
+ESTIMATE: 823 min in all (13.7 h); --max-minutes 45 per invocation, so about 19 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-12: 1 launches, about 1344 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-xabuzty8/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-xabuzty8/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=20000 ok=20000 t_start=70117.304787 t_end=71351.471158 max_rss_kb=36032 result=9
+
+  block r2 java      ack-2-3                1234.166371 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 19:02:54
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 108 launches left in about 70 batches, 799 min
+ESTIMATE: 799 min in all (13.3 h); --max-minutes 45 per invocation, so about 18 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-13: 2 launches, about 2017 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-kyvgjgf0/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-kyvgjgf0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=71439.684655 t_end=71719.470923 max_rss_kb=10480 result=29
+
+  block r2 python    ack-3-2                279.786268 s
+$ /usr/bin/time -v -o /tmp/lang-vvtvyraz/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-vvtvyraz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=71720.684587 t_end=73372.839907 max_rss_kb=54720 result=9
+
+  block r2 pypy      ack-2-3                1652.155320 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 19:36:35
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 106 launches left in about 67 batches, 763 min
+ESTIMATE: 763 min in all (12.7 h); --max-minutes 45 per invocation, so about 17 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-14: 6 launches, about 854 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-izznkmtd/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-izznkmtd/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=73461.540658 t_end=74020.586792 max_rss_kb=10480 result=9
+
+  block r2 python    ack-2-3                559.046134 s
+$ /usr/bin/time -v -o /tmp/lang-ue1n04g_/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ue1n04g_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty
+n=20000 ok=20000 t_start=74021.696659 t_end=74027.818764 max_rss_kb=1104 result=0
+
+  block r2 goi-rev   empty                  6.122105 s
+$ /usr/bin/time -v -o /tmp/lang-wfjjmmkt/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-wfjjmmkt/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty
+n=20000 ok=20000 t_start=74028.936631 t_end=74035.327358 max_rss_kb=1104 result=0
+
+  block r2 goi-jump  empty                  6.390727 s
+$ /usr/bin/time -v -o /tmp/lang-2tw1mwdh/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-2tw1mwdh/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=10000 ok=10000 t_start=74036.444653 t_end=74040.005055 max_rss_kb=1104 result=29
+
+  block r2 goi-jump  ack-3-2                3.560402 s
+$ /usr/bin/time -v -o /tmp/lang-j9x58kzm/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-j9x58kzm/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=5000 ok=5000 t_start=74041.116763 t_end=74045.352241 max_rss_kb=1104 result=65536
+
+  block r2 c         church-16              4.235478 s
+$ /usr/bin/time -v -o /tmp/lang-wuu3p12u/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-wuu3p12u/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=5000 ok=5000 t_start=74046.432643 t_end=74224.344739 max_rss_kb=2144 result=65536
+
+  block r2 goi-rev   church-16              177.912096 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-15: 4 launches, about 1167 s (14 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-xwaehidn/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-xwaehidn/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=74305.756685 t_end=74864.619651 max_rss_kb=9952 result=0
+
+  block r2 python    empty                  558.862966 s
+$ /usr/bin/time -v -o /tmp/lang-5iq0yuhi/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-5iq0yuhi/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=20000 ok=20000 t_start=74865.720653 t_end=74872.598607 max_rss_kb=1104 result=9
+
+  block r2 goi-jump  ack-2-3                6.877954 s
+$ /usr/bin/time -v -o /tmp/lang-l5yi7b_v/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-l5yi7b_v/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=10000 ok=10000 t_start=74873.708646 t_end=74890.681070 max_rss_kb=1104 result=29
+
+  block r2 goi-rev   ack-3-2                16.972424 s
+$ /usr/bin/time -v -o /tmp/lang-ykyside0/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ykyside0/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=5000 ok=5000 t_start=74891.848657 t_end=75379.137062 max_rss_kb=39088 result=65536
+
+  block r2 java      church-16              487.288405 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 20:10:01
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 96 launches left in about 64 batches, 727 min
+ESTIMATE: 727 min in all (12.1 h); --max-minutes 45 per invocation, so about 17 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-16: 1 launches, about 764 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-jowdub05/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-jowdub05/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=5000 ok=5000 t_start=75467.232722 t_end=76140.250559 max_rss_kb=2656 result=65536
+
+  block r2 goi-jump  church-16              673.017837 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-17: 6 launches, about 1004 s (13 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-62bhlffp/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-62bhlffp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=76221.644579 t_end=76457.654358 max_rss_kb=10496 result=65536
+
+  block r2 python    church-16              236.009779 s
+$ /usr/bin/time -v -o /tmp/lang-kwil0ek6/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-kwil0ek6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=20000 ok=20000 t_start=76458.772652 t_end=76465.158056 max_rss_kb=1104 result=9
+
+  block r2 goi-rev   ack-2-3                6.385404 s
+$ /usr/bin/time -v -o /tmp/lang-ccbyi178/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ccbyi178/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty
+n=20000 ok=20000 t_start=76466.268731 t_end=76485.361696 max_rss_kb=5392 result=0
+
+  block r2 haskell   empty                  19.092965 s
+$ /usr/bin/time -v -o /tmp/lang-t7uejvek/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-t7uejvek/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=5000 ok=5000 t_start=76486.456591 t_end=76503.003092 max_rss_kb=6848 result=65536
+
+  block r2 haskell   church-16              16.546501 s
+$ /usr/bin/time -v -o /tmp/lang-iiq_p1dz/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-iiq_p1dz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+n=20000 ok=20000 t_start=76504.096631 t_end=76511.991442 max_rss_kb=1104 result=0
+
+  block r2 c         empty                  7.894811 s
+$ /usr/bin/time -v -o /tmp/lang-pplei9ib/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-pplei9ib/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=10000 ok=10000 t_start=76513.160654 t_end=77132.336823 max_rss_kb=36080 result=29
+
+  block r2 java      ack-3-2                619.176169 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 20:39:14
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 89 launches left in about 61 batches, 696 min
+ESTIMATE: 696 min in all (11.6 h); --max-minutes 45 per invocation, so about 16 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-18: 1 launches, about 1743 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-11yk2wo9/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-11yk2wo9/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=77220.532686 t_end=78869.262914 max_rss_kb=54720 result=0
+
+  block r2 pypy      empty                  1648.730228 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 21:08:12
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 88 launches left in about 58 batches, 664 min
+ESTIMATE: 664 min in all (11.1 h); --max-minutes 45 per invocation, so about 15 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-19: 4 launches, about 1383 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-ax6ppdc1/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ax6ppdc1/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=10000 ok=10000 t_start=78957.624665 t_end=78961.578470 max_rss_kb=1104 result=29
+
+  block r2 c         ack-3-2                3.953805 s
+$ /usr/bin/time -v -o /tmp/lang-bv15q2hm/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-bv15q2hm/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=20000 ok=20000 t_start=78962.668645 t_end=78982.707464 max_rss_kb=5888 result=9
+
+  block r2 haskell   ack-2-3                20.038819 s
+$ /usr/bin/time -v -o /tmp/lang-507rmx_6/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-507rmx_6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=20000 ok=20000 t_start=78983.816632 t_end=78991.740524 max_rss_kb=1104 result=9
+
+  block r2 c         ack-2-3                7.923892 s
+$ /usr/bin/time -v -o /tmp/lang-a0d4e3cp/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-a0d4e3cp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+n=20000 ok=20000 t_start=78992.912652 t_end=80226.067542 max_rss_kb=36032 result=0
+
+  block r2 java      empty                  1233.154890 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-20: 2 launches, about 926 s (23 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-pdqc99p1/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-pdqc99p1/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=10000 ok=10000 t_start=80307.632601 t_end=80311.498700 max_rss_kb=1104 result=29
+
+  block r3 c         ack-3-2                3.866099 s
+$ /usr/bin/time -v -o /tmp/lang-5jrz_84i/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-5jrz_84i/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=80312.760659 t_end=81140.915926 max_rss_kb=54720 result=29
+
+  block r3 pypy      ack-3-2                828.155267 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 21:46:03
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 82 launches left in about 55 batches, 624 min
+ESTIMATE: 624 min in all (10.4 h); --max-minutes 45 per invocation, so about 14 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-21: 4 launches, about 925 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-g0j6yr5w/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-g0j6yr5w/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+n=20000 ok=20000 t_start=81228.976632 t_end=81236.657242 max_rss_kb=1104 result=0
+
+  block r3 c         empty                  7.680610 s
+$ /usr/bin/time -v -o /tmp/lang-k2xnumq5/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-k2xnumq5/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=5000 ok=5000 t_start=81237.768559 t_end=81254.235588 max_rss_kb=6400 result=65536
+
+  block r3 haskell   church-16              16.467029 s
+$ /usr/bin/time -v -o /tmp/lang-wn_ydx_c/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-wn_ydx_c/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=5000 ok=5000 t_start=81255.316611 t_end=81435.983049 max_rss_kb=2144 result=65536
+
+  block r3 goi-rev   church-16              180.666438 s
+$ /usr/bin/time -v -o /tmp/lang-lqwg9au5/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-lqwg9au5/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=10000 ok=10000 t_start=81437.160607 t_end=82055.587756 max_rss_kb=36032 result=29
+
+  block r3 java      ack-3-2                618.427149 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-22: 1 launches, about 1344 s (15 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-lg37h3zk/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-lg37h3zk/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=20000 ok=20000 t_start=82136.964619 t_end=83367.560364 max_rss_kb=36032 result=9
+
+  block r3 java      ack-2-3                1230.595745 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 22:23:10
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 77 launches left in about 51 batches, 584 min
+ESTIMATE: 584 min in all (9.7 h); --max-minutes 45 per invocation, so about 13 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-23: 3 launches, about 777 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-r8dxxowr/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-r8dxxowr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=20000 ok=20000 t_start=83456.168633 t_end=83463.853460 max_rss_kb=1104 result=9
+
+  block r3 c         ack-2-3                7.684827 s
+$ /usr/bin/time -v -o /tmp/lang-et_tu3w9/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-et_tu3w9/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=5000 ok=5000 t_start=83464.940622 t_end=83469.119262 max_rss_kb=1104 result=65536
+
+  block r3 c         church-16              4.178640 s
+$ /usr/bin/time -v -o /tmp/lang-m_k2lcb8/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-m_k2lcb8/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=5000 ok=5000 t_start=83470.208636 t_end=84143.168273 max_rss_kb=2656 result=65536
+
+  block r3 goi-jump  church-16              672.959637 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-24: 2 launches, about 1138 s (13 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-6eq55vqd/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-6eq55vqd/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=5000 ok=5000 t_start=84224.620632 t_end=84711.626840 max_rss_kb=39088 result=65536
+
+  block r3 java      church-16              487.006208 s
+$ /usr/bin/time -v -o /tmp/lang-n6uat6kv/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-n6uat6kv/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=84712.776622 t_end=85270.821995 max_rss_kb=10480 result=9
+
+  block r3 python    ack-2-3                558.045373 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 22:54:53
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 72 launches left in about 48 batches, 550 min
+ESTIMATE: 550 min in all (9.2 h); --max-minutes 45 per invocation, so about 13 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-25: 5 launches, about 2278 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-k339_7dx/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-k339_7dx/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=85359.036588 t_end=85638.579897 max_rss_kb=10480 result=29
+
+  block r3 python    ack-3-2                279.543309 s
+$ /usr/bin/time -v -o /tmp/lang-fr0nt6wy/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-fr0nt6wy/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=85639.672542 t_end=85875.654645 max_rss_kb=10480 result=65536
+
+  block r3 python    church-16              235.982103 s
+$ /usr/bin/time -v -o /tmp/lang-6p3l47je/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-6p3l47je/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty
+n=20000 ok=20000 t_start=85876.756616 t_end=85882.771962 max_rss_kb=1104 result=0
+
+  block r3 goi-rev   empty                  6.015346 s
+$ /usr/bin/time -v -o /tmp/lang-vp44__s4/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-vp44__s4/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=10000 ok=10000 t_start=85883.876624 t_end=85900.753324 max_rss_kb=1104 result=29
+
+  block r3 goi-rev   ack-3-2                16.876700 s
+$ /usr/bin/time -v -o /tmp/lang-1vch9oau/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-1vch9oau/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=85901.972614 t_end=87552.669461 max_rss_kb=54720 result=9
+
+  block r3 pypy      ack-2-3                1650.696847 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261213, 2026-12-13 23:32:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 67 launches left in about 45 batches, 509 min
+ESTIMATE: 509 min in all (8.5 h); --max-minutes 45 per invocation, so about 12 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-26: 1 launches, about 1743 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-1tj1nij_/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-1tj1nij_/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=87641.364638 t_end=89292.645671 max_rss_kb=54720 result=0
+
+  block r3 pypy      empty                  1651.281033 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 00:01:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 66 launches left in about 42 batches, 477 min
+ESTIMATE: 477 min in all (8.0 h); --max-minutes 45 per invocation, so about 11 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-27: 1 launches, about 1350 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-xbjti3y8/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-xbjti3y8/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+n=20000 ok=20000 t_start=89381.024616 t_end=90612.064885 max_rss_kb=36032 result=0
+
+  block r3 java      empty                  1231.040269 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-28: 3 launches, about 1376 s (22 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-13yuc4f8/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-13yuc4f8/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty
+n=20000 ok=20000 t_start=90693.596769 t_end=90699.958027 max_rss_kb=1104 result=0
+
+  block r3 goi-jump  empty                  6.361258 s
+$ /usr/bin/time -v -o /tmp/lang-y8b82o96/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-y8b82o96/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=90701.116607 t_end=91258.594887 max_rss_kb=9952 result=0
+
+  block r3 python    empty                  557.478280 s
+$ /usr/bin/time -v -o /tmp/lang-33wwiz4j/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-33wwiz4j/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=91259.812615 t_end=91980.242186 max_rss_kb=62208 result=65536
+
+  block r3 pypy      church-16              720.429571 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 00:46:42
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 62 launches left in about 38 batches, 429 min
+ESTIMATE: 429 min in all (7.1 h); --max-minutes 45 per invocation, so about 10 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-29: 8 launches, about 804 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-vnqzzour/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-vnqzzour/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=20000 ok=20000 t_start=92068.456625 t_end=92075.217821 max_rss_kb=1104 result=9
+
+  block r3 goi-jump  ack-2-3                6.761196 s
+$ /usr/bin/time -v -o /tmp/lang-kghzdjqm/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-kghzdjqm/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=20000 ok=20000 t_start=92076.308625 t_end=92096.277132 max_rss_kb=5888 result=9
+
+  block r3 haskell   ack-2-3                19.968507 s
+$ /usr/bin/time -v -o /tmp/lang-u53y63ck/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-u53y63ck/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty
+n=20000 ok=20000 t_start=92097.380623 t_end=92116.709081 max_rss_kb=5392 result=0
+
+  block r3 haskell   empty                  19.328458 s
+$ /usr/bin/time -v -o /tmp/lang-utf4b372/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-utf4b372/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=20000 ok=20000 t_start=92117.792645 t_end=92124.134628 max_rss_kb=1104 result=9
+
+  block r3 goi-rev   ack-2-3                6.341983 s
+$ /usr/bin/time -v -o /tmp/lang-hd9_8qkt/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-hd9_8qkt/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=10000 ok=10000 t_start=92125.240612 t_end=92128.710987 max_rss_kb=1104 result=29
+
+  block r3 goi-jump  ack-3-2                3.470375 s
+$ /usr/bin/time -v -o /tmp/lang-p0rchx1a/time perf stat -x, -e cycles,instructions,mem_access_wr,bus_access -o /tmp/lang-p0rchx1a/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=10000 ok=10000 t_start=92129.820616 t_end=92139.727620 max_rss_kb=5888 result=29
+
+  block r3 haskell   ack-3-2                9.907004 s
+$ /usr/bin/time -v -o /tmp/lang-dcad9i68/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-dcad9i68/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=20000 ok=20000 t_start=92140.812632 t_end=92160.512411 max_rss_kb=5888 result=9
+
+  block r4 haskell   ack-2-3                19.699779 s
+$ /usr/bin/time -v -o /tmp/lang-x9lbchwm/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-x9lbchwm/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=10000 ok=10000 t_start=92161.692689 t_end=92780.880709 max_rss_kb=36096 result=29
+
+  block r4 java      ack-3-2                619.188020 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-30: 3 launches, about 935 s (13 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-fc343y5c/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-fc343y5c/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=92862.292646 t_end=93142.066806 max_rss_kb=10480 result=29
+
+  block r4 python    ack-3-2                279.774160 s
+$ /usr/bin/time -v -o /tmp/lang-50kefje6/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-50kefje6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+n=20000 ok=20000 t_start=93143.196654 t_end=93151.057890 max_rss_kb=1104 result=0
+
+  block r4 c         empty                  7.861236 s
+$ /usr/bin/time -v -o /tmp/lang-bt7wb3iu/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-bt7wb3iu/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=93152.164650 t_end=93711.749228 max_rss_kb=10480 result=9
+
+  block r4 python    ack-2-3                559.584578 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-31: 5 launches, about 832 s (29 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-q53d5b23/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-q53d5b23/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty
+n=20000 ok=20000 t_start=93793.128635 t_end=93799.242087 max_rss_kb=1104 result=0
+
+  block r4 goi-rev   empty                  6.113452 s
+$ /usr/bin/time -v -o /tmp/lang-i18tkzzv/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-i18tkzzv/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=10000 ok=10000 t_start=93800.364647 t_end=93803.882681 max_rss_kb=1104 result=29
+
+  block r4 goi-jump  ack-3-2                3.518034 s
+$ /usr/bin/time -v -o /tmp/lang-v4m0tm4r/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-v4m0tm4r/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=10000 ok=10000 t_start=93804.988588 t_end=93808.977067 max_rss_kb=1104 result=29
+
+  block r4 c         ack-3-2                3.988479 s
+$ /usr/bin/time -v -o /tmp/lang-kjq3nuzz/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-kjq3nuzz/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty
+n=20000 ok=20000 t_start=93810.072648 t_end=93816.534115 max_rss_kb=1104 result=0
+
+  block r4 goi-jump  empty                  6.461467 s
+$ /usr/bin/time -v -o /tmp/lang-ylx05_xr/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-ylx05_xr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=93817.740647 t_end=94537.170334 max_rss_kb=61904 result=65536
+
+  block r4 pypy      church-16              719.429687 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 01:29:19
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 46 launches left in about 34 batches, 384 min
+ESTIMATE: 384 min in all (6.4 h); --max-minutes 45 per invocation, so about 9 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-32: 1 launches, about 1344 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-_stkewi4/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-_stkewi4/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=20000 ok=20000 t_start=94625.236663 t_end=95858.590461 max_rss_kb=36048 result=9
+
+  block r4 java      ack-2-3                1233.353798 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-33: 1 launches, about 764 s (22 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-ss8y9g39/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-ss8y9g39/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=5000 ok=5000 t_start=95940.144645 t_end=96613.135857 max_rss_kb=2656 result=65536
+
+  block r4 goi-jump  church-16              672.991212 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 02:03:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.1 ms per reading (43 readings/s)
+estimate a-core@performance: 44 launches left in about 31 batches, 348 min
+ESTIMATE: 348 min in all (5.8 h); --max-minutes 45 per invocation, so about 8 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-34: 6 launches, about 860 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-a7poeba1/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-a7poeba1/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=20000 ok=20000 t_start=96701.308650 t_end=96709.214504 max_rss_kb=1104 result=9
+
+  block r4 c         ack-2-3                7.905854 s
+$ /usr/bin/time -v -o /tmp/lang-a9urfee2/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-a9urfee2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=5000 ok=5000 t_start=96710.388641 t_end=97198.736841 max_rss_kb=39104 result=65536
+
+  block r4 java      church-16              488.348200 s
+$ /usr/bin/time -v -o /tmp/lang-7wwqmpew/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-7wwqmpew/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty
+n=20000 ok=20000 t_start=97199.840638 t_end=97218.850834 max_rss_kb=5424 result=0
+
+  block r4 haskell   empty                  19.010196 s
+$ /usr/bin/time -v -o /tmp/lang-aqxja01g/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-aqxja01g/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=20000 ok=20000 t_start=97219.956652 t_end=97226.346822 max_rss_kb=1104 result=9
+
+  block r4 goi-rev   ack-2-3                6.390170 s
+$ /usr/bin/time -v -o /tmp/lang-gvm4d_s3/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-gvm4d_s3/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=20000 ok=20000 t_start=97227.468624 t_end=97234.359124 max_rss_kb=1104 result=9
+
+  block r4 goi-jump  ack-2-3                6.890500 s
+$ /usr/bin/time -v -o /tmp/lang-vr8f70sw/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-vr8f70sw/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=97235.488579 t_end=97471.875406 max_rss_kb=10480 result=65536
+
+  block r4 python    church-16              236.386827 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-35: 4 launches, about 1128 s (14 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-azi4ulmx/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-azi4ulmx/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=10000 ok=10000 t_start=97553.248614 t_end=97570.229255 max_rss_kb=1104 result=29
+
+  block r4 goi-rev   ack-3-2                16.980641 s
+$ /usr/bin/time -v -o /tmp/lang-jh3x3zkt/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-jh3x3zkt/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=5000 ok=5000 t_start=97571.336648 t_end=97575.576527 max_rss_kb=1104 result=65536
+
+  block r4 c         church-16              4.239879 s
+$ /usr/bin/time -v -o /tmp/lang-2gae8ryf/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-2gae8ryf/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=5000 ok=5000 t_start=97576.684641 t_end=97760.319587 max_rss_kb=2144 result=65536
+
+  block r4 goi-rev   church-16              183.634946 s
+$ /usr/bin/time -v -o /tmp/lang-afn5nguj/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-afn5nguj/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=97761.540691 t_end=98590.732164 max_rss_kb=54720 result=29
+
+  block r4 pypy      ack-3-2                829.191473 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 02:36:53
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 34 launches left in about 28 batches, 313 min
+ESTIMATE: 313 min in all (5.2 h); --max-minutes 45 per invocation, so about 7 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-36: 4 launches, about 2325 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-saxgrh9h/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-saxgrh9h/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=5000 ok=5000 t_start=98678.856787 t_end=98695.428892 max_rss_kb=6384 result=65536
+
+  block r4 haskell   church-16              16.572105 s
+$ /usr/bin/time -v -o /tmp/lang-emfsq_wy/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-emfsq_wy/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=10000 ok=10000 t_start=98696.532649 t_end=98706.542917 max_rss_kb=5888 result=29
+
+  block r4 haskell   ack-3-2                10.010268 s
+$ /usr/bin/time -v -o /tmp/lang-kofxjbew/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-kofxjbew/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=98707.696636 t_end=99265.741188 max_rss_kb=9952 result=0
+
+  block r4 python    empty                  558.044552 s
+$ /usr/bin/time -v -o /tmp/lang-le_1noly/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-le_1noly/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=99266.952652 t_end=100918.170678 max_rss_kb=54720 result=9
+
+  block r4 pypy      ack-2-3                1651.218026 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 03:15:41
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 30 launches left in about 24 batches, 270 min
+ESTIMATE: 270 min in all (4.5 h); --max-minutes 45 per invocation, so about 6 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-37: 1 launches, about 1743 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-r6ysqaq6/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-r6ysqaq6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=101006.792657 t_end=102656.710654 max_rss_kb=54720 result=0
+
+  block r4 pypy      empty                  1649.917997 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 03:44:39
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 29 launches left in about 21 batches, 238 min
+ESTIMATE: 238 min in all (4.0 h); --max-minutes 45 per invocation, so about 6 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-38: 1 launches, about 1350 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-bgq7b59r/time perf stat -x, -e cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache -o /tmp/lang-bgq7b59r/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+n=20000 ok=20000 t_start=102745.116671 t_end=103977.212052 max_rss_kb=36096 result=0
+
+  block r4 java      empty                  1232.095381 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 04:06:39
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 28 launches left in about 19 batches, 214 min
+ESTIMATE: 214 min in all (3.6 h); --max-minutes 45 per invocation, so about 5 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-39: 9 launches, about 1407 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-a10q80qq/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-a10q80qq/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=104065.772654 t_end=104302.198884 max_rss_kb=10480 result=65536
+
+  block r5 python    church-16              236.426230 s
+$ /usr/bin/time -v -o /tmp/lang-ohxuyy0b/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ohxuyy0b/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang church 16
+n=5000 ok=5000 t_start=104303.292643 t_end=104319.861733 max_rss_kb=6848 result=65536
+
+  block r5 haskell   church-16              16.569090 s
+$ /usr/bin/time -v -o /tmp/lang-6f2kcttr/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-6f2kcttr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 2 3
+n=20000 ok=20000 t_start=104320.948662 t_end=104341.098393 max_rss_kb=5888 result=9
+
+  block r5 haskell   ack-2-3                20.149731 s
+$ /usr/bin/time -v -o /tmp/lang-f0av4nrh/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-f0av4nrh/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-2-3
+n=20000 ok=20000 t_start=104342.196647 t_end=104349.116715 max_rss_kb=1104 result=9
+
+  block r5 goi-jump  ack-2-3                6.920068 s
+$ /usr/bin/time -v -o /tmp/lang-qpo1fzuw/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-qpo1fzuw/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang church 16
+n=5000 ok=5000 t_start=104350.216646 t_end=104354.451697 max_rss_kb=1104 result=65536
+
+  block r5 c         church-16              4.235051 s
+$ /usr/bin/time -v -o /tmp/lang-1fbghe2n/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-1fbghe2n/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/empty
+n=20000 ok=20000 t_start=104355.560635 t_end=104361.984640 max_rss_kb=1104 result=0
+
+  block r5 goi-jump  empty                  6.424005 s
+$ /usr/bin/time -v -o /tmp/lang-cbtrp_qo/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-cbtrp_qo/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/church-16
+n=5000 ok=5000 t_start=104363.080645 t_end=104542.910503 max_rss_kb=2144 result=65536
+
+  block r5 goi-rev   church-16              179.829858 s
+$ /usr/bin/time -v -o /tmp/lang-e9_6r2ub/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-e9_6r2ub/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang empty
+n=20000 ok=20000 t_start=104544.004687 t_end=104551.875107 max_rss_kb=1104 result=0
+
+  block r5 c         empty                  7.870420 s
+$ /usr/bin/time -v -o /tmp/lang-tkp_vgcp/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-tkp_vgcp/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=104553.092648 t_end=105380.093379 max_rss_kb=54720 result=29
+
+  block r5 pypy      ack-3-2                827.000731 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 04:30:02
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 19 launches left in about 17 batches, 189 min
+ESTIMATE: 189 min in all (3.1 h); --max-minutes 45 per invocation, so about 5 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-40: 2 launches, about 1741 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-j5lenuzm/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-j5lenuzm/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/ack-3-2
+n=10000 ok=10000 t_start=105468.312667 t_end=105471.831032 max_rss_kb=1104 result=29
+
+  block r5 goi-jump  ack-3-2                3.518365 s
+$ /usr/bin/time -v -o /tmp/lang-h5g5bq8w/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-h5g5bq8w/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=105473.032650 t_end=107124.115523 max_rss_kb=54720 result=9
+
+  block r5 pypy      ack-2-3                1651.082873 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 04:59:06
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 23.0 ms per reading (43 readings/s)
+estimate a-core@performance: 17 launches left in about 14 batches, 157 min
+ESTIMATE: 157 min in all (2.6 h); --max-minutes 45 per invocation, so about 4 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-41: 1 launches, about 1344 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-65qy72pl/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-65qy72pl/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 2 3
+n=20000 ok=20000 t_start=107212.556635 t_end=108446.907924 max_rss_kb=36080 result=9
+
+  block r5 java      ack-2-3                1234.351289 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-42: 2 launches, about 774 s (22 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-0z7t1y76/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-0z7t1y76/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang ack 3 2
+n=10000 ok=10000 t_start=108528.460584 t_end=108538.569156 max_rss_kb=5888 result=29
+
+  block r5 haskell   ack-3-2                10.108572 s
+$ /usr/bin/time -v -o /tmp/lang-vo6en_2f/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-vo6en_2f/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-jump/church-16
+n=5000 ok=5000 t_start=108539.704639 t_end=109212.691473 max_rss_kb=2656 result=65536
+
+  block r5 goi-jump  church-16              672.986834 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 05:33:55
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.9 ms per reading (44 readings/s)
+estimate a-core@performance: 14 launches left in about 11 batches, 120 min
+ESTIMATE: 120 min in all (2.0 h); --max-minutes 45 per invocation, so about 3 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-43: 2 launches, about 720 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-3bo81dfr/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-3bo81dfr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 3 2
+n=10000 ok=10000 t_start=109300.688671 t_end=109304.674215 max_rss_kb=1104 result=29
+
+  block r5 c         ack-3-2                3.985544 s
+$ /usr/bin/time -v -o /tmp/lang-6uyf1hbx/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-6uyf1hbx/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang ack 3 2
+n=10000 ok=10000 t_start=109305.856666 t_end=109925.526647 max_rss_kb=36096 result=29
+
+  block r5 java      ack-3-2                619.669981 s
+  idle after: settle 30 s, measure 10 s
+batch a-core@performance-44: 4 launches, about 876 s (12 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-lwtg2yw6/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-lwtg2yw6/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 3 2
+n=10000 ok=10000 t_start=110006.896657 t_end=110286.739538 max_rss_kb=10480 result=29
+
+  block r5 python    ack-3-2                279.842881 s
+$ /usr/bin/time -v -o /tmp/lang-cs36b18q/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-cs36b18q/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-2-3
+n=20000 ok=20000 t_start=110287.864632 t_end=110294.277541 max_rss_kb=1104 result=9
+
+  block r5 goi-rev   ack-2-3                6.412909 s
+$ /usr/bin/time -v -o /tmp/lang-hntpoim2/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-hntpoim2/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- /home/willow/LinearSysT-GoI/bench/lang/build/c/lang ack 2 3
+n=20000 ok=20000 t_start=110295.368665 t_end=110303.325633 max_rss_kb=1104 result=9
+
+  block r5 c         ack-2-3                7.956968 s
+$ /usr/bin/time -v -o /tmp/lang-rsrsxuoo/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-rsrsxuoo/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang church 16
+n=5000 ok=5000 t_start=110304.420611 t_end=110791.861912 max_rss_kb=39104 result=65536
+
+  block r5 java      church-16              487.441301 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 06:00:14
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 8 launches left in about 8 batches, 92 min
+ESTIMATE: 92 min in all (1.5 h); --max-minutes 45 per invocation, so about 3 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-45: 3 launches, about 1926 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-coy16sxu/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-coy16sxu/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/haskell/lang empty
+n=20000 ok=20000 t_start=110879.880664 t_end=110899.471371 max_rss_kb=5440 result=0
+
+  block r5 haskell   empty                  19.590707 s
+$ /usr/bin/time -v -o /tmp/lang-l8c4vihv/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-l8c4vihv/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 9 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py ack 2 3
+n=20000 ok=20000 t_start=110900.600658 t_end=111459.557927 max_rss_kb=10480 result=9
+
+  block r5 python    ack-2-3                558.957269 s
+$ /usr/bin/time -v -o /tmp/lang-0gmqwg3e/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-0gmqwg3e/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- java -cp /home/willow/LinearSysT-GoI/bench/lang/build/java Lang empty
+n=20000 ok=20000 t_start=111460.716645 t_end=112693.232410 max_rss_kb=36048 result=0
+
+  block r5 java      empty                  1232.515765 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 06:31:56
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 5 launches left in about 5 batches, 57 min
+ESTIMATE: 57 min in all (0.9 h); --max-minutes 45 per invocation, so about 2 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-46: 3 launches, about 1768 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-ejv335sr/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-ejv335sr/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 10000 29 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/ack-3-2
+n=10000 ok=10000 t_start=112781.900679 t_end=112798.899459 max_rss_kb=1104 result=29
+
+  block r5 goi-rev   ack-3-2                16.998780 s
+$ /usr/bin/time -v -o /tmp/lang-bkovrpsx/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-bkovrpsx/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- /home/willow/LinearSysT-GoI/bench/lang/build/goi-rev/empty
+n=20000 ok=20000 t_start=112799.992652 t_end=112806.087888 max_rss_kb=1104 result=0
+
+  block r5 goi-rev   empty                  6.095236 s
+$ /usr/bin/time -v -o /tmp/lang-o42evdqf/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-o42evdqf/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=112807.312567 t_end=114457.841133 max_rss_kb=54720 result=0
+
+  block r5 pypy      empty                  1650.528566 s
+  idle after: settle 30 s, measure 10 s
+--max-minutes 45 reached: stopping here. Run the same command again to resume.
+more to do: run the same command again (exit status 75)
+restored the governor to ondemand
+=== run.py a-core, session 8c290523-20261214, 2026-12-14 07:01:20
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 2 launches left in about 3 batches, 26 min
+ESTIMATE: 26 min in all (0.4 h); --max-minutes 45 per invocation, so about 1 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-47: 2 launches, about 1369 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s
+$ /usr/bin/time -v -o /tmp/lang-oh675y70/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-oh675y70/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 20000 0 -- python3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py empty
+n=20000 ok=20000 t_start=114546.276681 t_end=115104.267971 max_rss_kb=9952 result=0
+
+  block r5 python    empty                  557.991290 s
+$ /usr/bin/time -v -o /tmp/lang-6lvwkd8u/time perf stat -x, -e cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access -o /tmp/lang-6lvwkd8u/perf -- /home/willow/LinearSysT-GoI/bench/lang/build/blockrun 5000 65536 -- pypy3 /home/willow/LinearSysT-GoI/bench/lang/python/lang.py church 16
+n=5000 ok=5000 t_start=115105.492636 t_end=115825.459070 max_rss_kb=61696 result=65536
+
+  block r5 pypy      church-16              719.966434 s
+  idle after: settle 30 s, measure 10 s
+finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
+restored the governor to ondemand
