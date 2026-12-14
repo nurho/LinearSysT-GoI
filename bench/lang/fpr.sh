@@ -4,6 +4,7 @@
 #   bash bench/lang/fpr.sh b        experiment B (ack2, ack3, church) and memory, then push them (~4-5 h)
 #   bash bench/lang/fpr.sh a        experiment A (trimmed), then push it (~18 h)
 #   bash bench/lang/fpr.sh rest     the memory pass, push, then experiment A, push
+#   bash bench/lang/fpr.sh samen    follow-up: ack 3 12-15 at the same n, GoI-jump vs C, Haskell, Java
 #   bash bench/lang/fpr.sh run      b then a in one go
 #   bash bench/lang/fpr.sh finish   summarise, then commit and push the results
 # Run inside tmux. Every stage can be started again: finished parts are skipped.
@@ -43,6 +44,14 @@ stage() {
       r a-core --items "$ITEMS" --repeats 5 || return
       push "Pi results: A (trimmed)"
       ;;
+    samen)
+      # follow-up: Ackermann at the SAME n for GoI with the jump and the
+      # compiled languages, as whole single runs (N = 1 or 2), 5 rounds (~3.5-4 h)
+      r a-core --items ack-3-12,ack-3-13,ack-3-14,ack-3-15 --versions goi-jump,c,haskell,java \
+        --repeats 5 --block-budget 2400 --out bench/results-2026-12-14-lang-same-n || return
+      python3 bench/lang/summarise.py || true
+      push "Pi results: Ackermann at the same n (follow-up)"
+      ;;
     a)
       r a-core --items "$ITEMS" --repeats 5 || return
       push "Pi results: A (trimmed)"
@@ -63,12 +72,12 @@ stage() {
         git push
       ;;
     *)
-      echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|run|finish"; return 2
+      echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|run|finish"; return 2
       ;;
   esac
 }
 
-[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|run|finish"; exit 2; }
+[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|run|finish"; exit 2; }
 stage "$1" 2>&1 | tee "$LOG"
 s=${PIPESTATUS[0]}
 echo

@@ -1166,8 +1166,10 @@ def blocks_script(h, which, conds):
         if job is None:
             items = a_items(h, which)
             if h.a.items:
-                keep = h.a.items.split(",")
-                items = [i for i in items if i in keep]
+                # the listed items, in the order given; items outside the
+                # script's own list (e.g. ack-3-14 for the same-n follow-up)
+                # are allowed
+                items = [i.strip() for i in h.a.items.split(",") if i.strip()]
             units = h.plan_blocks(name, cond, items)
             job = h.add_job(name, cond, "block", units, h.a.repeats)
         jobs.append(job)
