@@ -1,0 +1,159 @@
+comparison,script,condition,kind,item,a,b,figure,ratio,ci_lo,ci_hi,n_a,n_b
+vs c,a-core,performance,block,ack-2-3,goi-jump,c,seconds_per_run,0.87194,0.86154,0.88423,5,5
+vs c,a-core,performance,block,ack-2-3,goi-jump,c,total_j_per_run,0.87293,0.81296,0.93535,5,5
+vs c,a-core,performance,block,ack-2-3,goi-jump,c,ddr_j_per_run,1.0264,0.98979,1.0634,5,5
+vs c,a-core,performance,block,ack-2-3,goi-jump,c,core_j_per_run,0.89382,0.85779,0.9274,5,5
+vs c,a-core,performance,block,ack-2-3,goi-jump,c,total_j_minus_empty,2.067,-21.066,22.659,5,5
+vs c,a-core,performance,block,ack-2-3,goi-rev,c,seconds_per_run,0.80978,0.80236,0.8208,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-2-3,goi-rev,goi-jump,seconds_per_run,0.92871,0.92218,0.93671,5,5
+vs c,a-core,performance,block,ack-2-3,goi-rev,c,total_j_per_run,0.80948,0.76074,0.85939,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-2-3,goi-rev,goi-jump,total_j_per_run,0.92731,0.88459,0.96945,5,5
+vs c,a-core,performance,block,ack-2-3,goi-rev,c,ddr_j_per_run,0.84037,0.81551,0.86594,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-2-3,goi-rev,goi-jump,ddr_j_per_run,0.81874,0.8015,0.84037,5,5
+vs c,a-core,performance,block,ack-2-3,goi-rev,c,core_j_per_run,0.81897,0.79039,0.84765,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-2-3,goi-rev,goi-jump,core_j_per_run,0.91626,0.88808,0.94465,5,5
+vs c,a-core,performance,block,ack-2-3,goi-rev,c,total_j_minus_empty,2.4596,-27.82,26.785,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-2-3,goi-rev,goi-jump,total_j_minus_empty,1.1899,0.72035,2.3886,5,5
+vs c,a-core,performance,block,ack-2-3,haskell,c,seconds_per_run,2.5411,2.5083,2.5788,5,5
+vs c,a-core,performance,block,ack-2-3,haskell,c,total_j_per_run,2.3565,2.2164,2.5092,5,5
+vs c,a-core,performance,block,ack-2-3,haskell,c,ddr_j_per_run,3.8052,3.6686,3.9436,5,5
+vs c,a-core,performance,block,ack-2-3,haskell,c,core_j_per_run,2.2745,2.2014,2.3438,5,5
+vs c,a-core,performance,block,ack-2-3,haskell,c,total_j_minus_empty,2.0905,-22.481,21.087,5,5
+vs c,a-core,performance,block,ack-2-3,java,c,seconds_per_run,156.73,155.44,158.71,5,5
+vs c,a-core,performance,block,ack-2-3,java,c,total_j_per_run,144.96,135.92,153.9,5,5
+vs c,a-core,performance,block,ack-2-3,java,c,ddr_j_per_run,139.74,135.55,143.57,5,5
+vs c,a-core,performance,block,ack-2-3,java,c,core_j_per_run,138.11,132.92,143.4,5,5
+vs c,a-core,performance,block,ack-2-3,java,c,total_j_minus_empty,84.243,-705.82,967.55,5,5
+vs c,a-core,performance,block,ack-2-3,pypy,c,seconds_per_run,209.79,208.13,212.41,5,5
+vs c,a-core,performance,block,ack-2-3,pypy,c,total_j_per_run,208.87,195.46,222.63,5,5
+vs c,a-core,performance,block,ack-2-3,pypy,c,ddr_j_per_run,261.9,254.67,269.63,5,5
+vs c,a-core,performance,block,ack-2-3,pypy,c,core_j_per_run,211.95,205.27,218.66,5,5
+vs c,a-core,performance,block,ack-2-3,pypy,c,total_j_minus_empty,-96.918,-1233.2,1108.6,5,5
+vs c,a-core,performance,block,ack-2-3,python,c,seconds_per_run,71.026,70.443,71.936,5,5
+vs c,a-core,performance,block,ack-2-3,python,c,total_j_per_run,68.595,64.618,72.779,5,5
+vs c,a-core,performance,block,ack-2-3,python,c,ddr_j_per_run,66.479,64.575,68.49,5,5
+vs c,a-core,performance,block,ack-2-3,python,c,core_j_per_run,69.629,67.435,71.921,5,5
+vs c,a-core,performance,block,ack-2-3,python,c,total_j_minus_empty,-28.819,-314,360.76,5,5
+vs c,a-core,performance,block,ack-3-2,goi-jump,c,seconds_per_run,0.88999,0.87985,0.90101,5,5
+vs c,a-core,performance,block,ack-3-2,goi-jump,c,total_j_per_run,0.94716,0.89689,1.0131,5,5
+vs c,a-core,performance,block,ack-3-2,goi-jump,c,ddr_j_per_run,1.0409,1.0023,1.0779,5,5
+vs c,a-core,performance,block,ack-3-2,goi-jump,c,core_j_per_run,0.9004,0.86935,0.93267,5,5
+vs c,a-core,performance,block,ack-3-2,goi-jump,c,total_j_minus_empty,-1.2685,-2.7574,-0.38756,5,5
+vs c,a-core,performance,block,ack-3-2,goi-rev,c,seconds_per_run,4.2936,4.2577,4.3429,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-3-2,goi-rev,goi-jump,seconds_per_run,4.8243,4.7894,4.8608,5,5
+vs c,a-core,performance,block,ack-3-2,goi-rev,c,total_j_per_run,4.1457,3.9772,4.3096,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-3-2,goi-rev,goi-jump,total_j_per_run,4.3769,4.0539,4.6802,5,5
+vs c,a-core,performance,block,ack-3-2,goi-rev,c,ddr_j_per_run,0.88031,0.83492,0.92386,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-3-2,goi-rev,goi-jump,ddr_j_per_run,0.84575,0.80144,0.88832,5,5
+vs c,a-core,performance,block,ack-3-2,goi-rev,c,core_j_per_run,4.1498,4.0197,4.291,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-3-2,goi-rev,goi-jump,core_j_per_run,4.6089,4.4262,4.8,5,5
+vs c,a-core,performance,block,ack-3-2,goi-rev,c,total_j_minus_empty,-61.848,-84.625,-47.846,5,5
+goi-rev vs goi-jump,a-core,performance,block,ack-3-2,goi-rev,goi-jump,total_j_minus_empty,48.758,24.283,149,5,5
+vs c,a-core,performance,block,ack-3-2,haskell,c,seconds_per_run,2.5434,2.5139,2.5768,5,5
+vs c,a-core,performance,block,ack-3-2,haskell,c,total_j_per_run,2.545,2.4703,2.6212,5,5
+vs c,a-core,performance,block,ack-3-2,haskell,c,ddr_j_per_run,3.8155,3.7207,3.91,5,5
+vs c,a-core,performance,block,ack-3-2,haskell,c,core_j_per_run,2.3089,2.2544,2.3592,5,5
+vs c,a-core,performance,block,ack-3-2,haskell,c,total_j_minus_empty,-0.95184,-2.3327,0.27743,5,5
+vs c,a-core,performance,block,ack-3-2,java,c,seconds_per_run,156.66,155.42,158.44,5,5
+vs c,a-core,performance,block,ack-3-2,java,c,total_j_per_run,154.66,150.36,158.61,5,5
+vs c,a-core,performance,block,ack-3-2,java,c,ddr_j_per_run,139.77,136.46,142.93,5,5
+vs c,a-core,performance,block,ack-3-2,java,c,core_j_per_run,140.76,138.16,143.55,5,5
+vs c,a-core,performance,block,ack-3-2,java,c,total_j_minus_empty,5.1036,-53.774,73.708,5,5
+vs c,a-core,performance,block,ack-3-2,pypy,c,seconds_per_run,209.47,207.84,211.74,5,5
+vs c,a-core,performance,block,ack-3-2,pypy,c,total_j_per_run,228.18,223.27,233.24,5,5
+vs c,a-core,performance,block,ack-3-2,pypy,c,ddr_j_per_run,262.46,256.32,267.89,5,5
+vs c,a-core,performance,block,ack-3-2,pypy,c,core_j_per_run,216.89,213.14,220.95,5,5
+vs c,a-core,performance,block,ack-3-2,pypy,c,total_j_minus_empty,49.687,-21.888,119.94,5,5
+vs c,a-core,performance,block,ack-3-2,python,c,seconds_per_run,70.841,70.278,71.629,5,5
+vs c,a-core,performance,block,ack-3-2,python,c,total_j_per_run,74.94,72.806,77.407,5,5
+vs c,a-core,performance,block,ack-3-2,python,c,ddr_j_per_run,66.353,64.664,67.874,5,5
+vs c,a-core,performance,block,ack-3-2,python,c,core_j_per_run,72.257,70.568,73.931,5,5
+vs c,a-core,performance,block,ack-3-2,python,c,total_j_minus_empty,14.35,-26.001,52.564,5,5
+vs c,a-core,performance,block,church-16,goi-jump,c,seconds_per_run,159.34,158.83,160.23,5,5
+vs c,a-core,performance,block,church-16,goi-jump,c,total_j_per_run,189.89,180.53,198.53,5,5
+vs c,a-core,performance,block,church-16,goi-jump,c,ddr_j_per_run,4.9707,4.1954,5.7364,5,5
+vs c,a-core,performance,block,church-16,goi-jump,c,core_j_per_run,194.45,190.76,198.52,5,5
+vs c,a-core,performance,block,church-16,goi-jump,c,total_j_minus_empty,411.13,376.21,444.65,5,5
+vs c,a-core,performance,block,church-16,goi-rev,c,seconds_per_run,42.708,42.307,43.159,5,5
+goi-rev vs goi-jump,a-core,performance,block,church-16,goi-rev,goi-jump,seconds_per_run,0.26803,0.26576,0.27061,5,5
+vs c,a-core,performance,block,church-16,goi-rev,c,total_j_per_run,56.033,53.707,58.401,5,5
+goi-rev vs goi-jump,a-core,performance,block,church-16,goi-rev,goi-jump,total_j_per_run,0.29508,0.28596,0.30509,5,5
+vs c,a-core,performance,block,church-16,goi-rev,c,ddr_j_per_run,4.6473,4.23,5.1115,5,5
+goi-rev vs goi-jump,a-core,performance,block,church-16,goi-rev,goi-jump,ddr_j_per_run,0.93494,0.83645,1.1141,5,5
+vs c,a-core,performance,block,church-16,goi-rev,c,core_j_per_run,57.056,56.254,58.035,5,5
+goi-rev vs goi-jump,a-core,performance,block,church-16,goi-rev,goi-jump,core_j_per_run,0.29343,0.28918,0.29734,5,5
+vs c,a-core,performance,block,church-16,goi-rev,c,total_j_minus_empty,120.72,111.28,130.37,5,5
+goi-rev vs goi-jump,a-core,performance,block,church-16,goi-rev,goi-jump,total_j_minus_empty,0.29363,0.28472,0.30339,5,5
+vs c,a-core,performance,block,church-16,haskell,c,seconds_per_run,3.9162,3.8993,3.9397,5,5
+vs c,a-core,performance,block,church-16,haskell,c,total_j_per_run,4.0447,3.8303,4.2502,5,5
+vs c,a-core,performance,block,church-16,haskell,c,ddr_j_per_run,6.1875,5.7172,6.7384,5,5
+vs c,a-core,performance,block,church-16,haskell,c,core_j_per_run,3.957,3.8637,4.0626,5,5
+vs c,a-core,performance,block,church-16,haskell,c,total_j_minus_empty,6.0098,5.4571,6.5954,5,5
+vs c,a-core,performance,block,church-16,java,c,seconds_per_run,115.41,115,116.05,5,5
+vs c,a-core,performance,block,church-16,java,c,total_j_per_run,113.4,108.16,117.84,5,5
+vs c,a-core,performance,block,church-16,java,c,ddr_j_per_run,174.68,162.07,190.71,5,5
+vs c,a-core,performance,block,church-16,java,c,core_j_per_run,105.76,103.86,107.8,5,5
+vs c,a-core,performance,block,church-16,java,c,total_j_minus_empty,74.12,66.511,82.123,5,5
+vs c,a-core,performance,block,church-16,pypy,c,seconds_per_run,170.58,169.97,171.53,5,5
+vs c,a-core,performance,block,church-16,pypy,c,total_j_per_run,209.61,200.38,218.02,5,5
+vs c,a-core,performance,block,church-16,pypy,c,ddr_j_per_run,413.82,384.63,448.94,5,5
+vs c,a-core,performance,block,church-16,pypy,c,core_j_per_run,197.96,194.97,201.97,5,5
+vs c,a-core,performance,block,church-16,pypy,c,total_j_minus_empty,198.61,180.82,215.86,5,5
+vs c,a-core,performance,block,church-16,python,c,seconds_per_run,55.945,55.746,56.26,5,5
+vs c,a-core,performance,block,church-16,python,c,total_j_per_run,64.738,62.037,67.516,5,5
+vs c,a-core,performance,block,church-16,python,c,ddr_j_per_run,65.687,60.941,71.882,5,5
+vs c,a-core,performance,block,church-16,python,c,core_j_per_run,64.527,63.619,65.666,5,5
+vs c,a-core,performance,block,church-16,python,c,total_j_minus_empty,56.443,51.249,61.823,5,5
+vs c,a-core,performance,block,empty,goi-jump,c,seconds_per_run,0.81891,0.80979,0.82978,5,5
+vs c,a-core,performance,block,empty,goi-jump,c,total_j_per_run,0.83331,0.80164,0.86775,5,5
+vs c,a-core,performance,block,empty,goi-jump,c,ddr_j_per_run,0.87485,0.84743,0.90488,5,5
+vs c,a-core,performance,block,empty,goi-jump,c,core_j_per_run,0.84122,0.81056,0.87563,5,5
+vs c,a-core,performance,block,empty,goi-rev,c,seconds_per_run,0.77604,0.76803,0.78596,5,5
+goi-rev vs goi-jump,a-core,performance,block,empty,goi-rev,goi-jump,seconds_per_run,0.94765,0.93893,0.95612,5,5
+vs c,a-core,performance,block,empty,goi-rev,c,total_j_per_run,0.75473,0.73276,0.7787,5,5
+goi-rev vs goi-jump,a-core,performance,block,empty,goi-rev,goi-jump,total_j_per_run,0.9057,0.86724,0.94298,5,5
+vs c,a-core,performance,block,empty,goi-rev,c,ddr_j_per_run,0.76193,0.74463,0.78113,5,5
+goi-rev vs goi-jump,a-core,performance,block,empty,goi-rev,goi-jump,ddr_j_per_run,0.87093,0.84251,0.89541,5,5
+vs c,a-core,performance,block,empty,goi-rev,c,core_j_per_run,0.77922,0.75432,0.80592,5,5
+goi-rev vs goi-jump,a-core,performance,block,empty,goi-rev,goi-jump,core_j_per_run,0.92629,0.89411,0.95614,5,5
+vs c,a-core,performance,block,empty,haskell,c,seconds_per_run,2.4605,2.4283,2.4989,5,5
+vs c,a-core,performance,block,empty,haskell,c,total_j_per_run,2.3653,2.3086,2.4209,5,5
+vs c,a-core,performance,block,empty,haskell,c,ddr_j_per_run,3.6664,3.5075,3.8235,5,5
+vs c,a-core,performance,block,empty,haskell,c,core_j_per_run,2.2596,2.1894,2.3381,5,5
+vs c,a-core,performance,block,empty,java,c,seconds_per_run,157.21,155.8,159.08,5,5
+vs c,a-core,performance,block,empty,java,c,total_j_per_run,146.97,141.15,151.64,5,5
+vs c,a-core,performance,block,empty,java,c,ddr_j_per_run,141.18,138.88,144.47,5,5
+vs c,a-core,performance,block,empty,java,c,core_j_per_run,138.02,133.61,142.66,5,5
+vs c,a-core,performance,block,empty,pypy,c,seconds_per_run,210.24,208.49,212.65,5,5
+vs c,a-core,performance,block,empty,pypy,c,total_j_per_run,219.01,212.76,224.95,5,5
+vs c,a-core,performance,block,empty,pypy,c,ddr_j_per_run,265.16,261.17,271.04,5,5
+vs c,a-core,performance,block,empty,pypy,c,core_j_per_run,212.12,205.64,218.79,5,5
+vs c,a-core,performance,block,empty,python,c,seconds_per_run,71.149,70.551,71.973,5,5
+vs c,a-core,performance,block,empty,python,c,total_j_per_run,71.827,70.005,73.692,5,5
+vs c,a-core,performance,block,empty,python,c,ddr_j_per_run,67.319,66.175,68.827,5,5
+vs c,a-core,performance,block,empty,python,c,core_j_per_run,70.841,68.827,73.108,5,5
+vs c,b-ack2,performance,single,ack-2-49152,goi-jump,c,seconds_per_run,16.135,16.13,16.139,10,10
+vs c,b-ack2,performance,single,ack-2-49152,goi-jump,c,total_j_per_run,15.992,15.121,16.806,10,10
+vs c,b-ack2,performance,single,ack-2-49152,goi-jump,c,ddr_j_per_run,0.21216,0.026574,0.36198,10,10
+vs c,b-ack2,performance,single,ack-2-49152,goi-jump,c,core_j_per_run,16.164,15.848,16.552,10,10
+vs c,b-ack2,performance,single,ack-2-49152,goi-jump,c,total_j_minus_empty,15.994,15.137,16.805,10,10
+vs c,b-ack2,performance,single,ack-2-49152,haskell,c,seconds_per_run,9.7712,9.7311,9.8129,10,10
+vs c,b-ack2,performance,single,ack-2-49152,haskell,c,total_j_per_run,7.3337,6.932,7.7155,10,10
+vs c,b-ack2,performance,single,ack-2-49152,haskell,c,ddr_j_per_run,14.158,13.255,15.137,10,10
+vs c,b-ack2,performance,single,ack-2-49152,haskell,c,core_j_per_run,7.2538,7.1095,7.4221,10,10
+vs c,b-ack2,performance,single,ack-2-49152,haskell,c,total_j_minus_empty,7.3343,6.9519,7.7199,10,10
+vs c,b-ack2,performance,single,ack-2-49152,java,c,seconds_per_run,2.3839,2.2865,2.4989,10,10
+vs c,b-ack2,performance,single,ack-2-49152,java,c,total_j_per_run,3.8772,3.6667,4.087,10,10
+vs c,b-ack2,performance,single,ack-2-49152,java,c,ddr_j_per_run,1.9971,1.7106,2.2926,10,10
+vs c,b-ack2,performance,single,ack-2-49152,java,c,core_j_per_run,3.898,3.7974,4.0125,10,10
+vs c,b-ack2,performance,single,ack-2-49152,java,c,total_j_minus_empty,3.8618,3.6489,4.0672,10,10
+vs c,b-ack2,performance,single,ack-2-69511,java,c,seconds_per_run,2.9592,2.8449,3.0766,10,10
+vs c,b-ack2,performance,single,ack-2-69511,java,c,total_j_per_run,4.4167,4.2755,4.5641,10,10
+vs c,b-ack2,performance,single,ack-2-69511,java,c,ddr_j_per_run,12.206,11.478,13.019,10,10
+vs c,b-ack2,performance,single,ack-2-69511,java,c,core_j_per_run,4.1756,4.0698,4.2956,10,10
+vs c,b-ack2,performance,single,ack-2-69511,java,c,total_j_minus_empty,4.4096,4.274,4.564,10,10
+vs c,b-ack3,performance,single,ack-3-14,java,c,seconds_per_run,2.422,2.4082,2.4362,10,10
+vs c,b-ack3,performance,single,ack-3-14,java,c,total_j_per_run,3.9386,3.8363,4.0513,10,10
+vs c,b-ack3,performance,single,ack-3-14,java,c,ddr_j_per_run,8.4623,8.0204,8.8627,10,10
+vs c,b-ack3,performance,single,ack-3-14,java,c,core_j_per_run,3.9028,3.8177,4.0024,10,10
+vs c,b-ack3,performance,single,ack-3-14,java,c,total_j_minus_empty,3.9323,3.8296,4.0474,10,10

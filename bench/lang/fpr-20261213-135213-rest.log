@@ -836,3 +836,4 @@ batch a-core@performance-47: 2 launches, about 1369 s (0 min elapsed)
   idle after: settle 30 s, measure 10 s
 finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-13-lang-a-core
 restored the governor to ondemand
+pushed: Pi results: A (trimmed)
