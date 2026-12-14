@@ -1,1 +1,24 @@
 wrote /home/willow/LinearSysT-GoI/bench/results-2026-12-14-lang-summary (summary.csv 1323 rows, ratios.csv 158, flags.csv 72, 13 plots)
+[main 23507ac] Pi results: a-core (trimmed), B ack2/ack3/church, memory
+ 20 files changed, 4747 insertions(+)
+ create mode 100644 bench/lang/fpr-20261214-170224-finish.log
+ create mode 100644 bench/results-2026-12-14-lang-summary/RESULTS.md
+ create mode 100644 bench/results-2026-12-14-lang-summary/flags.csv
+ create mode 100644 bench/results-2026-12-14-lang-summary/memory.csv
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/a-core_performance_ddr_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/a-core_performance_seconds_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/a-core_performance_total_j_minus_empty.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/a-core_performance_total_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-ack2_performance_ddr_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-ack2_performance_seconds_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-ack2_performance_total_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-ack3_performance_ddr_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-ack3_performance_seconds_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-ack3_performance_total_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-church_performance_ddr_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-church_performance_seconds_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/plots/b-church_performance_total_j_per_run.png
+ create mode 100644 bench/results-2026-12-14-lang-summary/ratios.csv
+ create mode 100644 bench/results-2026-12-14-lang-summary/summary.csv
+To https://github.com/nurho/LinearSysT-GoI.git
+   4735000..23507ac  main -> main
