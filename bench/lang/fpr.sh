@@ -5,6 +5,7 @@
 #   bash bench/lang/fpr.sh a        experiment A (trimmed), then push it (~18 h)
 #   bash bench/lang/fpr.sh rest     the memory pass, push, then experiment A, push
 #   bash bench/lang/fpr.sh samen    follow-up: ack 3 12-15 at the same n, GoI-jump vs C, Haskell, Java
+#   bash bench/lang/fpr.sh samein   follow-up: all six languages on the same input, ack 3 12 (~2.5-3 h)
 #   bash bench/lang/fpr.sh run      b then a in one go
 #   bash bench/lang/fpr.sh finish   summarise, then commit and push the results
 # Run inside tmux. Every stage can be started again: finished parts are skipped.
@@ -52,6 +53,16 @@ stage() {
       python3 bench/lang/summarise.py || true
       push "Pi results: Ackermann at the same n (follow-up)"
       ;;
+    samein)
+      # follow-up: every language on the SAME input (ack 3 12), for a direct
+      # comparison; the same N for every version, as in A; 5 rounds (~2.5-3 h)
+      python3 bench/lang/run.py a-core --items ack-3-12 --versions goi-jump,c,haskell,java,python,pypy \
+        --repeats 5 --block-budget 2400 --out bench/results-2026-12-16-lang-same-input --estimate-only
+      r a-core --items ack-3-12 --versions goi-jump,c,haskell,java,python,pypy \
+        --repeats 5 --block-budget 2400 --out bench/results-2026-12-16-lang-same-input || return
+      python3 bench/lang/summarise.py || true
+      push "Pi results: all languages on the same input (ack 3 12)"
+      ;;
     a)
       r a-core --items "$ITEMS" --repeats 5 || return
       push "Pi results: A (trimmed)"
@@ -72,12 +83,12 @@ stage() {
         git push
       ;;
     *)
-      echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|run|finish"; return 2
+      echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|samein|run|finish"; return 2
       ;;
   esac
 }
 
-[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|run|finish"; exit 2; }
+[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|samein|run|finish"; exit 2; }
 stage "$1" 2>&1 | tee "$LOG"
 s=${PIPESTATUS[0]}
 echo
