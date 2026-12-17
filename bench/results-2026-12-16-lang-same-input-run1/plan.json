@@ -1,0 +1,215 @@
+{
+ "pilots": {
+  "a-core@performance": {
+   "ack-3-12": {
+    "item": "ack-3-12",
+    "times": {
+     "goi-jump": 17.3530430000028,
+     "c": 1.080818000002182,
+     "haskell": 9.503736999999091,
+     "java": 2.217065000004368,
+     "python": 207.52269399999932,
+     "pypy": 212.0243249999985
+    },
+    "why": {},
+    "expected": 32765,
+    "n": 3,
+    "fastest": "c",
+    "slowest": "pypy",
+    "slowest_block_s": 636.0729749999955,
+    "status": "A"
+   }
+  }
+ },
+ "excluded": {
+  "a-core@performance": []
+ },
+ "jobs": {
+  "a-core@performance": {
+   "name": "a-core@performance",
+   "condition": "performance",
+   "kind": "block",
+   "units": [
+    {
+     "item": "ack-3-12",
+     "version": "goi-jump",
+     "n": 3,
+     "t": 17.3530430000028,
+     "expected": 32765
+    },
+    {
+     "item": "ack-3-12",
+     "version": "c",
+     "n": 3,
+     "t": 1.080818000002182,
+     "expected": 32765
+    },
+    {
+     "item": "ack-3-12",
+     "version": "haskell",
+     "n": 3,
+     "t": 9.503736999999091,
+     "expected": 32765
+    },
+    {
+     "item": "ack-3-12",
+     "version": "java",
+     "n": 3,
+     "t": 2.217065000004368,
+     "expected": 32765
+    },
+    {
+     "item": "ack-3-12",
+     "version": "python",
+     "n": 3,
+     "t": 207.52269399999932,
+     "expected": 32765
+    },
+    {
+     "item": "ack-3-12",
+     "version": "pypy",
+     "n": 3,
+     "t": 212.0243249999985,
+     "expected": 32765
+    }
+   ],
+   "order": [
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "rounds": 5
+  }
+ },
+ "batches": {
+  "a-core@performance": [
+   "a-core@performance-1",
+   "a-core@performance-2",
+   "a-core@performance-3",
+   "a-core@performance-4",
+   "a-core@performance-5",
+   "a-core@performance-6",
+   "a-core@performance-7",
+   "a-core@performance-8",
+   "a-core@performance-9",
+   "a-core@performance-10"
+  ]
+ }
+}

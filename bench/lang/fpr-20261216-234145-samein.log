@@ -110,3 +110,4 @@ batch a-core@performance-10: 2 launches, about 731 s (0 min elapsed)
 finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-16-lang-same-input. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-16-lang-same-input
 restored the governor to ondemand
 wrote /home/willow/LinearSysT-GoI/bench/results-2026-12-17-lang-summary (summary.csv 1701 rows, ratios.csv 228, flags.csv 111, 13 plots)
+pushed: Pi results: all languages on the same input (ack 3 12)
