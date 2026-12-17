@@ -1,0 +1,25 @@
+=== run.py a-core, session f2760f17-20261216, 2026-12-16 23:32:01
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-16-lang-same-input
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.6 ms per reading (44 readings/s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+planning a-core@performance (performance): pilots of 1 items
+  ack-3-12                 A  N=10 (fastest c 0.532 s; slowest python block 1002 s)
+estimate a-core@performance: 30 launches left in about 18 batches, 206 min
+ESTIMATE: 206 min in all (3.4 h); --max-minutes 45 per invocation, so about 5 invocation(s)
+restored the governor to ondemand
+=== run.py a-core, session f2760f17-20261216, 2026-12-16 23:35:45
+output: /home/willow/LinearSysT-GoI/bench/results-2026-12-16-lang-same-input
+  perf group 0: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache
+  perf group 1: cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access
+  perf group 2: cycles,instructions,mem_access_wr,bus_access
+rails: ddr = DDR_VDD2+DDR_VDDQ; core = VDD_CORE; total = all 12 rails
+power sampling: 22.8 ms per reading (44 readings/s)
+estimate a-core@performance: 30 launches left in about 18 batches, 206 min
+ESTIMATE: 206 min in all (3.4 h); --max-minutes 45 per invocation, so about 5 invocation(s)
+condition performance: set (sudo sh -c 'for p in /sys/devices/system/cpu/cpufreq/policy*; do echo performance > $p/scaling_governor; cat $p/cpuinfo_max_freq > $p/scaling_max_freq; done')
+batch a-core@performance-1: 1 launches, about 1090 s (0 min elapsed)
+  idle before: settle 30 s, measure 10 s

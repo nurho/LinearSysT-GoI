@@ -182,3 +182,4 @@ batch a-core@performance-11: 3 launches, about 593 s (26 min elapsed)
 finished: /home/willow/LinearSysT-GoI/bench/results-2026-12-14-lang-same-n. Summarise with: python3 bench/lang/summarise.py /home/willow/LinearSysT-GoI/bench/results-2026-12-14-lang-same-n
 restored the governor to ondemand
 wrote /home/willow/LinearSysT-GoI/bench/results-2026-12-14-lang-summary (summary.csv 1659 rows, ratios.csv 218, flags.csv 92, 13 plots)
+pushed: Pi results: Ackermann at the same n (follow-up)
