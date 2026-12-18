@@ -17,7 +17,9 @@
 -- > --troot         t nodes on every root edge, closed or not
 -- > --tfree         t nodes on the free-variable edges of the step and base
 -- > --per-iterator  one s stack per iterator (the paper's s), not per t node
--- > --known-base    Section 5: don't save the base count when it is a literal
+-- > --no-known-base turn off the Section 5 known-base optimisation (on by
+-- >                 default: a t node does not save a literal base count);
+-- >                 --known-base is accepted and changes nothing
 -- > --share         run/back/trace: S reuses its result's question (Section 5;
 -- >                 the C backend's -DSHARE_SUCC)
 -- > --jump          run: the answer→question jump (Mackie 1995, Section 5;
@@ -52,9 +54,9 @@ main = do
       pl | has "--troot" = TRoot
          | has "--tfree" = TFree
          | otherwise     = TPaper
-      opts = Options pl (has "--per-iterator") (has "--known-base")
+      opts = Options pl (has "--per-iterator") (not (has "--no-known-base"))
       cfg = Config (has "--share")
-      flags = ["--tpaper", "--troot", "--tfree", "--per-iterator", "--known-base", "--share", "--jump"]
+      flags = ["--tpaper", "--troot", "--tfree", "--per-iterator", "--known-base", "--no-known-base", "--share", "--jump"]
       jumpMode = has "--jump"
       args = filter (`notElem` flags) args0
   case args of
@@ -69,7 +71,8 @@ usage = die' (unlines
   [ "usage: linsyst [OPTIONS] (check|eval|run|back|trace|net|c|cnaive) FILE [OUT]"
   , "  --tpaper | --troot | --tfree   where the t nodes go (default --tpaper)"
   , "  --per-iterator                 one s stack per iterator (breaks two two)"
-  , "  --known-base                   don't save a literal base count (Section 5)"
+  , "  --no-known-base                save a literal base count too (the Section 5"
+  , "                                 known-base optimisation is on by default)"
   , "  --share                        S shares its question (Section 5) in run/back/trace"
   , "  --jump                         run with the answer-to-question jump (Mackie 1995)" ])
 
