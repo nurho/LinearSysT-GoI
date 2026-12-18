@@ -16,7 +16,8 @@ Writes to OUT:
                 {total,ddr,core}_j_minus_empty (A and B: energy per run less
                 the same version's EMPTY energy per run, same condition).
   ratios.csv    ratios of means with bootstrap 95% CIs: every version / c;
-                goi-rev / goi-jump; store / stream (and the Haskell UArray
+                goi-rev / goi-jump; goi-*-nokb / goi-* (no known-base over
+                known-base, the old default over the new); store / stream (and the Haskell UArray
                 and Vector stores / stream), per version.
   flags.csv     CV > 10%; rows flagged by run.py (throttling, idle drift,
                 a window under the minimum, energy not cut to the program's
@@ -55,6 +56,12 @@ PERF = ["cycles", "instructions", "l1d_cache", "l1d_cache_refill", "l1d_cache_wb
 COLOURS = dict(zip(V.VERSIONS, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17",
                                 "#6a4ce2", "#ec4647"]))
 MARKERS = dict(zip(V.VERSIONS, ["o", "s", "^", "D", "v", "P", "X", "*"]))
+# the GoI versions without known-base keep their sibling's hue (no ninth
+# categorical colour): their own marker and a hatch on bars tell them apart
+for _v in V.EXTRA:
+    COLOURS[_v] = COLOURS[V.goi_base(_v)]
+    MARKERS[_v] = {"goi-rev": "h", "goi-jump": "p"}[V.goi_base(_v)]
+HATCH = {v: "//" for v in V.EXTRA}
 CV_LIMIT = 0.10
 
 
@@ -236,6 +243,10 @@ def main():
         for fig in rfigs:
             if v != "c" and ck in groups:
                 ratio("vs c", key, ck, fig, v, "c")
+            if v in V.EXTRA:       # the old network over the new (known-base) one
+                nk = (script, cond, kind, item, V.goi_base(v))
+                if nk in groups:
+                    ratio("no known-base vs known-base", key, nk, fig, v, V.goi_base(v))
             if v == "goi-rev":
                 jk = (script, cond, kind, item, "goi-jump")
                 if jk in groups:
@@ -322,7 +333,7 @@ def make_plots(out, groups, S):
         if kind != "block":
             continue
         items = sorted({k[3] for k in keys if k[:3] == (script, cond, kind)}, key=item_order)
-        vs = [v for v in V.VERSIONS if any(k[:3] == (script, cond, kind) and k[4] == v for k in keys)]
+        vs = [v for v in V.ALL_VERSIONS if any(k[:3] == (script, cond, kind) and k[4] == v for k in keys)]
         for fig in ("seconds_per_run", "total_j_per_run", "ddr_j_per_run", "total_j_minus_empty"):
             if not any(S.get((script, cond, kind, i, v, fig)) for i in items for v in vs):
                 continue
@@ -338,7 +349,8 @@ def make_plots(out, groups, S):
                         ys.append(s[0])
                         es[0].append(min(s[1], s[0] * 0.999))
                         es[1].append(s[2])
-                ax.bar(xs, ys, width=bw * 0.9, color=COLOURS.get(v), label=v, yerr=es,
+                ax.bar(xs, ys, width=bw * 0.9, color=COLOURS.get(v), label=v, yerr=es, hatch=HATCH.get(v),
+                       edgecolor="#ffffff" if v in HATCH else None,
                        error_kw={"elinewidth": 0.8, "ecolor": "#191919", "capsize": 0})
             ax.set_yscale("log")
             ax.set_xticks(range(len(items)))
@@ -355,7 +367,7 @@ def make_plots(out, groups, S):
         for fig in ("total_j_per_run", "seconds_per_run", "ddr_j_per_run"):
             figo, ax = plt.subplots(figsize=(6.5, 4.2))
             any_ = False
-            for v in V.VERSIONS:
+            for v in V.ALL_VERSIONS:
                 pts = []
                 for k in keys:
                     if k[:3] == (script, cond, kind) and k[4] == v:
@@ -390,7 +402,7 @@ def make_plots(out, groups, S):
         figo, axs = plt.subplots(1, len(ks), figsize=(4.2 * len(ks), 3.8), squeeze=False, sharey=True)
         drawn = 0
         for ax, kk in zip(axs[0], ks):
-            for v in V.VERSIONS:
+            for v in V.ALL_VERSIONS:
                 pts = []
                 for k in sk:
                     b, k2 = V.parse_item(k[3])[1]
@@ -422,7 +434,7 @@ def make_plots(out, groups, S):
         items = sorted({k[3] for k in sweep}, key=item_order)
         figo, axs = plt.subplots(1, len(items), figsize=(3.8 * len(items), 3.6), squeeze=False)
         for ax, item in zip(axs[0], items):
-            for v in V.VERSIONS:
+            for v in V.ALL_VERSIONS:
                 pts = []
                 for k in sweep:
                     if k[3] == item and k[4] == v and k[1].startswith("userspace-"):
@@ -445,7 +457,7 @@ def make_plots(out, groups, S):
     st = [k for k in keys if k[2] == "steady"]
     if st:
         items = sorted({k[3] for k in st}, key=item_order)
-        vs = [v for v in V.VERSIONS if any(k[4] == v for k in st)]
+        vs = [v for v in V.ALL_VERSIONS if any(k[4] == v for k in st)]
         figo, ax = plt.subplots(figsize=(max(6, len(items) * 1.6), 4))
         bw = 0.8 / max(len(vs), 1)
         for j, v in enumerate(vs):
@@ -458,7 +470,8 @@ def make_plots(out, groups, S):
                     ys.append(s[0])
                     es[0].append(min(s[1], s[0] * 0.999))
                     es[1].append(s[2])
-            ax.bar(xs, ys, width=bw * 0.9, color=COLOURS.get(v), label=v, yerr=es,
+            ax.bar(xs, ys, width=bw * 0.9, color=COLOURS.get(v), label=v, yerr=es, hatch=HATCH.get(v),
+                       edgecolor="#ffffff" if v in HATCH else None,
                    error_kw={"elinewidth": 0.8, "ecolor": "#191919", "capsize": 0})
         ax.set_yscale("log")
         ax.set_xticks(range(len(items)))
@@ -524,7 +537,7 @@ def fill_template(out, dirs, machine, srows, S, rrows, frows, memory, plots, emp
                            key=item_order)
             rows = []
             for item in items:
-                for v in V.VERSIONS:
+                for v in V.ALL_VERSIONS:
                     if not S.get((script, cond, kind, item, v, "seconds_per_run")):
                         continue
                     base = S[(script, cond, kind, item, v, "seconds_per_run")]
@@ -557,6 +570,7 @@ def fill_template(out, dirs, machine, srows, S, rrows, frows, memory, plots, emp
 
     fills["RATIOS_C"] = rtable("vs c")
     fills["RATIOS_GOI"] = rtable("goi-rev vs goi-jump")
+    fills["RATIOS_KB"] = rtable("no known-base")
     fills["RATIOS_STORE"] = rtable("store")
     keep = ("time_max_rss_kb", "memstats.peak_token_bytes", "memstats.peak_rss_kb", "memstats.peak_records",
             "memstats.peak_arena_bytes", "writestats.total_bytes", "ghc.max_residency_bytes", "ghc.bytes_allocated",

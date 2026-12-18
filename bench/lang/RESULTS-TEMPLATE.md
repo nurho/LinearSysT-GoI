@@ -58,6 +58,13 @@ groups.
 
 {{RATIOS_GOI}}
 
+### Without known-base against with it (goi-*-nokb / goi-*)
+
+The old GoI network (`linsyst --no-known-base`) over the new default (the
+Section 5 known-base optimisation), where a run measured both.
+
+{{RATIOS_KB}}
+
 ### Store against stream (same version, same size and k)
 
 {{RATIOS_STORE}}
