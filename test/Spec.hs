@@ -8,8 +8,8 @@
 --    backwards from the answer returns to the initial question. Examples
 --    and both properties are run under every t-node placement (the
 --    paper's, the default; on every root edge; on free-variable edges),
---    with the Section 5 known-base optimisation, and with the Section 5
---    shared question at S.
+--    without the Section 5 known-base optimisation (which is in the
+--    default), and with the Section 5 shared question at S.
 -- 2c. The answer→question jump ('runJump', linsyst run --jump) gives the
 --    evaluator's result on every example and in QuickCheck, under every
 --    configuration, and takes exactly (ordinary jumps − steps on answer
@@ -133,7 +133,7 @@ variants =
   [ ("", defaultOptions, defaultConfig)
   , (", --troot", defaultOptions { optPlacement = TRoot }, defaultConfig)
   , (", --tfree", defaultOptions { optPlacement = TFree }, defaultConfig)
-  , (", --known-base", defaultOptions { optKnownBase = True }, defaultConfig)
+  , (", --no-known-base", defaultOptions { optKnownBase = False }, defaultConfig)
   , (", --share", defaultOptions, Config True) ]
 
 -- 2c. The jump machine -----------------------------------------------------------
@@ -198,10 +198,15 @@ paperNets ref = do
                        , let (a, p) = target net (k, 1)
                        , IM.lookup a (netNodes net) == Just KMux, p == 0 ]
   expect ref "mult: the step's t node is on its root edge (p. 8)" (stepRootTags d == 1 && stepRootTags tf == 0)
+  -- Section 5's known-base optimisation is the default: two two's literal
+  -- base counts give KTagK nodes, and --no-known-base gives plain t nodes
+  let kNodes o = length [ () | KTagK _ _ <- IM.elems (netNodes (compileOpts o (prog (defs ++ "two two (\\x. S x) 0")))) ]
+  expect ref "known base is the default: two two has KTagK nodes" (optKnownBase d && kNodes d > 0)
+  expect ref "--no-known-base: two two has no KTagK node" (kNodes d { optKnownBase = False } == 0)
   -- README decision 3: one stack per iterator breaks two two, unless the
   -- base count is known (Section 5), as it is in all of the paper's examples
   let twotwo o = fmap fst (runNat fuel (compileOpts o (prog (defs ++ "two two (\\x. S x) 0"))))
-      perIt = d { optPerIterator = True }
+      perIt = d { optPerIterator = True, optKnownBase = False }
   expect ref "one stack per iterator: two two gets stuck" (either (const True) (const False) (twotwo perIt))
   expect ref "one stack per iterator and known base: two two = 4" (twotwo perIt { optKnownBase = True } == Right 4)
   expect ref "one stack per iterator and known base, --tfree: two two = 4"
@@ -567,7 +572,8 @@ stepWrites k p tok = case (k, p) of
     size (IPair _ _) = 2
 
 -- | Compile each example with -DWRITESTATS -DMEMSTATS -DSTACKSPLIT, under
--- every placement and with the known-base optimisation, and compare with
+-- every placement (with the known-base optimisation, the default) and
+-- without known-base, and compare with
 -- the Haskell machine: the result, the write counts (summed over its
 -- trace) and the peak entries of i and s together. With -DSHARE_SUCC
 -- -DCOUNT, compare the result, the jumps (the C also counts the first jump

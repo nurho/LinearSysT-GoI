@@ -320,15 +320,25 @@ it.
 > the same—a single stack location is all that is needed. This can be
 > identified statically." (p. 11)
 
-**Not implemented** (a **gap**). Going into the base, the top of i is
-always the bare number n, the iteration count (z′* turns (n, 0) into n).
-So a t node on the base side of an iterator whose count is a literal saves
-the same value every time.
+**Implemented, and the default** (since December 2026; `Net.KTagK`,
+`optKnownBase`). At the audit it was a **gap**; it then became an option
+(`--known-base`, §9 item 3), and it is now on unless `--no-known-base` is
+given. The C backend follows, since it compiles the network: there is no
+`-D` flag.
 
-This matters for comparing with the paper's table. In `two4`, 65,535 of the
-65,554 entries of s at its peak are this bare count, in one t node's stack
-(`s7`). The next-largest stack holds 16 entries, which is the paper's
-i = 16.
+Going into the base, the top of i is always the bare number n, the
+iteration count (z′* turns (n, 0) into n). So a t node on the base side of
+an iterator whose count is a literal saves the same value every time; with
+the optimisation it drops n on the way out and puts n back on the way in.
+
+This matters for comparing with the paper's table. Without it, in `two4`
+65,535 of the 65,554 entries of s at its peak are this bare count, in one
+t node's stack (`s7`), and the next-largest stack holds 16 entries, the
+paper's i = 16. With it (the default) the largest stack is those 16
+entries. Ackermann is unaffected: none of its iterators with a literal
+count has a t node on its base, and its generated C is byte-identical
+either way. `docs/known-base-default.md` gives the old and new figures for
+every program in `bench/`.
 
 ### 6.4 "Other little improvements"
 
@@ -448,15 +458,15 @@ it changed.
 | T(·) for x, n, S, λ, app, pair, let | p. 8 | exact | app's orientation fixed by the p. 9 trace |
 | T(iter): I, c, c′, m | p. 8 | exact | wiring fixed by the p. 9 trace |
 | T(iter): t placement | p. 8 figure, p. 9, Fig. 2 | exact (choice where closed) | was a deviation: the default is now root edges with none on a closed step or base (`--tpaper`); `--tfree` and `--troot` remain |
-| T(iter): t index | p. 9 | deviation (option for the paper's) | `--per-iterator` gives the paper's; it breaks `two two`, and with `--known-base` it breaks on a computed count |
+| T(iter): t index | p. 9 | deviation (option for the paper's) | `--per-iterator` gives the paper's; without known-base (`--no-known-base`) it breaks `two two`, and with known-base (the default) it breaks on a computed count |
 | code generation | §5, p. 11 | exact (structure) | C instead of assembly (choice) |
 | d split into numbers and question bits | §5, p. 10 | choice | one stack; heights unchanged |
 | shared question at S | §5, p. 11 | exact (option) | `-DSHARE_SUCC` in C; was a gap in Haskell, now `--share`, and the two agree on jumps, m and d |
-| known base value | §5, p. 11 | exact (option) | was a gap; now `--known-base` (Haskell and C); gives `two4`'s i = 16 |
+| known base value | §5, p. 11 | exact, default | was a gap, then an option; the default since December 2026 (Haskell and C), `--no-known-base` turns it off; gives `two4`'s i = 16 |
 | β-reduction (Fig. 2) and "little improvements" | p. 10, p. 11 | not done | worth 48 jumps on ack |
 | answer→question jump | 1995 §5; 1994 §6.4.3; 2017 p. 12 | exact (option) | was a gap; now `linsyst run --jump` and `-DJUMP`, see `docs/jump.md` |
 | §5 table, d | p. 11 | matches | all four rows |
-| §5 table, i | p. 11 | matches as "largest s stack" | two4 with `--known-base` (16) |
+| §5 table, i | p. 11 | matches as "largest s stack" | two4 with known-base, the default (16) |
 | §5 table, jumps | p. 11 | does not match | 1.2× to 48,000× |
 
 ## 9. Changes made after the audit
@@ -465,7 +475,8 @@ Each change is in the Haskell machine and the C backend, with tests that
 would have caught the problem. After them, `cabal test` passes. That
 includes the two §3 trace tests and QuickCheck (1000 programs for each
 property under each of five configurations: the default, `--troot`,
-`--tfree`, `--known-base` and `--share`).
+`--tfree`, `--known-base` and `--share`; since item 7, `--no-known-base`
+in place of `--known-base`).
 
 1. **The default placement is now the paper's** (`Net.TPaper`,
    `linsyst --tpaper`). t nodes go on the root edges of the step and base,
@@ -510,6 +521,12 @@ property under each of five configurations: the default, `--troot`,
    With the shared question, `ack 3 3` takes 21,692 jumps instead of
    227,640M, and `two4` takes 56.1M instead of 112.2M. The paper's 4.7M and
    92M lie between the two machines.
+7. **Known-base is the default** (December 2026, after the FPR2 report,
+   which used the tag `fpr2-2026` and the old default). `--no-known-base`
+   gives the old network. The QuickCheck and example configurations are now
+   the default (with known-base), `--troot`, `--tfree`, `--no-known-base`
+   and `--share`. Only the Church programs change: jumps are the same, the
+   peak token and the largest s stack fall (`docs/known-base-default.md`).
 
 Not changed:
 

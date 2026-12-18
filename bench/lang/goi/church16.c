@@ -372,10 +372,10 @@ n13_1: /* t0, leaving the iterator */
   SPUSH(0); { TICK(); goto n6_2; }
 n13_0: /* t0, entering the iterator */
   SPOP(0); { TICK(); goto n11_0; }
-n14_1: /* t1, leaving the iterator */
-  SPUSH(1); { TICK(); goto n7_2; }
-n14_0: /* t1, entering the iterator */
-  SPOP(1); { TICK(); goto n10_2; }
+n14_1: /* t1, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n7_2; }
+n14_0: /* t1, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n10_2; }
 n15_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n16_0; } else { TICK(); goto n22_0; }
 n15_1: MPUSH(L); { TICK(); goto n5_2; }
@@ -422,10 +422,10 @@ n22_1: /* t2, leaving the iterator */
   SPUSH(2); { TICK(); goto n15_2; }
 n22_0: /* t2, entering the iterator */
   SPOP(2); { TICK(); goto n20_0; }
-n23_1: /* t3, leaving the iterator */
-  SPUSH(3); { TICK(); goto n16_2; }
-n23_0: /* t3, entering the iterator */
-  SPOP(3); { TICK(); goto n19_2; }
+n23_1: /* t3, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n16_2; }
+n23_0: /* t3, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n19_2; }
 n24_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n25_0; } else { TICK(); goto n31_0; }
 n24_1: MPUSH(L); { TICK(); goto n4_2; }
@@ -472,10 +472,10 @@ n31_1: /* t4, leaving the iterator */
   SPUSH(4); { TICK(); goto n24_2; }
 n31_0: /* t4, entering the iterator */
   SPOP(4); { TICK(); goto n29_0; }
-n32_1: /* t5, leaving the iterator */
-  SPUSH(5); { TICK(); goto n25_2; }
-n32_0: /* t5, entering the iterator */
-  SPOP(5); { TICK(); goto n28_2; }
+n32_1: /* t5, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n25_2; }
+n32_0: /* t5, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n28_2; }
 n33_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n34_0; } else { TICK(); goto n40_0; }
 n33_1: MPUSH(L); { TICK(); goto n3_2; }
@@ -522,10 +522,10 @@ n40_1: /* t6, leaving the iterator */
   SPUSH(6); { TICK(); goto n33_2; }
 n40_0: /* t6, entering the iterator */
   SPOP(6); { TICK(); goto n38_0; }
-n41_1: /* t7, leaving the iterator */
-  SPUSH(7); { TICK(); goto n34_2; }
-n41_0: /* t7, entering the iterator */
-  SPOP(7); { TICK(); goto n37_2; }
+n41_1: /* t7, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n34_2; }
+n41_0: /* t7, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n37_2; }
 n42_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n43_0; } else { TICK(); goto n43_1; }
 n42_1: MPUSH(L); { TICK(); goto n2_2; }

@@ -4,9 +4,15 @@ and run.py.
 
 Versions
     goi-rev    the token machine (Mackie 2017) as generated C, the paper's
-               network (linsyst --tpaper) with the Section 5 shared question
-               at S: cc -O2 -DSHARE_SUCC
+               network (linsyst --tpaper, with the Section 5 known-base
+               optimisation, the default since December 2026) and the
+               Section 5 shared question at S: cc -O2 -DSHARE_SUCC
+               (bench/lang/goi/)
     goi-jump   the same with the answer->question jump: -DSHARE_SUCC -DJUMP
+    goi-rev-nokb, goi-jump-nokb
+               the same two from linsyst --no-known-base (bench/lang/goi-nokb/),
+               the default before December 2026; not in VERSIONS, so a run
+               includes them only when --versions names them
     c          bench/lang/c/lang.c, cc -O2
     haskell    bench/lang/haskell/Lang.hs, ghc -O2 (-DHAVE_VECTOR if the
                vector package is installed)
@@ -32,8 +38,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build")
 
 VERSIONS = ["goi-rev", "goi-jump", "c", "haskell", "python", "pypy", "java", "rust"]
-GOI = ("goi-rev", "goi-jump")
+# the GoI versions without the known-base optimisation: only when asked for
+EXTRA = ["goi-rev-nokb", "goi-jump-nokb"]
+ALL_VERSIONS = VERSIONS + EXTRA
+GOI = ("goi-rev", "goi-jump") + tuple(EXTRA)
 CONVENTIONAL = [v for v in VERSIONS if v not in GOI]
+
+
+def goi_base(version):
+    """'goi-jump-nokb' -> 'goi-jump': the machine a GoI version runs."""
+    return version[:-len("-nokb")] if version.endswith("-nokb") else version
 SENTINEL = "999999937"   # the input N in goi/ack2.c.in and goi/ack3.c.in
 CC = os.environ.get("CC", "cc")
 
@@ -110,9 +124,11 @@ def haskell_vector():
 
 def available(version):
     """(True, '') or (False, reason)."""
+    if version not in ALL_VERSIONS:
+        return False, "unknown version (known: %s)" % ", ".join(ALL_VERSIONS)
     need = {"goi-rev": [CC], "goi-jump": [CC], "c": [CC], "haskell": ["ghc"],
             "python": ["python3"], "pypy": ["pypy3"], "java": ["javac", "java"],
-            "rust": ["rustc"]}[version]
+            "rust": ["rustc"]}[goi_base(version)]
     missing = [c for c in need if not have(c)]
     return (not missing, "not installed: " + " ".join(missing) if missing else "")
 
@@ -140,27 +156,40 @@ def sh(cmd, **kw):
         raise RuntimeError("build failed: %s\n%s%s" % (" ".join(cmd), r.stdout, r.stderr[-3000:]))
 
 
+def compile_to(cmd, out):
+    """Run a compiler command whose output is out (cmd has "-o", out) into a
+    new file, then rename it over out. Overwriting a binary in place fails
+    with "text file busy" on Linux while an old copy still runs, and on macOS
+    the kernel may kill the new one (exit 137) for its cached code signature."""
+    tmp = out + ".new"
+    sh([tmp if x == out else x for x in cmd])
+    os.replace(tmp, out)
+
+
 def build(version):
     """Build a conventional version once (the GoI ones are built per item by
     goi_binary). Returns the build directory."""
     d = os.path.join(BUILD, version)
     os.makedirs(d, exist_ok=True)
     if version == "c":
-        sh([CC, "-O2", "-o", os.path.join(d, "lang"), os.path.join(HERE, "c", "lang.c"), "-lpthread"])
+        compile_to([CC, "-O2", "-o", os.path.join(d, "lang"), os.path.join(HERE, "c", "lang.c"), "-lpthread"],
+                   os.path.join(d, "lang"))
     elif version == "haskell":
         flags = ["-DHAVE_VECTOR"] if haskell_vector() else []
-        sh(["ghc", "-O2", "-rtsopts"] + flags + ["-outputdir", os.path.join(d, "obj"),
-            "-o", os.path.join(d, "lang"), os.path.join(HERE, "haskell", "Lang.hs")])
+        compile_to(["ghc", "-O2", "-rtsopts"] + flags + ["-outputdir", os.path.join(d, "obj"),
+                    "-o", os.path.join(d, "lang"), os.path.join(HERE, "haskell", "Lang.hs")], os.path.join(d, "lang"))
     elif version == "java":
         sh(["javac", "-d", d, os.path.join(HERE, "java", "Lang.java")])
     elif version == "rust":
-        sh(["rustc", "-C", "opt-level=3", "-o", os.path.join(d, "lang"), os.path.join(HERE, "rust", "lang.rs")])
+        compile_to(["rustc", "-C", "opt-level=3", "-o", os.path.join(d, "lang"), os.path.join(HERE, "rust", "lang.rs")],
+                   os.path.join(d, "lang"))
     return d
 
 
-def goi_source(prog, args):
-    """The GoI C for an item (the ack templates with the input filled in)."""
-    g = os.path.join(HERE, "goi")
+def goi_source(prog, args, version="goi-rev"):
+    """The GoI C for an item (the ack templates with the input filled in):
+    from goi/, or goi-nokb/ for the -nokb versions."""
+    g = os.path.join(HERE, "goi-nokb" if version.endswith("-nokb") else "goi")
     if prog == "ack":
         m, n = args
         if m not in (2, 3):
@@ -179,6 +208,7 @@ def goi_source(prog, args):
 def goi_flags(version, prog, args):
     """-D flags: the machine, and stack sizes big enough for the input."""
     flags = ["-DSHARE_SUCC", "-DSTEADY"]
+    version = goi_base(version)
     if version == "goi-jump":
         flags.append("-DJUMP")
     if prog == "church":
@@ -201,7 +231,7 @@ def goi_binary(version, prog, args, extra=()):
     tag = re.sub(r"[^A-Za-z0-9]+", "_", " ".join(extra)).strip("_")
     exe = os.path.join(d, item_name(prog, args) + ("." + tag if tag else ""))
     src = exe + ".c"
-    text = goi_source(prog, args)
+    text = goi_source(prog, args, version)
     stamp = " ".join(flags)
     if os.path.exists(exe) and os.path.exists(src + ".flags"):
         with open(src + ".flags") as f, open(src) as g:
@@ -209,7 +239,7 @@ def goi_binary(version, prog, args, extra=()):
                 return exe
     with open(src, "w") as f:
         f.write(text)
-    sh([CC, "-O2"] + flags + ["-o", exe, src])
+    compile_to([CC, "-O2"] + flags + ["-o", exe, src], exe)
     with open(src + ".flags", "w") as f:
         f.write(stamp)
     return exe

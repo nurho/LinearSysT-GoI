@@ -46,11 +46,12 @@
 --
 --       'Options' also chooses one stack per t node (the default, see
 --       above) or one per iterator as in the paper ('optPerIterator'), and
---       the known-base optimisation of Section 5 ('optKnownBase'): a t node
---       on the base side of an iterator whose count is a literal n does not
---       save the top of i, which is always the bare count n there; it is a
---       'KTagK' node that drops n on the way out and puts n back on the way
---       in.
+--       the known-base optimisation of Section 5 ('optKnownBase', on by
+--       default since December 2026; @--no-known-base@ turns it off): a t
+--       node on the base side of an iterator whose count is a literal n does
+--       not save the top of i, which is always the bare count n there; it is
+--       a 'KTagK' node that drops n on the way out and puts n back on the
+--       way in.
 module Net
   ( Kind (..)
   , Port
@@ -146,10 +147,11 @@ data Options = Options
   } deriving (Eq, Show)
 
 -- | The configuration closest to the paper that is correct: root
--- placement without t nodes on closed terms, one stack per t node, no
--- optimisations.
+-- placement without t nodes on closed terms, one stack per t node, and the
+-- paper's Section 5 known-base optimisation (the default since December
+-- 2026; before, it was off).
 defaultOptions :: Options
-defaultOptions = Options TPaper False False
+defaultOptions = Options TPaper False True
 
 -- | Compile a closed, linear term (check it with "Check" first).
 compile :: Term -> Net
