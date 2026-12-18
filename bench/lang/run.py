@@ -107,6 +107,10 @@ CAL_LIMIT = {("goi-rev", "ack3"): (3, "ack 3 4 on the reversible machine is far 
 # calibration points measured whatever the prediction says (with --max-run as
 # the timeout): the reversible machine's ack 3 3, one of the paper's programs
 FORCE_CAL = {("goi-rev", "ack3"): 3}
+# the -nokb versions (old network, no known-base) share these limits
+for _d in (INFEASIBLE, MEMORY_INFEASIBLE, CAL_LIMIT, FORCE_CAL):
+    for (_v, _k), _r in list(_d.items()):
+        _d.setdefault((_v + "-nokb", _k), _r)
 
 
 def ack2_grid():
@@ -559,7 +563,7 @@ class H:
         self.versions = [v for v in self.versions if v not in skipped]
         os.makedirs(V.BUILD, exist_ok=True)
         self.blockrun = os.path.join(V.BUILD, "blockrun")
-        V.sh([V.CC, "-O2", "-o", self.blockrun, os.path.join(HERE, "blockrun.c")])
+        V.compile_to([V.CC, "-O2", "-o", self.blockrun, os.path.join(HERE, "blockrun.c")], self.blockrun)
         # /usr/bin/time
         self.time_style = None
         if os.path.exists("/usr/bin/time"):
@@ -787,7 +791,13 @@ class H:
         done = self.done_keys()
         pend = [(r, i) for r, i in job["order"] if self.key(job["name"], r, job["units"][i]) not in done]
         run_s = sum(self.predicted(job["units"][i], job["kind"]) + self.a.gap for _, i in pend)
-        batches = max(1, math.ceil(run_s / (self.a.batch_minutes * 60))) if pend else 0
+        # count batches the way execute() forms them: close one at --batch-minutes
+        batches, acc = 0, 0.0
+        for _, i in pend:
+            acc += self.predicted(job["units"][i], job["kind"]) + self.a.gap
+            if acc >= self.a.batch_minutes * 60:
+                batches, acc = batches + 1, 0.0
+        batches += 1 if acc > 0 else 0
         over = batches * 2 * (self.a.settle + self.a.idle + 5) if self.energy else batches * 5
         return run_s + over, len(pend), batches
 
@@ -927,6 +937,40 @@ class H:
 
     # --- planning experiment A: pilots ---------------------------------------------
 
+    def predict_time(self, version, item):
+        """(seconds per run, how) for an item from --predict-from result
+        directories: the measured mean if the item was measured, else
+        extrapolated from the two largest inputs below it (the same program
+        with the last argument smaller), geometrically. None if no data."""
+        if not self.a.predict_from:
+            return None
+        if not hasattr(self, "_known"):
+            self._known = {}
+            for d in self.a.predict_from.split(","):
+                path = os.path.join(d, "runs.csv")
+                if not os.path.exists(path):
+                    raise Stop("--predict-from: no runs.csv in " + d)
+                for r in csv.DictReader(open(path)):
+                    if r["status"] == "ok" and r.get("seconds_per_run"):
+                        self._known.setdefault((r["version"], r["item"]), []).append(float(r["seconds_per_run"]))
+        if (version, item) in self._known:
+            xs = self._known[(version, item)]
+            return sum(xs) / len(xs), "measured mean of %d" % len(xs)
+        parts = item.rsplit("-", 1)
+        if len(parts) != 2 or not parts[1].isdigit():
+            return None
+        stem, n = parts[0], int(parts[1])
+        below = sorted(int(i.rsplit("-", 1)[1]) for v, i in self._known
+                       if v == version and i.rsplit("-", 1)[0] == stem and i.rsplit("-", 1)[1].isdigit()
+                       and int(i.rsplit("-", 1)[1]) < n)
+        if len(below) < 2:
+            return None
+        n0, n1 = below[-2], below[-1]
+        t0 = sum(self._known[(version, "%s-%d" % (stem, n0))]) / len(self._known[(version, "%s-%d" % (stem, n0))])
+        t1 = sum(self._known[(version, "%s-%d" % (stem, n1))]) / len(self._known[(version, "%s-%d" % (stem, n1))])
+        g = (t1 / t0) ** (1.0 / (n1 - n0))
+        return t1 * g ** (n - n1), "x%.2f per step from %s-%d..%d" % (g, stem, n0, n1)
+
     def plan_blocks(self, name, cond, items):
         """Pilot every version of every item; choose N; drop the items whose
         slowest block would not fit --block-budget. Returns the units."""
@@ -948,6 +992,15 @@ class H:
                 if (v, item) in INFEASIBLE:
                     t[v], why[v] = None, INFEASIBLE[(v, item)]
                     continue
+                if a.fixed_n:
+                    # no pilot: the time per run is predicted from earlier
+                    # results (--predict-from); blockrun still checks every answer
+                    p = self.predict_time(v, item)
+                    if p is not None:
+                        t[v] = p[0]
+                        why[v] = "predicted: " + p[1]
+                        self.log("  %-9s %-14s predicted %.0f s per run (%s)" % (v, item, p[0], p[1]))
+                        continue
                 if prog.startswith(("store", "stream")):
                     prev = slow_series.get((prog, args[1], v))
                     if prev is not None and prev * 4 * 0.8 > a.block_budget:
@@ -974,10 +1027,15 @@ class H:
             if prog.startswith(("store", "stream")):
                 want = answers.get((args[0], args[1]), (None,))[0]
             rec = {"item": item, "times": t, "why": why, "expected": want}
+            if a.fixed_n:
+                rec["fixed_n"] = a.fixed_n
             if len(ok) < len(t):
                 rec["status"] = "to B: " + "; ".join("%s %s" % (v, why[v]) for v in t if t[v] is None)
             else:
-                n = nice_ceil(a.target / min(ok.values()))
+                n = a.fixed_n or nice_ceil(a.target / min(ok.values()))
+                if a.fixed_n and n * min(ok.values()) < a.target:
+                    self.log("  WARNING: --fixed-n %d: the fastest block of %s lasts %.2g s, under %g s"
+                             % (n, item, n * min(ok.values()), a.target))
                 slow = max(ok, key=ok.get)
                 rec.update(n=n, fastest=min(ok, key=ok.get), slowest=slow, slowest_block_s=n * ok[slow])
                 if n * ok[slow] > a.block_budget:
@@ -995,6 +1053,8 @@ class H:
                                            rec["n"], rec["fastest"], ok[rec["fastest"]], rec["slowest"],
                                            rec["slowest_block_s"])))
         self.plan.setdefault("pilots", {})[name] = info
+        if a.fixed_n:
+            self.plan.setdefault("predicted_from", {})[name] = a.predict_from
         self.plan.setdefault("excluded", {})[name] = excluded
         self.save_plan()
         return units
@@ -1334,6 +1394,9 @@ def script_memory(h):
                                      for p in ("store", "stream", "store-uarray", "store-vector")])
     cal = load_calibration(h, need=False)
     per_version = {}
+    if a.items:     # only the items named, without the calibrated B inputs
+        items = [i.strip() for i in a.items.split(",") if i.strip()]
+        cal = None
     if cal:
         for fam, fc in cal["families"].items():
             for v, ent in fc.items():
@@ -1363,10 +1426,10 @@ def script_memory(h):
         env = dict(os.environ)
         td = tempfile.mkdtemp(prefix="langmem-")
         tool = "rss"
-        if v == "goi-rev":
+        if V.goi_base(v) == "goi-rev":
             cmd = V.command(v, prog, args, extra=("-DMEMSTATS", "-DSTACKSPLIT", "-DWRITESTATS"))
             tool = "MEMSTATS+STACKSPLIT+WRITESTATS"
-        elif v == "goi-jump":
+        elif V.goi_base(v) == "goi-jump":
             cmd = V.command(v, prog, args, extra=("-DMEMSTATS", "-DWRITESTATS"))
             tool = "MEMSTATS+WRITESTATS (records, arena)"
         elif v == "haskell":
@@ -1477,7 +1540,12 @@ def main():
                     help="A: an item is in A only if its slowest version's block takes at most this (s); "
                          "the default lets one block and its idles fit one 45-minute invocation")
     ap.add_argument("--min-run", type=float, default=3.0, help="B: no single run shorter than this (s)")
-    ap.add_argument("--items", help="A: only these items (comma-separated, e.g. empty,ack-3-2)")
+    ap.add_argument("--fixed-n", type=int, default=0,
+                    help="A: use this N for every item and skip the timing pilots; the time per run, for the "
+                         "estimate, budget and timeouts, comes from --predict-from (a pilot runs where it has no data)")
+    ap.add_argument("--predict-from", help="A with --fixed-n: comma-separated result directories whose runs.csv "
+                                           "give the time per run (extrapolated to larger inputs)")
+    ap.add_argument("--items", help="A and memory: only these items (comma-separated, e.g. empty,ack-3-2)")
     ap.add_argument("--max-run", type=float, default=120.0, help="B: no single run longer than this (s)")
     ap.add_argument("--cal-cap", type=float, default=90.0, help="calibrate: never start a run predicted past this")
     ap.add_argument("--calibration", help="calibration file (default bench/lang/calibration.json)")
