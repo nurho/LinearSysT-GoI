@@ -156,21 +156,33 @@ def sh(cmd, **kw):
         raise RuntimeError("build failed: %s\n%s%s" % (" ".join(cmd), r.stdout, r.stderr[-3000:]))
 
 
+def compile_to(cmd, out):
+    """Run a compiler command whose output is out (cmd has "-o", out) into a
+    new file, then rename it over out. Overwriting a binary in place fails
+    with "text file busy" on Linux while an old copy still runs, and on macOS
+    the kernel may kill the new one (exit 137) for its cached code signature."""
+    tmp = out + ".new"
+    sh([tmp if x == out else x for x in cmd])
+    os.replace(tmp, out)
+
+
 def build(version):
     """Build a conventional version once (the GoI ones are built per item by
     goi_binary). Returns the build directory."""
     d = os.path.join(BUILD, version)
     os.makedirs(d, exist_ok=True)
     if version == "c":
-        sh([CC, "-O2", "-o", os.path.join(d, "lang"), os.path.join(HERE, "c", "lang.c"), "-lpthread"])
+        compile_to([CC, "-O2", "-o", os.path.join(d, "lang"), os.path.join(HERE, "c", "lang.c"), "-lpthread"],
+                   os.path.join(d, "lang"))
     elif version == "haskell":
         flags = ["-DHAVE_VECTOR"] if haskell_vector() else []
-        sh(["ghc", "-O2", "-rtsopts"] + flags + ["-outputdir", os.path.join(d, "obj"),
-            "-o", os.path.join(d, "lang"), os.path.join(HERE, "haskell", "Lang.hs")])
+        compile_to(["ghc", "-O2", "-rtsopts"] + flags + ["-outputdir", os.path.join(d, "obj"),
+                    "-o", os.path.join(d, "lang"), os.path.join(HERE, "haskell", "Lang.hs")], os.path.join(d, "lang"))
     elif version == "java":
         sh(["javac", "-d", d, os.path.join(HERE, "java", "Lang.java")])
     elif version == "rust":
-        sh(["rustc", "-C", "opt-level=3", "-o", os.path.join(d, "lang"), os.path.join(HERE, "rust", "lang.rs")])
+        compile_to(["rustc", "-C", "opt-level=3", "-o", os.path.join(d, "lang"), os.path.join(HERE, "rust", "lang.rs")],
+                   os.path.join(d, "lang"))
     return d
 
 
@@ -227,7 +239,7 @@ def goi_binary(version, prog, args, extra=()):
                 return exe
     with open(src, "w") as f:
         f.write(text)
-    sh([CC, "-O2"] + flags + ["-o", exe, src])
+    compile_to([CC, "-O2"] + flags + ["-o", exe, src], exe)
     with open(src + ".flags", "w") as f:
         f.write(stamp)
     return exe
