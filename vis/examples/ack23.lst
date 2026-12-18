@@ -1,0 +1,6 @@
+-- Ackermann: the reversible machine walks every answer back; the leaping machine leaps
+add  = \m n. iter m (\x. S x) n;
+mult = \m n. iter m (add n) 0;
+two  = \f x. iter 2 f x;
+ack  = \m n. (iter m (\g u. iter (S u) g 1) (\x. S x)) n;
+ack 2 3

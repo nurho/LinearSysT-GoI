@@ -1,0 +1,2 @@
+-- Mackie 2017, Section 3: the second trace
+iter 2 (\x. S x) 3

@@ -1,0 +1,2 @@
+-- Mackie 2017, Section 3: the first trace
+(\x. S x) 3
