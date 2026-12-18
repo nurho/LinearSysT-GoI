@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>linsyst: the GoI token machine</title>
+</head>
+<body>
+<header class="toolbar">
+  <strong class="brand">GoI token machine</strong>
+  <label>Program <select id="example"></select></label>
+  <span class="seg" id="modes">
+    <button data-mode="rev" title="The reversible machine: every answer walks back along the path its question took">Reversible</button>
+    <button data-mode="leap" title="The leaping machine: an answer leaps straight back to the node that asked the question">Leaping</button>
+    <button data-mode="side" title="Both machines, linked: the leaping machine leaps while the reversible machine walks back">Both</button>
+  </span>
+  <label title="Show the ports' names (• principal, l and r, K A S, K R B)"><input type="checkbox" id="portnames" checked> port names</label>
+  <label title="Larger type for presenting (key T)"><input type="checkbox" id="large"> large</label>
+  <button id="legend-btn" class="small">Legend</button>
+  <span id="example-note" class="example-note"></span>
+</header>
+<main id="panes"></main>
+<section class="source" id="source"></section>
+<footer class="controls">
+  <button id="first" title="First jump (Home)">|◀</button>
+  <button id="back" title="Step back one jump (←)">◀</button>
+  <button id="play" title="Play or pause (space)">▶</button>
+  <button id="fwd" title="Step forward one jump (→)">▶</button>
+  <button id="last" title="Last jump (End)">▶|</button>
+  <button id="prev-ev" title="Back to the previous question or answer (shift ←)">◀ Q/A</button>
+  <button id="next-ev" title="On to the next question or answer (shift →)">Q/A ▶</button>
+  <label class="speed" title="Jumps per second">speed <input type="range" id="speed" min="0" max="100" value="30"> <span id="speed-val"></span></label>
+  <input type="range" id="scrub" min="0" max="0" value="0" title="Scrub through the run">
+  <label title="Go to a jump">jump <input type="number" id="goto" min="0" value="0"></label>
+  <span id="pos" class="pos"></span>
+</footer>
+<div id="legend" class="legend hidden"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
