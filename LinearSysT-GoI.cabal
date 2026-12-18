@@ -34,4 +34,6 @@ test-suite spec
     type:             exitcode-stdio-1.0
     hs-source-dirs:   test
     main-is:          Spec.hs
-    build-depends:    LinearSysT-GoI, QuickCheck >=2.14, directory, process
+    other-modules:    ExportSpec
+    build-depends:    LinearSysT-GoI, QuickCheck >=2.14, directory, process,
+                      aeson, bytestring, scientific, text, vector

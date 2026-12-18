@@ -24,6 +24,11 @@
 -- 5c. The C's -DJUMP agrees with 'runJump': result, jumps, answer jumps, peak
 --    records, peak m and d, and the peak token, with and without
 --    -DSHARE_SUCC, under every network option.
+-- 7. The JSON export for the visualiser (ExportSpec): replaying an exported
+--    trace forwards and backwards gives the machine's tokens, final token,
+--    result and step count, for both machines, on the examples and in
+--    QuickCheck, under every configuration; the machine's backward run
+--    visits the trace in reverse; the net export decodes to the network.
 -- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
 --    program in examples/, the example list above, and several hundred
 --    random programs from the QuickCheck generator (also needs cc).
@@ -33,7 +38,7 @@ import Control.Exception (IOException, try)
 import Control.Monad.State.Strict
 import Data.IORef
 import qualified Data.IntMap.Strict as IM
-import Data.List (isSuffixOf, sort, sortOn)
+import Data.List (isSuffixOf, nub, sort, sortOn)
 import System.Directory (getTemporaryDirectory, listDirectory, removeFile)
 import System.Exit (ExitCode (..), exitFailure)
 import System.Process (readProcessWithExitCode)
@@ -41,6 +46,7 @@ import Test.QuickCheck
 
 import CGen
 import CNaive
+import ExportSpec
 import Check
 import Eval
 import Machine
@@ -726,6 +732,54 @@ naiveTests ref = do
           forM_ (take 3 (sortOn (\(n, _, _) -> length n) bad)) $ \(n, want, got) ->
             putStrLn ("        " ++ n ++ "\n          evaluator " ++ want ++ ", naive C " ++ got)
 
+-- 7. The export for the visualiser ------------------------------------------------
+
+-- | The programs the export is checked on: the paper's two Section 3
+-- traces, the example list and the small example files. Traces longer
+-- than the cap are checked up to it.
+exportPrograms :: IO [(String, Term)]
+exportPrograms = do
+  files <- forM ["succ3", "add", "iter-add", "mult", "pairs", "empty", "ack2-3", "ack3-2", "ack3-3", "ack2-24"] $ \f -> do
+    src <- readFile ("examples/" ++ f ++ ".lst")
+    pure (f ++ ".lst", either error id (parseProgram f src))
+  pure ([ (p, prog p) | p <- ["(\\x. S x) 3", "iter 2 (\\x. S x) 3"] ]
+        ++ [ (src, prog (defs ++ src)) | (src, _) <- exampleList ] ++ files)
+
+exportTests :: Failures -> IO ()
+exportTests ref = do
+  progs <- exportPrograms
+  forM_ variants $ \(tag, o, cfg) -> do
+    putStrLn ("Export for the visualiser" ++ tag)
+    forM_ progs $ \(name, t) -> do
+      case checkTraces (TraceCheck o cfg 300000 fuel) t of
+        Right notes -> expect ref (name ++ ": traces replay to the machine's runs"
+                                   ++ concatMap ("; " ++) notes) True
+        Left e -> expect ref (name ++ ": " ++ e) False
+      let n = checkNet o t
+      expect ref (name ++ ": the net export" ++ either (" " ++) (const "") n) (n == Right ())
+  putStrLn "Export: the paper's Section 3 traces, from the exported trace"
+  let t1 = fmap (map (\(_, tok) -> (tokM tok, tokD tok))) (exportedTokens defaultConfig (compile (prog "(\\x. S x) 3")))
+      net2 = compile (prog "iter 2 (\\x. S x) 3")
+      t2 = fmap (\xs -> [ (tokI tok, tokD tok) | ((nd, _), tok) <- xs, IM.lookup nd (netNodes net2) /= Just KMux ])
+                (exportedTokens defaultConfig net2)
+  expect ref "(\\x. S x) 3: the exported trace is the trace in Section 3" (t1 == Right trace1)
+  expect ref "iter 2 (\\x. S x) 3: the exported trace is the trace in Section 3" (t2 == Right trace2)
+  let names = map ruleName (allRules 4)
+  expect ref "every rule has its own name" (nub names == names)
+
+prop_export :: Options -> Config -> Property
+prop_export o cfg = forAllShrink genProgram shrinkTerm $ \t ->
+  case evalNat t of
+    Left e -> counterexample e False
+    Right n | n > 200 -> discard
+    Right _ -> case runNatWith cfg 2000000 (compileOpts o t) of
+      Left _ -> discard
+      Right _ -> counterexample (pretty t) $
+        case (checkTraces (TraceCheck o cfg 20000 2000000) t, checkNet o t) of
+          (Right notes, Right ()) -> classify (not (null notes)) "trace longer than 20000 steps: checked up to there" True
+          (Left e, _) -> counterexample e False
+          (_, Left e) -> counterexample e False
+
 main :: IO ()
 main = do
   ref <- newIORef 0
@@ -738,6 +792,7 @@ main = do
   cWriteStats ref
   cJump ref
   naiveTests ref
+  exportTests ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
   r0 <- quickCheckWithResult args prop_generatorWellTyped
@@ -748,7 +803,9 @@ main = do
     b <- quickCheckWithResult args (reversibleWith o cfg)
     putStrLn ("the jump machine agrees, and its count with the answer journeys" ++ tag)
     c <- quickCheckWithResult args (prop_jump o cfg)
-    pure [a, b, c]
+    putStrLn ("exported traces replay to the machine's runs, both machines" ++ tag)
+    d <- quickCheckWithResult args (prop_export o cfg)
+    pure [a, b, c, d]
   fails <- readIORef ref
   let qcFails = length [ () | r <- r0 : rs, not (isSuccess r) ]
   if fails + qcFails == 0
