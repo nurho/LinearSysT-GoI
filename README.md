@@ -27,6 +27,11 @@ linsyst run   FILE        token machine: result, jumps, stack heights, and
 linsyst run --jump FILE   the same with the answer→question jump (docs/jump.md)
 linsyst back  FILE        run backwards from the answer to the first question
 linsyst trace FILE        print every step of the token
+linsyst trace FILE --json the trace as JSON lines, for the visualiser:
+                          --jump for the jump machine, --max-steps N
+                          (default 200,000), --snapshot-every N (1,000),
+                          --link-budget N (2,000,000)
+linsyst export-net FILE   the network as JSON, for the visualiser
 linsyst net   FILE        print the network
 linsyst c     FILE [OUT]  compile to C
 linsyst cnaive FILE [OUT] compile to C with the naive closure compiler
@@ -42,8 +47,13 @@ Options, anywhere on the command line:
 | `--tfree` | t nodes on the free-variable edges of the step and base (the default before December 2026; `bench/gen.sh` and `bench/mac/` still use it, and `bench/mac/` also `--no-known-base`) |
 | `--per-iterator` | one s stack per iterator, as in the paper, instead of one per t node; breaks `two two` (decision 3) |
 | `--no-known-base` | turn off the paper's §5 known-base optimisation, which is **on by default**: a t node on the base side of an iterator with a literal count saves nothing (`KTagK`). `--no-known-base` gives the default network before December 2026 (`--known-base` is still accepted and changes nothing) |
-| `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
-| `--jump` | `run`: the answer→question jump; the Haskell twin of `-DJUMP` |
+| `--share` | `run`, `back`, `trace` (and `trace --json`): S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
+| `--jump` | `run`, `trace --json`: the answer→question jump; the Haskell twin of `-DJUMP` |
+
+The JSON formats of `export-net` and `trace --json` are described in
+`docs/visualiser-design.md` (§5). They come from `Net.compileInfo`,
+`Machine.walk` and `Machine.walkJump`, the same code `run` and `run --jump`
+use.
 
 **The default is the configuration closest to the paper that is correct:**
 `--tpaper`, one stack per t node, the §3 rules for S, and the §5 known-base

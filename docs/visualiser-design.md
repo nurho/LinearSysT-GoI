@@ -380,7 +380,7 @@ Stacks are always listed top first, as in the Haskell lists.
   "iterators": [ { "index": 0, "I": 6, "c": 7, "c'": 8, "apply": 9,
                    "tags": [], "knownBase": null }, … ],
   "tags": 1,
-  "digest": "sha256 of the nodes and edges"
+  "digest": "923ec3095e8594c0"
 }
 ```
 
@@ -402,8 +402,11 @@ Stacks are always listed top first, as in the Haskell lists.
     positions from the parser. That is possible later, but not needed for
     Phase 1.
 - **Edges** are listed once, with ids. Traces refer to edges by id.
-- **`digest`** lets the GUI refuse a trace that was made from a different
-  net.
+- **`digest`** (FNV-1a, 64 bits, of `linsyst net`'s listing) lets the GUI
+  refuse a trace that was made from a different net.
+- **Ports** carry a `role` and, where the paper has one, a `name`: • for the
+  principal port, l and r on a multiplexer, K, A, S on c and K, R, B on c′.
+  Each node also has `term`, and a λ its `binder`.
 
 ### 5.2 `linsyst trace FILE --json [--jump] [--share] [--max-steps N] [network options]`
 
@@ -411,22 +414,34 @@ The output is NDJSON. The first line is the header:
 
 ```json
 { "format": "linsyst-trace/1", "machine": "reversible", "share": false,
-  "net": "<digest>", "snapshotEvery": 1000, "maxSteps": 200000 }
+  "net": "<digest>", "snapshotEvery": 1000, "maxSteps": 200000,
+  "rules": { "i₁": "iterator I: its result is asked for; …", … } }
 ```
+
+`rules` gives every rule's name and a one-line description, for the GUI's
+tooltips. The names are the paper's (pp. 5–7): n, s₁, s₂, l, r, i₁, i₂, z,
+s, z′, s′, t_j and their inverses, written with a star. Section 5 names
+neither its shared-question rules for S nor its known-base t node; they
+take the names of the rules they replace, marked "§5" (`s₁ §5`, `t₀ §5`).
 
 Then comes one line per step. Step 0 is the start: the initial token on
 the root edge. A step is one node firing one rule. After it, the token is
 on the edge it left by.
 
+These are the first lines of `iter 2 (λx.Sx) 3`:
+
 ```json
 { "k": 0, "edge": 0, "from": [0, 0], "to": [1, 1],
   "token": { "m": [], "i": [], "s": {}, "d": ["*"] } }
-{ "k": 1, "node": 1, "in": 1, "out": 0, "rule": "mux↑ (L)",
-  "edge": 1, "from": [1, 0], "to": [2, 1],
-  "delta": { "m": { "pop": [], "push": ["L"] } } }
-{ "k": 7, "node": 22, "in": 0, "out": 0, "rule": "n (question → answer)",
-  "ev": "answer", "edge": 4, "from": [22, 0], "to": [1, 2],
-  "delta": { "d": { "pop": ["*"], "push": [3] } } }
+{ "k": 1, "node": 1, "in": 1, "out": 0, "rule": "i₁", "ev": ["ask"],
+  "edge": 1, "from": [1, 0], "to": [5, 0],
+  "delta": { "d": { "pop": [], "push": ["*"] } } }
+{ "k": 2, "node": 5, "in": 0, "out": 0, "rule": "n", "ev": ["answer"],
+  "edge": 1, "from": [5, 0], "to": [1, 0],
+  "delta": { "d": { "pop": ["*"], "push": [2] } } }
+{ "k": 3, "node": 1, "in": 0, "out": 2, "rule": "i₂", "ev": ["arrive"],
+  "edge": 2, "from": [1, 2], "to": [2, 1],
+  "delta": { "d": { "pop": [2], "push": [] }, "i": { "pop": [], "push": [2] } } }
 ```
 
 - **`delta`** lists the elements each stack loses (`pop`, with their exact
@@ -436,8 +451,10 @@ on the edge it left by.
   - The GUI never works out a token itself.
 - **Every 1,000 steps** a line also carries the full `token`. The replay
   tests check it.
-- **`ev`** marks the events the controls search for, taken from
-  `Machine.asks`, `produces` and `arrives`:
+- **`ev`** lists the events the controls search for, taken from
+  `Machine.asks`, `produces` and `arrives` (through `stepEvents`). A step
+  can have more than one: without `--share`, S's s₂ both produces an answer
+  and is where that answer's question was asked.
   - `ask`: a question that the jump machine would record;
   - `answer`: an answer produced;
   - `arrive`: an answer reaching where its question was asked.
@@ -464,18 +481,30 @@ carry:
 ```
 
 - **An answer jump** pops a record and restores m, i and s from it. That is
-  not a delta at the top of the stacks, so the step carries the full token
-  after the jump, and the popped record, which makes the step invertible.
+  not a change at the top of the stacks, so the step carries the full token
+  after the jump, the popped record, and `"edge": null`. The record does not
+  hold the token from before the jump, so going back across an answer jump
+  replays from the nearest snapshot (step 0, a snapshot step or an earlier
+  jump), which is at most `snapshotEvery` steps away.
   - The GUI animates the jump as a dashed arc to `jump.to`.
   - `steps` counts each answer jump as one step, as `jsJumps` does.
-- **`rev`** gives the reversible machine's step with the same token. It is
-  set on every jump-trace step, and is what links the two panes in §4.2.
-  Haskell computes it alongside the run, using the same journey markers
-  as `answerJourneys`.
+  - `"count": true` marks S counting itself in the top record (with
+    `--share`). Snapshot steps also carry `records`, the whole record stack.
+- **`rev`** gives the reversible machine's step at which it has the same
+  token at the same port. It is set on every jump-trace step, and is what
+  links the two panes in §4.2.
+  - Haskell finds it by running the reversible machine alongside and
+    looking for that state. The reversible machine is deterministic and its
+    run ends, so it never repeats a state, and the first match is the right
+    step.
+  - The search covers at most `linkBudget` reversible steps (header;
+    default 2,000,000, `--link-budget N`). After that `rev` is null. For
+    `ack 3 3` the reversible run is 2.3 × 10¹¹ steps, so only the start is
+    linked.
 
 **Errors** are written as `{ "error": { "kind": "parse" | "type" |
 "linearity" | "not-nat", "message": "…", "line": 4, "col": 10 } }`,
-with a non-zero exit status.
+with a non-zero exit status. Only parse errors have a line and column.
 
 ## 6. Tests (Phases 1 and 3)
 
