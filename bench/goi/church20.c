@@ -35,13 +35,52 @@
 #define L 0
 #define R 1
 
+#ifdef JUMP
+/* -DJUMP: m, i and s are persistent linked stacks, so that a return
+   record can hold a snapshot of each as one pointer. Each stack has its
+   own arena: m, i, the block of s-stack tops, and one per t node's s
+   stack. A cell is updated in place only if it was allocated after the
+   latest record (at or above that arena's mark); otherwise it is copied
+   first. Within one arena cells are pushed and popped in stack order, so
+   a popped cell above the mark is always the arena's top and is given
+   back at once. Popping a record cuts every arena back to where it was
+   when the record was pushed. So no garbage is left behind. */
+#ifdef STACKSPLIT
+#error "-DSTACKSPLIT is not supported with -DJUMP"
+#endif
+#ifndef ARENA
+#define ARENA (1L << 30)            /* bytes of address space per arena, reserved, not committed */
+#endif
+#ifndef RMAX
+#define RMAX (1L << 17)                                   /* as DMAX: one record per pending question */
+#endif
+#define NAR (3 + NTAGS)                                    /* arenas: m, i, s tops, s[t] */
+#define AM 0
+#define AI 1
+#define AH 2
+#define AS(t) (3 + (t))
+typedef struct mcell { struct mcell *next; long v; } mcell;         /* 16 bytes */
+typedef struct icell { long long a, b; struct icell *next; } icell; /* 24 bytes; b = NOPAIR: a bare count */
+typedef struct { icell *h[NTAGS]; } sheads;                         /* the tops of the s stacks */
+typedef struct { void *resume; mcell *m; icell *i; sheads *s; long long ns; long mp, ip; long long sw; char *top[NAR]; } jrec;
+#include <sys/mman.h>
+#ifndef MAP_NORESERVE
+#define MAP_NORESERVE 0
+#endif
+static char *arenas[NAR];                          /* mmap'd at the first reset */
+static char *ap[NAR], *mk[NAR];                    /* arena tops; cells below mk are shared */
+static jrec recs[RMAX]; static long rp;           /* the return records */
+static mcell *mtop; static icell *itop; static sheads *stop;
+static long mp, ip;                                /* entries in m and i */
+#else
 static unsigned char ms[MMAX]; static long mp;               /* m: l/r stack  */
 static long long ia[IMAX], ib[IMAX]; static long ip;         /* i: counts / (c1,c2) */
 static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX]; static long sp[NTAGS]; /* s: one stack per t node */
+#endif
 static long long ds[DMAX]; static long dp;                   /* d: data stack */
 
 #ifdef COUNT
-static unsigned long long jumps; static long maxm, maxi, maxd;
+static unsigned long long jumps, ajumps; static long maxm, maxi, maxd, maxr;
 #define HI(v, m) do { if ((v) > (m)) (m) = (v); } while (0)
 #else
 #define HI(v, m) ((void)0)
@@ -52,6 +91,20 @@ static long long pw[IMAX + 1];   /* pw[k] = words in i[0..k-1], valid for k <= p
 static long pwok;
 static long long sw;             /* words in all the s stacks */
 static long long pk_m, pk_i, pk_s, pk_d, pk_bits;
+#ifdef JUMP
+static long pk_rp; static long long pk_arena;  /* peak records, peak arena bytes */
+#endif
+#ifdef STACKSPLIT
+static long pk_ip, se, pk_se, pk_ise;            /* i entries; s entries, all stacks */
+static long pk_spt[NTAGS]; static long long swt[NTAGS], pk_swt[NTAGS]; /* per t node */
+#define SPLIT_PUSH(t, w) do { swt[t] += (w); se++; if (sp[t] + 1 > pk_spt[t]) pk_spt[t] = sp[t] + 1; if (swt[t] > pk_swt[t]) pk_swt[t] = swt[t]; } while (0)
+#define SPLIT_POP(t, w) do { swt[t] -= (w); se--; } while (0)
+#define SPLIT_SAMPLE() do { if (ip > pk_ip) pk_ip = ip; if (se > pk_se) pk_se = se; if (ip + se > pk_ise) pk_ise = ip + se; } while (0)
+#else
+#define SPLIT_PUSH(t, w) ((void)0)
+#define SPLIT_POP(t, w) ((void)0)
+#define SPLIT_SAMPLE() ((void)0)
+#endif
 #include <sys/resource.h>
 /* Peak resident set size in KB: ru_maxrss is in bytes on macOS, KB on Linux. */
 static long peak_rss_kb(void) {
@@ -68,12 +121,35 @@ static void memstats_report(int capped) {
   fprintf(stderr, "memstats peak_m_bits=%lld peak_i_words=%lld peak_s_words=%lld "
                   "peak_d_words=%lld peak_token_bits=%lld peak_token_bytes=%lld peak_rss_kb=%ld capped=%d\n",
           pk_m, pk_i, pk_s, pk_d, pk_bits, (pk_bits + 7) / 8, peak_rss_kb(), capped);
+#ifdef JUMP
+  fprintf(stderr, "jumpstats peak_records=%ld record_bytes=%ld peak_arena_bytes=%lld\n", pk_rp, (long)sizeof(jrec), pk_arena);
+#endif
+#ifdef STACKSPLIT
+  fprintf(stderr, "stacksplit ntags=%d peak_i_entries=%ld peak_s_entries=%ld peak_is_entries=%ld", NTAGS, pk_ip, pk_se, pk_ise);
+  for (int t = 0; t < NTAGS; t++) fprintf(stderr, " s%d_entries=%ld s%d_words=%lld", t, pk_spt[t], t, pk_swt[t]);
+  fprintf(stderr, "\n");
+#endif
 }
 #ifdef SCAP_WORDS
 #define SCAP() do { if (sw > (SCAP_WORDS)) { if (sw > pk_s) pk_s = sw; memstats_report(1); exit(3); } } while (0)
 #else
 #define SCAP() ((void)0)
 #endif
+#ifdef JUMP
+static inline void mem_sample(void) {   /* i is short: count its words */
+  long long iw = 0;
+  for (icell *c = itop; c; c = c->next) iw += c->b == NOPAIR ? 1 : 2;
+  long long bits = mp + 64 * (iw + sw + dp);
+  if (mp > pk_m) pk_m = mp;
+  if (iw > pk_i) pk_i = iw;
+  if (sw > pk_s) pk_s = sw;
+  if (dp > pk_d) pk_d = dp;
+  if (bits > pk_bits) pk_bits = bits;
+  if (rp > pk_rp) pk_rp = rp;
+  long long ab = 0; for (int x = 0; x < NAR; x++) ab += ap[x] - arenas[x];
+  if (ab > pk_arena) pk_arena = ab;
+}
+#else
 #define IWORDS(k) (ib[k] == NOPAIR ? 1 : 2)
 static inline void mem_sample(void) {
   long k = (pwok < ip ? pwok : ip) - 1;  /* entries below this are unchanged */
@@ -86,7 +162,9 @@ static inline void mem_sample(void) {
   if (sw > pk_s) pk_s = sw;
   if (dp > pk_d) pk_d = dp;
   if (bits > pk_bits) pk_bits = bits;
+  SPLIT_SAMPLE();
 }
+#endif
 #ifdef COUNT
 #define TICK() (jumps++, mem_sample())
 #else
@@ -98,32 +176,135 @@ static inline void mem_sample(void) {
 #define TICK() ((void)0)
 #endif
 
+#ifdef WRITESTATS
+/* Writes to the token: m in bits, i/s/d in words; pushed and updated in place. */
+static unsigned long long wm, wip, wiu, ws, wdp, wdu, wa, wr;
+#define WA(n) (wa += (n))
+#define WR(n) (wr += (n))
+#define WM(n) (wm += (n))
+#define WIP(n) (wip += (n))
+#define WIU(n) (wiu += (n))
+#define WS(n) (ws += (n))
+#define WDP(n) (wdp += (n))
+#define WDU(n) (wdu += (n))
+#define WIWORDS(k) (ib[k] == NOPAIR ? 1 : 2)
+static void writestats_report(void) {
+  unsigned long long words = wip + wiu + ws + wdp + wdu;
+  fprintf(stderr, "writestats m_bits=%llu i_push_words=%llu i_update_words=%llu s_push_words=%llu "
+                  "d_push_words=%llu d_update_words=%llu total_words=%llu total_bytes=%llu\n",
+          wm, wip, wiu, ws, wdp, wdu, words, (wm + 7) / 8 + 8 * words);
+#ifdef JUMP
+  fprintf(stderr, "jumpwrites arena_write_bytes=%llu record_write_bytes=%llu\n", wa, wr);
+#endif
+}
+#else
+#define WM(n) ((void)0)
+#define WIP(n) ((void)0)
+#define WIU(n) ((void)0)
+#define WS(n) ((void)0)
+#define WDP(n) ((void)0)
+#define WDU(n) ((void)0)
+#define WA(n) ((void)0)
+#define WR(n) ((void)0)
+#endif
+
 static void fail(const char *what) { fprintf(stderr, "token machine stuck: %s\n", what); exit(2); }
 
-#define MPUSH(x) do { if (mp >= MMAX) fail("m overflow: raise -DMMAX"); ms[mp++] = (x); HI(mp, maxm); } while (0)
+#ifdef JUMP
+static inline void *jalloc(int x, long n) {
+  char *p = ap[x]; ap[x] += n;
+  if (ap[x] > arenas[x] + ARENA) fail("arena overflow: raise -DARENA (bytes per arena)");
+  WA(n); return p;
+}
+/* give back a popped cell that no record shares (it is then the arena's top) */
+#define JFREE(x, c, n) do { if ((char *)(c) >= mk[x] && (char *)(c) + (n) == ap[x]) ap[x] = (char *)(c); } while (0)
+#ifndef SCAP
+#define SCAP() ((void)0)
+#endif
+#define MPUSH(x) do { mcell *c_ = jalloc(AM, sizeof(mcell)); c_->v = (x); c_->next = mtop; mtop = c_; mp++; WM(1); HI(mp, maxm); } while (0)
+static inline long jmpop(void) { mcell *c = mtop; if (!c) fail("m underflow"); long v = c->v; mtop = c->next; mp--; JFREE(AM, c, sizeof(mcell)); return v; }
+#define MPOP() jmpop()
+#define DTOP (ds[dp-1])
+#define DPUSH(x) do { if (dp >= DMAX) fail("d overflow: raise -DDMAX"); ds[dp++] = (x); WDP(1); HI(dp, maxd); } while (0)
+#define DPOP() (ds[--dp])
+#define IPUSH(a_, b_) do { icell *c_ = jalloc(AI, sizeof(icell)); c_->a = (a_); c_->b = (b_); c_->next = itop; itop = c_; WIP((b_) == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)
+#define ITA (itop->a)
+#define ITB (itop->b)
+#define IOWN() do { if ((char *)itop < mk[AI]) { icell *c_ = jalloc(AI, sizeof(icell)); *c_ = *itop; itop = c_; } } while (0)
+#define IDROP() do { icell *c_ = itop; itop = c_->next; ip--; JFREE(AI, c_, sizeof(icell)); } while (0)
+#define SOWN() do { if ((char *)stop < mk[AH]) { sheads *h_ = jalloc(AH, sizeof(sheads)); *h_ = *stop; stop = h_; } } while (0)
+#ifdef MEMSTATS
+#define JSW(n) (sw += (n))
+#else
+#define JSW(n) ((void)0)
+#endif
+#define SPUSH(t) do { long long a_ = ITA, b_ = ITB; IDROP(); SOWN(); icell *c_ = jalloc(AS(t), sizeof(icell)); c_->a = a_; c_->b = b_; c_->next = stop->h[t]; stop->h[t] = c_; JSW(b_ == NOPAIR ? 1 : 2); WS(b_ == NOPAIR ? 1 : 2); SCAP(); } while (0)
+#define SPOP(t) do { icell *c_ = stop->h[t]; if (!c_) fail("s underflow"); long long a_ = c_->a, b_ = c_->b; SOWN(); stop->h[t] = c_->next; JFREE(AS(t), c_, sizeof(icell)); JSW(b_ == NOPAIR ? -1 : -2); IPUSH(a_, b_); } while (0)
+/* a question: push a return record; its answer resumes at label lbl */
+#define ASK(lbl) do { if (rp >= RMAX) fail("record overflow: raise -DRMAX"); jrec *r_ = &recs[rp++]; r_->resume = &&lbl; r_->m = mtop; r_->i = itop; r_->s = stop; r_->ns = 0; r_->mp = mp; r_->ip = ip; JSAVE(r_); for (int x_ = 0; x_ < NAR; x_++) r_->top[x_] = mk[x_] = ap[x_]; WR(sizeof(jrec)); HI(rp, maxr); } while (0)
+/* an answer: pop the record, restore m, i and s, add the S nodes the
+   question passed (SHARE_SUCC), cut the arena back and jump */
+#define ANSWER() do { jrec *r_ = &recs[--rp]; mtop = r_->m; itop = r_->i; stop = r_->s; mp = r_->mp; ip = r_->ip; DTOP += r_->ns; JRESTORE(r_); for (int x_ = 0; x_ < NAR; x_++) { ap[x_] = r_->top[x_]; mk[x_] = rp ? recs[rp-1].top[x_] : arenas[x_]; } AJ(); TICK(); goto *r_->resume; } while (0)
+#ifdef MEMSTATS
+#define JSAVE(r) ((r)->sw = sw)
+#define JRESTORE(r) (sw = (r)->sw)
+#else
+#define JSAVE(r) ((void)0)
+#define JRESTORE(r) ((void)0)
+#endif
+#ifdef COUNT
+#define AJ() (ajumps++)
+#else
+#define AJ() ((void)0)
+#endif
+#else
+#define MPUSH(x) do { if (mp >= MMAX) fail("m overflow: raise -DMMAX"); ms[mp++] = (x); WM(1); HI(mp, maxm); } while (0)
 #define MPOP() (mp <= 0 ? (fail("m underflow"), 0) : ms[--mp])
 #define DTOP (ds[dp-1])
-#define DPUSH(x) do { if (dp >= DMAX) fail("d overflow: raise -DDMAX"); ds[dp++] = (x); HI(dp, maxd); } while (0)
+#define DPUSH(x) do { if (dp >= DMAX) fail("d overflow: raise -DDMAX"); ds[dp++] = (x); WDP(1); HI(dp, maxd); } while (0)
 #define DPOP() (ds[--dp])
-#define IPUSH(a, b) do { if (ip >= IMAX) fail("i overflow: raise -DIMAX"); ia[ip] = (a); ib[ip] = (b); ip++; HI(ip, maxi); } while (0)
+#define ITA ia[ip-1]
+#define ITB ib[ip-1]
+#define IOWN() ((void)0)
+#define IDROP() ip--
+#define IPUSH(a, b) do { if (ip >= IMAX) fail("i overflow: raise -DIMAX"); ia[ip] = (a); ib[ip] = (b); WIP((b) == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)
 #ifdef MEMSTATS
-#define SPUSH(t) do { if (sp[t] >= SMAX) fail("s overflow: raise -DSMAX (per t node)"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sw += IWORDS(ip); sp[t]++; SCAP(); } while (0)
-#define SPOP(t) do { if (sp[t] <= 0) fail("s underflow"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; sw -= IWORDS(ip); ip++; HI(ip, maxi); } while (0)
+#define SPUSH(t) do { if (sp[t] >= SMAX) fail("s overflow: raise -DSMAX (per t node)"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sw += IWORDS(ip); SPLIT_PUSH(t, IWORDS(ip)); WS(WIWORDS(ip)); sp[t]++; SCAP(); } while (0)
+#define SPOP(t) do { if (sp[t] <= 0) fail("s underflow"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; sw -= IWORDS(ip); SPLIT_POP(t, IWORDS(ip)); WIP(WIWORDS(ip)); ip++; HI(ip, maxi); } while (0)
 #else
-#define SPUSH(t) do { if (sp[t] >= SMAX) fail("s overflow: raise -DSMAX (per t node)"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; sp[t]++; } while (0)
-#define SPOP(t) do { if (sp[t] <= 0) fail("s underflow"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; ip++; HI(ip, maxi); } while (0)
+#define SPUSH(t) do { if (sp[t] >= SMAX) fail("s overflow: raise -DSMAX (per t node)"); ip--; sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; WS(WIWORDS(ip)); sp[t]++; } while (0)
+#define SPOP(t) do { if (sp[t] <= 0) fail("s underflow"); sp[t]--; ia[ip] = sa[t][sp[t]]; ib[ip] = sb[t][sp[t]]; WIP(WIWORDS(ip)); ip++; HI(ip, maxi); } while (0)
+#endif
+
 #endif
 
 static void reset(void) {
+#ifdef JUMP
+  mp = 0; ip = 0; dp = 0; rp = 0; mtop = 0; itop = 0;
+  if (!arenas[0]) {
+    char *p = mmap(0, (size_t)NAR * ARENA, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+    if (p == MAP_FAILED) fail("cannot reserve the arenas: lower -DARENA");
+    for (int x = 0; x < NAR; x++) arenas[x] = p + (size_t)x * ARENA;
+  }
+  for (int x = 0; x < NAR; x++) ap[x] = mk[x] = arenas[x];
+  stop = jalloc(AH, sizeof(sheads)); for (int t = 0; t < NTAGS; t++) stop->h[t] = 0;
+#else
   mp = 0; ip = 0; dp = 0; for (int t = 0; t < NTAGS; t++) sp[t] = 0;
+#endif
 #ifdef MEMSTATS
   pwok = 0; sw = 0;
+#ifdef STACKSPLIT
+  se = 0; for (int t = 0; t < NTAGS; t++) swt[t] = 0;
+#endif
 #endif
 }
 
 static long long run_once(void) {
   reset();
   DPUSH(Q);
+#ifdef JUMP
+  ASK(done);
+#endif
   { TICK(); goto n1_1; }
 n1_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto done; } else { TICK(); goto n82_0; }
@@ -190,41 +371,47 @@ n16_0: /* m, principal */
 n16_1: MPUSH(L); { TICK(); goto n15_1; }
 n16_2: MPUSH(R); { TICK(); goto n15_1; }
 n17_1: /* I, from the parent: ask for the count */
+#ifdef JUMP
+  ASK(n17_0);
+#endif
   DPUSH(Q); { TICK(); goto n21_0; }
 n17_0: /* I, from the count term */
   if (DTOP != Q) { IPUSH(DPOP(), NOPAIR); { TICK(); goto n18_1; } }
   else { DPOP(); { TICK(); goto n16_1; } }
 n17_2: /* I, from the counter: give the count back */
-  DPUSH(ia[ip-1]); ip--; { TICK(); goto n21_0; }
+  DPUSH(ITA); IDROP(); { TICK(); goto n21_0; }
 n18_1: /* c, z */
-  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; { TICK(); goto n19_0; }
+  IOWN(); ITB = ITA; ITA = 0; WIU(2); { TICK(); goto n19_0; }
 n18_2: /* c, s */
-  ia[ip-1]++; { TICK(); goto n19_0; }
+  IOWN(); ITA++; WIU(1); { TICK(); goto n19_0; }
 n18_0: /* c, principal */
-  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; { TICK(); goto n17_2; } }
-  else { ia[ip-1]--; { TICK(); goto n20_2; } }
+  if (ITA == 0) { IOWN(); ITA = ITB; ITB = NOPAIR; WIU(1); { TICK(); goto n17_2; } }
+  else { IOWN(); ITA--; WIU(1); { TICK(); goto n20_2; } }
 n19_1: /* c', s' */
-  ib[ip-1]++; { TICK(); goto n18_0; }
+  IOWN(); ITB++; WIU(1); { TICK(); goto n18_0; }
 n19_2: /* c', z' */
-  ib[ip-1] = 0; { TICK(); goto n18_0; }
+  IOWN(); ITB = 0; WIU(1); { TICK(); goto n18_0; }
 n19_0: /* c', principal */
-  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; { TICK(); goto n23_1; } }
-  else { ib[ip-1]--; { TICK(); goto n20_1; } }
+  if (ITB == 0) { IOWN(); ITB = NOPAIR; { TICK(); goto n23_1; } }
+  else { IOWN(); ITB--; WIU(1); { TICK(); goto n20_1; } }
 n20_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n19_1; } else { TICK(); goto n18_2; }
 n20_1: MPUSH(L); { TICK(); goto n22_1; }
 n20_2: MPUSH(R); { TICK(); goto n22_1; }
 n21_0: /* number 2 */
-  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 2LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n17_0; }
 n22_1: /* t0, leaving the iterator */
   SPUSH(0); { TICK(); goto n15_2; }
 n22_0: /* t0, entering the iterator */
   SPOP(0); { TICK(); goto n20_0; }
-n23_1: /* t1, leaving the iterator */
-  SPUSH(1); { TICK(); goto n16_2; }
-n23_0: /* t1, entering the iterator */
-  SPOP(1); { TICK(); goto n19_2; }
+n23_1: /* t1, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n16_2; }
+n23_0: /* t1, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n19_2; }
 n24_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n25_0; } else { TICK(); goto n31_0; }
 n24_1: MPUSH(L); { TICK(); goto n14_2; }
@@ -234,41 +421,47 @@ n25_0: /* m, principal */
 n25_1: MPUSH(L); { TICK(); goto n24_1; }
 n25_2: MPUSH(R); { TICK(); goto n24_1; }
 n26_1: /* I, from the parent: ask for the count */
+#ifdef JUMP
+  ASK(n26_0);
+#endif
   DPUSH(Q); { TICK(); goto n30_0; }
 n26_0: /* I, from the count term */
   if (DTOP != Q) { IPUSH(DPOP(), NOPAIR); { TICK(); goto n27_1; } }
   else { DPOP(); { TICK(); goto n25_1; } }
 n26_2: /* I, from the counter: give the count back */
-  DPUSH(ia[ip-1]); ip--; { TICK(); goto n30_0; }
+  DPUSH(ITA); IDROP(); { TICK(); goto n30_0; }
 n27_1: /* c, z */
-  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; { TICK(); goto n28_0; }
+  IOWN(); ITB = ITA; ITA = 0; WIU(2); { TICK(); goto n28_0; }
 n27_2: /* c, s */
-  ia[ip-1]++; { TICK(); goto n28_0; }
+  IOWN(); ITA++; WIU(1); { TICK(); goto n28_0; }
 n27_0: /* c, principal */
-  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; { TICK(); goto n26_2; } }
-  else { ia[ip-1]--; { TICK(); goto n29_2; } }
+  if (ITA == 0) { IOWN(); ITA = ITB; ITB = NOPAIR; WIU(1); { TICK(); goto n26_2; } }
+  else { IOWN(); ITA--; WIU(1); { TICK(); goto n29_2; } }
 n28_1: /* c', s' */
-  ib[ip-1]++; { TICK(); goto n27_0; }
+  IOWN(); ITB++; WIU(1); { TICK(); goto n27_0; }
 n28_2: /* c', z' */
-  ib[ip-1] = 0; { TICK(); goto n27_0; }
+  IOWN(); ITB = 0; WIU(1); { TICK(); goto n27_0; }
 n28_0: /* c', principal */
-  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; { TICK(); goto n32_1; } }
-  else { ib[ip-1]--; { TICK(); goto n29_1; } }
+  if (ITB == 0) { IOWN(); ITB = NOPAIR; { TICK(); goto n32_1; } }
+  else { IOWN(); ITB--; WIU(1); { TICK(); goto n29_1; } }
 n29_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n28_1; } else { TICK(); goto n27_2; }
 n29_1: MPUSH(L); { TICK(); goto n31_1; }
 n29_2: MPUSH(R); { TICK(); goto n31_1; }
 n30_0: /* number 2 */
-  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 2LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n26_0; }
 n31_1: /* t2, leaving the iterator */
   SPUSH(2); { TICK(); goto n24_2; }
 n31_0: /* t2, entering the iterator */
   SPOP(2); { TICK(); goto n29_0; }
-n32_1: /* t3, leaving the iterator */
-  SPUSH(3); { TICK(); goto n25_2; }
-n32_0: /* t3, entering the iterator */
-  SPOP(3); { TICK(); goto n28_2; }
+n32_1: /* t3, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n25_2; }
+n32_0: /* t3, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n28_2; }
 n33_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n34_0; } else { TICK(); goto n40_0; }
 n33_1: MPUSH(L); { TICK(); goto n13_2; }
@@ -278,41 +471,47 @@ n34_0: /* m, principal */
 n34_1: MPUSH(L); { TICK(); goto n33_1; }
 n34_2: MPUSH(R); { TICK(); goto n33_1; }
 n35_1: /* I, from the parent: ask for the count */
+#ifdef JUMP
+  ASK(n35_0);
+#endif
   DPUSH(Q); { TICK(); goto n39_0; }
 n35_0: /* I, from the count term */
   if (DTOP != Q) { IPUSH(DPOP(), NOPAIR); { TICK(); goto n36_1; } }
   else { DPOP(); { TICK(); goto n34_1; } }
 n35_2: /* I, from the counter: give the count back */
-  DPUSH(ia[ip-1]); ip--; { TICK(); goto n39_0; }
+  DPUSH(ITA); IDROP(); { TICK(); goto n39_0; }
 n36_1: /* c, z */
-  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; { TICK(); goto n37_0; }
+  IOWN(); ITB = ITA; ITA = 0; WIU(2); { TICK(); goto n37_0; }
 n36_2: /* c, s */
-  ia[ip-1]++; { TICK(); goto n37_0; }
+  IOWN(); ITA++; WIU(1); { TICK(); goto n37_0; }
 n36_0: /* c, principal */
-  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; { TICK(); goto n35_2; } }
-  else { ia[ip-1]--; { TICK(); goto n38_2; } }
+  if (ITA == 0) { IOWN(); ITA = ITB; ITB = NOPAIR; WIU(1); { TICK(); goto n35_2; } }
+  else { IOWN(); ITA--; WIU(1); { TICK(); goto n38_2; } }
 n37_1: /* c', s' */
-  ib[ip-1]++; { TICK(); goto n36_0; }
+  IOWN(); ITB++; WIU(1); { TICK(); goto n36_0; }
 n37_2: /* c', z' */
-  ib[ip-1] = 0; { TICK(); goto n36_0; }
+  IOWN(); ITB = 0; WIU(1); { TICK(); goto n36_0; }
 n37_0: /* c', principal */
-  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; { TICK(); goto n41_1; } }
-  else { ib[ip-1]--; { TICK(); goto n38_1; } }
+  if (ITB == 0) { IOWN(); ITB = NOPAIR; { TICK(); goto n41_1; } }
+  else { IOWN(); ITB--; WIU(1); { TICK(); goto n38_1; } }
 n38_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n37_1; } else { TICK(); goto n36_2; }
 n38_1: MPUSH(L); { TICK(); goto n40_1; }
 n38_2: MPUSH(R); { TICK(); goto n40_1; }
 n39_0: /* number 2 */
-  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 2LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n35_0; }
 n40_1: /* t4, leaving the iterator */
   SPUSH(4); { TICK(); goto n33_2; }
 n40_0: /* t4, entering the iterator */
   SPOP(4); { TICK(); goto n38_0; }
-n41_1: /* t5, leaving the iterator */
-  SPUSH(5); { TICK(); goto n34_2; }
-n41_0: /* t5, entering the iterator */
-  SPOP(5); { TICK(); goto n37_2; }
+n41_1: /* t5, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n34_2; }
+n41_0: /* t5, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n37_2; }
 n42_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n43_0; } else { TICK(); goto n49_0; }
 n42_1: MPUSH(L); { TICK(); goto n12_2; }
@@ -322,41 +521,47 @@ n43_0: /* m, principal */
 n43_1: MPUSH(L); { TICK(); goto n42_1; }
 n43_2: MPUSH(R); { TICK(); goto n42_1; }
 n44_1: /* I, from the parent: ask for the count */
+#ifdef JUMP
+  ASK(n44_0);
+#endif
   DPUSH(Q); { TICK(); goto n48_0; }
 n44_0: /* I, from the count term */
   if (DTOP != Q) { IPUSH(DPOP(), NOPAIR); { TICK(); goto n45_1; } }
   else { DPOP(); { TICK(); goto n43_1; } }
 n44_2: /* I, from the counter: give the count back */
-  DPUSH(ia[ip-1]); ip--; { TICK(); goto n48_0; }
+  DPUSH(ITA); IDROP(); { TICK(); goto n48_0; }
 n45_1: /* c, z */
-  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; { TICK(); goto n46_0; }
+  IOWN(); ITB = ITA; ITA = 0; WIU(2); { TICK(); goto n46_0; }
 n45_2: /* c, s */
-  ia[ip-1]++; { TICK(); goto n46_0; }
+  IOWN(); ITA++; WIU(1); { TICK(); goto n46_0; }
 n45_0: /* c, principal */
-  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; { TICK(); goto n44_2; } }
-  else { ia[ip-1]--; { TICK(); goto n47_2; } }
+  if (ITA == 0) { IOWN(); ITA = ITB; ITB = NOPAIR; WIU(1); { TICK(); goto n44_2; } }
+  else { IOWN(); ITA--; WIU(1); { TICK(); goto n47_2; } }
 n46_1: /* c', s' */
-  ib[ip-1]++; { TICK(); goto n45_0; }
+  IOWN(); ITB++; WIU(1); { TICK(); goto n45_0; }
 n46_2: /* c', z' */
-  ib[ip-1] = 0; { TICK(); goto n45_0; }
+  IOWN(); ITB = 0; WIU(1); { TICK(); goto n45_0; }
 n46_0: /* c', principal */
-  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; { TICK(); goto n50_1; } }
-  else { ib[ip-1]--; { TICK(); goto n47_1; } }
+  if (ITB == 0) { IOWN(); ITB = NOPAIR; { TICK(); goto n50_1; } }
+  else { IOWN(); ITB--; WIU(1); { TICK(); goto n47_1; } }
 n47_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n46_1; } else { TICK(); goto n45_2; }
 n47_1: MPUSH(L); { TICK(); goto n49_1; }
 n47_2: MPUSH(R); { TICK(); goto n49_1; }
 n48_0: /* number 2 */
-  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 2LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n44_0; }
 n49_1: /* t6, leaving the iterator */
   SPUSH(6); { TICK(); goto n42_2; }
 n49_0: /* t6, entering the iterator */
   SPOP(6); { TICK(); goto n47_0; }
-n50_1: /* t7, leaving the iterator */
-  SPUSH(7); { TICK(); goto n43_2; }
-n50_0: /* t7, entering the iterator */
-  SPOP(7); { TICK(); goto n46_2; }
+n50_1: /* t7, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n43_2; }
+n50_0: /* t7, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n46_2; }
 n51_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n3_2; } else { TICK(); goto n71_0; }
 n51_1: MPUSH(L); { TICK(); goto n52_1; }
@@ -374,41 +579,47 @@ n54_0: /* m, principal */
 n54_1: MPUSH(L); { TICK(); goto n53_1; }
 n54_2: MPUSH(R); { TICK(); goto n53_1; }
 n55_1: /* I, from the parent: ask for the count */
+#ifdef JUMP
+  ASK(n55_0);
+#endif
   DPUSH(Q); { TICK(); goto n59_0; }
 n55_0: /* I, from the count term */
   if (DTOP != Q) { IPUSH(DPOP(), NOPAIR); { TICK(); goto n56_1; } }
   else { DPOP(); { TICK(); goto n54_1; } }
 n55_2: /* I, from the counter: give the count back */
-  DPUSH(ia[ip-1]); ip--; { TICK(); goto n59_0; }
+  DPUSH(ITA); IDROP(); { TICK(); goto n59_0; }
 n56_1: /* c, z */
-  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; { TICK(); goto n57_0; }
+  IOWN(); ITB = ITA; ITA = 0; WIU(2); { TICK(); goto n57_0; }
 n56_2: /* c, s */
-  ia[ip-1]++; { TICK(); goto n57_0; }
+  IOWN(); ITA++; WIU(1); { TICK(); goto n57_0; }
 n56_0: /* c, principal */
-  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; { TICK(); goto n55_2; } }
-  else { ia[ip-1]--; { TICK(); goto n58_2; } }
+  if (ITA == 0) { IOWN(); ITA = ITB; ITB = NOPAIR; WIU(1); { TICK(); goto n55_2; } }
+  else { IOWN(); ITA--; WIU(1); { TICK(); goto n58_2; } }
 n57_1: /* c', s' */
-  ib[ip-1]++; { TICK(); goto n56_0; }
+  IOWN(); ITB++; WIU(1); { TICK(); goto n56_0; }
 n57_2: /* c', z' */
-  ib[ip-1] = 0; { TICK(); goto n56_0; }
+  IOWN(); ITB = 0; WIU(1); { TICK(); goto n56_0; }
 n57_0: /* c', principal */
-  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; { TICK(); goto n61_1; } }
-  else { ib[ip-1]--; { TICK(); goto n58_1; } }
+  if (ITB == 0) { IOWN(); ITB = NOPAIR; { TICK(); goto n61_1; } }
+  else { IOWN(); ITB--; WIU(1); { TICK(); goto n58_1; } }
 n58_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n57_1; } else { TICK(); goto n56_2; }
 n58_1: MPUSH(L); { TICK(); goto n60_1; }
 n58_2: MPUSH(R); { TICK(); goto n60_1; }
 n59_0: /* number 2 */
-  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 2LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n55_0; }
 n60_1: /* t8, leaving the iterator */
   SPUSH(8); { TICK(); goto n53_2; }
 n60_0: /* t8, entering the iterator */
   SPOP(8); { TICK(); goto n58_0; }
-n61_1: /* t9, leaving the iterator */
-  SPUSH(9); { TICK(); goto n54_2; }
-n61_0: /* t9, entering the iterator */
-  SPOP(9); { TICK(); goto n57_2; }
+n61_1: /* t9, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n54_2; }
+n61_0: /* t9, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n57_2; }
 n62_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n63_0; } else { TICK(); goto n69_0; }
 n62_1: MPUSH(L); { TICK(); goto n52_2; }
@@ -418,41 +629,47 @@ n63_0: /* m, principal */
 n63_1: MPUSH(L); { TICK(); goto n62_1; }
 n63_2: MPUSH(R); { TICK(); goto n62_1; }
 n64_1: /* I, from the parent: ask for the count */
+#ifdef JUMP
+  ASK(n64_0);
+#endif
   DPUSH(Q); { TICK(); goto n68_0; }
 n64_0: /* I, from the count term */
   if (DTOP != Q) { IPUSH(DPOP(), NOPAIR); { TICK(); goto n65_1; } }
   else { DPOP(); { TICK(); goto n63_1; } }
 n64_2: /* I, from the counter: give the count back */
-  DPUSH(ia[ip-1]); ip--; { TICK(); goto n68_0; }
+  DPUSH(ITA); IDROP(); { TICK(); goto n68_0; }
 n65_1: /* c, z */
-  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; { TICK(); goto n66_0; }
+  IOWN(); ITB = ITA; ITA = 0; WIU(2); { TICK(); goto n66_0; }
 n65_2: /* c, s */
-  ia[ip-1]++; { TICK(); goto n66_0; }
+  IOWN(); ITA++; WIU(1); { TICK(); goto n66_0; }
 n65_0: /* c, principal */
-  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; { TICK(); goto n64_2; } }
-  else { ia[ip-1]--; { TICK(); goto n67_2; } }
+  if (ITA == 0) { IOWN(); ITA = ITB; ITB = NOPAIR; WIU(1); { TICK(); goto n64_2; } }
+  else { IOWN(); ITA--; WIU(1); { TICK(); goto n67_2; } }
 n66_1: /* c', s' */
-  ib[ip-1]++; { TICK(); goto n65_0; }
+  IOWN(); ITB++; WIU(1); { TICK(); goto n65_0; }
 n66_2: /* c', z' */
-  ib[ip-1] = 0; { TICK(); goto n65_0; }
+  IOWN(); ITB = 0; WIU(1); { TICK(); goto n65_0; }
 n66_0: /* c', principal */
-  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; { TICK(); goto n70_1; } }
-  else { ib[ip-1]--; { TICK(); goto n67_1; } }
+  if (ITB == 0) { IOWN(); ITB = NOPAIR; { TICK(); goto n70_1; } }
+  else { IOWN(); ITB--; WIU(1); { TICK(); goto n67_1; } }
 n67_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n66_1; } else { TICK(); goto n65_2; }
 n67_1: MPUSH(L); { TICK(); goto n69_1; }
 n67_2: MPUSH(R); { TICK(); goto n69_1; }
 n68_0: /* number 2 */
-  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 2LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n64_0; }
 n69_1: /* t10, leaving the iterator */
   SPUSH(10); { TICK(); goto n62_2; }
 n69_0: /* t10, entering the iterator */
   SPOP(10); { TICK(); goto n67_0; }
-n70_1: /* t11, leaving the iterator */
-  SPUSH(11); { TICK(); goto n63_2; }
-n70_0: /* t11, entering the iterator */
-  SPOP(11); { TICK(); goto n66_2; }
+n70_1: /* t11, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n63_2; }
+n70_0: /* t11, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n66_2; }
 n71_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n72_0; } else { TICK(); goto n78_0; }
 n71_1: MPUSH(L); { TICK(); goto n51_2; }
@@ -462,76 +679,119 @@ n72_0: /* m, principal */
 n72_1: MPUSH(L); { TICK(); goto n71_1; }
 n72_2: MPUSH(R); { TICK(); goto n71_1; }
 n73_1: /* I, from the parent: ask for the count */
+#ifdef JUMP
+  ASK(n73_0);
+#endif
   DPUSH(Q); { TICK(); goto n77_0; }
 n73_0: /* I, from the count term */
   if (DTOP != Q) { IPUSH(DPOP(), NOPAIR); { TICK(); goto n74_1; } }
   else { DPOP(); { TICK(); goto n72_1; } }
 n73_2: /* I, from the counter: give the count back */
-  DPUSH(ia[ip-1]); ip--; { TICK(); goto n77_0; }
+  DPUSH(ITA); IDROP(); { TICK(); goto n77_0; }
 n74_1: /* c, z */
-  ib[ip-1] = ia[ip-1]; ia[ip-1] = 0; { TICK(); goto n75_0; }
+  IOWN(); ITB = ITA; ITA = 0; WIU(2); { TICK(); goto n75_0; }
 n74_2: /* c, s */
-  ia[ip-1]++; { TICK(); goto n75_0; }
+  IOWN(); ITA++; WIU(1); { TICK(); goto n75_0; }
 n74_0: /* c, principal */
-  if (ia[ip-1] == 0) { ia[ip-1] = ib[ip-1]; ib[ip-1] = NOPAIR; { TICK(); goto n73_2; } }
-  else { ia[ip-1]--; { TICK(); goto n76_2; } }
+  if (ITA == 0) { IOWN(); ITA = ITB; ITB = NOPAIR; WIU(1); { TICK(); goto n73_2; } }
+  else { IOWN(); ITA--; WIU(1); { TICK(); goto n76_2; } }
 n75_1: /* c', s' */
-  ib[ip-1]++; { TICK(); goto n74_0; }
+  IOWN(); ITB++; WIU(1); { TICK(); goto n74_0; }
 n75_2: /* c', z' */
-  ib[ip-1] = 0; { TICK(); goto n74_0; }
+  IOWN(); ITB = 0; WIU(1); { TICK(); goto n74_0; }
 n75_0: /* c', principal */
-  if (ib[ip-1] == 0) { ib[ip-1] = NOPAIR; { TICK(); goto n79_1; } }
-  else { ib[ip-1]--; { TICK(); goto n76_1; } }
+  if (ITB == 0) { IOWN(); ITB = NOPAIR; { TICK(); goto n79_1; } }
+  else { IOWN(); ITB--; WIU(1); { TICK(); goto n76_1; } }
 n76_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n75_1; } else { TICK(); goto n74_2; }
 n76_1: MPUSH(L); { TICK(); goto n78_1; }
 n76_2: MPUSH(R); { TICK(); goto n78_1; }
 n77_0: /* number 2 */
-  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 2LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 2LL; else if (DTOP == 2LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n73_0; }
 n78_1: /* t12, leaving the iterator */
   SPUSH(12); { TICK(); goto n71_2; }
 n78_0: /* t12, entering the iterator */
   SPOP(12); { TICK(); goto n76_0; }
-n79_1: /* t13, leaving the iterator */
-  SPUSH(13); { TICK(); goto n72_2; }
-n79_0: /* t13, entering the iterator */
-  SPOP(13); { TICK(); goto n75_2; }
+n79_1: /* t13, leaving the base of an iterator with known count 2: nothing saved */
+  IDROP(); { TICK(); goto n72_2; }
+n79_0: /* t13, entering the base: the count is 2 */
+  IPUSH(2LL, NOPAIR); { TICK(); goto n75_2; }
 n80_0: /* m, principal */
   if (MPOP() == L) { TICK(); goto n81_0; } else { TICK(); goto n81_1; }
 n80_1: MPUSH(L); { TICK(); goto n2_2; }
 n80_2: MPUSH(R); { TICK(); goto n2_2; }
 n81_0: /* S, from the result side */
-#ifdef SHARE_SUCC
-  if (DTOP != Q) DTOP--;
+#if defined(SHARE_SUCC) && defined(JUMP)
+  if (DTOP != Q) { DTOP--; WDU(1); } else recs[rp-1].ns++;
+#elif defined(SHARE_SUCC)
+  if (DTOP != Q) { DTOP--; WDU(1); }
+#elif defined(JUMP)
+  if (DTOP == Q) { ASK(n81_1); DPUSH(Q); } else { long long v = DTOP; DTOP = Q; WDU(1); DPUSH(v - 1); }
 #else
-  if (DTOP == Q) { DPUSH(Q); } else { long long v = DTOP; DTOP = Q; DPUSH(v - 1); }
+  if (DTOP == Q) { DPUSH(Q); } else { long long v = DTOP; DTOP = Q; WDU(1); DPUSH(v - 1); }
 #endif
   { TICK(); goto n80_2; }
 n81_1: /* S, from the argument side */
 #ifdef SHARE_SUCC
-  if (DTOP != Q) DTOP++;
+  if (DTOP != Q) { DTOP++; WDU(1); }
+#elif defined(JUMP)
+  { long long v = DPOP(); if (v == Q) { /* s1*: drop the question */ } else { DTOP = v + 1; WDU(1); ANSWER(); } }
 #else
-  { long long v = DPOP(); if (v == Q) { /* s1*: drop the question */ } else { DTOP = v + 1; } }
+  { long long v = DPOP(); if (v == Q) { /* s1*: drop the question */ } else { DTOP = v + 1; WDU(1); } }
 #endif
   { TICK(); goto n80_1; }
 n82_0: /* number 0 */
-  if (DTOP == Q) DTOP = 0LL; else if (DTOP == 0LL) DTOP = Q; else fail("num");
+#ifdef JUMP
+  if (DTOP == Q) { DTOP = 0LL; WDU(1); ANSWER(); }
+#endif
+  if (DTOP == Q) DTOP = 0LL; else if (DTOP == 0LL) DTOP = Q; else fail("num"); WDU(1);
   { TICK(); goto n1_2; }
 done:
   if (dp != 1 || mp != 0 || ip != 0 || DTOP == Q) fail("malformed final token");
+#ifdef JUMP
+  if (mtop || itop || rp != 0) fail("malformed final token");
+  for (int t = 0; t < NTAGS; t++) if (stop->h[t]) fail("malformed final token: s is not empty");
+#else
+  for (int t = 0; t < NTAGS; t++) if (sp[t] != 0) fail("malformed final token: s is not empty");
+#endif
   return DTOP;
 }
 
+#ifdef STEADY
+#include <time.h>
+static double now(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec + ts.tv_nsec * 1e-9; }
+static int steady_main(double secs) {
+  double warm = getenv("WARMUP") ? atof(getenv("WARMUP")) : 0, t = now();
+  long long r = 0; long reps = 0;
+  while (now() - t < warm) r = run_once();
+  double t0 = now(), t1;
+  do { r = run_once(); reps++; t1 = now(); } while (t1 - t0 < secs);
+  printf("result=%lld reps=%ld seconds=%.6f warmup=%.3f t_start=%.6f t_end=%.6f\n", r, reps, t1 - t0, warm, t0, t1);
+  return 0;
+}
+#endif
 int main(void) {
+#ifdef STEADY
+  if (getenv("STEADY")) return steady_main(atof(getenv("STEADY")));
+#endif
   long long result = 0;
   for (long r = 0; r < REPEAT; r++) result = run_once();
   printf("%lld\n", result);
 #ifdef COUNT
   fprintf(stderr, "jumps %llu  max m %ld  max i %ld  max d %ld\n", jumps, maxm, maxi, maxd);
+#ifdef JUMP
+  fprintf(stderr, "answer jumps %llu  max records %ld\n", ajumps, maxr);
+#endif
 #endif
 #ifdef MEMSTATS
   memstats_report(0);
+#endif
+#ifdef WRITESTATS
+  writestats_report();
 #endif
   return 0;
 }
