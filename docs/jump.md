@@ -136,8 +136,11 @@ stacks.
 
 ## Results
 
-Apple M-series Mac, `cc -O2`, default networks (`--tpaper`, which for these
-programs is the same network as `--tfree`). "Reversible" is the ordinary
+Apple M-series Mac, `cc -O2`, `--tpaper` networks (which for these
+programs are the same as `--tfree`). These figures were taken before
+known-base became the default (December 2026), so the plain rows are
+`--no-known-base` networks; the Ackermann networks are the same either way.
+docs/known-base-default.md compares the two for every bench program. "Reversible" is the ordinary
 machine. Jumps are those of the C (`-DCOUNT`). The peak token is
 `peak_token_bytes`: m at one bit an entry, plus 8 bytes a word of i, s and
 d, the same measure in both machines. The jump machine also keeps records
@@ -155,9 +158,9 @@ its figures are identical. `church20` is shown as well.
 | ack 3 2 = 29 | 2.4M | 3,500,790 | 5,076 | 690 | 28 | 177 | 15 × 96 | 888 |
 | ack 3 3 = 61 | 4.7M | 227,640,265,974 | 21,692 | 10,494,000 | 59 | 305 | 31 × 96 | 1,784 |
 | ack 2 24 = 51 | 537M | 7,113,537,790 | 11,740 | 606,000 | 28 | 249 | 26 × 96 | 1,480 |
-| two4 = church16 = 2¹⁶ | 92M | 112,215,438 | 56,107,720 | 2.000 | 559,497 | 524,625 | 2 × 152 | 1,573,504 |
-| two4, `--known-base` | 92M | 112,215,438 | 56,107,720 | 2.000 | 559,497 | 377 | 2 × 152 | 760 |
-| church20 = 2²⁰ | | 591,021,494 | 295,510,748 | 2.000 | 3,049,865 | 8,388,945 | 2 × 200 | 25,166,560 |
+| two4 = church16 = 2¹⁶, `--no-known-base` | 92M | 112,215,438 | 56,107,720 | 2.000 | 559,497 | 524,625 | 2 × 152 | 1,573,504 |
+| two4, known-base (now the default) | 92M | 112,215,438 | 56,107,720 | 2.000 | 559,497 | 377 | 2 × 152 | 760 |
+| church20 = 2²⁰, `--no-known-base` | | 591,021,494 | 295,510,748 | 2.000 | 3,049,865 | 8,388,945 | 2 × 200 | 25,166,560 |
 
 ### With the §3 rules for S (no `-DSHARE_SUCC`)
 
@@ -167,7 +170,7 @@ its figures are identical. `church20` is shown as well.
 | ack 3 2 | 3,500,790 | 5,360 | 312 | 297 | 29 × 96 | 1,696 |
 | ack 3 3 | 227,640,265,974 | 22,937 | 1,304 | 553 | 61 × 96 | 3,488 |
 | ack 2 24 | 7,113,537,790 | 12,416 | 704 | 457 (jump run) | 51 × 96 | 2,904 |
-| two4 = church16 | 112,215,438 | 56,173,256 | 625,033 | 1,048,913 | 65,538 × 152 | 15,839,912 |
+| two4 = church16, `--no-known-base` | 112,215,438 | 56,173,256 | 625,033 | 1,048,913 | 65,538 × 152 | 15,839,912 |
 
 The reversible `ack 3 3` and `ack 2 24` were not rerun without
 `-DSHARE_SUCC`: the shared question changes d, not the path, so the jumps
@@ -203,6 +206,6 @@ not measured.
     `two4` that means 65,538 records (10 MB) and 15.8 MB of arenas,
     against a 1 MB token. This is the space-for-time trade the 1995 paper
     describes.
-  - With `--known-base` and the shared question, `two4` needs 377 bytes
+  - With known-base (now the default) and the shared question, `two4` needs 377 bytes
     of token, 304 bytes of records and 760 bytes of arena, and half the
     jumps.
