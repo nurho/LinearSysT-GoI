@@ -39,14 +39,16 @@ Options, anywhere on the command line:
 |---|---|
 | `--tpaper` | t nodes on the root edges of each iterator's step and base, none on a closed one: the paper's recursor figure (p. 8) and its example networks (p. 9, Fig. 2). **The default.** |
 | `--troot` | t nodes on every root edge, closed or not |
-| `--tfree` | t nodes on the free-variable edges of the step and base (the default before December 2026; `bench/gen.sh` and `bench/mac/` still use it) |
+| `--tfree` | t nodes on the free-variable edges of the step and base (the default before December 2026; `bench/gen.sh` and `bench/mac/` still use it, and `bench/mac/` also `--no-known-base`) |
 | `--per-iterator` | one s stack per iterator, as in the paper, instead of one per t node; breaks `two two` (decision 3) |
-| `--known-base` | the paper's §5 optimisation: a t node on the base side of an iterator with a literal count saves nothing |
+| `--no-known-base` | turn off the paper's §5 known-base optimisation, which is **on by default**: a t node on the base side of an iterator with a literal count saves nothing (`KTagK`). `--no-known-base` gives the default network before December 2026 (`--known-base` is still accepted and changes nothing) |
 | `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
 | `--jump` | `run`: the answer→question jump; the Haskell twin of `-DJUMP` |
 
 **The default is the configuration closest to the paper that is correct:**
-`--tpaper`, one stack per t node, the §3 rules for S. The C backend's
+`--tpaper`, one stack per t node, the §3 rules for S, and the §5 known-base
+optimisation (the default since December 2026; `docs/known-base-default.md`
+compares the old and new defaults). The C backend's
 `-DSHARE_SUCC` (or `--share`) gives the §5 implementation the paper's table
 was measured with. `docs/faithfulness.md` audits every part of the machine
 against the paper.
@@ -126,8 +128,9 @@ each copy is used linearly.
    stack per t node fixes this, and every test passes. This should be
    checked with Ian, since it isn't proved here.
 
-   With the paper's §5 known-base optimisation (`--known-base`), the base's
-   t node saves nothing when the count is a literal. One stack per iterator
+   With the paper's §5 known-base optimisation (the default; off with
+   `--no-known-base`), the base's t node saves nothing when the count is a
+   literal. One stack per iterator
    then works on `two two` and on all of the paper's examples, so the
    paper's own implementation may never have met the problem. It still
    breaks when a count is computed: `two (λf x. iter (S 0) f x) (λy. S y) 0`
@@ -147,7 +150,7 @@ column.
 
 | program | result | i (paper) | largest s stack (here) | d (paper) | d (here) | jumps (paper) | jumps (here) |
 |---|---|---|---|---|---|---|---|
-| two two two two (λx.Sx) 0 | 65536 | 16 | 65,535; 16 with `--known-base` | 2 | 2 | 92M | 112M |
+| two two two two (λx.Sx) 0 | 65536 | 16 | 16; 65,535 with `--no-known-base` | 2 | 2 | 92M | 112M |
 | ack 3 2 | 29 | 3 | 3 | 15 | 15 | 2.4M | 3.5M |
 | ack 2 24 | 51 | 2 | 2 | 26 | 26 | 537M | 7,114M |
 | ack 3 3 | 61 | 3 | 3 | 31 | 31 | 4.7M | 227,640M |
@@ -155,7 +158,7 @@ column.
 - **d matches exactly** in every row. So does **i**, read as the height of
   the fullest single stack of saved iterator state. For `two4` this holds
   once the bare base count is no longer saved, which is what the paper's §5
-  optimisation does.
+  optimisation does (the default network).
 - **Jump counts are close for the two smaller programs** but much larger
   for `ack 2 24` and `ack 3 3`.
   - The node rules can't explain the gap: I, c and c′ are the paper's
@@ -174,11 +177,12 @@ column.
 - The two traces in §3, compared step by step.
 - The networks of the paper's examples have the t nodes the paper draws
   (none for `iter 2 (λx.Sx) 3`, one for Ackermann). One stack per iterator
-  gets stuck on `two two` without `--known-base` and on a computed count
-  with it.
+  gets stuck on `two two` without known-base (`--no-known-base`) and on a
+  computed count with it. The default network has known-base.
 - Example programs through four checks: type checker, evaluator, machine,
   and a backward run that must end at the initial question. They run under
-  every placement, with `--known-base`, and with `--share`.
+  every placement (with known-base, the default), with `--no-known-base`,
+  and with `--share`.
 - Programs the type system must reject.
 - The generated C, compiled with `-DMEMSTATS`, reports the same peaks as the
   Haskell machine for every example (skipped if there is no `cc`).
