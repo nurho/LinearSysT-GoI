@@ -39,10 +39,24 @@ module Machine
   , traceRun
   , traceRunWith
   , step
+    -- * Rules by name, and the machine as a stream of steps (for traces)
+  , Rule (..)
+  , ruleName
+  , ruleDescription
+  , allRules
+  , stepRule
+  , RStep (..)
+  , Walk (..)
+  , walk
   , measure
   , emptyStats
     -- * The answer→question jump (Mackie 1995, Section 5)
   , JStats (..)
+  , Record (..)
+  , JStep (..)
+  , walkJump
+  , Event (..)
+  , stepEvents
   , runJump
   , answerJourneys
   ) where
@@ -99,95 +113,174 @@ defaultConfig = Config False
 initialToken :: Token
 initialToken = Token [] [] IM.empty [Q]
 
+-- | The rules of the machine, by the paper's names where it gives them
+-- (Mackie 2017, pp. 5-7: n, s₁, s₂, l, r, i₁, i₂, z, s, z′, s′, t_j and
+-- their inverses, written with a star). Section 5's shared-question rules
+-- of S and its known-base t node have no names in the paper; they are the
+-- names of the rules they replace, marked "§5".
+data Rule
+  = RN | RNInv                          -- ^ n, n*: collect n, drop it off
+  | RS1 | RS2 | RS1Inv | RS2Inv         -- ^ s₁, s₂, s₁*, s₂*
+  | RSQ | RSA | RSQInv | RSAInv         -- ^ S with the shared question (§5)
+  | RL | RR | RLInv | RRInv             -- ^ multiplexer: l, r, l*, r*
+  | RI1 | RI2 | RI1Inv | RI2Inv         -- ^ iterator: i₁, i₂, i₁*, i₂*
+  | RZ | RSc | RZInv | RScInv           -- ^ counter c: z, s, z*, s*
+  | RZ' | RS' | RZ'Inv | RS'Inv         -- ^ counter c′: z′, s′, z′*, s′*
+  | RT Int | RTInv Int                  -- ^ t_j, t_j*
+  | RTK Int | RTKInv Int                -- ^ t_j with a known base count (§5)
+  deriving (Eq, Show)
+
+-- | The rule's name as the paper writes it (t nodes with their index).
+ruleName :: Rule -> String
+ruleName r = case r of
+  RN -> "n"; RNInv -> "n*"
+  RS1 -> "s₁"; RS2 -> "s₂"; RS1Inv -> "s₁*"; RS2Inv -> "s₂*"
+  RSQ -> "s₁ §5"; RSA -> "s₂ §5"; RSQInv -> "s₁* §5"; RSAInv -> "s₂* §5"
+  RL -> "l"; RR -> "r"; RLInv -> "l*"; RRInv -> "r*"
+  RI1 -> "i₁"; RI2 -> "i₂"; RI1Inv -> "i₁*"; RI2Inv -> "i₂*"
+  RZ -> "z"; RSc -> "s"; RZInv -> "z*"; RScInv -> "s*"
+  RZ' -> "z′"; RS' -> "s′"; RZ'Inv -> "z′*"; RS'Inv -> "s′*"
+  RT j -> "t" ++ sub j; RTInv j -> "t" ++ sub j ++ "*"
+  RTK j -> "t" ++ sub j ++ " §5"; RTKInv j -> "t" ++ sub j ++ "* §5"
+  where sub = map (\c -> toEnum (fromEnum c - fromEnum '0' + 0x2080)) . show
+
+-- | A short description of what the rule does to the token.
+ruleDescription :: Rule -> String
+ruleDescription r = case r of
+  RN -> "number n: a question collects the value (∗ on d becomes n)"
+  RNInv -> "number n, backwards: the answer drops off its value (n on d becomes ∗)"
+  RS1 -> "S: the question goes on to the argument, pushing ∗ on d"
+  RS2 -> "S: the argument's answer k comes back as k+1, popping the ∗ below it"
+  RS1Inv -> "S, backwards: the question comes back from the argument, popping its ∗"
+  RS2Inv -> "S, backwards: the answer k+1 goes back to the argument as k, pushing ∗"
+  RSQ -> "S with the shared question (§5): the question goes on unchanged"
+  RSA -> "S with the shared question (§5): the answer k comes back as k+1"
+  RSQInv -> "S with the shared question (§5), backwards: the question comes back unchanged"
+  RSAInv -> "S with the shared question (§5), backwards: the answer k+1 goes back as k"
+  RL -> "multiplexer: arriving from the left (l), push L on m and leave by the principal port"
+  RR -> "multiplexer: arriving from the right (r), push R on m and leave by the principal port"
+  RLInv -> "multiplexer: L on top of m; pop it and leave to the left (l)"
+  RRInv -> "multiplexer: R on top of m; pop it and leave to the right (r)"
+  RI1 -> "iterator I: its result is asked for; ask the count term, pushing ∗ on d"
+  RI2 -> "iterator I: the count n arrives; move it from d to i and go to the counter"
+  RI1Inv -> "iterator I, backwards: the count's question comes back, popping ∗"
+  RI2Inv -> "iterator I, backwards: the count n goes back from i to d"
+  RZ -> "counter c: the count n arrives from I; it becomes the pair (0, n) on i"
+  RSc -> "counter c: back from a step's argument; (c₁, c₂) becomes (c₁+1, c₂)"
+  RZInv -> "counter c: (0, n) on i; it becomes n and the token goes out to I"
+  RScInv -> "counter c: (c₁, c₂) with c₁ > 0; it becomes (c₁−1, c₂), into the previous step"
+  RZ' -> "counter c′: back from the base with the bare count n; it becomes (n, 0)"
+  RS' -> "counter c′: back from a step's result; (c₁, c₂) becomes (c₁, c₂+1)"
+  RZ'Inv -> "counter c′: (n, 0) on i; it becomes the bare count n, into the base"
+  RS'Inv -> "counter c′: (c₁, c₂) with c₂ > 0; it becomes (c₁, c₂−1), into the step"
+  RT j -> "t node " ++ show j ++ ": leaving the iterator's scope, move the top of i to s[" ++ show j ++ "]"
+  RTInv j -> "t node " ++ show j ++ ": coming back, move the top of s[" ++ show j ++ "] back to i"
+  RTK j -> "t node " ++ show j ++ ", known base count n (§5): leaving, pop n from i (nothing is saved)"
+  RTKInv j -> "t node " ++ show j ++ ", known base count n (§5): coming back, push n on i"
+
+-- | Every rule, with the t rules for stacks 0 .. tags−1.
+allRules :: Int -> [Rule]
+allRules tags =
+  [ RN, RNInv, RS1, RS2, RS1Inv, RS2Inv, RSQ, RSA, RSQInv, RSAInv, RL, RR, RLInv, RRInv
+  , RI1, RI2, RI1Inv, RI2Inv, RZ, RSc, RZInv, RScInv, RZ', RS', RZ'Inv, RS'Inv ]
+  ++ concat [ [RT j, RTInv j, RTK j, RTKInv j] | j <- [0 .. tags - 1] ]
+
 -- | One step: the token arrives at a port of a node; return the port it
--- leaves from and the new token.
+-- leaves from and the new token. This is 'stepRule' without the rule's name.
 step :: Config -> Kind -> Int -> Token -> Either String (Int, Token)
-step cfg kind port tok@(Token m i s d) = case (kind, port) of
+step cfg kind port tok = case stepRule cfg kind port tok of
+  Right (_, q, t) -> Right (q, t)
+  Left e -> Left e
+{-# INLINE step #-}
+
+-- | One step, naming the rule that fired. The only definition of the rules.
+stepRule :: Config -> Kind -> Int -> Token -> Either String (Rule, Int, Token)
+stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
   -- Value node n: collect n on a question, drop it off on an answer.
   (KNum n, 0) -> case d of
-    Q : d'            -> ok 0 tok { tokD = A n : d' }
-    A k : d' | k == n -> ok 0 tok { tokD = Q : d' }
+    Q : d'            -> ok RN 0 tok { tokD = A n : d' }
+    A k : d' | k == n -> ok RNInv 0 tok { tokD = Q : d' }
     _ -> bad
 
   -- Successor, Section 5: the argument is asked with the result's question.
   (KSucc, 0) | cfgShare cfg -> case d of
-    Q : _               -> ok 1 tok
-    A k : d' | k > 0    -> ok 1 tok { tokD = A (k - 1) : d' }
+    Q : _               -> ok RSQ 1 tok
+    A k : d' | k > 0    -> ok RSAInv 1 tok { tokD = A (k - 1) : d' }
     _ -> bad
   (KSucc, 1) | cfgShare cfg -> case d of
-    A k : d'            -> ok 0 tok { tokD = A (k + 1) : d' }
-    Q : _               -> ok 0 tok
+    A k : d'            -> ok RSA 0 tok { tokD = A (k + 1) : d' }
+    Q : _               -> ok RSQInv 0 tok
     _ -> bad
 
   -- Successor (s₁, s₂ and their inverses).
   (KSucc, 0) -> case d of
-    Q : _               -> ok 1 tok { tokD = Q : d }                      -- s₁
-    A k : d' | k > 0    -> ok 1 tok { tokD = A (k - 1) : Q : d' }         -- s₂*
+    Q : _               -> ok RS1 1 tok { tokD = Q : d }                  -- s₁
+    A k : d' | k > 0    -> ok RS2Inv 1 tok { tokD = A (k - 1) : Q : d' }  -- s₂*
     _ -> bad
   (KSucc, 1) -> case d of
-    A k : Q : d'        -> ok 0 tok { tokD = A (k + 1) : d' }             -- s₂
-    Q : Q : d'          -> ok 0 tok { tokD = Q : d' }                     -- s₁*
+    A k : Q : d'        -> ok RS2 0 tok { tokD = A (k + 1) : d' }         -- s₂
+    Q : Q : d'          -> ok RS1Inv 0 tok { tokD = Q : d' }              -- s₁*
     _ -> bad
 
   -- Multiplexer: λ, application, pairs and let.
   (KMux, 0) -> case m of
-    L : m' -> ok 1 tok { tokM = m' }
-    R : m' -> ok 2 tok { tokM = m' }
+    L : m' -> ok RLInv 1 tok { tokM = m' }
+    R : m' -> ok RRInv 2 tok { tokM = m' }
     []     -> bad
-  (KMux, 1) -> ok 0 tok { tokM = L : m }
-  (KMux, 2) -> ok 0 tok { tokM = R : m }
+  (KMux, 1) -> ok RL 0 tok { tokM = L : m }
+  (KMux, 2) -> ok RR 0 tok { tokM = R : m }
 
   -- Iterator I: 0 = count term, 1 = parent, 2 = counter.
-  (KIterI, 1) -> ok 0 tok { tokD = Q : d }                                 -- i₁
+  (KIterI, 1) -> ok RI1 0 tok { tokD = Q : d }                             -- i₁
   (KIterI, 0) -> case d of
-    A n : d' -> ok 2 tok { tokI = INum n : i, tokD = d' }                  -- i₂
-    Q : d'   -> ok 1 tok { tokD = d' }                                     -- i₁*
+    A n : d' -> ok RI2 2 tok { tokI = INum n : i, tokD = d' }              -- i₂
+    Q : d'   -> ok RI1Inv 1 tok { tokD = d' }                              -- i₁*
     _ -> bad
   (KIterI, 2) -> case i of
-    INum n : i' -> ok 0 tok { tokI = i', tokD = A n : d }                  -- i₂*
+    INum n : i' -> ok RI2Inv 0 tok { tokI = i', tokD = A n : d }           -- i₂*
     _ -> bad
 
   -- Counter c: 0 = K, 1 = A (from I), 2 = S (argument of a step).
   (KCnt, 1) -> case i of
-    INum n : i' -> ok 0 tok { tokI = IPair 0 n : i' }                      -- z
+    INum n : i' -> ok RZ 0 tok { tokI = IPair 0 n : i' }                   -- z
     _ -> bad
   (KCnt, 2) -> case i of
-    IPair a b : i' -> ok 0 tok { tokI = IPair (a + 1) b : i' }             -- s
+    IPair a b : i' -> ok RSc 0 tok { tokI = IPair (a + 1) b : i' }         -- s
     _ -> bad
   (KCnt, 0) -> case i of
-    IPair 0 b : i' -> ok 1 tok { tokI = INum b : i' }                      -- z*
-    IPair a b : i' -> ok 2 tok { tokI = IPair (a - 1) b : i' }             -- s*
+    IPair 0 b : i' -> ok RZInv 1 tok { tokI = INum b : i' }                -- z*
+    IPair a b : i' -> ok RScInv 2 tok { tokI = IPair (a - 1) b : i' }      -- s*
     _ -> bad
 
   -- Counter c′: 0 = K, 1 = R (result of a step), 2 = B (base).
   (KCnt', 1) -> case i of
-    IPair a b : i' -> ok 0 tok { tokI = IPair a (b + 1) : i' }             -- s′
+    IPair a b : i' -> ok RS' 0 tok { tokI = IPair a (b + 1) : i' }         -- s′
     _ -> bad
   (KCnt', 2) -> case i of
-    INum a : i' -> ok 0 tok { tokI = IPair a 0 : i' }                      -- z′
+    INum a : i' -> ok RZ' 0 tok { tokI = IPair a 0 : i' }                  -- z′
     _ -> bad
   (KCnt', 0) -> case i of
-    IPair a 0 : i' -> ok 2 tok { tokI = INum a : i' }                      -- z′*
-    IPair a b : i' -> ok 1 tok { tokI = IPair a (b - 1) : i' }             -- s′*
+    IPair a 0 : i' -> ok RZ'Inv 2 tok { tokI = INum a : i' }               -- z′*
+    IPair a b : i' -> ok RS'Inv 1 tok { tokI = IPair a (b - 1) : i' }      -- s′*
     _ -> bad
 
   -- t_j: leaving the scope of iterator j saves its state; entering restores it.
   (KTag j, 1) -> case i of
-    e : i' -> ok 0 tok { tokI = i', tokS = IM.insertWith (++) j [e] s }    -- t_j
+    e : i' -> ok (RT j) 0 tok { tokI = i', tokS = IM.insertWith (++) j [e] s }  -- t_j
     [] -> bad
   (KTag j, 0) -> case IM.findWithDefault [] j s of
-    e : rest -> ok 1 tok { tokI = e : i, tokS = IM.insert j rest s }       -- t_j*
+    e : rest -> ok (RTInv j) 1 tok { tokI = e : i, tokS = IM.insert j rest s }  -- t_j*
     [] -> bad
 
   -- t node with a known base count n (Section 5): nothing is saved.
-  (KTagK _ n, 1) -> case i of
-    INum k : i' | k == n -> ok 0 tok { tokI = i' }
+  (KTagK j n, 1) -> case i of
+    INum k : i' | k == n -> ok (RTK j) 0 tok { tokI = i' }
     _ -> bad
-  (KTagK _ n, 0) -> ok 1 tok { tokI = INum n : i }
+  (KTagK j n, 0) -> ok (RTKInv j) 1 tok { tokI = INum n : i }
 
   _ -> bad
   where
-    ok p t = Right (p, t)
+    ok r p t = Right (r, p, t)
     bad = Left ("stuck at " ++ show kind ++ " port " ++ show port ++ " with " ++ show tok)
 
 measure :: Token -> Stats -> Stats
@@ -205,17 +298,47 @@ measure (Token m i s d) (Stats j mm mi md piw psw pb ms) =
     size (INum _) = 1
     size (IPair _ _) = 2
 
+-- | One step of the reversible machine: the token arrived at port 'rsIn'
+-- of node 'rsNode', rule 'rsRule' fired, and the token left by port
+-- 'rsOut' and travelled along the edge to 'rsTo', carrying 'rsToken'.
+data RStep = RStep
+  { rsNode  :: !Int
+  , rsKind  :: Kind
+  , rsIn    :: !Int
+  , rsRule  :: Rule
+  , rsOut   :: !Int
+  , rsTo    :: Port
+  , rsToken :: Token
+  }
+
+-- | A run as a stream of steps, ending with what the run returns.
+data Walk s r = s :> Walk s r | Halt r
+
+infixr 5 :>
+
+-- | The reversible machine from a start token, step by step, until the
+-- token returns to the root (or gets stuck, or runs out of fuel).
+-- 'runFrom' and so 'run', 'runBackward' and 'runNat' are folds over it,
+-- and the exported traces are read from it.
+walk :: Config -> Int -> Net -> Token -> Walk RStep (Either String Token)
+walk cfg fuel net tok0 = go fuel (target net (0, 0)) tok0
+  where
+    go 0 _ _ = Halt (Left "out of fuel")
+    go f (n, p) tok = case IM.lookup n (netNodes net) of
+      Just KRoot -> Halt (Right tok)
+      Just k -> case stepRule cfg k p tok of
+        Right (r, q, tok') ->
+          let to = target net (n, q)
+          in RStep n k p r q to tok' :> go (f - 1) to tok'
+        Left e -> Halt (Left e)
+      Nothing -> Halt (Left ("no node " ++ show n))
+
 -- | Run from a start token until the token returns to the root.
 runFrom :: Config -> Int -> Net -> Token -> Either String (Token, Stats)
-runFrom cfg fuel net tok0 = go fuel (target net (0, 0)) tok0 (measure tok0 emptyStats)
+runFrom cfg fuel net tok0 = go (measure tok0 emptyStats) (walk cfg fuel net tok0)
   where
-    go 0 _ _ _ = Left "out of fuel"
-    go f (n, p) tok st = case IM.lookup n (netNodes net) of
-      Just KRoot -> Right (tok, st)
-      Just k -> do
-        (q, tok') <- step cfg k p tok
-        go (f - 1) (target net (n, q)) tok' (measure tok' st)
-      Nothing -> Left ("no node " ++ show n)
+    go !st (s :> rest) = go (measure (rsToken s) st) rest
+    go st (Halt r) = fmap (\t -> (t, st)) r
 
 -- | Run a program forwards, starting from (ε, ε, ε, ∗ : ε).
 run :: Int -> Net -> Either String (Token, Stats)
@@ -294,33 +417,15 @@ data JStats = JStats
 -- instead of travelling back. The path back is the reverse of a
 -- well-balanced path, so the token would have arrived there with the same
 -- m, i and s and the same d. The jump is one step. The run is not
--- reversible.
+-- reversible. It is a fold over 'walkJump'.
 runJump :: Config -> Int -> Net -> Either String (Integer, JStats)
-runJump cfg fuel net = go fuel (target net (0, 0)) initialToken [root] (JStats 0 0 1 0 1 64)
+runJump cfg fuel net = go (JStats 0 0 1 0 1 64) (walkJump cfg fuel net)
   where
-    root = Record (0, 0) [] [] IM.empty 0
-    go 0 _ _ _ _ = Left "out of fuel"
-    go f (n, p) tok rs st = case IM.lookup n (netNodes net) of
-      Just KRoot -> case tok of
-        Token [] [] s [A v] | all null (IM.elems s), null rs -> Right (v, st)
-        _ -> Left ("jump run ended with a malformed token: " ++ show tok)
-      Just k -> do
-        (q, tok') <- step cfg k p tok
-        let rs1 = case asks cfg k p (tokD tok) of
-              AskRecord port -> Record (n, port) (tokM tok) (tokI tok) (tokS tok) 0 : rs
-              AskCount | r : rest <- rs -> r { recSucc = recSucc r + 1 } : rest
-              _ -> rs
-            st1 = st { jsJumps = jsJumps st + 1 }
-        if not (produces cfg k p (tokD tok))
-          then go (f - 1) (target net (n, q)) tok' rs1 (sample tok' (length rs1) st1)
-          else case (rs1, tokD tok') of
-            (r : rest, A v : d') ->
-              let tokJ = Token (recM r) (recI r) (recS r) (A (v + recSucc r) : d')
-              in go (f - 1) (recResume r) tokJ rest
-                    (sample tokJ (length rest) st1 { jsJourneys = jsJourneys st1 + 1 })
-            ([], _) -> Left ("jump: an answer with no record at " ++ show (n, p))
-            _ -> Left "jump: no answer after an answer step"
-      Nothing -> Left ("no node " ++ show n)
+    go !st (s :> rest) =
+      let st1 = st { jsJumps = jsJumps st + 1
+                   , jsJourneys = jsJourneys st + maybe 0 (const 1) (jtJumped s) }
+      in go (sample (jtToken s) (length (jtRecords s)) st1) rest
+    go st (Halt r) = fmap (\v -> (v, st)) r
     sample (Token m i s d) nr st = st
       { jsMaxRecords = max (jsMaxRecords st) nr
       , jsMaxM = max (jsMaxM st) (length m)
@@ -328,6 +433,63 @@ runJump cfg fuel net = go fuel (target net (0, 0)) initialToken [root] (JStats 0
       , jsPeakBits = max (jsPeakBits st) (length m + 64 * (iw i + sum (map iw (IM.elems s)) + length d))
       }
     iw = sum . map (\e -> case e of INum _ -> 1; IPair _ _ -> 2)
+
+-- | One step of the jump machine. As 'RStep', plus what the step did to
+-- the records: a question pushed a record ('jtPushed'); with the shared
+-- question, S counted itself in the top record ('jtCounted'); an answer
+-- popped a record ('jtJumped') and the token jumped to the record's port
+-- with m, i and s restored from it, instead of travelling the edge. 'jtTo'
+-- and 'jtToken' are where the token arrives next and with what, and
+-- 'jtRecords' is the record stack after the step, top first.
+data JStep = JStep
+  { jtNode    :: !Int
+  , jtKind    :: Kind
+  , jtIn      :: !Int
+  , jtRule    :: Rule
+  , jtOut     :: !Int
+  , jtPushed  :: Maybe Record
+  , jtCounted :: Bool
+  , jtJumped  :: Maybe Record
+  , jtTo      :: Port
+  , jtToken   :: Token
+  , jtRecords :: [Record]
+  }
+
+-- | The jump machine, step by step (see 'runJump', which folds over it).
+walkJump :: Config -> Int -> Net -> Walk JStep (Either String Integer)
+walkJump cfg fuel net = go fuel (target net (0, 0)) initialToken [root]
+  where
+    root = Record (0, 0) [] [] IM.empty 0
+    go 0 _ _ _ = Halt (Left "out of fuel")
+    go f (n, p) tok rs = case IM.lookup n (netNodes net) of
+      Just KRoot -> case tok of
+        Token [] [] s [A v] | all null (IM.elems s), null rs -> Halt (Right v)
+        _ -> Halt (Left ("jump run ended with a malformed token: " ++ show tok))
+      Just k -> case stepRule cfg k p tok of
+        Left e -> Halt (Left e)
+        Right (r, q, tok') ->
+          let a = asks cfg k p (tokD tok)
+              rs1 = case a of
+                AskRecord port -> Record (n, port) (tokM tok) (tokI tok) (tokS tok) 0 : rs
+                AskCount | r0 : rest <- rs -> r0 { recSucc = recSucc r0 + 1 } : rest
+                _ -> rs
+              pushed = case (a, rs1) of
+                (AskRecord _, r0 : _) -> Just r0
+                _ -> Nothing
+              counted = case a of
+                AskCount -> not (null rs)
+                _ -> False
+          in if not (produces cfg k p (tokD tok))
+               then let to = target net (n, q)
+                    in JStep n k p r q pushed counted Nothing to tok' rs1 :> go (f - 1) to tok' rs1
+               else case (rs1, tokD tok') of
+                 (rec : rest, A v : d') ->
+                   let tokJ = Token (recM rec) (recI rec) (recS rec) (A (v + recSucc rec) : d')
+                   in JStep n k p r q pushed counted (Just rec) (recResume rec) tokJ rest
+                        :> go (f - 1) (recResume rec) tokJ rest
+                 ([], _) -> Halt (Left ("jump: an answer with no record at " ++ show (n, p)))
+                 _ -> Halt (Left "jump: no answer after an answer step")
+      Nothing -> Halt (Left ("no node " ++ show n))
 
 data Ask = AskRecord Int | AskCount | NoAsk
 
@@ -354,6 +516,19 @@ arrives cfg k p d = case (k, p, d) of
   (KIterI, 0, A _ : _)    -> True
   (KSucc, 1, A _ : Q : _) -> not (cfgShare cfg)
   _                       -> False
+
+-- | What a step does with questions and answers, for traces: it asks a
+-- question that the jump machine keeps a record for ('EvAsk'), produces an
+-- answer ('EvAnswer'), or brings an answer back to where its question was
+-- asked ('EvArrive'). Read from 'asks', 'produces' and 'arrives', the
+-- functions the jump machine and 'answerJourneys' use.
+data Event = EvAsk | EvAnswer | EvArrive
+  deriving (Eq, Show)
+
+stepEvents :: Config -> Kind -> Int -> [DElem] -> [Event]
+stepEvents cfg k p d =
+  [ EvAsk | AskRecord _ <- [asks cfg k p d] ] ++ [ EvAnswer | produces cfg k p d ]
+  ++ [ EvArrive | arrives cfg k p d ]
 
 -- | The answer journeys of an ordinary (reversible) run: the same records
 -- as 'runJump', kept alongside the run. A journey starts when an answer is
