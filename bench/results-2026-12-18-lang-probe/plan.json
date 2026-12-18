@@ -1,0 +1,89 @@
+{
+ "pilots": {
+  "a-core@performance": {
+   "ack-3-16": {
+    "item": "ack-3-16",
+    "times": {
+     "goi-jump": 2206.006263999996,
+     "c": 140.17991599999368,
+     "haskell": 2442.3693580000254,
+     "java": 855.3607740000007
+    },
+    "why": {},
+    "expected": 524285,
+    "n": 1,
+    "fastest": "c",
+    "slowest": "haskell",
+    "slowest_block_s": 2442.3693580000254,
+    "status": "A"
+   }
+  }
+ },
+ "excluded": {
+  "a-core@performance": []
+ },
+ "jobs": {
+  "a-core@performance": {
+   "name": "a-core@performance",
+   "condition": "performance",
+   "kind": "block",
+   "units": [
+    {
+     "item": "ack-3-16",
+     "version": "goi-jump",
+     "n": 1,
+     "t": 2206.006263999996,
+     "expected": 524285
+    },
+    {
+     "item": "ack-3-16",
+     "version": "c",
+     "n": 1,
+     "t": 140.17991599999368,
+     "expected": 524285
+    },
+    {
+     "item": "ack-3-16",
+     "version": "haskell",
+     "n": 1,
+     "t": 2442.3693580000254,
+     "expected": 524285
+    },
+    {
+     "item": "ack-3-16",
+     "version": "java",
+     "n": 1,
+     "t": 855.3607740000007,
+     "expected": 524285
+    }
+   ],
+   "order": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "rounds": 1
+  }
+ },
+ "batches": {
+  "a-core@performance": [
+   "a-core@performance-1",
+   "a-core@performance-2",
+   "a-core@performance-3",
+   "a-core@performance-4"
+  ]
+ }
+}
