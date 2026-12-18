@@ -62,6 +62,8 @@ module Net
   , compile
   , compileWith
   , compileOpts
+  , NodeInfo (..)
+  , compileInfo
   , target
   , prettyNet
   ) where
@@ -102,17 +104,34 @@ target net p = case M.lookup p (netWires net) of
   Just q  -> q
   Nothing -> error ("Net.target: dangling port " ++ show p)
 
-data B = B { bNext :: !Int, bNet :: !Net }
+-- | Where a node came from: for drawing the network and linking its nodes
+-- to the source ('compileInfo'). The network itself does not need it.
+data NodeInfo = NodeInfo
+  { niPath :: Path          -- ^ the subterm the node was made for (see "Syntax")
+  , niTerm :: String        -- ^ what made it: root, num, succ, lam, app, pair,
+                            --   let, iter (I, c and c′), apply (the
+                            --   iterator's step application) or tag
+  , niIter :: Maybe Int     -- ^ the iterator it belongs to (I, c, c′, apply, t)
+  , niSide :: Maybe String  -- ^ t nodes: on the "step" or the "base" side
+  , niVar  :: Maybe Name    -- ^ t nodes on a free-variable edge: the variable
+  } deriving (Eq, Show)
+
+data B = B { bNext :: !Int, bNet :: !Net, bInfo :: !(IM.IntMap NodeInfo) }
 
 type Build = State B
 
-node :: Kind -> Build Int
-node k = do
+node :: NodeInfo -> Kind -> Build Int
+node info k = do
   b <- get
   let n = bNext b
   put b { bNext = n + 1
-        , bNet = (bNet b) { netNodes = IM.insert n k (netNodes (bNet b)) } }
+        , bNet = (bNet b) { netNodes = IM.insert n k (netNodes (bNet b)) }
+        , bInfo = IM.insert n info (bInfo b) }
   pure n
+
+-- | Information for a node made for the subterm at a path.
+at :: Path -> String -> NodeInfo
+at path what = NodeInfo path what Nothing Nothing Nothing
 
 connect :: Port -> Port -> Build ()
 connect p q = modify $ \b ->
@@ -161,50 +180,58 @@ compileWith :: Placement -> Term -> Net
 compileWith pl = compileOpts defaultOptions { optPlacement = pl }
 
 compileOpts :: Options -> Term -> Net
-compileOpts o t = bNet (execState (build o t (0, 0) M.empty) start)
-  where
-    start = B 1 (Net (IM.singleton 0 KRoot) M.empty 0 0)
+compileOpts o t = fst (compileInfo o t)
 
--- | @build o t parent env@ builds T(t), connecting its root to @parent@ and
--- each free variable x to the port @env ! x@.
-build :: Options -> Term -> Port -> M.Map Name Port -> Build ()
-build o t parent env = case t of
+-- | 'compileOpts', also saying where each node came from.
+compileInfo :: Options -> Term -> (Net, IM.IntMap NodeInfo)
+compileInfo o t = (bNet b, bInfo b)
+  where
+    b = execState (build o [] t (0, 0) M.empty) start
+    start = B 1 (Net (IM.singleton 0 KRoot) M.empty 0 0) (IM.singleton 0 (at [] "root"))
+
+-- | @build o path t parent env@ builds T(t), connecting its root to @parent@
+-- and each free variable x to the port @env ! x@. @path@ is t's position in
+-- the whole program, recorded with each node.
+build :: Options -> Path -> Term -> Port -> M.Map Name Port -> Build ()
+build o path t parent env = case t of
   Var x -> case M.lookup x env of
     Just p  -> connect parent p
     Nothing -> error ("Net.build: unbound variable " ++ x)
   Num n -> do
-    k <- node (KNum n)
+    k <- node (at path "num") (KNum n)
     connect (k, 0) parent
   Succ a -> do
-    k <- node KSucc
+    k <- node (at path "succ") KSucc
     connect (k, 0) parent
-    build o a (k, 1) env
+    build o (path ++ [0]) a (k, 1) env
   Lam x b -> do
-    m <- node KMux
+    m <- node (at path "lam") KMux
     connect (m, 0) parent
-    build o b (m, 1) (M.insert x (m, 2) env)
+    build o (path ++ [0]) b (m, 1) (M.insert x (m, 2) env)
   App f a -> do
-    m <- node KMux
+    m <- node (at path "app") KMux
     connect (m, 1) parent
-    build o f (m, 0) env
-    build o a (m, 2) env
+    build o (path ++ [0]) f (m, 0) env
+    build o (path ++ [1]) a (m, 2) env
   Pair a b -> do
-    m <- node KMux
+    m <- node (at path "pair") KMux
     connect (m, 0) parent
-    build o a (m, 1) env
-    build o b (m, 2) env
+    build o (path ++ [0]) a (m, 1) env
+    build o (path ++ [1]) b (m, 2) env
   Let x y a b -> do
-    m <- node KMux
-    build o b parent (M.insert x (m, 1) (M.insert y (m, 2) env))
-    build o a (m, 0) env
+    m <- node (at path "let") KMux
+    build o (path ++ [1]) b parent (M.insert x (m, 1) (M.insert y (m, 2) env))
+    build o (path ++ [0]) a (m, 0) env
   Iter n f b -> do
     it <- freshIter
-    i  <- node KIterI
-    c  <- node KCnt
-    c' <- node KCnt'
-    ap <- node KMux
+    let mine what = (at path what) { niIter = Just it }
+        tagInfo side var = NodeInfo (path ++ [if side == "step" then 1 else 2]) "tag" (Just it) (Just side) var
+    i  <- node (mine "iter") KIterI
+    c  <- node (mine "iter") KCnt
+    c' <- node (mine "iter") KCnt'
+    ap <- node (mine "apply") KMux
     connect (i, 1) parent
-    build o n (i, 0) env
+    build o (path ++ [0]) n (i, 0) env
     connect (i, 2) (c, 1)
     connect (c, 0) (c', 0)
     connect (c, 2) (ap, 2)
@@ -216,52 +243,52 @@ build o t parent env = case t of
         open u = not (S.null (freeVars u))
     case optPlacement o of
       TFree -> do
-        envF <- tagged idx Nothing (freeVars f) env
-        build o f (ap, 0) envF
-        envB <- tagged idx known (freeVars b) env
-        build o b (c', 2) envB
+        envF <- tagged (tagInfo "step" . Just) idx Nothing (freeVars f) env
+        build o (path ++ [1]) f (ap, 0) envF
+        envB <- tagged (tagInfo "base" . Just) idx known (freeVars b) env
+        build o (path ++ [2]) b (c', 2) envB
       _ -> do
         let always = optPlacement o == TRoot
         if always || open f
-          then do tf <- rootTag idx Nothing (ap, 0); build o f (tf, 0) env
-          else build o f (ap, 0) env
+          then do tf <- rootTag (tagInfo "step" Nothing) idx Nothing (ap, 0); build o (path ++ [1]) f (tf, 0) env
+          else build o (path ++ [1]) f (ap, 0) env
         if always || open b
-          then do tb <- rootTag idx known (c', 2); build o b (tb, 0) env
-          else build o b (c', 2) env
+          then do tb <- rootTag (tagInfo "base" Nothing) idx known (c', 2); build o (path ++ [2]) b (tb, 0) env
+          else build o (path ++ [2]) b (c', 2) env
 
 -- | Put a t node on the edge of each free variable leaving an iterator.
 -- Each t node gets its own index, i.e. its own stack in the s array, unless
 -- an iterator index is given (one stack per iterator). With a known base
 -- count k the node is a 'KTagK'.
-tagged :: Maybe Int -> Maybe Integer -> S.Set Name -> M.Map Name Port -> Build (M.Map Name Port)
-tagged idx known vars env = foldM step env (S.toList vars)
+tagged :: (Name -> NodeInfo) -> Maybe Int -> Maybe Integer -> S.Set Name -> M.Map Name Port -> Build (M.Map Name Port)
+tagged info idx known vars env = foldM step env (S.toList vars)
   where
     step e x = case M.lookup x e of
       Nothing -> error ("Net.tagged: unbound variable " ++ x)
       Just p  -> do
-        k <- tagNode idx known
+        k <- tagNode (info x) idx known
         connect (k, 0) p
         pure (M.insert x (k, 1) e)
 
 -- | A t node whose port 1 is wired to the iterator's port p; the term goes
 -- on its port 0 (returned).
-rootTag :: Maybe Int -> Maybe Integer -> Port -> Build Int
-rootTag idx known p = do
-  k <- tagNode idx known
+rootTag :: NodeInfo -> Maybe Int -> Maybe Integer -> Port -> Build Int
+rootTag info idx known p = do
+  k <- tagNode info idx known
   connect (k, 1) p
   pure k
 
 -- | A new t node: its stack is the iterator's (if given) or a fresh one.
 -- With one stack per iterator, s has one stack per iterator, so the
 -- indices are the iterator numbers and netTags is raised to cover them.
-tagNode :: Maybe Int -> Maybe Integer -> Build Int
-tagNode idx known = do
+tagNode :: NodeInfo -> Maybe Int -> Maybe Integer -> Build Int
+tagNode info idx known = do
   j <- case idx of
     Nothing -> freshTag
     Just it -> do
       modify $ \b -> b { bNet = (bNet b) { netTags = max (netTags (bNet b)) (it + 1) } }
       pure it
-  node (maybe (KTag j) (KTagK j) known)
+  node info (maybe (KTag j) (KTagK j) known)
 
 prettyNet :: Net -> String
 prettyNet net = unlines $
