@@ -19,14 +19,15 @@ common shared
 library
     import:           shared
     hs-source-dirs:   src
-    exposed-modules:  Syntax, Parser, Check, Eval, Net, Machine, CGen, CNaive
-    build-depends:    megaparsec >=9.0
+    exposed-modules:  Syntax, Parser, Check, Eval, Net, Machine, CGen, CNaive, Export
+    build-depends:    megaparsec >=9.0,
+                      aeson >=2.0
 
 executable linsyst
     import:           shared
     hs-source-dirs:   app
     main-is:          Main.hs
-    build-depends:    LinearSysT-GoI, filepath
+    build-depends:    LinearSysT-GoI, filepath, aeson, bytestring
 
 test-suite spec
     import:           shared
