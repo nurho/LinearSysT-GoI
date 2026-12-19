@@ -1,0 +1,25 @@
+session: f2760f17-20261219 (boot id f2760f17-ee16-4714-9f09-99306feb23de)
+script: a-core; arguments: a-core --items ack-3-17 --versions goi-jump --repeats 1 --fixed-n 1 --predict-from bench/results-2026-12-14-lang-same-n,bench/results-2026-12-18-lang-probe --block-budget 14400 --out bench/results-2026-12-19-lang-goi17
+date: 2026-12-19 11:51:33
+uname: Linux raspberrypi 6.12.119+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.119-1+rpt1 (2026-11-27) aarch64 
+model: Raspberry Pi 5 Model B Rev 1.0
+MemTotal:        4146896 kB
+MemAvailable:    3523520 kB
+cc: cc (Debian 12.2.0-14+deb12u1) 12.2.0 | Copyright (C) 2022 Free Software Foundation, Inc.
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.0.2
+python3: Python 3.11.2
+pypy3: Python 3.9.16 (7.3.11+dfsg-2+deb12u3, Dec 30 2024, 22:37:13) | [PyPy 7.3.11 with GCC 12.2.0]
+java: openjdk version "17.0.21.1" 2026-11-17 | OpenJDK Runtime Environment (build 17.0.21.1+2-1-deb12u1-Debian)
+javac: javac 17.0.21.1
+rustc: rustc 1.63.0
+haskell vector package: yes
+versions measured: goi-jump
+pinning: sampler core 0, programs core 3
+/usr/bin/time -v
+perf groups: cycles,instructions,l1d_cache,l1d_cache_refill,l1d_cache_wb,l2d_cache | cycles,instructions,l2d_cache_refill,l2d_cache_wb,ll_cache_miss_rd,mem_access | cycles,instructions,mem_access_wr,bus_access
+perf_event_paranoid: 2
+rails: ddr=DDR_VDD2+DDR_VDDQ core=VDD_CORE total=12 rails; 22.9 ms per reading
+cpufreq: governors {'/sys/devices/system/cpu/cpufreq/policy0': 'ondemand'}; available conservative ondemand userspace powersave performance schedutil; cpuinfo 1500000..2400000 kHz
+boot default governor: ondemand (first run.py of this boot (/home/willow/LinearSysT-GoI/bench/lang/build/boot-governor-f2760f17-ee16-4714-9f09-99306feb23de.txt))
+settings: {"script": "a-core", "quick": false, "out": "bench/results-2026-12-19-lang-goi17", "versions": "goi-jump", "condition": "performance", "freqs": null, "no_governor": false, "no_energy": false, "no_perf": false, "traces": false, "estimate_only": false, "repeats": 1, "target": 3.0, "block_budget": 14400.0, "min_run": 3.0, "fixed_n": 1, "predict_from": "bench/results-2026-12-14-lang-same-n,bench/results-2026-12-18-lang-probe", "items": "ack-3-17", "max_run": 120.0, "cal_cap": 90.0, "calibration": null, "steady": 10.0, "steady_warmup": 2.0, "steady_repeats": 5, "memory_timeout": 600.0, "settle": 30.0, "idle": 10.0, "gap": 1.0, "batch_minutes": 10.0, "max_minutes": 45.0, "cpu": 3, "targets": [3.0, 10.0, 30.0]}
+

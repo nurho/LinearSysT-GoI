@@ -1,0 +1,56 @@
+{
+ "pilots": {
+  "a-core@performance": {
+   "ack-3-17": {
+    "item": "ack-3-17",
+    "times": {
+     "goi-jump": 8812.915717614942
+    },
+    "why": {
+     "goi-jump": "predicted: x4.00 per step from ack-3-15..16"
+    },
+    "expected": 1048573,
+    "fixed_n": 1,
+    "n": 1,
+    "fastest": "goi-jump",
+    "slowest": "goi-jump",
+    "slowest_block_s": 8812.915717614942,
+    "status": "A"
+   }
+  }
+ },
+ "predicted_from": {
+  "a-core@performance": "bench/results-2026-12-14-lang-same-n,bench/results-2026-12-18-lang-probe"
+ },
+ "excluded": {
+  "a-core@performance": []
+ },
+ "jobs": {
+  "a-core@performance": {
+   "name": "a-core@performance",
+   "condition": "performance",
+   "kind": "block",
+   "units": [
+    {
+     "item": "ack-3-17",
+     "version": "goi-jump",
+     "n": 1,
+     "t": 8812.915717614942,
+     "expected": 1048573
+    }
+   ],
+   "order": [
+    [
+     1,
+     0
+    ]
+   ],
+   "rounds": 1
+  }
+ },
+ "batches": {
+  "a-core@performance": [
+   "a-core@performance-1"
+  ]
+ }
+}

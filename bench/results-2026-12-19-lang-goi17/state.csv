@@ -1,0 +1,3 @@
+job,batch,when,condition,governor,freq_khz,freq_max_khz,temp_c,throttled,flags
+a-core@performance,a-core@performance-1,before,performance,performance,2400000,2400000,52.1,0x0,
+a-core@performance,a-core@performance-1,after,performance,performance,2400000,2400000,56.0,0x0,
