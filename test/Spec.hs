@@ -17,6 +17,13 @@
 -- 2b. The networks of the paper's own examples have the t nodes the paper
 --    draws; one stack per iterator breaks two two unless the base count is
 --    known.
+-- 2d. Golden numbers: for 13 small programs under six configurations, the
+--    result, every statistic of the reversible and the leaping machine, and
+--    the trace's length and hash are the numbers pinned in test/Golden.hs
+--    (main at 4bcb1f7, 19 Dec 2026). They catch a change that alters both
+--    machines, or the C and the machine, in the same way. Regenerate the
+--    table only for a deliberate change of behaviour:
+--    GOLDEN_PRINT=1 $(cabal list-bin spec) > test/Golden.hs
 -- 5. The generated C with -DMEMSTATS reports the same peak token sizes as
 --    the Haskell machine (skipped if there is no C compiler).
 --    With -DWRITESTATS and -DSTACKSPLIT, under both t-node placements, it
@@ -31,11 +38,16 @@ module Main (main) where
 
 import Control.Exception (IOException, try)
 import Control.Monad.State.Strict
+import Data.Bits (xor)
+import Data.Char (ord)
 import Data.IORef
 import qualified Data.IntMap.Strict as IM
-import Data.List (isSuffixOf, sort, sortOn)
+import Data.List (foldl', intercalate, isSuffixOf, sort, sortOn)
+import Data.Maybe (isJust)
+import Data.Word (Word64)
 import System.Directory (getTemporaryDirectory, listDirectory, removeFile)
-import System.Exit (ExitCode (..), exitFailure)
+import System.Environment (lookupEnv)
+import System.Exit (ExitCode (..), exitFailure, exitSuccess)
 import System.Process (readProcessWithExitCode)
 import Test.QuickCheck
 
@@ -43,6 +55,7 @@ import CGen
 import CNaive
 import Check
 import Eval
+import Golden
 import Machine
 import Net
 import Parser
@@ -168,6 +181,90 @@ prop_jump o cfg = forAllShrink genProgram shrinkTerm $ \t ->
       Right _ -> counterexample (pretty t) $ case jumpCheck o cfg t of
         Right _ -> property True
         Left e -> counterexample e False
+
+-- 2d. Golden numbers -----------------------------------------------------------
+
+goldenPrograms :: [String]
+goldenPrograms = map fst exampleList ++ ["(\\x. S x) 3", "iter 2 (\\x. S x) 3"]
+
+goldenConfigs :: [(String, Options, Config)]
+goldenConfigs = variants ++ [(", --per-iterator", defaultOptions { optPerIterator = True }, defaultConfig)]
+
+-- | The pinned numbers of one program under one configuration, in order:
+--
+-- * the reversible machine: result, jumps, max m, max i (i and s), max d,
+--   peak i words, peak s words, peak token bits, largest s stack; or [-1]
+--   if it gets stuck;
+-- * the leaping machine: result, jumps, leaps, max records, max m, max d,
+--   peak token bits; or [-1] if it gets stuck;
+-- * the trace: its length and a 64-bit FNV-1a hash of 'renderTrace' (not
+--   taken for ack 3 2, whose trace has 3.5M steps).
+goldenNumbers :: Options -> Config -> String -> [Integer]
+goldenNumbers o cfg src = rev ++ leap ++ tr
+  where
+    net = compileOpts o (prog (defs ++ src))
+    rev = case runNatWith cfg fuel net of
+      Right (n, st) -> n : map fromIntegral
+        [ stJumps st, stMaxM st, stMaxI st, stMaxD st, stPeakIWords st
+        , stPeakSWords st, stPeakBits st, stMaxSStack st ]
+      Left _ -> [-1]
+    leap = case runJump cfg fuel net of
+      Right (n, js) -> n : map fromIntegral
+        [ jsJumps js, jsJourneys js, jsMaxRecords js, jsMaxM js, jsMaxD js, jsPeakBits js ]
+      Left _ -> [-1]
+    tr | src == "ack 3 2" = []
+       | otherwise = let t = traceRunWith cfg fuel net
+                     in [fromIntegral (length t), fromIntegral (fnv1a (renderTrace t))]
+
+-- | Each step of a trace as one line: node and port of arrival, then m, i,
+-- the non-empty s stacks and d. Written out here rather than with 'show',
+-- so that renaming a constructor does not change the hash.
+renderTrace :: [(Port, Kind, Token)] -> String
+renderTrace = concatMap line
+  where
+    line ((n, p), _, Token m i s d) =
+      show n ++ "." ++ show p ++ " m=" ++ map dir m ++ " i=" ++ ielems i
+      ++ " s=" ++ intercalate ";" [ show j ++ ":" ++ ielems es | (j, es) <- IM.toList s, not (null es) ]
+      ++ " d=" ++ intercalate "," (map delem d) ++ "\n"
+    dir L = 'l'
+    dir R = 'r'
+    ielems = intercalate "," . map ielem
+    ielem (INum k) = show k
+    ielem (IPair a b) = show a ++ ":" ++ show b
+    delem Q = "*"
+    delem (A k) = show k
+
+fnv1a :: String -> Word64
+fnv1a = foldl' (\h c -> (h `xor` fromIntegral (ord c)) * 1099511628211) 14695981039346656037
+
+goldenTests :: Failures -> IO ()
+goldenTests ref = do
+  putStrLn "Golden numbers (test/Golden.hs)"
+  forM_ goldenConfigs $ \(tag, o, cfg) -> do
+    let bad = [ (src, want, got) | src <- goldenPrograms
+                                 , let got = goldenNumbers o cfg src
+                                       want = lookup (src, tag) [ ((p, t), ns) | (p, t, ns) <- golden ]
+                                 , want /= Just got ]
+    expect ref (show (length goldenPrograms) ++ " programs" ++ tag) (null bad)
+    forM_ bad $ \(src, want, got) ->
+      putStrLn ("        " ++ src ++ "\n          pinned " ++ maybe "nothing" show want ++ "\n          now    " ++ show got)
+
+-- | test/Golden.hs from the current machines (GOLDEN_PRINT=1).
+printGolden :: IO ()
+printGolden = do
+  putStrLn "-- | Pinned numbers for the golden tests (test/Spec.hs, section 2d)."
+  putStrLn "-- Generated by GOLDEN_PRINT=1 $(cabal list-bin spec) > test/Golden.hs;"
+  putStrLn "-- regenerate only for a deliberate change of behaviour. See"
+  putStrLn "-- 'goldenNumbers' in test/Spec.hs for what each number is."
+  putStrLn "module Golden (golden) where"
+  putStrLn ""
+  putStrLn "-- | (program, configuration, numbers)"
+  putStrLn "golden :: [(String, String, [Integer])]"
+  putStrLn "golden ="
+  let rows = [ (src, tag, goldenNumbers o cfg src) | (tag, o, cfg) <- goldenConfigs, src <- goldenPrograms ]
+  forM_ (zip [0 :: Int ..] rows) $ \(k, row) ->
+    putStrLn ((if k == 0 then "  [ " else "  , ") ++ show row)
+  putStrLn "  ]"
 
 -- 2b. The paper's networks -----------------------------------------------------
 
@@ -728,10 +825,13 @@ naiveTests ref = do
 
 main :: IO ()
 main = do
+  printOnly <- lookupEnv "GOLDEN_PRINT"
+  when (isJust printOnly) (printGolden >> exitSuccess)
   ref <- newIORef 0
   paperTraces ref
   examples ref
   jumpExamples ref
+  goldenTests ref
   paperNets ref
   rejections ref
   cMemStats ref

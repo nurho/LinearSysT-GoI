@@ -33,4 +33,5 @@ test-suite spec
     type:             exitcode-stdio-1.0
     hs-source-dirs:   test
     main-is:          Spec.hs
+    other-modules:    Golden
     build-depends:    LinearSysT-GoI, QuickCheck >=2.14, directory, process
