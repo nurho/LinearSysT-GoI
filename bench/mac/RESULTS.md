@@ -1,5 +1,10 @@
 # Mac results: iterator state by stack, and total memory written
 
+> **Historical (29 Nov 2026).** These results were measured on the networks of
+> that time: `--tfree` (then the default) and without known-base. The scripts
+> here pass those options explicitly. See `bench/README.md` and
+> `docs/known-base-default.md`.
+
 Run on 2026-11-29 on an Apple M3 Pro (Mac15,6, 11 cores, 36 GB), macOS 27.2.1,
 Apple clang 21.0.0, GHC 9.4.8. Details are in [machine.txt](machine.txt). Every C build is
 `-O2`, and every GoI build uses `-DSHARE_SUCC`, the configuration used for the energy runs.

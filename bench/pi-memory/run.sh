@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# HISTORICAL (29-30 Nov 2026): reproduces results-2026-11-29/30-pi-memory;
+# see bench/README.md. (rails.py, next to it, is still used by bench/lang.)
+#
 # Pi 5 memory experiments: A (store vs recompute) and B (conventional
 # Ackermann leaving the cache), with energy per rail and perf counters.
 #

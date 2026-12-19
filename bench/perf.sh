@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# HISTORICAL (24 Nov 2026): the first harness, superseded by bench/lang/.
+# Kept to reproduce results-2026-11-24-*; see bench/README.md.
+#
 # Hardware counters for each workload and version, with Linux perf (run on
 # the Pi; on other systems the script says why it can't and exits cleanly).
 #

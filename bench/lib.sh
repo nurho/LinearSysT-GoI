@@ -1,3 +1,5 @@
+# HISTORICAL (24 Nov 2026): part of the first harness; see bench/README.md.
+#
 # Shared by memory.sh, perf.sh and run-all.sh (source it; don't run it).
 #
 # WORKLOADS selects the workload lists: space-separated names of files in

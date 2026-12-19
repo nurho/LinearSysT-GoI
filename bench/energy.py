@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# HISTORICAL (24 Nov 2026): the first harness's energy meter; bench/lang uses
+# bench/pi-memory/rails.py. See bench/README.md.
 """Measure the energy a program uses on a Raspberry Pi 5.
 
 Power is a rate (watts = joules per second); energy is the total over the

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# HISTORICAL (29 Nov 2026): reproduces bench/mac/RESULTS.md; see bench/README.md.
+# Running it overwrites the committed C in bench/mac/goi/ and goi-root/.
+#
 # Step 1: the iterator state, split by stack, under both t-node placements.
 #
 #     bench/mac/stack-split.sh            # about a minute on an M-series Mac

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# HISTORICAL (24 Nov 2026): the first harness, superseded by bench/lang/.
+# Kept to reproduce results-2026-11-24-*; see bench/README.md.
+#
 # Regenerate goi/NAME.c (token machine) and naive/NAME.c (naive closure
 # compiler) from ../examples/NAME.lst for every workload in the selected
 # lists (WORKLOADS, see lib.sh; default: all of workloads/). Needs linsyst:

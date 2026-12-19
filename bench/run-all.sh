@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# HISTORICAL (24 Nov 2026): the first harness, superseded by bench/lang/.
+# Kept to reproduce results-2026-11-24-*; see bench/README.md.
+#
 # Energy comparison on the Raspberry Pi: GoI token-machine C vs the naive
 # closure C and hand-optimised C.
 #

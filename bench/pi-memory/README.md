@@ -1,5 +1,8 @@
 # Pi 5 memory experiments
 
+> **Historical (29–30 Nov 2026),** except `rails.py`, which `bench/lang/run.py`
+> still uses. See `bench/README.md`.
+
 One entry point, run from the repository root on the Pi:
 
 ```sh
