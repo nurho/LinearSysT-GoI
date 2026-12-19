@@ -135,6 +135,57 @@ after December 2026), `methodology.md` (how `bench/lang` measures),
 `notes-phase1.md` (open questions), `codebase-review.md` (a map of the
 code and an assessment).
 
+## How to read this codebase
+
+Read the modules in pipeline order, from the syntax to the C, each next to
+the part of the paper it implements. Every module begins with a header
+that gives its role, its paper sections and the next stage. Mackie 2017
+is the paper, unless another one is named.
+
+1. **`Syntax`, `Parser`**: the language (§2, p. 2). Start with
+   `examples/iter-add.lst`, the paper's 2 + 3.
+2. **`Check`**: linearity and the types (Fig. 1, p. 3). Only checked
+   programs reach the network.
+3. **`Eval`**: the reduction rules (Def. 1, p. 3). This is the reference
+   evaluator: every machine and backend is tested against it.
+4. **`Net`**: the translation into a network (§3, pp. 7–9; the
+   recursor's figure is on p. 8). Its header explains the ports, where the
+   t nodes go (`--tpaper`, `--troot`, `--tfree`), one stack per t node
+   against `--per-iterator`, and the known base (§5, p. 11). Try
+   `linsyst net examples/iter-add.lst`.
+5. **`Machine.Rules`**: the token (m, i, s, d) (Def. 2, pp. 4–5) and every
+   node rule (pp. 5–7). Each rule has the paper's name and says what it
+   does to the token. Read it beside `linsyst trace
+   examples/iter-add.lst`, which is the trace printed in §3.
+6. **`Machine.Run`**: the reversible machine, run forwards and
+   backwards, and its statistics (§4, p. 10).
+7. **`Machine.Leap`**: the leaping machine. Each answer leaps back to
+   the place its question was asked (Mackie 1995 §5, p. 207; the 1994
+   thesis §6.4.3). Background and measurements are in `docs/jump.md`.
+8. **`CGen`, then `CGen.Runtime`**: the C backend (§5, pp. 10–11). There
+   is one labelled block per (node, port), joined by `goto`s. The runtime
+   gives the token's stacks, the `-D` options and their statistics, and,
+   for `-DJUMP`, the persistent stacks and copy-on-write arenas.
+9. **`CNaive`**: the baseline, an ordinary closure compiler. It is not
+   from the paper.
+10. **`app/Main.hs`**: the command line. **`test/Spec.hs`**: the
+    tests. Its header lists what each section checks.
+
+Two words are used throughout. A *jump* is any move of the token along
+an edge. A *leap* is the leaping machine's shortcut from an answer to
+its question, and counts as one jump. The option `--jump`, the function
+`runJump` and the output line "answer jumps" keep their older names.
+
+Then the documents:
+
+- `docs/faithfulness.md`: where the code follows the paper, and where
+  the paper had to be completed.
+- The decisions above.
+- `docs/known-base-default.md`: the default network.
+- `docs/jump.md`: the leaping machine.
+- `docs/codebase-review.md`: a map of the code.
+- `bench/README.md` and `docs/methodology.md`: the measurements.
+
 ## Decisions where the paper is incomplete
 
 1. **Iterator nodes (I, c, c′) are exactly the paper's definitions.** The
