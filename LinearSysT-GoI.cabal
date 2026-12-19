@@ -19,7 +19,8 @@ common shared
 library
     import:           shared
     hs-source-dirs:   src
-    exposed-modules:  Syntax, Parser, Check, Eval, Net, Machine, CGen, CNaive
+    exposed-modules:  Syntax, Parser, Check, Eval, Net, Machine,
+                      Machine.Rules, Machine.Run, Machine.Leap, CGen, CNaive
     build-depends:    megaparsec >=9.0
 
 executable linsyst
