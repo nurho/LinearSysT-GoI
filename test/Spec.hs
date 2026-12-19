@@ -31,6 +31,11 @@
 -- 5c. The C's -DJUMP agrees with 'runJump': result, jumps, answer jumps, peak
 --    records, peak m and d, and the peak token, with and without
 --    -DSHARE_SUCC, under every network option.
+-- 5d. The generated C on 40 random programs (a fixed seed, so a failure can
+--    be reproduced), compiled at -O0, agrees with the Haskell machines: the
+--    reversible machine (-DCOUNT -DMEMSTATS) and the leaping machine (-DJUMP
+--    -DCOUNT -DMEMSTATS -DWRITESTATS), half of them with the shared question
+--    (-DSHARE_SUCC, --share); 10 of them on the --per-iterator network.
 -- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
 --    program in examples/, the example list above, and several hundred
 --    random programs from the QuickCheck generator (also needs cc).
@@ -50,6 +55,8 @@ import System.Environment (lookupEnv)
 import System.Exit (ExitCode (..), exitFailure, exitSuccess)
 import System.Process (readProcessWithExitCode)
 import Test.QuickCheck
+import Test.QuickCheck.Gen (unGen)
+import Test.QuickCheck.Random (mkQCGen)
 
 import CGen
 import CNaive
@@ -762,6 +769,77 @@ cJump ref = do
           unless good (putStrLn ("        C printed " ++ show got))
         _ -> expect ref (name ++ ": C compile failed: " ++ take 2000 cerr) False
 
+-- 5d. The generated C on random programs ---------------------------------------
+
+-- | Random programs for the C tests: deterministic (fixed seeds), small
+-- results, and runs the Haskell machine finishes in 200,000 jumps under
+-- the given network options.
+randomPrograms :: Options -> Int -> [Term]
+randomPrograms o n = take n
+  [ t | k <- [1 ..], let t = unGen genProgram (mkQCGen k) (k `mod` 40)
+      , Right v <- [evalNat t], v <= 1000
+      , Right _ <- [runNatWith defaultConfig 200000 (compileOpts o t)] ]
+
+cRandom :: Failures -> IO ()
+cRandom ref = do
+  putStrLn "C on random programs agrees with the Haskell machines"
+  ok <- haveCC
+  if not ok then putStrLn "  skip  no C compiler (cc) found" else do
+    tmp <- getTemporaryDirectory
+    let perIt = defaultOptions { optPerIterator = True }
+        cases = [ ("", defaultOptions, Config share, t)
+                | (k, t) <- zip [0 :: Int ..] (randomPrograms defaultOptions 30), let share = odd k ]
+             ++ [ (", --per-iterator", perIt, defaultConfig, t) | t <- randomPrograms perIt 10 ]
+    results <- mapM (one tmp) (zip [0 :: Int ..] cases)
+    forM_ [("", "30 programs"), (", --per-iterator", "10 programs")] $ \(tag, what) -> do
+      let bad = [ e | (tag', Just e) <- results, tag' == tag ]
+      expect ref (what ++ tag ++ ": reversible and leaping C = Haskell") (null bad)
+      mapM_ (putStrLn . ("        " ++)) (take 3 bad)
+  where
+    one tmp (k, (tag, o, cfg, t)) = do
+      let net = compileOpts o t
+          base = tmp ++ "/linsyst-random-" ++ show k
+          share = [ "-DSHARE_SUCC" | cfgShare cfg ]
+      writeFile (base ++ ".c") (emitC (pretty t) net)
+      rev <- compileRun base (["-DCOUNT", "-DMEMSTATS"] ++ share)
+      leap <- compileRun base (["-DJUMP", "-DCOUNT", "-DMEMSTATS", "-DWRITESTATS"] ++ share)
+      removeFile (base ++ ".c")
+      let wantRev = case runNatWith cfg fuel net of
+            Right (n, st) -> Right ( [show n], [stJumps st + 1, stMaxM st, stMaxD st]
+                                   , [stMaxM st, stPeakIWords st, stPeakSWords st, stMaxD st, stPeakBits st] )
+            Left e -> Left e
+          wantLeap = case runJump cfg fuel net of
+            Right (v, js) -> Right ( [show v], [jsJumps js + 1, jsJourneys js, jsMaxRecords js]
+                                   , [jsMaxRecords js, jsMaxM js, jsMaxD js, jsPeakBits js], True )
+            Left e -> Left e
+          gotRev = fmap (\(out, err) ->
+            ( words out, take 1 (after err "jumps") ++ take 1 (after err "m") ++ take 1 (after err "d")
+            , kvs err ["peak_m_bits", "peak_i_words", "peak_s_words", "peak_d_words", "peak_token_bits"] )) rev
+          gotLeap = fmap (\(out, err) ->
+            ( words out, take 2 (after err "jumps") ++ take 1 (after err "records")
+            , kvs err ["peak_records", "peak_m_bits", "peak_d_words", "peak_token_bits"]
+            , length (kvs err ["arena_write_bytes", "record_write_bytes"]) == 2 )) leap
+          name = pretty t ++ tag ++ (if cfgShare cfg then ", -DSHARE_SUCC" else "")
+          problem
+            | gotRev /= wantRev = Just (name ++ "\n          reversible: C " ++ show gotRev ++ ", Haskell " ++ show wantRev)
+            | gotLeap /= wantLeap = Just (name ++ "\n          leaping: C " ++ show gotLeap ++ ", Haskell " ++ show wantLeap)
+            | otherwise = Nothing
+      pure (tag, problem)
+    -- the numbers after a word in the -DCOUNT lines
+    -- ("jumps J  max m M  max i I  max d D", "answer jumps A  max records R")
+    after err w = let xs = concatMap words (lines err)
+                  in [ read x :: Int | (a, x) <- zip xs (drop 1 xs), a == w ]
+    kvs err keys = [ read (drop 1 v) :: Int | key <- keys, w <- concatMap words (lines err)
+                                             , let (key', v) = break (== '=') w, key' == key ]
+    compileRun base flags = do
+      (ec, _, cerr) <- readProcessWithExitCode "cc" (["-O0"] ++ flags ++ ["-o", base, base ++ ".c"]) ""
+      case ec of
+        ExitSuccess -> do
+          (_, out, err) <- readProcessWithExitCode base [] ""
+          removeFile base
+          pure (Right (out, err))
+        _ -> pure (Left ("C compile failed: " ++ take 2000 cerr))
+
 -- 6. Naive closure compiler ---------------------------------------------------
 
 -- | Is there a C compiler called cc?
@@ -832,6 +910,7 @@ main = do
   cMemStats ref
   cWriteStats ref
   cJump ref
+  cRandom ref
   naiveTests ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
