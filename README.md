@@ -111,8 +111,12 @@ each copy is used linearly.
 | `Check` | linearity (each bound variable used exactly once) and type inference (N, ⊸, ⊗) | Fig. 1 |
 | `Eval` | reference evaluator from the reduction rules | Def. 1 |
 | `Net` | networks and the compilation T(·) | §3 |
-| `Machine` | the token (m, i, s, d), node rules, forward and backward runs; the leaping machine (`runJump`) and the answer journeys it skips | Def. 2, §3; Mackie 1995 §5 |
+| `Machine` | re-exports the three below | |
+| `Machine.Rules` | the token (m, i, s, d) and the node rules, with the paper's rule names | Def. 2, §3 |
+| `Machine.Run` | the reversible machine as a stream of steps; forward and backward runs, statistics, traces | §3–4 |
+| `Machine.Leap` | the leaping machine (`runJump`) and the answer journeys it skips | Mackie 1995 §5 |
 | `CGen` | network → C with one labelled block per (node, port) | §5 |
+| `CGen.Runtime` | the C run-time system: stacks, macros, the `-D` options, `main` | §5 |
 | `CNaive` | term → C the ordinary way: heap closures, C calls, recursive `iter`, bump allocator and no GC | |
 | `test/Spec.hs` | the tests | |
 | `test/Golden.hs` | the pinned numbers of the golden tests | |
@@ -222,6 +226,9 @@ column.
   and in QuickCheck, and its jump count equals the ordinary run's jumps
   minus the steps of its answer journeys plus their number. The C's
   `-DJUMP` agrees with it on every count.
+- The generated C on 40 random programs (fixed seeds), with and without
+  `-DJUMP` and `-DSHARE_SUCC`, and on the `--per-iterator` network, gives
+  the same results and counts as the Haskell machines.
 - Golden numbers (`test/Golden.hs`): for 13 small programs under six
   configurations, the result, every statistic of both machines, and the
   trace's length and hash are pinned. They catch a change that alters the
