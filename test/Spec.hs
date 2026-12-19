@@ -1,4 +1,8 @@
--- | Tests:
+-- | The test suite (@cabal test@, a few minutes). It checks each stage of
+-- the pipeline against the one before and against the reference
+-- evaluator ("Eval"): the machines against the paper's traces and the
+-- evaluator, the leaping machine against the reversible one, and the
+-- generated C against both machines. The sections:
 --
 -- 1. The two token traces printed in Mackie (2017), Section 3, step by step.
 -- 2. Example programs and the results quoted in the paper.
@@ -10,10 +14,10 @@
 --    paper's, the default; on every root edge; on free-variable edges),
 --    without the Section 5 known-base optimisation (which is in the
 --    default), and with the Section 5 shared question at S.
--- 2c. The answer→question jump ('runJump', linsyst run --jump) gives the
+-- 2c. The leaping machine ('runJump', linsyst run --jump) gives the
 --    evaluator's result on every example and in QuickCheck, under every
 --    configuration, and takes exactly (ordinary jumps − steps on answer
---    journeys + journeys) jumps, one answer jump per journey.
+--    journeys + journeys) jumps, one leap per journey.
 -- 2b. The networks of the paper's own examples have the t nodes the paper
 --    draws; one stack per iterator breaks two two unless the base count is
 --    known.
@@ -28,7 +32,7 @@
 --    the Haskell machine (skipped if there is no C compiler).
 --    With -DWRITESTATS and -DSTACKSPLIT, under both t-node placements, it
 --    gives the same answers, write counts and i+s peak as the machine.
--- 5c. The C's -DJUMP agrees with 'runJump': result, jumps, answer jumps, peak
+-- 5c. The C's -DJUMP agrees with 'runJump': result, jumps, leaps, peak
 --    records, peak m and d, and the peak token, with and without
 --    -DSHARE_SUCC, under every network option.
 -- 5d. The generated C on 40 random programs (a fixed seed, so a failure can
@@ -156,7 +160,7 @@ variants =
   , (", --no-known-base", defaultOptions { optKnownBase = False }, defaultConfig)
   , (", --share", defaultOptions, Config True) ]
 
--- 2c. The jump machine -----------------------------------------------------------
+-- 2c. The leaping machine --------------------------------------------------------
 
 -- | The jump run agrees with the evaluator, and its count with the ordinary
 -- run's answer journeys.

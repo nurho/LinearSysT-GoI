@@ -1,6 +1,13 @@
 -- | A naive closure compiler to C: the "ordinary compiler" baseline the
 -- token machine is compared with.
 --
+-- Where it sits: beside the pipeline, not in it. It reads the checked
+-- 'Term' directly (no network, no token) and is used only to measure the
+-- token machine's C against an ordinary compilation of the same program
+-- (@linsyst cnaive@; bench/naive, written by bench/gen.sh, and
+-- bench/README.md). It is not part of
+-- Mackie 2017; its results are checked against "Eval" in test/Spec.hs.
+--
 -- The term is compiled the way a simple compiler for a functional language
 -- would, with no cleverness:
 --

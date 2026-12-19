@@ -1,4 +1,7 @@
--- | Command-line driver.
+-- | Command-line driver: reads a program, runs it through the pipeline
+-- (Parser, Check, Net, then Machine, CGen or CNaive, with Eval as the
+-- reference) and prints the result. The README's "How to read this
+-- codebase" gives the reading order of the modules.
 --
 -- > linsyst check  FILE        type and linearity check, print the type
 -- > linsyst eval   FILE        reference evaluator
@@ -22,7 +25,7 @@
 -- >                 --known-base is accepted and changes nothing
 -- > --share         run/back/trace: S reuses its result's question (Section 5;
 -- >                 the C backend's -DSHARE_SUCC)
--- > --jump          run: the answer→question jump (Mackie 1995, Section 5;
+-- > --jump          run: the leaping machine (Mackie 1995, Section 5;
 -- >                 the C backend's -DJUMP); also prints what the ordinary
 -- >                 run's answer journeys cost
 -- > --fuel N        run/back/trace: stop after N jumps (default 200000000)
@@ -30,6 +33,11 @@
 -- The network options affect run, back, trace, net and c. An option the
 -- command does not use draws a warning on stderr; an unknown option, or
 -- two placements at once, is an error.
+--
+-- Words: a jump is any move of the token along an edge, and a leap is the
+-- leaping machine's shortcut from an answer to its question. The option
+-- and the output keep their older names: @--jump@, and "answer jumps" for
+-- the leaps.
 module Main (main) where
 
 import System.Environment (getArgs)
@@ -175,7 +183,7 @@ agrees prog n = do
   if ref == n then putStrLn "agrees with the reference evaluator"
               else die' ("DISAGREES with the reference evaluator: " ++ show ref)
 
--- | linsyst run --jump: the jump machine, compared with the evaluator and
+-- | linsyst run --jump: the leaping machine, compared with the evaluator and
 -- with the ordinary run's answer journeys.
 runLeaping :: Flags -> Program -> IO ()
 runLeaping fl prog = do
