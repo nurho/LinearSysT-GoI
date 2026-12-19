@@ -1,6 +1,19 @@
--- | Running the reversible machine (Mackie 2017, §3–4): the run as a
--- stream of steps ('walk'), and what is read from it: forward and backward
--- runs with their statistics, and traces.
+-- | Running the reversible machine (Mackie 2017, §3–4, pp. 7–10): the run
+-- as a stream of steps ('walk'), and what is read from it: forward and
+-- backward runs with their statistics, and traces.
+--
+-- Where it sits: it repeats "Machine.Rules"'s 'stepRule' over a "Net".
+-- A run starts with the question (ε, ε, ε, ∗) leaving the root and ends
+-- when the token comes back to the root; for a program of type Nat the
+-- token is then (ε, ε, ε, n), the program's value (Theorem 1, p. 10).
+-- "Machine.Leap" runs the same rules with the leap added; "CGen" writes
+-- them as C, and its @-DCOUNT@ and @-DMEMSTATS@ statistics are checked
+-- against 'Stats' (test/Spec.hs).
+--
+-- Main definitions: 'walk' (the run, step by step), 'runWith' and
+-- 'runBackwardWith' (folds over it that keep 'Stats'), 'runNatWith' (a run
+-- that must end with a number), and 'traceWalk' (what @linsyst trace@
+-- prints).
 module Machine.Run
   ( Stats (..)
   , measure
@@ -21,14 +34,23 @@ import qualified Data.IntMap.Strict as IM
 import Machine.Rules
 import Net
 
--- | Statistics of a run. The peaks are taken over every token the run
--- passes through, including the first; the C code's @-DMEMSTATS@ computes
--- the @stPeak*@ fields the same way.
+-- | Statistics of a run, as @linsyst run@ prints them. The peaks are taken
+-- over every token the run passes through, including the first; the C
+-- code's @-DMEMSTATS@ computes the @stPeak*@ fields the same way.
+--
+-- Two differences from the C's @-DCOUNT@ (README, "Statistics"):
+--
+-- * 'stJumps' does not count the first move, from the root to the node at
+--   the other end of its edge; the C counts it as a goto, so the C's jump
+--   count is one more.
+-- * 'stMaxI' is the height of i plus all the s stacks together; the C's
+--   @max i@ is the height of i alone. The C's twin of 'stMaxI' is
+--   @-DSTACKSPLIT@'s @peak_is_entries@.
 data Stats = Stats
-  { stJumps     :: !Int   -- ^ number of edges travelled
-  , stMaxM      :: !Int
+  { stJumps     :: !Int   -- ^ number of jumps (edges travelled)
+  , stMaxM      :: !Int   -- ^ maximum height of m
   , stMaxI      :: !Int   -- ^ maximum height of i plus all the s stacks
-  , stMaxD      :: !Int
+  , stMaxD      :: !Int   -- ^ maximum height of d
   , stPeakIWords :: !Int  -- ^ peak words in i (a pair is 2 words, a count 1)
   , stPeakSWords :: !Int  -- ^ peak words in all the s stacks together
   , stPeakBits  :: !Int   -- ^ peak size of the whole token at one moment:
@@ -67,7 +89,9 @@ data RStep = RStep
   , rsToken :: Token
   }
 
--- | A run as a stream of steps, ending with what the run returns.
+-- | A run as a stream of steps, ending with what the run returns. It is
+-- lazy, so a consumer that stops early (a trace cut off, a test that wants
+-- only the first steps) makes the machine do no more work.
 data Walk s r = s :> Walk s r | Halt r
 
 infixr 5 :>
@@ -90,7 +114,8 @@ walk cfg fuel net tok0 = go fuel (target net (0, 0)) tok0
         Left e -> Halt (Left e)
       Nothing -> Halt (Left ("no node " ++ show n))
 
--- | Run from a start token until the token returns to the root.
+-- | Run from a start token until the token returns to the root, keeping
+-- the statistics (strictly, so a long run runs in constant space).
 runFrom :: Config -> Int -> Net -> Token -> Either String (Token, Stats)
 runFrom cfg fuel net tok0 = go (peaks tok0 noStats) (walk cfg fuel net tok0)
   where
@@ -110,6 +135,8 @@ runBackwardWith cfg fuel net n = runFrom cfg fuel net initialToken { tokD = [A n
 runNat :: Int -> Net -> Either String (Integer, Stats)
 runNat = runNatWith defaultConfig
 
+-- | 'runNat' with a 'Config'. All the s stacks must be empty at the end
+-- too: every t node the token left by, it came back through.
 runNatWith :: Config -> Int -> Net -> Either String (Integer, Stats)
 runNatWith cfg fuel net = do
   (tok, st) <- runWith cfg fuel net

@@ -1,8 +1,51 @@
--- | The leaping machine (Mackie 1995, §5; the 1994 thesis, §6.4.3): the
--- reversible machine with a return record for every question, so that an
--- answer leaps back to where its question was asked instead of travelling
--- back; and 'answerJourneys', which counts in a reversible run the steps
--- the leaps skip.
+-- | The leaping machine (Mackie 1995, §5, p. 207; the 1994 thesis, §6.4.3,
+-- pp. 189–191; the 2017 paper only hints at it, p. 12): the reversible
+-- machine with a return record for every question, so that an answer
+-- leaps back to where its question was asked instead of travelling back;
+-- and 'answerJourneys', which counts in a reversible run the steps the
+-- leaps skip. Background and measurements: docs/jump.md.
+--
+-- Words: a jump is any move of the token along an edge; a leap is the
+-- shortcut from an answer to its question, and counts as one jump. The
+-- code says "jump" where the command line does (@--jump@, 'runJump',
+-- "jump run" in error messages).
+--
+-- Where it sits: it uses "Machine.Rules"'s 'stepRule' unchanged, and adds
+-- the records around it. "CGen" writes the same machine as C with
+-- @-DJUMP@ (persistent stacks, so a record is a few pointers: see
+-- "CGen.Runtime"). @linsyst run --jump@ checks its answer against the
+-- reference evaluator ("Eval"), and its jump count against the reversible
+-- run's answer journeys; it prints a leap as an "answer jump".
+--
+-- = Records
+--
+-- Mackie keeps a question stack @qs ::= (M, E, l) : qs@ (1995, p. 207).
+-- Here a 'Record' holds the port where the answer will arrive and m, i, s
+-- as they were when the question was asked. Records are pushed
+--
+-- * at the root, before the run starts;
+-- * at I, when it asks the count term (i₁): the answer resumes at I's
+--   port 0;
+-- * at S, when it asks its argument (s₁): the answer resumes at S's port
+--   1. With the shared question (@--share@) S asks nothing new: it adds 1
+--   to the top record's 'recSucc' instead, and the answer is raised by
+--   that much when it leaps.
+--
+-- A record is popped when an answer is produced: at a number node (rule n)
+-- and, without @--share@, at S (rule s₂: S's result k+1 is the answer to
+-- the question asked of S). The token then leaps to the record's port with the
+-- answer, and m, i, s restored from the record.
+--
+-- Why this is right: the answer would go back along the question's path in
+-- reverse, and that path contains no I and (without @--share@) no S going
+-- the other way, since each of those pushes its own record. The nodes left
+-- (multiplexers, counters, t nodes) undo on the way back what they did on
+-- the way out, so the token would arrive with the m, i and s it had when
+-- the question was asked. They never touch d, so d is not saved: the
+-- answer on top of d is the one produced (plus 'recSucc' with @--share@),
+-- and what is below it is unchanged.
+--
+-- The leaping machine is not reversible: the leap forgets the path.
 module Machine.Leap
   ( JStats (..)
   , Record (..)
@@ -20,42 +63,43 @@ import Machine.Rules
 import Machine.Run
 import Net
 
--- The answer→question jump ---------------------------------------------------
+-- The leap ----------------------------------------------------------------
 
--- | A return record of the jump machine: where the answer goes back to,
+-- | A return record of the leaping machine: where the answer goes back to,
 -- the token's m, i and s as they were when the question was asked, and
 -- (with the shared question at S) the number of S nodes the question has
 -- passed since, which the answer must be increased by.
 data Record = Record
-  { recResume :: Port
-  , recM      :: [Dir]
-  , recI      :: [IElem]
-  , recS      :: IM.IntMap [IElem]
-  , recSucc   :: !Integer
+  { recResume :: Port               -- ^ the port the answer arrives at
+  , recM      :: [Dir]              -- ^ m when the question was asked
+  , recI      :: [IElem]            -- ^ i when the question was asked
+  , recS      :: IM.IntMap [IElem]  -- ^ s when the question was asked
+  , recSucc   :: !Integer           -- ^ S nodes passed since (--share)
   }
 
--- | Statistics of a jump run.
+-- | Statistics of a run of the leaping machine, as @linsyst run --jump@
+-- prints them.
 data JStats = JStats
-  { jsJumps      :: !Int  -- ^ steps, counting each answer jump as one
-  , jsJourneys   :: !Int  -- ^ answer jumps taken
+  { jsJumps      :: !Int  -- ^ jumps, counting each leap as one
+  , jsJourneys   :: !Int  -- ^ leaps taken
   , jsMaxRecords :: !Int  -- ^ peak depth of the record stack
-  , jsMaxM       :: !Int
-  , jsMaxD       :: !Int
+  , jsMaxM       :: !Int  -- ^ maximum height of m
+  , jsMaxD       :: !Int  -- ^ maximum height of d
   , jsPeakBits   :: !Int  -- ^ peak of the live token (as 'stPeakBits'),
                           --   not counting the records
   } deriving (Eq, Show)
 
--- | Run with the answer→question jump (Mackie 1995, Section 5; thesis
--- Section 6.4.3). A question pushes a return record: at the root, at I
--- when it asks for the count (i₁), and at S when it asks for its argument
--- (s₁; with the shared question S asks nothing, and instead counts itself
--- in the top record). When an answer is produced (a number node answering a
--- question, or S's s₂), the top record is popped, m, i and s are restored
--- from it, and the token jumps to the record's port with the answer
--- instead of travelling back. The path back is the reverse of a
--- well-balanced path, so the token would have arrived there with the same
--- m, i and s and the same d. The jump is one step. The run is not
--- reversible. It is a fold over 'walkJump'.
+-- | Run the leaping machine (Mackie 1995, Section 5; thesis Section 6.4.3;
+-- the records are described in the module header). A question pushes a
+-- return record: at the root, at I when it asks for the count (i₁), and
+-- at S when it asks for its argument (s₁; with the shared question S asks
+-- nothing, and instead counts itself in the top record). When an answer is
+-- produced (a number node answering a question, or S's s₂), the top record
+-- is popped, m, i and s are restored from it, and the token leaps to the
+-- record's port with the answer instead of travelling back. The path back
+-- is the reverse of a well-balanced path, so the token would have arrived
+-- there with the same m, i and s and the same d. The leap is one jump. The
+-- run is not reversible. It is a fold over 'walkJump'.
 runJump :: Config -> Int -> Net -> Either String (Integer, JStats)
 runJump cfg fuel net = go (JStats 0 0 1 0 1 64) (walkJump cfg fuel net)
   where
@@ -71,10 +115,10 @@ runJump cfg fuel net = go (JStats 0 0 1 0 1 64) (walkJump cfg fuel net)
       , jsPeakBits = max (jsPeakBits st) (tokenBits tok)
       }
 
--- | One step of the jump machine. As 'RStep', plus what the step did to
+-- | One step of the leaping machine. As 'RStep', plus what the step did to
 -- the records: a question pushed a record ('jtPushed'); with the shared
 -- question, S counted itself in the top record ('jtCounted'); an answer
--- popped a record ('jtJumped') and the token jumped to the record's port
+-- popped a record ('jtJumped') and the token leapt to the record's port
 -- with m, i and s restored from it, instead of travelling the edge. 'jtTo'
 -- and 'jtToken' are where the token arrives next and with what, and
 -- 'jtRecords' is the record stack after the step, top first.
@@ -92,7 +136,9 @@ data JStep = JStep
   , jtRecords :: [Record]
   }
 
--- | The jump machine, step by step (see 'runJump', which folds over it).
+-- | The leaping machine, step by step (see 'runJump', which folds over it).
+-- At the end the record stack must be empty (the root's record was the
+-- last one popped) and the token must be (ε, ε, ε, n).
 walkJump :: Config -> Int -> Net -> Walk JStep (Either String Integer)
 walkJump cfg fuel net = go fuel (target net (0, 0)) initialToken [root]
   where
@@ -128,6 +174,9 @@ walkJump cfg fuel net = go fuel (target net (0, 0)) initialToken [root]
                  _ -> Halt (Left "jump: no answer after an answer step")
       Nothing -> Halt (Left ("no node " ++ show n))
 
+-- | What a step does about questions: push a record whose answer resumes
+-- at the given port of this node, count itself in the top record (S with
+-- the shared question), or nothing.
 data Ask = AskRecord Int | AskCount | NoAsk
 
 -- | Does a step ask a question? With a record whose answer returns to the
@@ -139,7 +188,8 @@ asks cfg k p d = case (k, p, d) of
   (KSucc, 0, Q : _) -> if cfgShare cfg then AskCount else AskRecord 1
   _                 -> NoAsk
 
--- | Does a step produce an answer (on the token it arrives with)?
+-- | Does a step produce an answer (on the token it arrives with)? If so,
+-- the leaping machine leaps after it.
 produces :: Config -> Kind -> Int -> [DElem] -> Bool
 produces cfg k p d = case (k, p, d) of
   (KNum _, 0, Q : _)      -> True
@@ -147,7 +197,7 @@ produces cfg k p d = case (k, p, d) of
   _                       -> False
 
 -- | Is a step the arrival of an answer at the port its question was asked
--- from (where the jump machine resumes)?
+-- from (where the leaping machine resumes)?
 arrives :: Config -> Kind -> Int -> [DElem] -> Bool
 arrives cfg k p d = case (k, p, d) of
   (KIterI, 0, A _ : _)    -> True
@@ -155,10 +205,10 @@ arrives cfg k p d = case (k, p, d) of
   _                       -> False
 
 -- | What a step does with questions and answers, for traces: it asks a
--- question that the jump machine keeps a record for ('EvAsk'), produces an
--- answer ('EvAnswer'), or brings an answer back to where its question was
--- asked ('EvArrive'). Read from 'asks', 'produces' and 'arrives', the
--- functions the jump machine and 'answerJourneys' use.
+-- question that the leaping machine keeps a record for ('EvAsk'), produces
+-- an answer ('EvAnswer'), or brings an answer back to where its question
+-- was asked ('EvArrive'). Read from 'asks', 'produces' and 'arrives', the
+-- functions the leaping machine and 'answerJourneys' use.
 data Event = EvAsk | EvAnswer | EvArrive
   deriving (Eq, Show)
 
@@ -172,12 +222,12 @@ stepEvents cfg k p d =
 -- produced and ends when the answer arrives where its question was asked
 -- (or at the root). On its way back an answer can re-enter an iterator,
 -- which asks for its count again; that question and its answer happen
--- inside the outer journey, which the jump machine skips as a whole. So
+-- inside the outer journey, which the leaping machine skips as a whole. So
 -- only outermost journeys count. Returns (steps, journeys, steps spent on
 -- journeys), where the steps of a journey are the edges the answer
--- travels: from the step that produced it up to its arrival. The jump run
--- takes @steps - journey steps + journeys@ steps, with one answer jump per
--- journey.
+-- travels: from the step that produced it up to its arrival. The leaping
+-- machine takes @steps - journey steps + journeys@ jumps, with one leap per
+-- journey (test/Spec.hs checks this against 'runJump').
 answerJourneys :: Config -> Int -> Net -> Either String (Int, Int, Int)
 answerJourneys cfg fuel net = go initialToken [Nothing] 0 0 0 (walk cfg fuel net initialToken)
   where
