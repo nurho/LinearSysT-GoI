@@ -13,6 +13,7 @@ module Machine.Run
   , runNatWith
   , traceRun
   , traceRunWith
+  , traceWalk
   ) where
 
 import qualified Data.IntMap.Strict as IM
@@ -122,16 +123,24 @@ traceRun :: Int -> Net -> [(Port, Kind, Token)]
 traceRun = traceRunWith defaultConfig
 
 traceRunWith :: Config -> Int -> Net -> [(Port, Kind, Token)]
-traceRunWith cfg fuel net = arrivals fuel (target net (0, 0)) initialToken (walk cfg fuel net initialToken)
+traceRunWith cfg fuel net = arrivalsOf (traceWalk cfg fuel net)
+  where
+    arrivalsOf (a :> rest) = a : arrivalsOf rest
+    arrivalsOf (Halt _) = []
+
+-- | The trace as a stream of arrivals, ending with why it ended: 'Nothing'
+-- when the token reached the root, or what stopped it (stuck, out of fuel).
+traceWalk :: Config -> Int -> Net -> Walk (Port, Kind, Token) (Maybe String)
+traceWalk cfg fuel net = arrivals fuel (target net (0, 0)) initialToken (walk cfg fuel net initialToken)
   where
     -- Each arrival is the port a step of the walk arrives at, with the
     -- token it carries. The trace ends with the arrival at the root, or,
     -- if the token gets stuck, with the arrival where it got stuck; out of
     -- fuel, it ends before the arrival the fuel did not reach.
-    arrivals 0 _ _ _ = []
+    arrivals 0 _ _ _ = Halt (Just "out of fuel")
     arrivals f (n, p) tok w = case IM.lookup n (netNodes net) of
-      Just KRoot -> [((n, p), KRoot, tok)]
-      Just k -> ((n, p), k, tok) : case w of
+      Just KRoot -> ((n, p), KRoot, tok) :> Halt Nothing
+      Just k -> ((n, p), k, tok) :> case w of
         s :> rest -> arrivals (f - 1) (rsTo s) (rsToken s) rest
-        Halt _ -> []
-      Nothing -> []
+        Halt r -> Halt (Just (either id (const "the walk ended early") r))
+      Nothing -> Halt (Just ("no node " ++ show n))

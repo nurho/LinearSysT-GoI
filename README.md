@@ -46,6 +46,12 @@ Options, anywhere on the command line:
 | `--no-known-base` | turn off the paper's §5 known-base optimisation, which is **on by default**: a t node on the base side of an iterator with a literal count saves nothing (`KTagK`). `--no-known-base` gives the default network before December 2026 (`--known-base` is still accepted and changes nothing) |
 | `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
 | `--jump` | `run`: the answer→question jump; the Haskell twin of `-DJUMP` |
+| `--fuel N` | `run`, `back`, `trace`: stop after N jumps (default 200,000,000) |
+
+An option the command does not use draws a warning on stderr (for `c`,
+with the `-D` flag to use instead). An unknown option, or two placements
+at once, is an error. When the token gets stuck or runs out of fuel,
+`trace` says so on stderr and exits with status 1.
 
 **The default is the configuration closest to the paper that is correct:**
 `--tpaper`, one stack per t node, the §3 rules for S, and the §5 known-base

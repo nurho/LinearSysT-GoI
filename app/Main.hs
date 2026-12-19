@@ -25,13 +25,17 @@
 -- > --jump          run: the answer→question jump (Mackie 1995, Section 5;
 -- >                 the C backend's -DJUMP); also prints what the ordinary
 -- >                 run's answer journeys cost
+-- > --fuel N        run/back/trace: stop after N jumps (default 200000000)
 --
--- The network options affect run, back, trace, net and c.
+-- The network options affect run, back, trace, net and c. An option the
+-- command does not use draws a warning on stderr; an unknown option, or
+-- two placements at once, is an error.
 module Main (main) where
 
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import System.FilePath (replaceExtension)
+import Control.Monad (unless)
 import System.IO (hPutStrLn, hSetEncoding, stderr, stdout, utf8)
 
 import Check
@@ -43,32 +47,82 @@ import Net
 import Parser
 import Syntax (Term)
 
-fuel :: Int
-fuel = 200000000
+defaultFuel :: Int
+defaultFuel = 200000000
 
 -- | The options, read from anywhere on the command line.
 data Flags = Flags
   { flNet   :: Options   -- ^ the network: t-node placement, stacks, known base
   , flRules :: Config    -- ^ the S rules (--share)
   , flJump  :: Bool      -- ^ run the leaping machine (--jump)
+  , flFuel  :: Int       -- ^ the most jumps a run may take (--fuel N)
+  , flGiven :: [String]  -- ^ the options given, for the warnings
   }
 
--- | Read the options out of the arguments; return them and the rest.
-parseArgs :: [String] -> (Flags, [String])
-parseArgs args0 = (Flags opts (Config (has "--share")) (has "--jump"), filter (`notElem` flags) args0)
+networkFlags, placementFlags :: [String]
+placementFlags = ["--tpaper", "--troot", "--tfree"]
+networkFlags = placementFlags ++ ["--per-iterator", "--no-known-base"]
+
+-- | Read the options out of the arguments; return them and the rest, or
+-- say what is wrong with them.
+parseArgs :: [String] -> Either String (Flags, [String])
+parseArgs args0 = do
+  (fuel, args1) <- takeFuel args0
+  let flags = networkFlags ++ ["--known-base", "--share", "--jump"]
+      given = [ a | a <- args1, a `elem` flags ]
+      has f = f `elem` given
+      rest = filter (`notElem` flags) args1
+  case [ a | a <- rest, take 2 a == "--" ] of
+    a : _ -> Left ("unknown option " ++ a)
+    [] -> pure ()
+  case filter has placementFlags of
+    p : q : _ -> Left (p ++ " and " ++ q ++ " both say where the t nodes go: choose one")
+    _ -> pure ()
+  let pl | has "--troot" = TRoot
+         | has "--tfree" = TFree
+         | otherwise     = TPaper
+      opts = Options pl (has "--per-iterator") (not (has "--no-known-base"))
+  pure (Flags opts (Config (has "--share")) (has "--jump") fuel
+              (given ++ [ "--fuel" | length args1 < length args0 ]), rest)
   where
-    has f = f `elem` args0
-    pl | has "--troot" = TRoot
-       | has "--tfree" = TFree
-       | otherwise     = TPaper
-    opts = Options pl (has "--per-iterator") (not (has "--no-known-base"))
-    flags = ["--tpaper", "--troot", "--tfree", "--per-iterator", "--known-base", "--no-known-base", "--share", "--jump"]
+    takeFuel as = case break (== "--fuel") as of
+      (_, []) -> Right (defaultFuel, as)
+      (pre, _ : n : post) | [(k, "")] <- reads n, k > 0 ->
+        fmap (\(_, rest) -> (k, pre ++ rest)) (takeFuelOnce (pre ++ post))
+      _ -> Left "--fuel needs a positive number of jumps: --fuel N"
+    takeFuelOnce as
+      | "--fuel" `elem` as = Left "--fuel is given twice"
+      | otherwise = Right (defaultFuel, as)
+
+-- | Warn about each option the command does not use.
+warnIgnored :: Flags -> String -> IO ()
+warnIgnored fl cmd = mapM_ warn (flGiven fl)
+  where
+    uses o
+      | o `elem` networkFlags = cmd `elem` ["run", "back", "trace", "net", "c"]
+      | o == "--known-base" = True                 -- accepted, and does nothing anyway
+      | o == "--share" = cmd `elem` ["run", "back", "trace"]
+      | o == "--jump" = cmd == "run"
+      | o == "--fuel" = cmd `elem` ["run", "back", "trace"]
+      | otherwise = True
+    hint o
+      | cmd == "c" && o == "--share" = " (compile the C with -DSHARE_SUCC instead)"
+      | cmd == "c" && o == "--jump" = " (compile the C with -DJUMP instead)"
+      | otherwise = ""
+    warn o = unless (uses o) $
+      hPutStrLn stderr ("linsyst: " ++ o ++ " has no effect on " ++ cmd ++ hint o)
 
 main :: IO ()
 main = do
   hSetEncoding stdout utf8
   hSetEncoding stderr utf8
-  (fl, args) <- parseArgs <$> getArgs
+  parsed <- parseArgs <$> getArgs
+  (fl, args) <- case parsed of
+    Right r -> pure r
+    Left e -> hPutStrLn stderr ("linsyst: " ++ e) >> usage
+  case args of
+    cmd : _ : _ -> warnIgnored fl cmd
+    _ -> pure ()
   case args of
     ["run", file] | flJump fl -> load fl file >>= runLeaping fl
     [cmd, file]      -> load fl file >>= command fl cmd file Nothing
@@ -76,7 +130,7 @@ main = do
     ["cnaive", file, out] -> load fl file >>= command fl "cnaive" file (Just out)
     _                -> usage
 
-usage :: IO ()
+usage :: IO a
 usage = die' (unlines
   [ "usage: linsyst [OPTIONS] (check|eval|run|back|trace|net|c|cnaive) FILE [OUT]"
   , "  --tpaper | --troot | --tfree   where the t nodes go (default --tpaper)"
@@ -84,7 +138,8 @@ usage = die' (unlines
   , "  --no-known-base                save a literal base count too (the Section 5"
   , "                                 known-base optimisation is on by default)"
   , "  --share                        S shares its question (Section 5) in run/back/trace"
-  , "  --jump                         run with the answer-to-question jump (Mackie 1995)" ])
+  , "  --jump                         run with the answer-to-question jump (Mackie 1995)"
+  , "  --fuel N                       run/back/trace: stop after N jumps (default 200000000)" ])
 
 die' :: String -> IO a
 die' msg = hPutStrLn stderr msg >> exitFailure
@@ -127,14 +182,14 @@ runLeaping fl prog = do
   needNat prog
   let cfg = flRules fl
       net = pNet prog
-  (n, js) <- orDie (runJump cfg fuel net)
+  (n, js) <- orDie (runJump cfg (flFuel fl) net)
   putStrLn ("result " ++ show n)
   putStrLn ("jumps " ++ show (jsJumps js) ++ " (" ++ show (jsJourneys js) ++ " answer jumps), max records "
             ++ show (jsMaxRecords js) ++ ", max m " ++ show (jsMaxM js) ++ ", max d " ++ show (jsMaxD js))
   putStrLn ("peak token " ++ show (jsPeakBits js) ++ " bits (" ++ show ((jsPeakBits js + 7) `div` 8)
             ++ " bytes), not counting the records")
   agrees prog n
-  case answerJourneys cfg fuel net of
+  case answerJourneys cfg (flFuel fl) net of
     Right (steps, nj, sj) -> do
       putStrLn ("ordinary run: " ++ show steps ++ " jumps, " ++ show nj ++ " answer journeys of "
                 ++ show sj ++ " jumps in all")
@@ -150,7 +205,7 @@ command fl cmd file out prog = case cmd of
   "eval"  -> needNat prog >> orDie (evalNat (pTerm prog)) >>= print
   "run"   -> do
     needNat prog
-    (n, st) <- orDie (runNatWith cfg fuel net)
+    (n, st) <- orDie (runNatWith cfg (flFuel fl) net)
     putStrLn ("result " ++ show n)
     putStrLn ("jumps " ++ show (stJumps st) ++ ", max m " ++ show (stMaxM st)
               ++ ", max i " ++ show (stMaxI st) ++ ", max d " ++ show (stMaxD st))
@@ -161,13 +216,18 @@ command fl cmd file out prog = case cmd of
     agrees prog n
   "back"  -> do
     needNat prog
-    (n, _) <- orDie (runNatWith cfg fuel net)
-    (tok, _) <- orDie (runBackwardWith cfg fuel net n)
+    (n, _) <- orDie (runNatWith cfg (flFuel fl) net)
+    (tok, _) <- orDie (runBackwardWith cfg (flFuel fl) net n)
     putStrLn ("from answer " ++ show n ++ " the token returns as " ++ show tok)
   "trace" -> do
     needNat prog
-    mapM_ (\((nd, p), k, tok) -> putStrLn (show nd ++ "." ++ show p ++ " " ++ show k ++ "  " ++ show tok))
-          (traceRunWith cfg fuel net)
+    let printAll (((nd, p), k, tok) :> rest) =
+          putStrLn (show nd ++ "." ++ show p ++ " " ++ show k ++ "  " ++ show tok) >> printAll rest
+        printAll (Halt end) = pure end
+    end <- printAll (traceWalk cfg (flFuel fl) net)
+    case end of
+      Nothing -> pure ()
+      Just e -> die' ("the trace stops before the root: " ++ e)
   "net"   -> putStr (prettyNet net)
   "c"     -> do
     needNat prog
