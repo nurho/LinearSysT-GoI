@@ -2,11 +2,43 @@
 -- Definition 2, pp. 4–5, and the node definitions, pp. 5–7; Section 5,
 -- p. 11, for the shared question at S and the known base count).
 --
--- A token (m, i, s, d) travels over a fixed network. Each node inspects the
--- token at the port of arrival, transforms it and sends it out of another
--- port. Every transformation has an inverse, so the machine is reversible:
--- starting from an answer at the root runs the computation backwards
--- (see 'Machine.Run.runBackwardWith').
+-- Where it sits: "Net" builds the network; this module says what one node
+-- does to the token. "Machine.Run" repeats 'step' to run a whole program,
+-- "Machine.Leap" adds the leap, and "CGen" writes the same rules as C, one
+-- block per (node, port).
+--
+-- A token (m, i, s, d) travels over a fixed network:
+--
+-- * m: a stack of L and R. A multiplexer pushes which side the token came
+--   from, and pops it to send the token back the same way.
+-- * i: the iterator stack. Each iterator the token is inside has an entry:
+--   the bare count n just after I has read it (and inside the base), or a
+--   pair (c₁, c₂) of counters in between (see the counter rules).
+-- * s: the saved iterator states, one stack per t node (or per iterator
+--   with @--per-iterator@, see "Net"), keyed by the t node's index j.
+-- * d: the data stack. ∗ on top means the token is a question ("what is
+--   your value?"); n on top means it is an answer.
+--
+-- Each node looks at the token at the port it arrived at, changes it and
+-- sends it out of another port; the token then jumps along that port's edge
+-- to the next node. Every rule has an inverse (written with a star), so the
+-- machine is reversible: starting from an answer at the root runs the
+-- computation backwards (p. 5; see 'Machine.Run.runBackwardWith'). At
+-- most one rule fits any token at any port (Lemma 1, p. 10: the machine
+-- is deterministic).
+--
+-- The starred rules are not only for running backwards. In an ordinary
+-- run the token uses l* and r* at every multiplexer, the counters' starred
+-- rules on its way up, and t_j* on its way back into an iterator. And when
+-- an iterator's answer leaves, it goes back through the count term (i₂*),
+-- undoing the count's computation (n*, s₂*, s₁* …), until i₁* sends it
+-- out to the parent: see the trace of @linsyst trace examples/iter-add.lst@.
+--
+-- "Question" and "answer" below mean ∗ or n on top of d. The multiplexers,
+-- the counters and the t nodes never look at d, so they treat questions and
+-- answers alike; for an iterator over numbers, "going down" (towards the
+-- base) is a question and "going up" an answer, but over a function type
+-- both kinds travel either way.
 --
 -- Two points the paper leaves implicit, fixed here by replaying the paper's
 -- trace of @iter 2 (λx.Sx) 3@:
@@ -59,14 +91,18 @@ data DElem = Q | A Integer
 data IElem = INum Integer | IPair Integer Integer
   deriving (Eq, Show)
 
+-- | An entry of m: the side (left or right) of the multiplexer the token
+-- came in by.
 data Dir = L | R
   deriving (Eq, Show)
 
+-- | The token (m, i, s, d) of Definition 2 (p. 4). The head of each list
+-- is the top of the stack. The field names are printed by @linsyst trace@.
 data Token = Token
-  { tokM :: [Dir]
-  , tokI :: [IElem]
-  , tokS :: IM.IntMap [IElem]
-  , tokD :: [DElem]
+  { tokM :: [Dir]               -- ^ m: multiplexer sides
+  , tokI :: [IElem]             -- ^ i: the iterators the token is inside
+  , tokS :: IM.IntMap [IElem]   -- ^ s: saved iterator states, by t node index
+  , tokD :: [DElem]             -- ^ d: questions and answers
   } deriving (Eq, Show)
 -- | Which rules the S node uses.
 newtype Config = Config
@@ -77,6 +113,7 @@ newtype Config = Config
 defaultConfig :: Config
 defaultConfig = Config False
 
+-- | The token at the start: a single question at the root.
 initialToken :: Token
 initialToken = Token [] [] IM.empty [Q]
 -- Token sizes ---------------------------------------------------------------
@@ -195,15 +232,36 @@ step cfg kind port tok = case stepRule cfg kind port tok of
 {-# INLINE step #-}
 
 -- | One step, naming the rule that fired. The only definition of the rules.
+-- The token arrives at @port@ of a node of kind @kind@; the result is the
+-- rule, the port it leaves by, and the new token. A token no rule fits is
+-- stuck ('Left'); in a checked program that happens only with
+-- @--per-iterator@.
+--
+-- Each case says: the paper's rule name, whether it handles a question or
+-- an answer, and what it does to (m, i, s, d). Anything not mentioned is
+-- left as it is.
 stepRule :: Config -> Kind -> Int -> Token -> Either String (Rule, Int, Token)
 stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
-  -- Value node n: collect n on a question, drop it off on an answer.
+  -- Number n (p. 5); it has one port, so the token leaves the way it came.
+  --   n   question: ∗ on top of d becomes n. The question turns into its
+  --       answer here.
+  --   n*  answer n (the inverse): n on top of d becomes ∗ again. In a
+  --       forward run, it is how a count term gets undone (see the header).
   (KNum n, 0) -> case d of
     Q : d'            -> ok RN 0 tok { tokD = A n : d' }
     A k : d' | k == n -> ok RNInv 0 tok { tokD = Q : d' }
     _ -> bad
 
-  -- Successor, Section 5: the argument is asked with the result's question.
+  -- Successor S with the shared question (Section 5, p. 11; --share, the
+  -- C's -DSHARE_SUCC). The paper's S pushes a second ∗ for its argument's
+  -- question and pops it when the answer comes back; here the argument is
+  -- simply asked the same question, so d does not grow at S.
+  --   s₁ §5   question at the result (port 0): passes to the argument
+  --           unchanged.
+  --   s₂* §5  answer k > 0 at the result: goes back into the argument
+  --           as k−1 (the inverse of s₂ §5).
+  --   s₂ §5   answer k from the argument (port 1): leaves as k+1.
+  --   s₁* §5  question coming out of the argument: leaves unchanged.
   (KSucc, 0) | cfgShare cfg -> case d of
     Q : _               -> ok RSQ 1 tok
     A k : d' | k > 0    -> ok RSAInv 1 tok { tokD = A (k - 1) : d' }
@@ -213,7 +271,15 @@ stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
     Q : _               -> ok RSQInv 0 tok
     _ -> bad
 
-  -- Successor (s₁, s₂ and their inverses).
+  -- Successor S (p. 6). Port 0 is the result, port 1 the argument.
+  --   s₁   question at the result: push a second ∗ (the argument's own
+  --        question) and go into the argument.
+  --   s₂*  answer k > 0 at the result: the inverse of s₂. Go back into
+  --        the argument as k−1 with the ∗ restored below it.
+  --   s₂   answer k from the argument, with S's ∗ below it: pop that ∗
+  --        and leave by the result as k+1.
+  --   s₁*  question coming out of the argument, with S's ∗ below it: the
+  --        inverse of s₁. Pop one ∗ and leave by the result.
   (KSucc, 0) -> case d of
     Q : _               -> ok RS1 1 tok { tokD = Q : d }                  -- s₁
     A k : d' | k > 0    -> ok RS2Inv 1 tok { tokD = A (k - 1) : Q : d' }  -- s₂*
@@ -223,7 +289,16 @@ stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
     Q : Q : d'          -> ok RS1Inv 0 tok { tokD = Q : d' }              -- s₁*
     _ -> bad
 
-  -- Multiplexer: λ, application, pairs and let.
+  -- Multiplexer (p. 6): λ, application, pairs and let (ports in "Net").
+  -- Questions and answers alike; only m changes.
+  --   l    arriving at the left port (1): push L on m, leave by the
+  --        principal port (0).
+  --   r    arriving at the right port (2): push R, leave by port 0.
+  --   l*   arriving at the principal port with L on top of m: pop it,
+  --        leave by the left port.
+  --   r*   the same with R: pop it, leave by the right port.
+  -- An empty m at the principal port is stuck (it does not happen in a
+  -- checked program).
   (KMux, 0) -> case m of
     L : m' -> ok RLInv 1 tok { tokM = m' }
     R : m' -> ok RRInv 2 tok { tokM = m' }
@@ -231,7 +306,19 @@ stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
   (KMux, 1) -> ok RL 0 tok { tokM = L : m }
   (KMux, 2) -> ok RR 0 tok { tokM = R : m }
 
-  -- Iterator I: 0 = count term, 1 = parent, 2 = counter.
+  -- Iterator I (p. 6): 0 = count term, 1 = parent, 2 = counter c.
+  --   i₁   any token entering the iterator from its parent (a question,
+  --        when the iterator's value is a number): push ∗ on d and ask
+  --        the count term. Every entry asks the count again: the machine
+  --        keeps no answers.
+  --   i₂   the count's answer n comes back: move n from d to a new entry
+  --        of i, and go to the counter c.
+  --   i₂*  the token comes up out of the counter with the bare count n
+  --        on i (z* has just fired): move n from i
+  --        back to d, as an answer going into the count term. The count
+  --        term undoes its computation and returns the question …
+  --   i₁*  … which arrives here as ∗ on d: pop it and leave by the parent,
+  --        with what is below (the iterator's answer) on top of d.
   (KIterI, 1) -> ok RI1 0 tok { tokD = Q : d }                             -- i₁
   (KIterI, 0) -> case d of
     A n : d' -> ok RI2 2 tok { tokI = INum n : i, tokD = d' }              -- i₂
@@ -241,7 +328,19 @@ stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
     INum n : i' -> ok RI2Inv 0 tok { tokI = i', tokD = A n : d }           -- i₂*
     _ -> bad
 
-  -- Counter c: 0 = K, 1 = A (from I), 2 = S (argument of a step).
+  -- Counter c (p. 7): 0 = to c′, 1 = to I, 2 = the argument of a step.
+  -- The top of i is (c₁, c₂): c₂ is how many applications of the step
+  -- still lie between the token and the base; c₁ is how many lie between
+  -- the token and I. So inside the k-th application of f (counting from
+  -- the outside, starting at 0), c₁ = k and c₂ = n−1−k. The counters look
+  -- at i only; d may hold a question or an answer.
+  --   z    from I, with the bare count n: it becomes (0, n); go to c′.
+  --   s    out of a step's argument (going down, into the application
+  --        below): (c₁, c₂) becomes (c₁+1, c₂); go to c′.
+  --   z*   from c′ with (0, c₂) (going up, out of the outermost
+  --        application): it becomes the bare count c₂, out to I.
+  --   s*   from c′ with c₁ > 0 (going up): (c₁−1, c₂), into the argument
+  --        of the application above.
   (KCnt, 1) -> case i of
     INum n : i' -> ok RZ 0 tok { tokI = IPair 0 n : i' }                   -- z
     _ -> bad
@@ -253,7 +352,15 @@ stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
     IPair a b : i' -> ok RScInv 2 tok { tokI = IPair (a - 1) b : i' }      -- s*
     _ -> bad
 
-  -- Counter c′: 0 = K, 1 = R (result of a step), 2 = B (base).
+  -- Counter c′ (p. 7): 0 = to c, 1 = the result of a step, 2 = the base.
+  --   s′*  from c with c₂ > 0 (going down): (c₁, c₂−1), into the result
+  --        of the next application of the step.
+  --   z′*  from c with (c₁, 0) (going down, no applications left): it
+  --        becomes the bare count c₁ (= n), into the base.
+  --   s′   out of a step's result (going up): (c₁, c₂) becomes
+  --        (c₁, c₂+1); go to c.
+  --   z′   out of the base with the bare count n: it becomes (n, 0); go
+  --        to c.
   (KCnt', 1) -> case i of
     IPair a b : i' -> ok RS' 0 tok { tokI = IPair a (b + 1) : i' }         -- s′
     _ -> bad
@@ -265,7 +372,14 @@ stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
     IPair a b : i' -> ok RS'Inv 1 tok { tokI = IPair a (b - 1) : i' }      -- s′*
     _ -> bad
 
-  -- t_j: leaving the scope of iterator j saves its state; entering restores it.
+  -- t node t_j (p. 7): port 1 faces the iterator, port 0 the outside.
+  -- Questions and answers alike. The paper defines t on pairs only; here
+  -- it moves whatever is on top of i (inside the base, a bare count).
+  --   t_j   leaving the iterator's scope (arriving at port 1): pop the top
+  --         of i and push it on s[j]. Outside, the token no longer
+  --         carries this iterator's state on i.
+  --   t_j*  coming back in (port 0): pop s[j] and push it back on i.
+  -- An empty s[j] on the way in is the stuck case of --per-iterator.
   (KTag j, 1) -> case i of
     e : i' -> ok (RT j) 0 tok { tokI = i', tokS = IM.insertWith (++) j [e] s }  -- t_j
     [] -> bad
@@ -273,7 +387,11 @@ stepRule cfg kind port tok@(Token m i s d) = case (kind, port) of
     e : rest -> ok (RTInv j) 1 tok { tokI = e : i, tokS = IM.insert j rest s }  -- t_j*
     [] -> bad
 
-  -- t node with a known base count n (Section 5): nothing is saved.
+  -- t node with a known base count n (Section 5, p. 11; see "Net"). On the
+  -- base side of an iterator whose count is the literal n, the top of i
+  -- is always the bare count n, so it need not be saved:
+  --   t_j §5   leaving: pop n from i; s is not touched.
+  --   t_j* §5  coming back: push n on i.
   (KTagK j n, 1) -> case i of
     INum k : i' | k == n -> ok (RTK j) 0 tok { tokI = i' }
     _ -> bad
