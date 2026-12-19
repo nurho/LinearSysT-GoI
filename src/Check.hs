@@ -20,6 +20,7 @@ module Check
   , checkLinear
   , inferType
   , checkProgram
+  , checkNat
   , prettyType
   ) where
 
@@ -162,6 +163,10 @@ inferType t = do
 checkProgram :: Term -> Either String ()
 checkProgram t = do
   checkLinear t
-  ty <- inferType t
+  inferType t >>= checkNat
+
+-- | Is an inferred type N (or a type variable, which can be N)?
+checkNat :: Type -> Either String ()
+checkNat ty = do
   _ <- runStateT (unify ty TNat) (TcState 0 M.empty)
   pure ()

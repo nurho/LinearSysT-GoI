@@ -41,29 +41,39 @@ import Eval
 import Machine
 import Net
 import Parser
+import Syntax (Term)
 
 fuel :: Int
 fuel = 200000000
+
+-- | The options, read from anywhere on the command line.
+data Flags = Flags
+  { flNet   :: Options   -- ^ the network: t-node placement, stacks, known base
+  , flRules :: Config    -- ^ the S rules (--share)
+  , flJump  :: Bool      -- ^ run the leaping machine (--jump)
+  }
+
+-- | Read the options out of the arguments; return them and the rest.
+parseArgs :: [String] -> (Flags, [String])
+parseArgs args0 = (Flags opts (Config (has "--share")) (has "--jump"), filter (`notElem` flags) args0)
+  where
+    has f = f `elem` args0
+    pl | has "--troot" = TRoot
+       | has "--tfree" = TFree
+       | otherwise     = TPaper
+    opts = Options pl (has "--per-iterator") (not (has "--no-known-base"))
+    flags = ["--tpaper", "--troot", "--tfree", "--per-iterator", "--known-base", "--no-known-base", "--share", "--jump"]
 
 main :: IO ()
 main = do
   hSetEncoding stdout utf8
   hSetEncoding stderr utf8
-  args0 <- getArgs
-  let has f = f `elem` args0
-      pl | has "--troot" = TRoot
-         | has "--tfree" = TFree
-         | otherwise     = TPaper
-      opts = Options pl (has "--per-iterator") (not (has "--no-known-base"))
-      cfg = Config (has "--share")
-      flags = ["--tpaper", "--troot", "--tfree", "--per-iterator", "--known-base", "--no-known-base", "--share", "--jump"]
-      jumpMode = has "--jump"
-      args = filter (`notElem` flags) args0
+  (fl, args) <- parseArgs <$> getArgs
   case args of
-    ["run", file] | jumpMode -> goJump opts cfg file
-    [cmd, file]      -> go opts cfg cmd file Nothing
-    ["c", file, out] -> go opts cfg "c" file (Just out)
-    ["cnaive", file, out] -> go opts cfg "cnaive" file (Just out)
+    ["run", file] | flJump fl -> load fl file >>= runLeaping fl
+    [cmd, file]      -> load fl file >>= command fl cmd file Nothing
+    ["c", file, out] -> load fl file >>= command fl "c" file (Just out)
+    ["cnaive", file, out] -> load fl file >>= command fl "cnaive" file (Just out)
     _                -> usage
 
 usage :: IO ()
@@ -76,23 +86,54 @@ usage = die' (unlines
   , "  --share                        S shares its question (Section 5) in run/back/trace"
   , "  --jump                         run with the answer-to-question jump (Mackie 1995)" ])
 
--- | linsyst run --jump: the jump machine, compared with the evaluator and
--- with the ordinary run's answer journeys.
-goJump :: Options -> Config -> FilePath -> IO ()
-goJump opts cfg file = do
+die' :: String -> IO a
+die' msg = hPutStrLn stderr msg >> exitFailure
+
+orDie :: Either String a -> IO a
+orDie = either die' pure
+
+-- | A program read from a file and checked for linearity and types, with
+-- its network.
+data Program = Program
+  { pSource :: String
+  , pTerm   :: Term
+  , pType   :: Type
+  , pNet    :: Net
+  }
+
+load :: Flags -> FilePath -> IO Program
+load fl file = do
   src  <- readFile file
   term <- orDie (parseProgram file src)
-  orDie (checkProgram term)
-  let net = compileOpts opts term
+  orDie (checkLinear term)
+  ty   <- orDie (inferType term)
+  pure (Program src term ty (compileOpts (flNet fl) term))
+
+-- | Stop unless the program has type N (every command but check and net).
+needNat :: Program -> IO ()
+needNat = orDie . checkNat . pType
+
+-- | Stop unless the machine's result is the reference evaluator's.
+agrees :: Program -> Integer -> IO ()
+agrees prog n = do
+  ref <- orDie (evalNat (pTerm prog))
+  if ref == n then putStrLn "agrees with the reference evaluator"
+              else die' ("DISAGREES with the reference evaluator: " ++ show ref)
+
+-- | linsyst run --jump: the jump machine, compared with the evaluator and
+-- with the ordinary run's answer journeys.
+runLeaping :: Flags -> Program -> IO ()
+runLeaping fl prog = do
+  needNat prog
+  let cfg = flRules fl
+      net = pNet prog
   (n, js) <- orDie (runJump cfg fuel net)
   putStrLn ("result " ++ show n)
   putStrLn ("jumps " ++ show (jsJumps js) ++ " (" ++ show (jsJourneys js) ++ " answer jumps), max records "
             ++ show (jsMaxRecords js) ++ ", max m " ++ show (jsMaxM js) ++ ", max d " ++ show (jsMaxD js))
   putStrLn ("peak token " ++ show (jsPeakBits js) ++ " bits (" ++ show ((jsPeakBits js + 7) `div` 8)
             ++ " bytes), not counting the records")
-  ref <- orDie (evalNat term)
-  if ref == n then putStrLn "agrees with the reference evaluator"
-              else die' ("DISAGREES with the reference evaluator: " ++ show ref)
+  agrees prog n
   case answerJourneys cfg fuel net of
     Right (steps, nj, sj) -> do
       putStrLn ("ordinary run: " ++ show steps ++ " jumps, " ++ show nj ++ " answer journeys of "
@@ -102,54 +143,43 @@ goJump opts cfg file = do
                             else die' ("jump count " ++ show (jsJumps js) ++ " is not " ++ show want)
     Left e -> putStrLn ("ordinary run: " ++ e)
 
-die' :: String -> IO a
-die' msg = hPutStrLn stderr msg >> exitFailure
-
-orDie :: Either String a -> IO a
-orDie = either die' pure
-
-go :: Options -> Config -> String -> FilePath -> Maybe FilePath -> IO ()
-go opts cfg cmd file out = do
-  src  <- readFile file
-  term <- orDie (parseProgram file src)
-  orDie (checkLinear term)
-  ty   <- orDie (inferType term)
-  let net = compileOpts opts term
-      needNat = orDie (checkProgram term)
-  case cmd of
-    "check" -> putStrLn ("ok : " ++ prettyType ty)
-    "eval"  -> needNat >> orDie (evalNat term) >>= print
-    "run"   -> do
-      needNat
-      (n, st) <- orDie (runNatWith cfg fuel net)
-      putStrLn ("result " ++ show n)
-      putStrLn ("jumps " ++ show (stJumps st) ++ ", max m " ++ show (stMaxM st)
-                ++ ", max i " ++ show (stMaxI st) ++ ", max d " ++ show (stMaxD st))
-      putStrLn ("largest s stack " ++ show (stMaxSStack st) ++ " entries")
-      putStrLn ("peak words: i " ++ show (stPeakIWords st) ++ ", s " ++ show (stPeakSWords st)
-                ++ "; peak token " ++ show (stPeakBits st) ++ " bits ("
-                ++ show ((stPeakBits st + 7) `div` 8) ++ " bytes)")
-      ref <- orDie (evalNat term)
-      if ref == n then putStrLn "agrees with the reference evaluator"
-                  else die' ("DISAGREES with the reference evaluator: " ++ show ref)
-    "back"  -> do
-      needNat
-      (n, _) <- orDie (runNatWith cfg fuel net)
-      (tok, _) <- orDie (runBackwardWith cfg fuel net n)
-      putStrLn ("from answer " ++ show n ++ " the token returns as " ++ show tok)
-    "trace" -> do
-      needNat
-      mapM_ (\((nd, p), k, tok) -> putStrLn (show nd ++ "." ++ show p ++ " " ++ show k ++ "  " ++ show tok))
-            (traceRunWith cfg fuel net)
-    "net"   -> putStr (prettyNet net)
-    "c"     -> do
-      needNat
-      let o = maybe (replaceExtension file "c") id out
-      writeFile o (emitC src net)
-      putStrLn ("wrote " ++ o)
-    "cnaive" -> do
-      needNat
-      let o = maybe (replaceExtension file "naive.c") id out
-      writeFile o (emitNaive src term)
-      putStrLn ("wrote " ++ o)
-    _       -> usage
+-- | Every command but run --jump.
+command :: Flags -> String -> FilePath -> Maybe FilePath -> Program -> IO ()
+command fl cmd file out prog = case cmd of
+  "check" -> putStrLn ("ok : " ++ prettyType (pType prog))
+  "eval"  -> needNat prog >> orDie (evalNat (pTerm prog)) >>= print
+  "run"   -> do
+    needNat prog
+    (n, st) <- orDie (runNatWith cfg fuel net)
+    putStrLn ("result " ++ show n)
+    putStrLn ("jumps " ++ show (stJumps st) ++ ", max m " ++ show (stMaxM st)
+              ++ ", max i " ++ show (stMaxI st) ++ ", max d " ++ show (stMaxD st))
+    putStrLn ("largest s stack " ++ show (stMaxSStack st) ++ " entries")
+    putStrLn ("peak words: i " ++ show (stPeakIWords st) ++ ", s " ++ show (stPeakSWords st)
+              ++ "; peak token " ++ show (stPeakBits st) ++ " bits ("
+              ++ show ((stPeakBits st + 7) `div` 8) ++ " bytes)")
+    agrees prog n
+  "back"  -> do
+    needNat prog
+    (n, _) <- orDie (runNatWith cfg fuel net)
+    (tok, _) <- orDie (runBackwardWith cfg fuel net n)
+    putStrLn ("from answer " ++ show n ++ " the token returns as " ++ show tok)
+  "trace" -> do
+    needNat prog
+    mapM_ (\((nd, p), k, tok) -> putStrLn (show nd ++ "." ++ show p ++ " " ++ show k ++ "  " ++ show tok))
+          (traceRunWith cfg fuel net)
+  "net"   -> putStr (prettyNet net)
+  "c"     -> do
+    needNat prog
+    let o = maybe (replaceExtension file "c") id out
+    writeFile o (emitC (pSource prog) net)
+    putStrLn ("wrote " ++ o)
+  "cnaive" -> do
+    needNat prog
+    let o = maybe (replaceExtension file "naive.c") id out
+    writeFile o (emitNaive (pSource prog) (pTerm prog))
+    putStrLn ("wrote " ++ o)
+  _       -> usage
+  where
+    cfg = flRules fl
+    net = pNet prog
