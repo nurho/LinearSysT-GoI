@@ -1,6 +1,25 @@
--- | Abstract syntax of Linear System T (Mackie 2017, Section 2).
+-- | Abstract syntax of Linear System T (Mackie 2017, §2, p. 2):
 --
 --   t, u ::= x | λx.t | t u | ⟨t, u⟩ | let ⟨x, y⟩ = t in u | n | S t | iter t u v
+--
+-- Where it sits: "Parser" reads text into a 'Term'; "Check" checks it
+-- (linearity and types, Fig. 1); "Eval" evaluates it by the reduction rules
+-- (Definition 1, p. 3), the oracle for every test; "Net" compiles it into a
+-- network (§3); "CNaive" compiles it straight to C, the baseline.
+--
+-- Main definitions:
+--
+-- * 'Term', the terms. Linearity (each bound variable used exactly once)
+--   is not in the type; "Check" enforces it.
+-- * 'freeVars' and 'occurrences': free variables, and how often each
+--   occurs (the linearity check counts these).
+-- * 'substClosed': substitution of a closed term, all that the closed
+--   reduction rules of Definition 1 need, and all that "Parser" needs to
+--   copy definitions in.
+-- * 'pretty': a printer whose output the parser reads back.
+-- * 'Path', 'subtermAt' and 'prettySpans': positions of subterms, used by
+--   "Net" to record which subterm each node was made for (and by the
+--   visualiser on its branch).
 module Syntax
   ( Name
   , Term (..)
@@ -16,8 +35,12 @@ module Syntax
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
 
+-- | A variable's name.
 type Name = String
 
+-- | A term. 'Num' is a numeral n, 'Succ' the successor S, and 'Iter' the
+-- iterator (Gödel's recursor in its iterative form): @iter n f b@ applies
+-- f to b n times (Definition 1: Rec1, Rec2).
 data Term
   = Var Name
   | Lam Name Term

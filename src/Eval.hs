@@ -1,6 +1,8 @@
 -- | Reference evaluator, written directly from the reduction rules of
--- Definition 1 (Mackie 2017). It is the oracle the token machine is tested
--- against.
+-- Definition 1 (Mackie 2017, p. 3: Beta, Let, Succ, Rec1 and Rec2). It is
+-- the oracle the token machine is tested against: every @linsyst run@ and
+-- every test compares the machine's answer with 'evalNat'. It sits beside
+-- the pipeline rather than in it: "Net" and the machines never call it.
 --
 -- We only evaluate closed terms and never reduce under a λ, so every value
 -- we substitute is closed, which is exactly the side condition

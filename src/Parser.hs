@@ -1,5 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- | Concrete syntax, parsed with megaparsec (monadic parser combinators).
+-- The paper gives only the abstract syntax (Mackie 2017, §2, p. 2); this
+-- concrete form is ours. 'parseProgram' is the first stage of the
+-- pipeline: it turns a @.lst@ file into a closed 'Term' for "Check".
 --
 -- A program is a list of closed definitions followed by a main term:
 --
@@ -18,7 +21,7 @@
 -- >     | S t  |  iter t t t         (arguments are atoms)
 -- >     | x | n | (t) | <t, t>
 --
--- Comments start with @--@.
+-- Comments start with @--@ (and @{- -}@ blocks are allowed).
 module Parser
   ( parseProgram
   ) where

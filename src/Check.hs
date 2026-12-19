@@ -1,4 +1,8 @@
--- | Static checks for Linear System T (Mackie 2017, Fig. 1).
+-- | Static checks for Linear System T: the type system of Mackie 2017,
+-- Fig. 1 (p. 3). The second stage of the pipeline: a term that passes
+-- 'checkProgram' (closed, linear, of type N) is a program that "Eval" can
+-- evaluate and "Net" can compile; the machine's correctness (Theorem 1,
+-- p. 10) is stated for such terms.
 --
 -- Two separate checks:
 --
@@ -15,6 +19,9 @@
 --
 -- * 'inferType': simple types N, A ⊸ B and A ⊗ B, inferred by unification
 --   (the λ-binders carry no annotations).
+--
+-- 'checkProgram' runs both and requires type N; 'checkNat' is its last
+-- step on its own, for a type already inferred (used by "Main").
 module Check
   ( Type (..)
   , checkLinear
