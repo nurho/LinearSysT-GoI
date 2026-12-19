@@ -20,8 +20,7 @@
 --
 -- Comments start with @--@.
 module Parser
-  ( parseTerm
-  , parseProgram
+  ( parseProgram
   ) where
 
 import Control.Monad (void)
@@ -150,12 +149,6 @@ definition = do
 
 program :: Parser ([(Name, Term)], Term)
 program = (,) <$> (sc *> many definition) <*> (term <* eof)
-
--- | Parse a single term (no definitions).
-parseTerm :: String -> Either String Term
-parseTerm src = case runParser (sc *> term <* eof) "<input>" src of
-  Left err -> Left (errorBundlePretty err)
-  Right t  -> Right t
 
 -- | Parse a program and inline its definitions. Each definition must be
 -- closed once earlier definitions have been inlined.

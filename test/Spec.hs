@@ -657,16 +657,14 @@ stepWrites k p tok = case (k, p) of
   (KCnt, _)     -> [0, 0, 1, 0, 0, 0]
   (KCnt', 0)    -> case tokI tok of IPair _ 0 : _ -> zero; _ -> [0, 0, 1, 0, 0, 0]
   (KCnt', _)    -> [0, 0, 1, 0, 0, 0]
-  (KTag _, 1)   -> case tokI tok of e : _ -> [0, 0, 0, size e, 0, 0]; _ -> zero
-  (KTag j, 0)   -> case IM.findWithDefault [] j (tokS tok) of e : _ -> [0, size e, 0, 0, 0, 0]; _ -> zero
+  (KTag _, 1)   -> case tokI tok of e : _ -> [0, 0, 0, ielemWords e, 0, 0]; _ -> zero
+  (KTag j, 0)   -> case IM.findWithDefault [] j (tokS tok) of e : _ -> [0, ielemWords e, 0, 0, 0, 0]; _ -> zero
   (KTagK _ _, 0) -> [0, 1, 0, 0, 0, 0]
   _             -> zero
   where
     zero = [0, 0, 0, 0, 0, 0]
     isA (A _ : _) = True
     isA _ = False
-    size (INum _) = 1
-    size (IPair _ _) = 2
 
 -- | Compile each example with -DWRITESTATS -DMEMSTATS -DSTACKSPLIT, under
 -- every placement (with the known-base optimisation, the default) and
@@ -774,9 +772,6 @@ haveCC = do
 
 -- | Compile the programs into one C file with the naive closure compiler,
 -- run it, and return one output line per program.
-runNaiveBatch :: String -> [Term] -> IO (Either String [String])
-runNaiveBatch = runNaiveBatchWith []
-
 runNaiveBatchWith :: [String] -> String -> [Term] -> IO (Either String [String])
 runNaiveBatchWith flags tag ts = do
   tmp <- getTemporaryDirectory

@@ -60,7 +60,6 @@ module Net
   , Options (..)
   , defaultOptions
   , compile
-  , compileWith
   , compileOpts
   , NodeInfo (..)
   , compileInfo
@@ -116,17 +115,19 @@ data NodeInfo = NodeInfo
   , niVar  :: Maybe Name    -- ^ t nodes on a free-variable edge: the variable
   } deriving (Eq, Show)
 
-data B = B { bNext :: !Int, bNet :: !Net, bInfo :: !(IM.IntMap NodeInfo) }
+-- | The state of the compilation: the next node number, the network so
+-- far, and where each node came from.
+data BuildState = BuildState { bsNext :: !Int, bsNet :: !Net, bsInfo :: !(IM.IntMap NodeInfo) }
 
-type Build = State B
+type Build = State BuildState
 
 node :: NodeInfo -> Kind -> Build Int
 node info k = do
   b <- get
-  let n = bNext b
-  put b { bNext = n + 1
-        , bNet = (bNet b) { netNodes = IM.insert n k (netNodes (bNet b)) }
-        , bInfo = IM.insert n info (bInfo b) }
+  let n = bsNext b
+  put b { bsNext = n + 1
+        , bsNet = (bsNet b) { netNodes = IM.insert n k (netNodes (bsNet b)) }
+        , bsInfo = IM.insert n info (bsInfo b) }
   pure n
 
 -- | Information for a node made for the subterm at a path.
@@ -135,24 +136,24 @@ at path what = NodeInfo path what Nothing Nothing Nothing
 
 connect :: Port -> Port -> Build ()
 connect p q = modify $ \b ->
-  let net = bNet b
+  let net = bsNet b
       ws  = netWires net
   in if M.member p ws || M.member q ws
        then error ("Net.connect: port already used " ++ show (p, q))
-       else b { bNet = net { netWires = M.insert p q (M.insert q p ws) } }
+       else b { bsNet = net { netWires = M.insert p q (M.insert q p ws) } }
 
 freshIter :: Build Int
 freshIter = do
   b <- get
-  let j = netIters (bNet b)
-  put b { bNet = (bNet b) { netIters = j + 1 } }
+  let j = netIters (bsNet b)
+  put b { bsNet = (bsNet b) { netIters = j + 1 } }
   pure j
 
 freshTag :: Build Int
 freshTag = do
   b <- get
-  let j = netTags (bNet b)
-  put b { bNet = (bNet b) { netTags = j + 1 } }
+  let j = netTags (bsNet b)
+  put b { bsNet = (bsNet b) { netTags = j + 1 } }
   pure j
 
 -- | Where the t nodes go (see the module header).
@@ -176,18 +177,15 @@ defaultOptions = Options TPaper False True
 compile :: Term -> Net
 compile = compileOpts defaultOptions
 
-compileWith :: Placement -> Term -> Net
-compileWith pl = compileOpts defaultOptions { optPlacement = pl }
-
 compileOpts :: Options -> Term -> Net
 compileOpts o t = fst (compileInfo o t)
 
 -- | 'compileOpts', also saying where each node came from.
 compileInfo :: Options -> Term -> (Net, IM.IntMap NodeInfo)
-compileInfo o t = (bNet b, bInfo b)
+compileInfo o t = (bsNet b, bsInfo b)
   where
     b = execState (build o [] t (0, 0) M.empty) start
-    start = B 1 (Net (IM.singleton 0 KRoot) M.empty 0 0) (IM.singleton 0 (at [] "root"))
+    start = BuildState 1 (Net (IM.singleton 0 KRoot) M.empty 0 0) (IM.singleton 0 (at [] "root"))
 
 -- | @build o path t parent env@ builds T(t), connecting its root to @parent@
 -- and each free variable x to the port @env ! x@. @path@ is t's position in
@@ -286,7 +284,7 @@ tagNode info idx known = do
   j <- case idx of
     Nothing -> freshTag
     Just it -> do
-      modify $ \b -> b { bNet = (bNet b) { netTags = max (netTags (bNet b)) (it + 1) } }
+      modify $ \b -> b { bsNet = (bsNet b) { netTags = max (netTags (bsNet b)) (it + 1) } }
       pure it
   node info (maybe (KTag j) (KTagK j) known)
 
