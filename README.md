@@ -13,7 +13,9 @@ Needs GHC ≥ 9.2 and cabal.
 
 ```sh
 cabal build
-cabal test                  # paper traces, examples, 3000 QuickCheck cases
+cabal test                  # paper traces, examples, golden numbers, C checks,
+                            # 16 × 1000 QuickCheck cases (about 3 minutes)
+scripts/semcheck.sh BASE    # does the working tree behave exactly like commit BASE?
 cabal run linsyst -- run examples/ack3-2.lst
 ```
 
@@ -40,7 +42,7 @@ Options, anywhere on the command line:
 | `--tpaper` | t nodes on the root edges of each iterator's step and base, none on a closed one: the paper's recursor figure (p. 8) and its example networks (p. 9, Fig. 2). **The default.** |
 | `--troot` | t nodes on every root edge, closed or not |
 | `--tfree` | t nodes on the free-variable edges of the step and base (the default before December 2026; `bench/gen.sh` and `bench/mac/` still use it, and `bench/mac/` also `--no-known-base`) |
-| `--per-iterator` | one s stack per iterator, as in the paper, instead of one per t node; breaks `two two` (decision 3) |
+| `--per-iterator` | one s stack per iterator, as in the paper, instead of one per t node; gets stuck on `two two` with `--no-known-base`, and on a computed count even with known-base (decision 3) |
 | `--no-known-base` | turn off the paper's §5 known-base optimisation, which is **on by default**: a t node on the base side of an iterator with a literal count saves nothing (`KTagK`). `--no-known-base` gives the default network before December 2026 (`--known-base` is still accepted and changes nothing) |
 | `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
 | `--jump` | `run`: the answer→question jump; the Haskell twin of `-DJUMP` |
@@ -64,6 +66,21 @@ Options when compiling the generated C:
 | `-DMEMSTATS` | report the peak size of the token and the peak RSS (see [Memory](#memory)) |
 | `-DSCAP_WORDS=n` | with `-DMEMSTATS`: stop with exit code 3 once the s stacks hold more than n words |
 | `-DMMAX` `-DIMAX` `-DSMAX` `-DDMAX` | stack sizes in entries: m and i 4096, s 2¹⁶ per t node, d 2¹⁷; an overflow names the flag to raise |
+
+**The same statistics in Haskell and in C.** Some have the same name but
+are counted differently:
+
+| `linsyst run` / `run --jump` | generated C | note |
+|---|---|---|
+| `jumps` | `-DCOUNT` `jumps` | the C's is one more: it also counts the first `goto`, from the root to the first node |
+| `answer jumps` (leaps) | `-DJUMP -DCOUNT` `answer jumps` | the same |
+| `max m`, `max d` | `-DCOUNT` `max m`, `max d`; `-DMEMSTATS` `peak_m_bits`, `peak_d_words` | the same |
+| `max i`: i **and all the s stacks**, in entries | `-DMEMSTATS -DSTACKSPLIT` `peak_is_entries` | the C's `-DCOUNT` `max i` is **i alone** |
+| `largest s stack` | `-DMEMSTATS -DSTACKSPLIT` the largest `sN_entries` | |
+| `peak words: i`, `s`; `peak token … bits` | `-DMEMSTATS` `peak_i_words`, `peak_s_words`, `peak_token_bits` | the same |
+| `max records` | `-DJUMP -DCOUNT` `max records`; `-DJUMP -DMEMSTATS` `peak_records` | the same (the tests check `peak_records`); both count the root's record |
+
+The tests check every pair marked "the same", and the C's extra jump.
 
 ## The language
 
@@ -94,11 +111,19 @@ each copy is used linearly.
 | `Check` | linearity (each bound variable used exactly once) and type inference (N, ⊸, ⊗) | Fig. 1 |
 | `Eval` | reference evaluator from the reduction rules | Def. 1 |
 | `Net` | networks and the compilation T(·) | §3 |
-| `Machine` | the token (m, i, s, d), node rules, forward and backward runs | Def. 2, §3 |
+| `Machine` | the token (m, i, s, d), node rules, forward and backward runs; the leaping machine (`runJump`) and the answer journeys it skips | Def. 2, §3; Mackie 1995 §5 |
 | `CGen` | network → C with one labelled block per (node, port) | §5 |
 | `CNaive` | term → C the ordinary way: heap closures, C calls, recursive `iter`, bump allocator and no GC | |
 | `test/Spec.hs` | the tests | |
-| `bench/` | Raspberry Pi energy, memory and perf harness, and the baselines | |
+| `test/Golden.hs` | the pinned numbers of the golden tests | |
+| `scripts/semcheck.sh` | the semantic check against a base commit | |
+| `bench/` | Raspberry Pi energy, memory and perf harnesses, and the baselines; `bench/README.md` says which parts are current | |
+
+`docs/`: `faithfulness.md` (the audit against Mackie 2017), `jump.md` (the
+leaping machine), `known-base-default.md` (the default network before and
+after December 2026), `methodology.md` (how `bench/lang` measures),
+`notes-phase1.md` (open questions), `codebase-review.md` (a map of the
+code and an assessment).
 
 ## Decisions where the paper is incomplete
 
@@ -197,6 +222,15 @@ column.
   and in QuickCheck, and its jump count equals the ordinary run's jumps
   minus the steps of its answer journeys plus their number. The C's
   `-DJUMP` agrees with it on every count.
+- Golden numbers (`test/Golden.hs`): for 13 small programs under six
+  configurations, the result, every statistic of both machines, and the
+  trace's length and hash are pinned. They catch a change that alters the
+  two machines, or the C and the machine, in the same way.
+- `scripts/semcheck.sh BASE` compares the working tree with commit BASE:
+  every command's output for every small program under every
+  configuration, the generated C for every example and bench program, and
+  the committed C in `bench/`. Run it after any change meant to leave the
+  behaviour alone.
 - QuickCheck on random closed, linear, well-typed programs, under each of
   the configurations above:
   - the generator only produces programs the checker accepts
@@ -233,7 +267,7 @@ workflow on the Pi:
 
 The method is in [docs/methodology.md](docs/methodology.md).
 
-**The older harness:** see `bench/`. `bench/energy.py` samples `vcgencmd pmic_read_adc` on a Pi 5,
+**The older harness (historical, November 2026; see `bench/README.md`):** `bench/energy.py` samples `vcgencmd pmic_read_adc` on a Pi 5,
 integrates power over the run and subtracts idle power, giving joules used by
 the program. `bench/run-all.sh` builds each version of each workload,
 calibrates `REPEAT` so each run lasts a few seconds, and measures them.
@@ -274,6 +308,12 @@ perf (e.g. on macOS) it says so and exits. It has only been checked against
 a stand-in `perf` so far, not on the Pi.
 
 ## Memory
+
+> **Measured in November 2026** with the first harness, on the networks of
+> that time: `--tfree` and without known-base. The Ackermann rows still
+> hold. The `two4` and Church rows, and the conclusions drawn from them,
+> are the `--no-known-base` figures: with today's default network the
+> Church tokens are 377 bytes. See `docs/known-base-default.md`.
 
 `bench/memory.sh` builds each workload with `-DMEMSTATS` (every version:
 `goi`, `goi-share`, `naive`, `conventional`, `ghc`), runs it once and writes

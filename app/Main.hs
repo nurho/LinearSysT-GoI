@@ -70,7 +70,7 @@ usage :: IO ()
 usage = die' (unlines
   [ "usage: linsyst [OPTIONS] (check|eval|run|back|trace|net|c|cnaive) FILE [OUT]"
   , "  --tpaper | --troot | --tfree   where the t nodes go (default --tpaper)"
-  , "  --per-iterator                 one s stack per iterator (breaks two two)"
+  , "  --per-iterator                 one s stack per iterator, as in the paper (can get stuck)"
   , "  --no-known-base                save a literal base count too (the Section 5"
   , "                                 known-base optimisation is on by default)"
   , "  --share                        S shares its question (Section 5) in run/back/trace"

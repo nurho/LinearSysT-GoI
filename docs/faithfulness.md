@@ -23,10 +23,12 @@ Page numbers are those printed on the 2017 paper (pp. 1–12).
 Sections 1–8 are the audit as first written, against commit 9794b73.
 Section 9 lists what was changed afterwards, and the summary table (§8)
 gives the status after those changes. Code references in §1–8 are to the
-audit commit:
+audit commit, and their line links open that commit on GitHub, so they
+still show the lines meant. The files are
 [src/Machine.hs](../src/Machine.hs) (the Haskell machine),
 [src/CGen.hs](../src/CGen.hs) (the C backend) and [src/Net.hs](../src/Net.hs)
-(the translation T(·)).
+(the translation T(·)). Where §1–8 describe something that has changed
+since, a note in italics points to the item of §9 that changed it.
 
 ## 1. The language and its reduction rules
 
@@ -55,15 +57,15 @@ for System L ("if fv(v) = ∅"). README decision 5 explains this.
 > number of iterators … d is the data stack that contains numbers and an
 > additional element ∗." (pp. 4–5)
 
-| component | paper | Haskell ([Machine.hs:36-52](../src/Machine.hs#L36-L52)) | C ([CGen.hs:192-195](../src/CGen.hs#L192-L195)) | status |
+| component | paper | Haskell ([Machine.hs:36-52](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L36-L52)) | C ([CGen.hs:192-195](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L192-L195)) | status |
 |---|---|---|---|---|
 | m | stack of l, r | `[Dir]` | `unsigned char ms[MMAX]` | exact |
 | i | stack of numbers or pairs | `[IElem]`, `INum n` or `IPair c1 c2` | `ia[]`, `ib[]`; `ib = NOPAIR` (−1) marks a bare number | exact |
 | s | array of stacks, one per **iterator** | `IntMap [IElem]`, one stack per **t node** | `sa[NTAGS][SMAX]`, `sb[NTAGS][SMAX]` | **deviation** (§5.2 below) |
 | d | stack of numbers and ∗ | `[DElem]`, `Q` or `A n` | `long long ds[DMAX]`, with ∗ as −1 | exact |
-| initial token | (ε, ε, ε, ∗ : ε) (p. 5) | `initialToken` ([Machine.hs:68-69](../src/Machine.hs#L68-L69)) | `reset(); DPUSH(Q);` | exact |
-| final token | (ε, ε, ε, n : ε) (p. 5) | `runNat` requires `Token [] [] s [A n]` with every s stack empty ([Machine.hs:182-187](../src/Machine.hs#L182-L187)) | `done:` checks `dp == 1`, `mp == 0`, `ip == 0` and that the top is not ∗, **but not that s is empty** ([CGen.hs:58-60](../src/CGen.hs#L58-L60)) | Haskell exact; C **deviation** (it accepts a final token with something left in s) |
-| backward run | from (ε, ε, ε, n : ε) the run ends at (ε, ε, ε, ∗ : ε) (p. 5, Lemma 1 p. 10) | `runBackward` ([Machine.hs:178-179](../src/Machine.hs#L178-L179)); tested on every example and in QuickCheck | not generated | exact |
+| initial token | (ε, ε, ε, ∗ : ε) (p. 5) | `initialToken` ([Machine.hs:68-69](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L68-L69)) | `reset(); DPUSH(Q);` | exact |
+| final token | (ε, ε, ε, n : ε) (p. 5) | `runNat` requires `Token [] [] s [A n]` with every s stack empty ([Machine.hs:182-187](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L182-L187)) | `done:` checks `dp == 1`, `mp == 0`, `ip == 0` and that the top is not ∗, **but not that s is empty** ([CGen.hs:58-60](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L58-L60)) | Haskell exact; C **deviation** (it accepts a final token with something left in s). *Since changed: the C checks s too (§9 item 5).* |
+| backward run | from (ε, ε, ε, n : ε) the run ends at (ε, ε, ε, ∗ : ε) (p. 5, Lemma 1 p. 10) | `runBackward` ([Machine.hs:178-179](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L178-L179)); tested on every example and in QuickCheck | not generated | exact |
 
 §5 (pp. 10–11) says how the implementation stores the token: d "can be
 separated out as a number stack and a question stack", and the question
@@ -77,8 +79,8 @@ entries, as ours does.
 The paper names the ports of a node l1 … ln, with l1 the principal port (•).
 Our port numbers count from 0 with port 0 = •. So for every node, port k is
 the paper's l(k+1), with one exception, c′, noted below. The rules are in
-[Machine.hs `step`](../src/Machine.hs#L73-L144) (Haskell) and
-[CGen.hs `block`](../src/CGen.hs#L66-L124) (C).
+[Machine.hs `step`](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L73-L144) (Haskell) and
+[CGen.hs `block`](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L66-L124) (C).
 
 ### 3.1 Number n (p. 5)
 
@@ -86,8 +88,8 @@ the paper's l(k+1), with one exception, c′, noted below. The rules are in
 > is an answer, and it drops off the value n … n(m, i, s, ∗ : d) =
 > (m, i, s, n : d)"
 
-Haskell: [Machine.hs:76-79](../src/Machine.hs#L76-L79). C:
-[CGen.hs:69-72](../src/CGen.hs#L69-L72). Both rules, n and its inverse n*,
+Haskell: [Machine.hs:76-79](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L76-L79). C:
+[CGen.hs:69-72](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L69-L72). Both rules, n and its inverse n*,
 which requires the top of d to be n. **Exact.**
 
 ### 3.2 Successor S (p. 6)
@@ -98,14 +100,14 @@ which requires the top of d to be n. **Exact.**
 
 (The printed s2 drops the s component; that is a typo.) The paper's l2 is
 the result side and l1 the argument. Our port 0 is the result side and
-port 1 the argument (see [Net.hs](../src/Net.hs#L8)). So our 0 is the
+port 1 the argument (see [Net.hs](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Net.hs#L8)). So our 0 is the
 paper's l2 and our 1 is the paper's l1. Both have two ports, so this is a
 naming difference only.
 
-- Haskell: [Machine.hs:82-89](../src/Machine.hs#L82-L89). s1, s2, s1* and
+- Haskell: [Machine.hs:82-89](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L82-L89). s1, s2, s1* and
   s2* exactly; s2* also requires n > 0, which the paper's s2 implies.
   **Exact.**
-- C, default: [CGen.hs:77-78, 84-85](../src/CGen.hs#L73-L87). Same rules,
+- C, default: [CGen.hs:77-78, 84-85](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L73-L87). Same rules,
   but the C does not check the preconditions that the Haskell machine checks
   (that s2's second entry is ∗, and that n > 0 in s2*). On a run from the
   initial token these cannot fail (Lemma 1, determinism), and the Haskell
@@ -120,8 +122,8 @@ naming difference only.
 > Arriving at l2 or l3, the token travels along the edge to l̂1, and we need
 > to remember which side we came from."
 
-Haskell: [Machine.hs:92-97](../src/Machine.hs#L92-L97). C:
-[CGen.hs:88-92](../src/CGen.hs#L88-L92). **Exact.** §5 (p. 11) gives the
+Haskell: [Machine.hs:92-97](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L92-L97). C:
+[CGen.hs:88-92](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L88-L92). **Exact.** §5 (p. 11) gives the
 assembly code for this node (`lsl R0`, `lsr R0`, a register of bits). The
 C uses an array of bytes, one per entry, which is a **choice**; the memory
 statistics count one bit per entry, as §5 does.
@@ -137,8 +139,8 @@ statistics count one bit per entry, as §5 does.
 > (m, i, s, ∗ : d) and i2(m, i, s, n : d) = (m, n : i, s, d)."
 
 Our port 0 is l1 (•, the count term), 1 is l2 (the parent) and 2 is l3 (the
-counter c). Haskell: [Machine.hs:100-107](../src/Machine.hs#L100-L107). C:
-[CGen.hs:93-100](../src/CGen.hs#L93-L100). **Exact.** The paper's figure of
+counter c). Haskell: [Machine.hs:100-107](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L100-L107). C:
+[CGen.hs:93-100](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L93-L100). **Exact.** The paper's figure of
 the recursor (p. 8) does not label the ports. The labelling here is the one
 that makes the prose rules reproduce the paper's trace of
 `iter 2 (λx.Sx) 3` (p. 9), which the test suite checks step by step
@@ -155,8 +157,8 @@ that makes the prose rules reproduce the paper's trace of
 > (m, (c1, c2 + 1) : i, s, d)"
 
 - c: port 0 = l1 (•, to c′), 1 = l2 (to I: z), 2 = l3 (the step's
-  argument: s). Haskell [Machine.hs:110-119](../src/Machine.hs#L110-L119),
-  C [CGen.hs:101-108](../src/CGen.hs#L101-L108). **Exact**, where "the top
+  argument: s). Haskell [Machine.hs:110-119](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L110-L119),
+  C [CGen.hs:101-108](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L101-L108). **Exact**, where "the top
   of the i stack is 0" is read as c1 = 0 for c.
 - c′: port 0 = l1 (•, to c), **1 = l3** (the step's result: s′), **2 = l2**
   (the base: z′). Our ports 1 and 2 are the paper's l3 and l2. The rules
@@ -164,8 +166,8 @@ that makes the prose rules reproduce the paper's trace of
   from the step. Only the numbering differs, so that ports 1 and 2 mean
   the same as on c (1 is the edge back towards the counter, 2 the edge that
   carries a step's value). Haskell
-  [Machine.hs:122-131](../src/Machine.hs#L122-L131), C
-  [CGen.hs:109-116](../src/CGen.hs#L109-L116). **Choice** (port numbering);
+  [Machine.hs:122-131](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L122-L131), C
+  [CGen.hs:109-116](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L109-L116). **Choice** (port numbering);
   the rules are exact, with "the top is 0" read as c2 = 0 for c′.
 - Going towards the base, z′* turns (c1, 0) into the bare number c1. That
   is the paper's z′ read backwards. The paper's trace on p. 9 (edge g, i =
@@ -181,9 +183,9 @@ that makes the prose rules reproduce the paper's trace of
 Our port 1 is the paper's l2, the side facing the iterator's own nodes,
 and port 0 is l1 (•), facing the term. Arriving at 1 moves the top of i to
 s[j]; arriving at 0 moves it back. Haskell
-[Machine.hs:134-139](../src/Machine.hs#L134-L139), C
-[CGen.hs:117-121](../src/CGen.hs#L117-L121), with `SPUSH` and `SPOP` at
-[CGen.hs:306-310](../src/CGen.hs#L306-L310).
+[Machine.hs:134-139](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Machine.hs#L134-L139), C
+[CGen.hs:117-121](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L117-L121), with `SPUSH` and `SPOP` at
+[CGen.hs:306-310](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L306-L310).
 
 - On pairs: **exact**.
 - t_j is defined **only on pairs** (c1, c2). Inside the base the top of i
@@ -195,7 +197,7 @@ s[j]; arriving at 0 moves it back. Haskell
 
 ## 4. The translation T(·) (§3, pp. 7–9)
 
-[Net.hs `build`](../src/Net.hs#L132-L184).
+[Net.hs `build`](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Net.hs#L132-L184).
 
 | term | paper (p. 8) | code | status |
 |---|---|---|---|
@@ -230,10 +232,11 @@ The code differs on both counts:
 
 - **Placement: deviation.** `compile` (the default of every command)
   uses `TFree`, which puts one t node on **each free-variable edge** of the
-  step and of the base ([Net.hs:175-184, 188-198](../src/Net.hs#L175-L198)).
+  step and of the base ([Net.hs:175-184, 188-198](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Net.hs#L175-L198)).
   Root placement exists as `compileWith TRoot` (`linsyst --troot`), but it
   is not the default. The README (decision 2) describes free placement as
-  the main reading.
+  the main reading. *Since changed: the default is now the paper's
+  placement, `--tpaper` (§9 item 1).*
 
   The paper's own examples are drawn without t nodes where the step and
   base are closed. The network for `iter 2 (λx.Sx) 3` (p. 9) has none, and
@@ -254,7 +257,7 @@ The code differs on both counts:
   exactly the same network as `TFree` (the step and base are either closed
   or a single variable). For a step such as `add n` (in `mult`) it does not.
 - **Stacks: deviation.** Each t node gets its own index, so its own stack
-  ([Net.hs:188-198](../src/Net.hs#L188-L198)). With one stack per
+  ([Net.hs:188-198](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Net.hs#L188-L198)). With one stack per
   iterator, `two two (λx.Sx) 0` breaks under either placement: the token
   leaves through the base, comes back in through the step function and
   restores the wrong state (README decision 3). The QuickCheck generator
@@ -264,11 +267,15 @@ The code differs on both counts:
   stops the base's t node pushing anything when the count is a literal, and
   every count in `two two` is a literal. So the paper's implementation may
   never have met this failure. This is worth asking the author.
+  *Since changed: one stack per iterator is an option, `--per-iterator`
+  (§9 item 2), and known-base is the default (§9 item 7). One stack per
+  iterator then works on `two two`, but still gets stuck when a count is
+  computed.*
 
 ### 4.2 The other parts of the recursor
 
 The I/c/c′/m wiring is not labelled in the figure. Ours
-([Net.hs:162-174](../src/Net.hs#L162-L174)) is the wiring that reproduces
+([Net.hs:162-174](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/Net.hs#L162-L174)) is the wiring that reproduces
 the p. 9 trace, and the trace test fixes it. **Exact** as far as the paper
 determines it.
 
@@ -292,7 +299,7 @@ determines it.
 > just linking information, instructing how to get to the next block of
 > code." (p. 11)
 
-[CGen.hs](../src/CGen.hs#L47-L64): one C label per (node, arrival port)
+[CGen.hs](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L47-L64): one C label per (node, arrival port)
 and a `goto` per edge. **Exact** in structure. The paper compiles to
 assembly; we compile to C and let the C compiler produce the assembly. A
 **choice**.
@@ -304,11 +311,12 @@ assembly; we compile to C and let the C compiler produce the assembly. A
 > argument, then we can use the same question for the argument as the
 > result." (p. 11)
 
-`-DSHARE_SUCC` ([CGen.hs:75-86](../src/CGen.hs#L75-L86)): a question
+`-DSHARE_SUCC` ([CGen.hs:75-86](https://github.com/nurho/LinearSysT-GoI/blob/9794b737a8deac874a3a989392104aeda9502412/src/CGen.hs#L75-L86)): a question
 passes S unchanged, and an answer on the way back is incremented.
 **Exact**, as an option. The **Haskell machine does not model it**, so
 counts taken with `-DSHARE_SUCC` cannot be checked against the Haskell
-machine (a **gap**). Our d heights equal the paper's in every row of its
+machine (a **gap**). *Since changed: the Haskell machine has it,
+`--share`, and the C is checked against it (§9 item 4).* Our d heights equal the paper's in every row of its
 table only with `-DSHARE_SUCC`, so the table was evidently produced with
 it.
 
@@ -368,7 +376,10 @@ The paper's columns:
 - **jumps**: the number of jumps, in millions.
 
 Our columns, measured with the C backend under `-DCOUNT -DSHARE_SUCC
--DMEMSTATS -DSTACKSPLIT`, on the default (`TFree`) networks:
+-DMEMSTATS -DSTACKSPLIT`, on the default (`TFree`) networks. *Since
+changed: the default is now `--tpaper` (§9 item 1), which builds the same
+networks for these four programs; and with known-base, now the default
+(§9 item 7), `two4`'s largest s stack is 16 (`docs/known-base-default.md`).*
 
 - **jumps** (`-DCOUNT`): every `goto` between blocks, including the first
   one from the root. That is the number of edges the token travels.
