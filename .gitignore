@@ -7,3 +7,5 @@ bench/out/
 bench/mac/out/
 bench/results-*-pi-memory-quick/
 .DS_Store
+__pycache__/
+*.pyc
