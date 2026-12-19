@@ -2,6 +2,52 @@
 -- node blocks use, the @-D@ options' code (statistics, the leaping
 -- machine's arenas and records, STEADY), and @main@. It is C text, kept
 -- here so that "CGen" itself is the translation of the network.
+--
+-- Where it sits: "CGen" puts 'runtime' before the node blocks and 'mainC'
+-- after them. Only the number of s stacks depends on the network. The
+-- text is code: the C it produces is compared byte for byte by
+-- scripts/semcheck.sh, so the comments here are Haskell comments between
+-- the strings, never inside them.
+--
+-- = Two layouts of the token
+--
+-- Reversible machine (the default): m, i, d and each s stack are plain
+-- arrays with a stack pointer. An entry of i or s is two words, a and b
+-- (c₁ and c₂ of a pair; b = NOPAIR marks a bare count).
+--
+-- Leaping machine (@-DJUMP@): a return record must hold m, i and s as they
+-- were when its question was asked (see "Machine.Leap"). Copying them
+-- would cost time proportional to their size at every question, so m, i
+-- and s are persistent linked stacks instead, and a record holds a
+-- pointer to the top of m, one to the top of i, and one to a block holding
+-- the top of every s stack. d is not saved in records, so it stays an
+-- array.
+--
+-- * Each stack has its own arena, reserved with mmap (address space only,
+--   no memory until used). Cells are allocated by bumping the arena's top.
+-- * When a record is pushed ('ASK'), each arena's mark is set to its top:
+--   cells below the mark may be shared with a record and must not change.
+-- * Copy-on-write: a node that changes the top of i in place (the
+--   counters) first calls IOWN, which copies the cell if it is below the
+--   mark; SOWN does the same for the block of s-stack tops. m is only
+--   pushed and popped, never changed in place, so it needs no copying.
+-- * A popped cell above the mark is the arena's top (cells are pushed and
+--   popped in stack order) and is given back at once (JFREE).
+-- * When a record is popped ('ANSWER'), m, i and s are restored from it
+--   and every arena is cut back to its top at the time of the 'ASK':
+--   everything allocated since is unreachable from the restored stacks.
+--   So no garbage is left, and no collector is needed. Then a computed
+--   goto (@goto *r->resume@, a GCC/Clang extension) leaps to the label the
+--   record names.
+--
+-- = Statistics
+--
+-- * @-DCOUNT@: jumps (every goto, the first one from the root included,
+--   so one more than "Machine.Run"'s 'stJumps'), and the heights max m,
+--   max i (i alone, unlike the Haskell's 'stMaxI', which adds the s
+--   stacks) and max d. With @-DJUMP@ also the leaps (printed as "answer
+--   jumps") and max records.
+-- * @-DMEMSTATS@, @-DSTACKSPLIT@, @-DWRITESTATS@: see 'runtime'.
 module CGen.Runtime
   ( runtime
   , mainC
@@ -51,6 +97,7 @@ runtime ntags = intercalate "\n"
   [ "#include <stdio.h>"
   , "#include <stdlib.h>"
   , ""
+    -- Sizes and constants.
   , "/* Stack sizes in entries; SMAX is the size of each t node's own stack."
   , "   Untouched pages of these arrays are not resident. */"
   , "#ifndef MMAX"
@@ -75,6 +122,7 @@ runtime ntags = intercalate "\n"
   , "#define L 0"
   , "#define R 1"
   , ""
+    -- The token's stacks: linked cells in arenas (-DJUMP), or arrays.
   , "#ifdef JUMP"
   , "/* -DJUMP: m, i and s are persistent linked stacks, so that a return"
   , "   record can hold a snapshot of each as one pointer. Each stack has its"
@@ -119,6 +167,7 @@ runtime ntags = intercalate "\n"
   , "#endif"
   , "static long long ds[DMAX]; static long dp;                   /* d: data stack */"
   , ""
+    -- -DCOUNT: jumps, leaps (ajumps) and stack heights.
   , "#ifdef COUNT"
   , "static unsigned long long jumps, ajumps; static long maxm, maxi, maxd, maxr;"
   , "#define HI(v, m) do { if ((v) > (m)) (m) = (v); } while (0)"
@@ -126,6 +175,8 @@ runtime ntags = intercalate "\n"
   , "#define HI(v, m) ((void)0)"
   , "#endif"
   , ""
+    -- -DMEMSTATS (and -DSTACKSPLIT, -DSCAP_WORDS): token size after every
+    -- jump; TICK, run at every jump, is defined at the end of this part.
   , "#ifdef MEMSTATS"
   , "static long long pw[IMAX + 1];   /* pw[k] = words in i[0..k-1], valid for k <= pwok */"
   , "static long pwok;"
@@ -216,6 +267,7 @@ runtime ntags = intercalate "\n"
   , "#define TICK() ((void)0)"
   , "#endif"
   , ""
+    -- -DWRITESTATS: writes to the token.
   , "#ifdef WRITESTATS"
   , "/* Writes to the token: m in bits, i/s/d in words; pushed and updated in place. */"
   , "static unsigned long long wm, wip, wiu, ws, wdp, wdu, wa, wr;"
@@ -250,6 +302,9 @@ runtime ntags = intercalate "\n"
   , ""
   , "static void fail(const char *what) { fprintf(stderr, \"token machine stuck: %s\\n\", what); exit(2); }"
   , ""
+    -- The stack operations the node blocks use: for -DJUMP the arenas,
+    -- copy-on-write (IOWN, SOWN), JFREE, and the records (ASK, ANSWER);
+    -- otherwise array pushes and pops.
   , "#ifdef JUMP"
   , "static inline void *jalloc(int x, long n) {"
   , "  char *p = ap[x]; ap[x] += n;"
@@ -318,6 +373,8 @@ runtime ntags = intercalate "\n"
   , ""
   , "#endif"
   , ""
+    -- reset: an empty token before each run (-DREPEAT, -DSTEADY); with
+    -- -DJUMP it reserves the arenas the first time.
   , "static void reset(void) {"
   , "#ifdef JUMP"
   , "  mp = 0; ip = 0; dp = 0; rp = 0; mtop = 0; itop = 0;"
@@ -341,6 +398,9 @@ runtime ntags = intercalate "\n"
   , ""
   ]
 
+-- | @main@: run the program once (or @-DREPEAT@ times, or for STEADY
+-- seconds with @-DSTEADY@), print the result on stdout and the statistics
+-- on stderr.
 mainC :: String
 mainC = intercalate "\n"
   [ "#ifdef STEADY"
