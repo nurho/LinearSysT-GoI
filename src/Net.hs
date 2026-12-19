@@ -1,57 +1,86 @@
--- | Networks and the compilation T(·) of terms into networks (Mackie 2017,
--- Section 3).
+-- | Networks, and the translation T(·) of terms into networks (Mackie
+-- 2017, §3, pp. 7–9; the recursor's figure is on p. 8, the example
+-- networks on p. 9 and in Fig. 2, p. 10; the known base value of §5,
+-- p. 11).
 --
--- Port conventions (port 0 is always the principal port •):
+-- Where it sits: "Check" has accepted the term; 'compileOpts' turns it
+-- into a 'Net', a fixed graph of nodes joined by edges between ports.
+-- "Machine" moves a token over this graph, and "CGen" turns each
+-- (node, port) of it into a block of C. The network never changes while
+-- the program runs: all the run-time state is in the token.
+--
+-- Main definitions: 'Kind' (the node kinds), 'Port' (node, port number),
+-- 'Net' (nodes and a symmetric wire map), 'target' (the port at the
+-- other end of an edge), 'Options' and 'Placement' (the choices below),
+-- 'compileOpts' (the translation) and 'compileInfo' (the same, also
+-- recording which subterm each node came from).
+--
+-- = Ports
+--
+-- Port 0 is always the principal port •. Node 0 is always the root.
 --
 -- * 'KRoot'  : 0 = the root edge of the whole program.
 -- * 'KNum' n : 0.
 -- * 'KSucc'  : 0 = result (towards the parent), 1 = argument.
--- * 'KMux'   : 0 = principal, 1 = left (l), 2 = right (r).
+-- * 'KMux'   : 0 = principal, 1 = left (l), 2 = right (r). One kind of
+--   multiplexer serves four constructs:
 --
 --     - λx.t       : 0 = parent,      1 = body t,     2 = the occurrence of x
 --     - t u        : 0 = function t,  1 = parent,     2 = argument u
 --     - ⟨t, u⟩     : 0 = parent,      1 = t,          2 = u
 --     - let ⟨x,y⟩ = t in u : the root is u's root; 0 = t, 1 = x, 2 = y
 --
--- * Iterator @iter n f b@ uses five kinds of node:
+-- * The iterator @iter n f b@ uses five kinds of node (p. 8):
 --
---     - 'KIterI' : 0 = the count term n (principal), 1 = parent, 2 = counter c
---     - 'KCnt'   (c)  : 0 = K (to c′), 1 = A (to I), 2 = S (argument of the step)
---     - 'KCnt''  (c′) : 0 = K (to c),  1 = R (result of the step), 2 = B (base b)
---     - a 'KMux' applying the step function: 0 = f, 1 = c′.R, 2 = c.S
---     - 'KTag' j on every free-variable edge of f and of b: 0 = outside the
---       iterator, 1 = inside. These record the iterator's state when the
---       token leaves the iterator's scope (Mackie's t nodes). Each t node
---       has its own index j and so its own stack s[j]: if all the t nodes of
---       one iterator shared a stack, a token leaving through the base and
---       coming back through the step function would restore the wrong
---       state (found with @two two (λy.S y) 0@).
+--     - 'KIterI' (I)  : 0 = the count term n (principal), 1 = parent, 2 = counter c
+--     - 'KCnt'   (c)  : 0 = to c′, 1 = to I, 2 = the argument of the step
+--     - 'KCnt''  (c′) : 0 = to c,  1 = the result of the step, 2 = the base b
+--     - a 'KMux' applying the step function: 0 = f, 1 = c′, 2 = c
+--     - t nodes ('KTag' j, or 'KTagK' j n with known base), where the
+--       token leaves the iterator's scope: port 1 faces the iterator, port 0
+--       faces the outside. Arriving at port 1 the token is leaving, and the
+--       t node saves the iterator's state (the top of i) in its stack s[j];
+--       coming back in at port 0 it restores it.
 --
---       Where the t nodes go is a 'Placement':
+-- = Where the t nodes go ('Placement')
 --
---         * 'TPaper' (the default, 'compile'): one t node on the root edge of
---           the step function (between the application node and f) and one
---           on the root edge of the base (between c′ and b), as in the
---           figure of the recursor (Mackie 2017, p. 8), but none on a step
---           or base that is closed. A closed term never leaves through a t
---           node, so its t node would only save the state on the way in and
---           restore it on the way out; the paper's own networks (p. 9 and
---           Fig. 2) are drawn without them. Port 1 faces the iterator's own
---           nodes and port 0 the term, so the token saves the iterator's
---           state when it enters f or b and restores it when it comes back.
---         * 'TRoot': the same, but a t node on every root edge, closed or
---           not (@linsyst --troot@).
---         * 'TFree': a t node on each free-variable edge of f and of b
---           (@linsyst --tfree@; the default before December 2026).
+-- The paper's figure of the recursor (p. 8) puts a t node on the root edge
+-- of the step function and one on the root edge of the base; its example
+-- networks (p. 9, Fig. 2) leave them out where the step or base is closed.
 --
---       'Options' also chooses one stack per t node (the default, see
---       above) or one per iterator as in the paper ('optPerIterator'), and
---       the known-base optimisation of Section 5 ('optKnownBase', on by
---       default since December 2026; @--no-known-base@ turns it off): a t
---       node on the base side of an iterator whose count is a literal n does
---       not save the top of i, which is always the bare count n there; it is
---       a 'KTagK' node that drops n on the way out and puts n back on the
---       way in.
+-- * 'TPaper' (the default; @--tpaper@): a t node on the root edge of the
+--   step (between the application node and f) and on the root edge of the
+--   base (between c′ and b), but none on a closed step or base. A closed
+--   term never leaves the iterator's scope from inside, so its t node
+--   would only save the state on the way in and restore it on the way out.
+--   The paper says networks can be simplified at compile time (p. 9); the
+--   1994 thesis (§6.4.2, pp. 187–188) leaves out a t node whose saved
+--   environment is empty (docs/faithfulness.md, §4.1).
+-- * 'TRoot' (@--troot@): a t node on every root edge, closed or not. It
+--   gives the same results with about 20% more jumps.
+-- * 'TFree' (@--tfree@; the default before December 2026): a t node on
+--   each free-variable edge of f and of b, the other place a token can
+--   leave the scope. For Ackermann and the Church towers it builds the
+--   same network as 'TPaper'.
+--
+-- = One stack per t node, or per iterator ('optPerIterator')
+--
+-- The paper indexes s by iterator: all the t nodes of one iterator share a
+-- stack. Here each t node has its own stack by default. With a shared
+-- stack, a token can leave through the base's t node (saving the state
+-- there), come back in through the step's t node, and restore the state
+-- the step's node saved instead of its own: @two two (λy.S y) 0@ gets
+-- stuck. @--per-iterator@ gives the paper's sharing (README, decision 3).
+--
+-- = Known base ('optKnownBase', §5, p. 11; on by default, @--no-known-base@)
+--
+-- Inside the base the top of i is always the bare count n (c′'s z′* has
+-- turned the pair (n, 0) into n), so a t node on the base side would save
+-- the same value every time. When the count is a literal n, that t node
+-- is a 'KTagK' j n instead: leaving, it drops n from i and saves nothing;
+-- coming back, it pushes n again. The jumps are the same; the s stacks
+-- stay small. With known base, one stack per iterator works on
+-- @two two@, but still gets stuck when a count is computed.
 module Net
   ( Kind (..)
   , Port
@@ -74,27 +103,31 @@ import qualified Data.Set as S
 
 import Syntax
 
+-- | The kinds of node (Mackie 2017, pp. 5–7). The names are printed by
+-- @linsyst net@ and @linsyst trace@, so they stay as they are.
 data Kind
-  = KRoot
-  | KNum Integer
-  | KSucc
-  | KMux
-  | KIterI
-  | KCnt
-  | KCnt'
-  | KTag Int
-  | KTagK Int Integer   -- ^ t node on the base side of an iterator whose
-                        --   count is the literal n (known-base optimisation)
+  = KRoot               -- ^ the root: where the first question starts and the answer ends
+  | KNum Integer        -- ^ a numeral n (p. 5)
+  | KSucc               -- ^ the successor S (p. 6)
+  | KMux                -- ^ a multiplexer m: λ, application, pair or let (p. 6)
+  | KIterI              -- ^ the iterator node I (p. 6)
+  | KCnt                -- ^ the counter c (p. 7)
+  | KCnt'               -- ^ the counter c′ (p. 7)
+  | KTag Int            -- ^ a t node t_j, saving to stack j of s (p. 7)
+  | KTagK Int Integer   -- ^ a t node on the base side of an iterator whose
+                        --   count is the literal n (known base, §5)
   deriving (Eq, Show)
 
 -- | (node id, port number)
 type Port = (Int, Int)
 
+-- | A network. Edges join ports; 'target' follows one.
 data Net = Net
   { netNodes :: IM.IntMap Kind
   , netWires :: M.Map Port Port   -- ^ symmetric: each edge stored both ways
   , netIters :: Int               -- ^ number of iterators
-  , netTags  :: Int               -- ^ number of t nodes (size of the s array)
+  , netTags  :: Int               -- ^ number of s stacks: one per t node, or one
+                                  --   per iterator (--per-iterator)
   } deriving (Show)
 
 -- | The port at the other end of the edge.
@@ -157,7 +190,10 @@ freshTag = do
   pure j
 
 -- | Where the t nodes go (see the module header).
-data Placement = TPaper | TRoot | TFree
+data Placement
+  = TPaper  -- ^ root edges, none on a closed step or base (the default)
+  | TRoot   -- ^ every root edge
+  | TFree   -- ^ every free-variable edge
   deriving (Eq, Show)
 
 data Options = Options
@@ -189,7 +225,9 @@ compileInfo o t = (bsNet b, bsInfo b)
 
 -- | @build o path t parent env@ builds T(t), connecting its root to @parent@
 -- and each free variable x to the port @env ! x@. @path@ is t's position in
--- the whole program, recorded with each node.
+-- the whole program, recorded with each node. One case per construct of
+-- the translation (p. 8). A variable is just a wire: linearity means each
+-- binder's port is used by exactly one occurrence.
 build :: Options -> Path -> Term -> Port -> M.Map Name Port -> Build ()
 build o path t parent env = case t of
   Var x -> case M.lookup x env of
@@ -216,10 +254,16 @@ build o path t parent env = case t of
     connect (m, 0) parent
     build o (path ++ [0]) a (m, 1) env
     build o (path ++ [1]) b (m, 2) env
+  -- let ⟨x, y⟩ = t in u: u's root is the whole term's root; the
+  -- multiplexer's principal port faces t, and x and y are its two sides.
   Let x y a b -> do
     m <- node (at path "let") KMux
     build o (path ++ [1]) b parent (M.insert x (m, 1) (M.insert y (m, 2) env))
     build o (path ++ [0]) a (m, 0) env
+  -- iter n f b (the figure on p. 8): I asks the count term n for the
+  -- count; c and c′ keep the pair (c₁, c₂) on i that says which
+  -- application of f the token is in; the multiplexer ap applies f; t
+  -- nodes go where the placement says.
   Iter n f b -> do
     it <- freshIter
     let mine what = (at path what) { niIter = Just it }
@@ -234,6 +278,8 @@ build o path t parent env = case t of
     connect (c, 0) (c', 0)
     connect (c, 2) (ap, 2)
     connect (c', 1) (ap, 1)
+    -- idx: the stack the t nodes share, with --per-iterator; known: the
+    -- literal count, with known base (only the base side uses it)
     let idx = if optPerIterator o then Just it else Nothing
         known = case n of
           Num k | optKnownBase o -> Just k
