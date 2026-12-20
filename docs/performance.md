@@ -3,7 +3,8 @@
 Phase D, step 1: a profile of the C that `linsyst c` generates by
 default, before any performance option existed. Step 2's options and
 their measurements are in "Step 2: height-saving records and locals"
-below. It covers the leaping machine
+below, and the later steps (guard pages, fusion, and what remains per
+jump) in "Steps 2b, 3 and 4". It covers the leaping machine
 (`-DJUMP`) on ack 3 10 and ack 3 11, and both machines on church16. It
 breaks the instructions per jump into stack traffic, branches, checks, and
 the leaping machine's record and arena work. The measurements were taken
@@ -405,12 +406,227 @@ touched become resident.
 
 ### Next
 
-- Measure (3), cheaper checks, and (4), fusion, as agreed.
-- Two possible follow-ups:
-  - make `regs`' leap cheaper, for example by keeping the per-t-node
-    heights and watermarks in memory and only the scalars in locals;
-  - add a `bench/lang` version for the best combination once (3) and (4)
-    are measured.
+Done in "Steps 2b, 3 and 4" below: `regs`' leap made cheaper, cheaper
+checks, fusion, and a `bench/lang` version of the best combination.
+
+## Steps 2b, 3 and 4: `regs` fixed, guard pages, fusion
+
+Measured on 20 December 2026, with the same scripts and builds as step 2
+(`OPT=… bench/profile/gen.sh`, `bench/profile/totals.sh`, `-DSHARE_SUCC
+-DJUMP -O2`). All three changes are opt-in and change only the code inside
+`#ifdef JUMP`. The default C is byte-identical, and `scripts/semcheck.sh`
+checks that.
+
+- **`regs`, fixed.** The s stacks' heights and watermarks are back in
+  memory unless the program has a single t node. Only the scalars stay in
+  locals. The top of i is no longer spilled to the array at a question:
+  the record keeps it.
+- **`guard`** (needs `heights`). m, i, d and every s stack end at a page
+  boundary, followed by a guard page that cannot be touched. Each array is
+  padded at the front, so each stack holds exactly `-DMMAX`, `-DIMAX`,
+  `-DDMAX` or `-DSMAX` entries as before. A push past the end faults, and
+  a `SIGSEGV`/`SIGBUS` handler prints the message the check would have
+  printed (for example `token machine stuck: m overflow: raise -DMMAX`)
+  and exits with status 2.
+  - The check for m underflow goes too. i and d are unchecked in every
+    variant, and m does not underflow on checked programs either: no test
+    reaches that check.
+  - The s underflow check stays: `--per-iterator` reaches it on checked
+    programs.
+  - The rare checks on the records and the undo log stay.
+  - `-DGUARD` sets the guard size. The default is 16 KB, the page size on
+    Apple silicon and on the Pi 5's kernel. The Mac's linker will not
+    align static data to more than 16 KB.
+- **`fuse`** (needs `heights`). When a multiplexer's side port leads to a
+  multiplexer's principal port, the first block pushes l or r and the next
+  pops it at once. The fused block does neither and goes straight on to
+  where the pop leads. It still counts both jumps, the height m reached
+  and the bit written, so every statistic is as before. Under `-DCOUNT` it
+  also prints `fused jumps F  executed blocks B`, where F + B is the jump
+  count. Pairs counted with `bench/profile/pairs.py` show why the other
+  frequent pairs are left alone:
+  - ack's hot loop is a fixed cycle of 17 blocks. In it, the multiplexer
+    pairs are the only ones where the first block decides the second's
+    branch.
+  - The other pairs are already joined by direct branches, which the
+    compiler places itself, so fusing them would save nothing.
+  - 12% of ack 3 2's jumps and 10% of church16's are fused.
+
+### Tests
+
+Section 5e of the test suite now compiles the default C and five
+`heights` variants for every case: `heights`, `heights,regs,guard`,
+`heights,regs,fuse`, `heights,guard,fuse` and `heights,regs,guard,fuse`.
+Between them they cover every pair of settings of `regs`, `guard` and
+`fuse`, and all three together. The cases:
+- the golden programs, the small `examples/` files and 40 random programs
+  that use the undo log, under both networks, with and without the shared
+  question;
+- 32 stack-size cases: two programs, with and without `-DSHARE_SUCC`, and
+  each stack size set to just below what the program needs or exactly
+  what it needs (`-DMMAX=1`, `-DMMAX=2`, `-DIMAX=1`, …, `-DULMAX=1`).
+
+The checks:
+- As in step 2, every variant must print what the default prints (result,
+  exit status, counts, heights, peak records, token peaks and writes) and
+  agree with the Haskell leaping machine.
+- With `fuse`, F + B must equal the jumps.
+- In the stack-size cases, `heights,guard`, `heights,fuse` and
+  `heights,regs,guard,fuse` must stop exactly as `heights` does: the same
+  message and status, or the same result where the size is just enough.
+  19 of the 32 stop with an overflow, so the guard pages are hit on m, i,
+  d and s.
+- The statistics builds are now `-O0`, because `-DMEMSTATS` makes `-O1`
+  slow to compile. The `examples/` files are also built at `-O1 -DCOUNT`.
+- Instead of being run, the variants' reversible C is preprocessed and
+  must be the default's, token for token.
+- `SPEC_SECTION=cCodeOpts $(cabal list-bin spec)` runs only this section,
+  in about 7 minutes. Most of that time goes to starting about a thousand
+  freshly linked test binaries.
+
+### Results
+
+Instructions per jump (the empty program's instructions subtracted),
+cycles per jump (the best of three runs), and time and peak RSS (single
+runs). The results, jump and leap counts are the same in every column.
+
+| per jump | ack 3 10 instr. | ack 3 11 instr. | church16 instr. | ack 3 11 cycles | church16 cycles |
+|---|---|---|---|---|---|
+| default | 12.06 | 12.06 | 14.72 | 1.77 | 2.82 |
+| heights | 7.71 | 7.71 | 8.05 | 1.36 | 1.77 |
+| heights,regs | 6.30 | 6.30 | 7.14 | 1.12 | 1.66 |
+| heights,fuse | 6.36 | 6.36 | 6.80 | 1.06 | 1.40 |
+| **heights,regs,fuse** | **5.18** | **5.18** | 6.33 | 0.95 | **1.39** |
+| heights,guard | 9.77 | 9.77 | 8.95 | 1.48 | 2.79 |
+| heights,regs,guard | 5.47 | 5.47 | 6.27 | 1.24 | 1.80 |
+| heights,regs,guard,fuse | 4.53 | 4.53 | **5.76** | **0.89** | 1.81 |
+| reversible (`-DSHARE_SUCC`) | | 1.72 (ack 3 2) | 1.32 | 0.49 (ack 3 2) | 0.37 |
+
+| run | ack 3 11 time | ack 3 11 peak RSS | church16 peak RSS |
+|---|---|---|---|
+| default | 1.18 s | 2.8 MB | 1.65 MB |
+| heights | 0.92 s | 2.8 MB | 1.72 MB |
+| heights,regs | 0.84 s | 3.0 MB | 1.70 MB |
+| heights,regs,fuse | 0.71 s | 3.0 MB | 1.70 MB |
+| heights,regs,guard,fuse | 0.68 s | 3.0 MB | 1.74 MB |
+
+The reversible figures for ack are from ack 3 2 run 100 times
+(`-DREPEAT=100`, 350 million jumps); ack 3 3 is too long for it.
+
+- **`regs` now loses nowhere.**
+  - church16: 7.14 instructions per jump (step 2's `regs`: 9.00;
+    `heights`: 8.05) and 1.66 cycles (`heights`: 1.77).
+  - ack: 6.30 instructions, as in step 2.
+  - ack's cycles are 1.12 against step 2's 1.07, but this is code layout,
+    not work. A build that runs exactly the same instructions as step 2's,
+    differing only in code that runs at leaps (16,371 times in ack 3 11),
+    also takes 5% more cycles. ack's cycle count moves by about that much
+    with layout alone, so instructions are the steadier measure there.
+- **`fuse` is the biggest single gain after `heights`.**
+  - ack: 1.4 instructions and 0.3 cycles per jump fewer.
+  - church16: 1.25 instructions and 0.37 cycles fewer.
+  - With `regs` too: ack 3 11 runs at 0.95 cycles per jump against the
+    default's 1.77 (−46%), and church16 at 1.39 against 2.82 (−51%).
+- **`guard` removes instructions but not cycles on this Mac.**
+  - With `regs` it saves 0.8 to 0.9 instructions per jump, yet the
+    cycles go up 11% on ack and 8% on church16. With `fuse` as well, ack
+    gains 6% in cycles but church16 loses 30%.
+  - The cause is removing the checks themselves, not the guard pages'
+    layout. A copy of the `regs` C with every check deleted by hand, and
+    no guard pages, does the same: 1.89G cycles against 1.71G on ack 3 11,
+    though it runs 1.9G fewer instructions.
+  - Aligning every block (`-mllvm -align-all-blocks=4`, and others) does
+    not bring the cycles back.
+  - The checks are well predicted and were nearly free here. Why removing
+    them slows the M3 down is not known; the branch predictors seeing a
+    different pattern of branches is a guess.
+  - Without `regs`, `guard` is worse in every way: clang restructures the
+    multiplexer blocks into a loop with more loads and stores.
+  - The Pi (gcc, Cortex-A76) may well differ, so the option stays for
+    measuring there.
+- **Peak memory does not change.** The guard pages and the padding
+  reserve address space only.
+
+### What remains per jump on ack
+
+The best leaping C (`heights,regs,fuse`) runs 5.18 instructions and 0.95
+cycles per jump on ack 3 11. The reversible machine runs 1.72 and 0.49 on
+ack (1.32 on church16). The two machines run different mixes of blocks,
+though: most of the reversible machine's jumps are answer journeys. So the
+comparison below is per block, from instruction traces of ack 3 2 with
+`bench/profile/attr.py`. It assigns each executed instruction to the C
+block its line belongs to. Code that the compiler merged and gave no line
+cannot be assigned: 28% of the instructions in the leaping trace and 24%
+in the reversible one.
+
+| block (ack 3 2) | leaping, instr. per execution | reversible |
+|---|---|---|
+| m, principal (pop and branch) | 6 | 2 |
+| t0, entering the iterator (s pop, i push) | 11.4 | 5 |
+| t0, leaving the iterator (i pop, s push) | 9 | 5 |
+| c, s (in-place increment of the top of i) | 2 to 4 | 1 to 2 |
+| c, principal | 3 | 1 |
+| S, from the result side (question passes) | 6 | 6 |
+| merged code without a line, per cycle | 26 | 8 |
+
+The leaping machine's hot loop is a cycle of 15 blocks (17 jumps, two of
+them fused) and about 100 instructions. Reading its disassembly:
+
+- **About 45 are work the reversible machine does too:** the stores and
+  loads of pushes and pops, the counters' arithmetic, the tests of popped
+  values and of counts, and the branches between blocks.
+- **About 25 keep the stacks restorable for a leap** (the undo log's
+  watermarks):
+  - each pop of m compares the height with m's watermark;
+  - each in-place change of the top of i (`IOWN`, in 6 of the 15 blocks)
+    compares with i's;
+  - the s stack's push and pop compare with theirs;
+  - register copies keep the watermarks live across blocks.
+
+  A leap must find the stacks as its question saw them, so some such cost
+  is inherent to leaping. This form is far cheaper than step 1's
+  persistent stacks, and some of it is removable:
+  - i is at most 2 entries deep on ack. A record could copy i whole when
+    it is that small, which removes i's tests, about 10 of the 25.
+  - A pop that follows a push with no question in between can never go
+    below a watermark. A static analysis of heights since the last
+    question could drop those tests (`fuse` does this for the multiplexer
+    pairs only).
+- **About 15 are overflow and underflow checks.** The reversible C has
+  the same checks in its source, but clang removes most of them there.
+  Its blocks form a fixed control-flow graph, so clang can prove the
+  heights across blocks: the reversible machine's multiplexer pop runs 2
+  instructions, the load and the test. In the leaping C every resume
+  label of a record is a possible target of `goto *resume`, which stops
+  that reasoning. These are removable (`guard` removes them), but on this
+  Mac their removal does not pay.
+- **5 go to `recs[rp-1].ns++`.** With the shared question, an S that the
+  question passes counts itself in the top record, so that the answer can
+  be corrected at the leap. This is inherent to leaping with
+  `-DSHARE_SUCC`, but its cost is removable: kept in a local and saved in
+  the record only at a question, it would be 1 instruction.
+- **About 10 are register copies** that the compiler adds because more
+  state is live: two watermarks, the cached tops of d and i, and the
+  heights. They are partly inherent.
+- **The leap itself costs nothing per jump here.** About 82 instructions
+  per leap, at one leap per 93,000 jumps, is 0.001 per jump.
+
+In cycles the gap is narrower than in instructions: 0.95 against 0.49,
+about 2× rather than 3×. The extra instructions are cheap ones. The
+leaping loop retires 5.5 instructions per cycle, the reversible one 3.5.
+
+### Next
+
+- Measure the options on the Pi. `bench/lang` has a version for the best
+  combination, `goi-jump-opt`, built from `bench/lang/goi-opt/` (C written
+  with `--opt=heights,regs,fuse`). `bash bench/lang/fpr.sh opt` measures
+  it against `goi-jump` and C on ack 3 12, church-16 and empty, then runs
+  the memory pass on them.
+- The removable items above, cheapest first:
+  - the top record's `ns` in a local;
+  - a small i copied whole into the record;
+  - static elision of watermark tests after a push.
+- Answer caching is not started, as agreed.
 
 ## Reproducing
 
@@ -427,6 +643,14 @@ python3 bench/profile/blocks.py $W/ack3_10.c $W/cnt.c && cc -O2 -DSHARE_SUCC -DJ
 cd $W && cc -O2 -g -DSHARE_SUCC -DJUMP -c -o t.o ack3_2.c && cc -g -o t t.o && dsymutil t
 TRACE_BIN=t TRACE_OUT=t.pcs xcrun lldb -b -o "command script import $OLDPWD/bench/profile/trace.py"
 python3 $OLDPWD/bench/profile/mix.py t ack3_2.c t.pcs 5076 --leaps 28
+python3 $OLDPWD/bench/profile/attr.py t ack3_2.c t.pcs            # instructions per block
+# the options: the same, on C written with --opt (here the best combination)
+W2=$(OPT=heights,regs,fuse bench/profile/gen.sh)
+bench/profile/totals.sh $W2 empty church16 ack3_10 ack3_11
+python3 bench/profile/pairs.py $W2/ack3_10.c $W2/p.c && cc -O1 -DSHARE_SUCC -DJUMP -o $W2/p $W2/p.c && PAIRS=$W2/pairs $W2/p
+python3 bench/profile/pairs.py --top $W2/pairs $W2/p.c.labels 20     # the most frequent block pairs
+# the reversible machine on ack: ack 3 2, 100 times
+cc -O2 -DSHARE_SUCC -DREPEAT=100 -o $W/a2 $W/ack3_2.c && /usr/bin/time -l $W/a2
 ```
 
 Caveats:

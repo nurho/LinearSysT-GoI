@@ -47,7 +47,7 @@ Options, anywhere on the command line:
 | `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
 | `--jump` | `run`: the answer→question jump; the Haskell twin of `-DJUMP` |
 | `--fuel N` | `run`, `back`, `trace`: stop after N jumps (default 200,000,000) |
-| `--opt=heights[,regs]` | `c`: code-generation options for the leaping machine's C (`-DJUMP`), opt-in; without them the C is unchanged. `heights`: m, i and s are arrays, a record saves their heights, and an undo log keeps every entry popped or changed below what a live record saw. `regs` (needs `heights`): the token's heights, watermarks and the tops of d and i are local variables. The results, jump counts and statistics are the default's (the tests check this); see `docs/performance.md` |
+| `--opt=heights[,regs][,guard][,fuse]` | `c`: code-generation options for the leaping machine's C (`-DJUMP`), opt-in; without them the C is unchanged. `heights`: m, i and s are arrays, a record saves their heights, and an undo log keeps every entry popped or changed below what a live record saw. The others need `heights`. `regs`: the token's heights, watermarks and the tops of d and i are local variables (and the s stack's height and watermark, if there is one t node). `guard`: guard pages after m, i, d and the s stacks instead of their overflow checks; an overflow still stops with the check's message and exit status 2. `fuse`: a multiplexer's push and the next multiplexer's pop of it are one block. The results, jump counts and statistics are the default's (the tests check this). Fastest on the Mac: `heights,regs,fuse`; see `docs/performance.md` |
 
 An option the command does not use draws a warning on stderr (for `c`,
 with the `-D` flag to use instead). An unknown option, or two placements
@@ -74,6 +74,7 @@ Options when compiling the generated C:
 | `-DSCAP_WORDS=n` | with `-DMEMSTATS`: stop with exit code 3 once the s stacks hold more than n words |
 | `-DMMAX` `-DIMAX` `-DSMAX` `-DDMAX` | stack sizes in entries: m and i 4096, s 2¹⁶ per t node, d 2¹⁷; an overflow names the flag to raise |
 | `-DULMAX` | with `--opt=heights` and `-DJUMP`: undo-log entries (default 2²²) |
+| `-DGUARD` | with `--opt=heights,guard` and `-DJUMP`: the guard's size in bytes, a multiple of the page size (default 16384, the page size of macOS on Apple silicon and of the Pi 5's kernel) |
 
 **The same statistics in Haskell and in C.** Some have the same name but
 are counted differently:
@@ -93,8 +94,11 @@ How the records are stored is C-only. The default `-DJUMP` prints
 `-DWRITESTATS`, `jumpwrites arena_write_bytes= record_write_bytes=`. With
 `--opt=heights` these become `peak_undo_entries= undo_entry_bytes=` (the
 undo log's peak length and the size of one entry) and `undo_write_bytes=`;
-`record_bytes` is then the size of a height-saving record. Every other
-statistic is the same in all variants.
+`record_bytes` is then the size of a height-saving record. With
+`--opt=…,fuse`, `-DJUMP -DCOUNT` also prints `fused jumps F  executed blocks
+B`: F jumps were taken inside a fused block, and B = jumps − F blocks ran.
+The `jumps` count is the same as without `fuse`. Every other statistic is
+the same in all variants.
 
 The tests check every pair marked "the same", and the C's extra jump.
 
