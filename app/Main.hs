@@ -29,8 +29,8 @@
 -- >                 the C backend's -DJUMP); also prints what the ordinary
 -- >                 run's answer journeys cost
 -- > --fuel N        run/back/trace: stop after N jumps (default 200000000)
--- > --opt=heights[,regs]  c: code-generation options for the leaping
--- >                 machine's C (see "CGen"'s 'CodeOpts')
+-- > --opt=heights[,regs][,guard][,fuse]  c: code-generation options for
+-- >                 the leaping machine's C (see "CGen"'s 'CodeOpts')
 --
 -- The network options affect run, back, trace, net and c. An option the
 -- command does not use draws a warning on stderr; an unknown option, or
@@ -66,7 +66,7 @@ data Flags = Flags
   , flRules :: Config    -- ^ the S rules (--share)
   , flJump  :: Bool      -- ^ run the leaping machine (--jump)
   , flFuel  :: Int       -- ^ the most jumps a run may take (--fuel N)
-  , flCode  :: CodeOpts  -- ^ c: code-generation options (--opt=heights,regs)
+  , flCode  :: CodeOpts  -- ^ c: code-generation options (--opt=heights,regs,guard,fuse)
   , flGiven :: [String]  -- ^ the options given, for the warnings
   }
 
@@ -157,9 +157,13 @@ usage = die' (unlines
   , "  --share                        S shares its question (Section 5) in run/back/trace"
   , "  --jump                         run with the answer-to-question jump (Mackie 1995)"
   , "  --fuel N                       run/back/trace: stop after N jumps (default 200000000)"
-  , "  --opt=heights[,regs]           c: code options for the leaping machine's C (-DJUMP):"
+  , "  --opt=heights[,regs][,guard][,fuse]"
+  , "                                 c: code options for the leaping machine's C (-DJUMP):"
   , "                                 heights = arrays and an undo log instead of linked"
-  , "                                 stacks; regs = also the token's tops in local variables" ])
+  , "                                 stacks; with it, regs = the token's tops in local"
+  , "                                 variables, guard = guard pages instead of overflow"
+  , "                                 checks, fuse = a multiplexer's push fused with the"
+  , "                                 next multiplexer's pop" ])
 
 die' :: String -> IO a
 die' msg = hPutStrLn stderr msg >> exitFailure
