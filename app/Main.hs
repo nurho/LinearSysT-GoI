@@ -29,6 +29,8 @@
 -- >                 the C backend's -DJUMP); also prints what the ordinary
 -- >                 run's answer journeys cost
 -- > --fuel N        run/back/trace: stop after N jumps (default 200000000)
+-- > --opt=heights[,regs]  c: code-generation options for the leaping
+-- >                 machine's C (see "CGen"'s 'CodeOpts')
 --
 -- The network options affect run, back, trace, net and c. An option the
 -- command does not use draws a warning on stderr; an unknown option, or
@@ -64,6 +66,7 @@ data Flags = Flags
   , flRules :: Config    -- ^ the S rules (--share)
   , flJump  :: Bool      -- ^ run the leaping machine (--jump)
   , flFuel  :: Int       -- ^ the most jumps a run may take (--fuel N)
+  , flCode  :: CodeOpts  -- ^ c: code-generation options (--opt=heights,regs)
   , flGiven :: [String]  -- ^ the options given, for the warnings
   }
 
@@ -75,7 +78,8 @@ networkFlags = placementFlags ++ ["--per-iterator", "--no-known-base"]
 -- say what is wrong with them.
 parseArgs :: [String] -> Either String (Flags, [String])
 parseArgs args0 = do
-  (fuel, args1) <- takeFuel args0
+  (fuel, argsF) <- takeFuel args0
+  (code, args1) <- takeOpt argsF
   let flags = networkFlags ++ ["--known-base", "--share", "--jump"]
       given = [ a | a <- args1, a `elem` flags ]
       has f = f `elem` given
@@ -90,9 +94,13 @@ parseArgs args0 = do
          | has "--tfree" = TFree
          | otherwise     = TPaper
       opts = Options pl (has "--per-iterator") (not (has "--no-known-base"))
-  pure (Flags opts (Config (has "--share")) (has "--jump") fuel
-              (given ++ [ "--fuel" | length args1 < length args0 ]), rest)
+  pure (Flags opts (Config (has "--share")) (has "--jump") fuel code
+              (given ++ [ "--fuel" | length argsF < length args0 ] ++ [ "--opt" | length args1 < length argsF ]), rest)
   where
+    takeOpt as = case [ a | a <- as, take 6 a == "--opt=" ] of
+      [] -> Right (defaultCodeOpts, as)
+      [a] -> fmap (\o -> (o, filter (/= a) as)) (parseCodeOpts (drop 6 a))
+      _ -> Left "--opt= is given twice: list the options once, e.g. --opt=heights,regs"
     takeFuel as = case break (== "--fuel") as of
       (_, []) -> Right (defaultFuel, as)
       (pre, _ : n : post) | [(k, "")] <- reads n, k > 0 ->
@@ -112,6 +120,7 @@ warnIgnored fl cmd = mapM_ warn (flGiven fl)
       | o == "--share" = cmd `elem` ["run", "back", "trace"]
       | o == "--jump" = cmd == "run"
       | o == "--fuel" = cmd `elem` ["run", "back", "trace"]
+      | o == "--opt" = cmd == "c"
       | otherwise = True
     hint o
       | cmd == "c" && o == "--share" = " (compile the C with -DSHARE_SUCC instead)"
@@ -147,7 +156,10 @@ usage = die' (unlines
   , "                                 known-base optimisation is on by default)"
   , "  --share                        S shares its question (Section 5) in run/back/trace"
   , "  --jump                         run with the answer-to-question jump (Mackie 1995)"
-  , "  --fuel N                       run/back/trace: stop after N jumps (default 200000000)" ])
+  , "  --fuel N                       run/back/trace: stop after N jumps (default 200000000)"
+  , "  --opt=heights[,regs]           c: code options for the leaping machine's C (-DJUMP):"
+  , "                                 heights = arrays and an undo log instead of linked"
+  , "                                 stacks; regs = also the token's tops in local variables" ])
 
 die' :: String -> IO a
 die' msg = hPutStrLn stderr msg >> exitFailure
@@ -240,7 +252,7 @@ command fl cmd file out prog = case cmd of
   "c"     -> do
     needNat prog
     let o = maybe (replaceExtension file "c") id out
-    writeFile o (emitC (pSource prog) net)
+    writeFile o (emitCWith (flCode fl) (pSource prog) net)
     putStrLn ("wrote " ++ o)
   "cnaive" -> do
     needNat prog
