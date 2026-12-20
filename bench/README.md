@@ -9,7 +9,7 @@ their scripts, the results and the report refer to these paths.
 | path | status | what it is | results |
 |---|---|---|---|
 | `lang/` | **current** | the cross-language harness: GoI (reversible and leaping machines, with and without known-base), C, Haskell, Python, PyPy, Java, Rust. `run.py` measures (experiments A and B, memory, steady, sweep), `check.py` checks every version first, `summarise.py` writes the statistics and `RESULTS.md`, `fpr.sh` runs the stages on the Pi. Method: `docs/methodology.md` | `results-2026-12-*` |
-| `lang/goi/`, `lang/goi-nokb/` | current, generated | the GoI C, written by `lang/goi/gen.sh` (default network, and `--no-known-base`); committed so the Pi needs no GHC | |
+| `lang/goi/`, `lang/goi-nokb/`, `lang/goi-opt/` | current, generated | the GoI C, written by `lang/goi/gen.sh` (default network; `--no-known-base`; and `--opt=heights,regs,fuse`, the leaping machine's fastest C on the Mac, for the `goi-jump-opt` version and `fpr.sh opt`); committed so the Pi needs no GHC | |
 | `lang/fpr-*.log` | historical | logs of the `fpr.sh` stages of 12–17 Dec 2026 | |
 | `profile/` | **current** (20 Dec 2026) | Mac profiling of the generated C: instructions per jump, block counts, lldb instruction traces, ablations and event counts on throwaway copies of the C. Short runs only. Method and findings: `docs/performance.md` | `docs/performance.md` |
 | `pi-memory/rails.py` | **current** | reads the Pi's power rails; `lang/run.py` imports it | |

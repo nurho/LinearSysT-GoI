@@ -29,8 +29,9 @@
 #     programs (ack 2 N and ack 3 N for the bench/lang templates and for
 #     N = 12..17), under the 7 network option sets; `linsyst cnaive` for
 #     the same programs. The C is only generated, never run.
-#  3. Committed generated C: bench/lang/goi/ and bench/lang/goi-nokb/ (as
-#     bench/lang/goi/gen.sh writes them) and bench/goi/ (--tfree, as
+#  3. Committed generated C: bench/lang/goi/, bench/lang/goi-nokb/ and
+#     bench/lang/goi-opt/ (as bench/lang/goi/gen.sh writes them; goi-opt/ is
+#     skipped if absent, as at older commits) and bench/goi/ (--tfree, as
 #     bench/gen.sh writes them) against the working tree's linsyst.
 #
 # --test also runs `cabal test` on the working tree.
@@ -213,8 +214,13 @@ echo "semcheck: ($stuck machine runs print an error, e.g. --per-iterator where i
 # 3. committed generated C, against the working tree
 C=$RUN/committed; mkdir -p "$C"
 cdiff=0
-for opt in "" --no-known-base; do
-  dir=bench/lang/goi; [ -n "$opt" ] && dir=bench/lang/goi-nokb
+for opt in "" --no-known-base --opt=heights,regs,fuse; do
+  case $opt in
+    "") dir=bench/lang/goi ;;
+    --no-known-base) dir=bench/lang/goi-nokb ;;
+    *) dir=bench/lang/goi-opt ;;
+  esac
+  [ -d "$dir" ] || continue
   for m in 2 3; do
     # shellcheck disable=SC2086
     "$NEW_BIN" $opt c "$B/ack$m-999999937.lst" "$C/x.c" > /dev/null
@@ -232,7 +238,8 @@ for f in bench/goi/*.c; do
   "$NEW_BIN" --tfree c "examples/$n.lst" "$C/x.c" > /dev/null
   cmp -s "$C/x.c" "$f" || { cdiff=$((cdiff + 1)); echo "  differs: $f"; }
 done
-ncomm=$(ls bench/lang/goi/*.c* bench/lang/goi-nokb/*.c* bench/goi/*.c | wc -l | tr -d ' ')
+ncomm=$(ls bench/lang/goi/*.c* bench/lang/goi-nokb/*.c* bench/goi/*.c 2>/dev/null | wc -l | tr -d ' ')
+[ -d bench/lang/goi-opt ] && ncomm=$((ncomm + $(ls bench/lang/goi-opt/*.c* | wc -l | tr -d ' ')))
 if [ $cdiff = 0 ]; then
   echo "semcheck: committed generated C: all $ncomm files are what the working tree writes"
 else

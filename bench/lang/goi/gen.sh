@@ -3,8 +3,10 @@
 # default network (--tpaper, the paper's placement, with the Section 5
 # known-base optimisation), here in goi/, and the same with --no-known-base
 # (the default before December 2026) in ../goi-nokb/ for the goi-*-nokb
-# versions. Run on a machine with GHC and cabal; the output is committed, so
-# the Pi needs neither.
+# versions, and with --opt=heights,regs,fuse (the leaping machine's fastest
+# C on the Mac, docs/performance.md) in ../goi-opt/ for goi-jump-opt. Run on
+# a machine with GHC and cabal; the output is committed, so the Pi needs
+# neither.
 #
 #   ack2.c.in, ack3.c.in   ack 2 N and ack 3 N with N = 999999937, a
 #                          sentinel the harness replaces with the input (it
@@ -15,7 +17,8 @@
 #
 # Both GoI versions are compiled from these files: goi-rev with
 # -DSHARE_SUCC, goi-jump with -DSHARE_SUCC -DJUMP (see versions.py); the
-# -nokb versions the same from ../goi-nokb/.
+# -nokb versions the same from ../goi-nokb/, and goi-jump-opt with
+# -DSHARE_SUCC -DJUMP from ../goi-opt/.
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT=../../..
@@ -23,9 +26,13 @@ ROOT=../../..
 LS=$(cd "$ROOT" && cabal list-bin linsyst)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-mkdir -p ../goi-nokb
-for opt in "" --no-known-base; do
-  dir=.; [ -n "$opt" ] && dir=../goi-nokb
+mkdir -p ../goi-nokb ../goi-opt
+for opt in "" --no-known-base --opt=heights,regs,fuse; do
+  case $opt in
+    "") dir=. ;;
+    --no-known-base) dir=../goi-nokb ;;
+    *) dir=../goi-opt ;;
+  esac
   for m in 2 3; do
     { head -5 "$ROOT/examples/ack3-3.lst"; echo "ack $m 999999937"; } > "$tmp/ack$m.lst"
     "$LS" $opt c "$tmp/ack$m.lst" "$dir/ack$m.c.in" > /dev/null

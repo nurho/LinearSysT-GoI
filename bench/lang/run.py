@@ -107,10 +107,13 @@ CAL_LIMIT = {("goi-rev", "ack3"): (3, "ack 3 4 on the reversible machine is far 
 # calibration points measured whatever the prediction says (with --max-run as
 # the timeout): the reversible machine's ack 3 3, one of the paper's programs
 FORCE_CAL = {("goi-rev", "ack3"): 3}
-# the -nokb versions (old network, no known-base) share these limits
+# the -nokb versions (old network, no known-base) and goi-jump-opt (the same
+# machine, other C) share these limits
 for _d in (INFEASIBLE, MEMORY_INFEASIBLE, CAL_LIMIT, FORCE_CAL):
     for (_v, _k), _r in list(_d.items()):
         _d.setdefault((_v + "-nokb", _k), _r)
+        if _v == "goi-jump":
+            _d.setdefault(("goi-jump-opt", _k), _r)
 
 
 def ack2_grid():
@@ -1431,7 +1434,7 @@ def script_memory(h):
             tool = "MEMSTATS+STACKSPLIT+WRITESTATS"
         elif V.goi_base(v) == "goi-jump":
             cmd = V.command(v, prog, args, extra=("-DMEMSTATS", "-DWRITESTATS"))
-            tool = "MEMSTATS+WRITESTATS (records, arena)"
+            tool = "MEMSTATS+WRITESTATS (records, %s)" % ("undo log" if v.endswith("-opt") else "arena")
         elif v == "haskell":
             cmd = V.command(v, prog, args) + ["+RTS", "-s", "-RTS"]
             tool = "+RTS -s"

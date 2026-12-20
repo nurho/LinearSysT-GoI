@@ -10,6 +10,9 @@
 #   bash bench/lang/fpr.sh expc3    the same for ack 3 17, 3 rounds (~26-27 h)
 #   bash bench/lang/fpr.sh kbrerun  A on church-16 and empty, GoI with and without known-base, and C;
 #                                   then the memory pass on them (~3 h)
+#   bash bench/lang/fpr.sh opt      A on ack-3-12, church-16 and empty: GoI-jump from the default C and
+#                                   from --opt=heights,regs,fuse (goi-jump-opt), and C; then the memory
+#                                   pass on them (the time estimate is printed first)
 #   bash bench/lang/fpr.sh run      b then a in one go
 #   bash bench/lang/fpr.sh finish   summarise, then commit and push the results
 # Run inside tmux. Every stage can be started again: finished parts are skipped.
@@ -134,6 +137,21 @@ stage() {
       date > "$o/FPR-DONE"
       push "Pi results: known-base default against the old network (church-16, empty)"
       ;;
+    opt)
+      # the leaping machine's C with --opt=heights,regs,fuse (goi-jump-opt,
+      # bench/lang/goi-opt/) against the default C (goi-jump), the same
+      # machine with the same jump counts, and C: A with empty as the
+      # reference, 5 rounds; then the memory pass, into the same folder
+      alone || return
+      local o; o=$(outdir opt)
+      local vs=goi-jump,goi-jump-opt,c
+      python3 bench/lang/run.py a-core --items ack-3-12,church-16,empty --versions $vs --repeats 5 --out "$o" --estimate-only || return
+      r a-core --items ack-3-12,church-16,empty --versions $vs --repeats 5 --out "$o" || return
+      r memory --items ack-3-12,church-16,empty --versions $vs --out "$o" || return
+      python3 bench/lang/summarise.py || true
+      date > "$o/FPR-DONE"
+      push "Pi results: the leaping machine's --opt=heights,regs,fuse C against the default C"
+      ;;
     a)
       r a-core --items "$ITEMS" --repeats 5 || return
       push "Pi results: A (trimmed)"
@@ -154,12 +172,12 @@ stage() {
         git push
       ;;
     *)
-      echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|samein|expc2|expc3|kbrerun|run|finish"; return 2
+      echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|samein|expc2|expc3|kbrerun|opt|run|finish"; return 2
       ;;
   esac
 }
 
-[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|samein|expc2|expc3|kbrerun|run|finish"; exit 2; }
+[ $# -eq 1 ] || { echo "usage: bash bench/lang/fpr.sh prep|b|a|rest|samen|samein|expc2|expc3|kbrerun|opt|run|finish"; exit 2; }
 stage "$1" 2>&1 | tee "$LOG"
 s=${PIPESTATUS[0]}
 echo

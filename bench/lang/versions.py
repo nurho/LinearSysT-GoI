@@ -13,6 +13,12 @@ Versions
                the same two from linsyst --no-known-base (bench/lang/goi-nokb/),
                the default before December 2026; not in VERSIONS, so a run
                includes them only when --versions names them
+    goi-jump-opt
+               goi-jump from linsyst c --opt=heights,regs,fuse
+               (bench/lang/goi-opt/): the leaping machine's stacks as arrays
+               with an undo log, its counters in locals, and multiplexer
+               pairs fused (docs/performance.md); the same results and jump
+               counts as goi-jump. Also only when --versions names it
     c          bench/lang/c/lang.c, cc -O2
     haskell    bench/lang/haskell/Lang.hs, ghc -O2 (-DHAVE_VECTOR if the
                vector package is installed)
@@ -39,15 +45,19 @@ BUILD = os.path.join(HERE, "build")
 
 VERSIONS = ["goi-rev", "goi-jump", "c", "haskell", "python", "pypy", "java", "rust"]
 # the GoI versions without the known-base optimisation: only when asked for
-EXTRA = ["goi-rev-nokb", "goi-jump-nokb"]
+EXTRA = ["goi-rev-nokb", "goi-jump-nokb", "goi-jump-opt"]
 ALL_VERSIONS = VERSIONS + EXTRA
 GOI = ("goi-rev", "goi-jump") + tuple(EXTRA)
 CONVENTIONAL = [v for v in VERSIONS if v not in GOI]
 
 
 def goi_base(version):
-    """'goi-jump-nokb' -> 'goi-jump': the machine a GoI version runs."""
-    return version[:-len("-nokb")] if version.endswith("-nokb") else version
+    """'goi-jump-nokb', 'goi-jump-opt' -> 'goi-jump': the machine a GoI
+    version runs."""
+    for suffix in ("-nokb", "-opt"):
+        if version.endswith(suffix):
+            return version[:-len(suffix)]
+    return version
 SENTINEL = "999999937"   # the input N in goi/ack2.c.in and goi/ack3.c.in
 CC = os.environ.get("CC", "cc")
 
@@ -188,8 +198,10 @@ def build(version):
 
 def goi_source(prog, args, version="goi-rev"):
     """The GoI C for an item (the ack templates with the input filled in):
-    from goi/, or goi-nokb/ for the -nokb versions."""
-    g = os.path.join(HERE, "goi-nokb" if version.endswith("-nokb") else "goi")
+    from goi/, or goi-nokb/ for the -nokb versions, or goi-opt/ for
+    goi-jump-opt."""
+    g = os.path.join(HERE, "goi-nokb" if version.endswith("-nokb") else
+                     "goi-opt" if version.endswith("-opt") else "goi")
     if prog == "ack":
         m, n = args
         if m not in (2, 3):
@@ -208,18 +220,21 @@ def goi_source(prog, args, version="goi-rev"):
 def goi_flags(version, prog, args):
     """-D flags: the machine, and stack sizes big enough for the input."""
     flags = ["-DSHARE_SUCC", "-DSTEADY"]
+    arrays = goi_base(version) == "goi-rev" or version.endswith("-opt")
     version = goi_base(version)
     if version == "goi-jump":
         flags.append("-DJUMP")
     if prog == "church":
         k = args[0]
-        if version == "goi-rev":     # the s stack of one t node holds 2^K counts
+        if arrays:     # the s stack of one t node holds up to 2^K counts
             flags.append("-DSMAX=((1<<%d)+4096)" % k)
         # goi-jump: each arena reserves 1 GB of address space (24 bytes a cell)
     if prog == "ack":
         # with the shared question, d (and the records) grow with the result
         big = max(1 << 17, expected(prog, args) + 4096)
         flags += ["-DDMAX=%d" % big, "-DRMAX=%d" % big]
+        if arrays and version == "goi-jump":   # two undo entries per record on ack
+            flags.append("-DULMAX=%d" % max(1 << 22, 2 * big))
     return flags
 
 

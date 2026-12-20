@@ -17,7 +17,8 @@ Writes to OUT:
                 the same version's EMPTY energy per run, same condition).
   ratios.csv    ratios of means with bootstrap 95% CIs: every version / c;
                 goi-rev / goi-jump; goi-*-nokb / goi-* (no known-base over
-                known-base, the old default over the new); store / stream (and the Haskell UArray
+                known-base, the old default over the new); goi-jump-opt /
+                goi-jump (--opt=heights,regs,fuse over the default C); store / stream (and the Haskell UArray
                 and Vector stores / stream), per version.
   flags.csv     CV > 10%; rows flagged by run.py (throttling, idle drift,
                 a window under the minimum, energy not cut to the program's
@@ -243,10 +244,11 @@ def main():
         for fig in rfigs:
             if v != "c" and ck in groups:
                 ratio("vs c", key, ck, fig, v, "c")
-            if v in V.EXTRA:       # the old network over the new (known-base) one
+            if v in V.EXTRA:       # the old network over the new (known-base) one, or the options' C over the default's
                 nk = (script, cond, kind, item, V.goi_base(v))
                 if nk in groups:
-                    ratio("no known-base vs known-base", key, nk, fig, v, V.goi_base(v))
+                    ratio("opt vs default C" if v.endswith("-opt") else "no known-base vs known-base",
+                          key, nk, fig, v, V.goi_base(v))
             if v == "goi-rev":
                 jk = (script, cond, kind, item, "goi-jump")
                 if jk in groups:
