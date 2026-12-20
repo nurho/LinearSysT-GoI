@@ -85,36 +85,42 @@ import qualified Data.IntMap.Strict as IM
 import CGen.Runtime
 import Net
 
--- | Code-generation options (@linsyst c --opt=heights,regs@). They change
--- only the leaping machine's C (@-DJUMP@): its results, jump counts and
--- statistics stay those of the default, which test/Spec.hs checks. With
--- the default options the C is exactly 'emitC''s.
+-- | Code-generation options (@linsyst c --opt=heights,regs,guard,fuse@).
+-- They change only the leaping machine's C (@-DJUMP@): its results, jump
+-- counts and statistics stay those of the default, which test/Spec.hs
+-- checks. With the default options the C is exactly 'emitC''s. The last
+-- three need heights; see "CGen.Runtime"'s 'Stacks'.
 data CodeOpts = CodeOpts
-  { coHeights :: Bool  -- ^ arrays, heights in records, an undo log ("CGen.Runtime"'s 'Heights')
-  , coRegs    :: Bool  -- ^ with heights: the token's counters and tops in locals ('HeightsRegs')
+  { coHeights :: Bool  -- ^ arrays, heights in records, an undo log
+  , coRegs    :: Bool  -- ^ the token's counters and tops in locals
+  , coGuard   :: Bool  -- ^ guard pages instead of the overflow checks of m, i, d and s
+  , coFuse    :: Bool  -- ^ a multiplexer's push and the pop at the next multiplexer, fused
   } deriving (Eq, Show)
 
 defaultCodeOpts :: CodeOpts
-defaultCodeOpts = CodeOpts False False
+defaultCodeOpts = CodeOpts False False False False
 
 -- | Read a comma-separated list of options, e.g. @heights,regs@.
 parseCodeOpts :: String -> Either String CodeOpts
 parseCodeOpts str = do
   os <- mapM one (splitComma str)
   let o = foldr ($) defaultCodeOpts os
-  if coRegs o && not (coHeights o) then Left "--opt=regs needs heights: --opt=heights,regs" else pure o
+  case [ w | (w, True) <- [("regs", coRegs o), ("guard", coGuard o), ("fuse", coFuse o)], not (coHeights o) ] of
+    w : _ -> Left ("--opt=" ++ w ++ " needs heights: --opt=heights," ++ w)
+    [] -> pure o
   where
     one "heights" = Right (\o -> o { coHeights = True })
     one "regs"    = Right (\o -> o { coRegs = True })
-    one w         = Left ("unknown code option " ++ show w ++ " (known: heights, regs)")
+    one "guard"   = Right (\o -> o { coGuard = True })
+    one "fuse"    = Right (\o -> o { coFuse = True })
+    one w         = Left ("unknown code option " ++ show w ++ " (known: heights, regs, guard, fuse)")
     splitComma xs = case break (== ',') xs of
       (w, []) -> [w]
       (w, _ : rest) -> w : splitComma rest
 
 stacksOf :: CodeOpts -> Stacks
 stacksOf o
-  | coHeights o && coRegs o = HeightsRegs
-  | coHeights o = Heights
+  | coHeights o = Heights { hRegs = coRegs o, hGuard = coGuard o, hFuse = coFuse o }
   | otherwise = Persistent
 
 -- | The C label of a port: @n<node>_<port>@, or @done@ for the root.
@@ -142,14 +148,14 @@ emitCWith co comment net = unlines $
   , "*/"
   , runtimeWith st (max 1 (netTags net))
   , "static long long run_once(void) {" ] ++
-  [ l | st == HeightsRegs, l <- ["#ifdef JUMP", "  JLOCALS;", "#endif"] ] ++
+  [ l | regs, l <- ["#ifdef JUMP", "  JLOCALS;", "#endif"] ] ++
   [ "  reset();"
   , "  DPUSH(Q);"
   , "#ifdef JUMP"
   , "  ASK(done);"
   , "#endif"
   , "  " ++ jump net 0 0
-  ] ++ concatMap (block net) (IM.toList (netNodes net)) ++
+  ] ++ concatMap (block fuse net) (IM.toList (netNodes net)) ++
   [ "done:"
   , "  if (dp != 1 || mp != 0 || ip != 0 || DTOP == Q) fail(\"malformed final token\");"
   , "#ifdef JUMP" ] ++
@@ -165,9 +171,13 @@ emitCWith co comment net = unlines $
   , "  return DTOP;"
   , "}"
   , ""
-  , mainC
+  , mainCWith st
   ]
-  where st = stacksOf co
+  where
+    st = stacksOf co
+    (regs, fuse) = case st of
+      Heights { hRegs = r, hFuse = f } -> (r, f)
+      Persistent -> (False, False)
 
 -- | The blocks of one node, one per port, each named after the rules it
 -- applies (see "Machine.Rules" for the rules). @ASK(lbl)@ pushes a record
@@ -175,8 +185,13 @@ emitCWith co comment net = unlines $
 -- with @-DJUMP@, at the same places as in "Machine.Leap". The @W…@ macros
 -- count writes (@-DWRITESTATS@); @IOWN@ copies a shared top of i before it
 -- is changed (@-DJUMP@; nothing otherwise).
-block :: Net -> (Int, Kind) -> [String]
-block net (n, kind) = case kind of
+--
+-- With @--opt=fuse@, a multiplexer's side port whose edge leads to a
+-- multiplexer's principal port is fused with it: the entry the first pushes
+-- the second pops at once, so the fused block (@-DJUMP@ only) does neither
+-- and goes on to where the pop leads (FPUSHPOP still counts both jumps).
+block :: Bool -> Net -> (Int, Kind) -> [String]
+block fuse net (n, kind) = case kind of
   KRoot -> []
   -- n and n*; with -DJUMP a question's answer leaps at once.
   KNum k ->
@@ -216,8 +231,7 @@ block net (n, kind) = case kind of
   KMux ->
     [ l 0 ++ " /* m, principal */"
     , "  if (MPOP() == L) " ++ j 1 ++ " else " ++ j 2
-    , l 1 ++ " MPUSH(L); " ++ j 0
-    , l 2 ++ " MPUSH(R); " ++ j 0 ]
+    ] ++ side 1 "L" ++ side 2 "R"
   -- i₁ (with -DJUMP a record first), i₂ or i₁* at the count port, i₂*.
   KIterI ->
     [ l 1 ++ " /* I, from the parent: ask for the count */"
@@ -263,3 +277,12 @@ block net (n, kind) = case kind of
   where
     l p = label (n, p) ++ ":"
     j p = jump net n p
+    side p x = case target net (n, 0) of
+      (n', 0) | fuse, IM.lookup n' (netNodes net) == Just KMux ->
+        [ l p ++ " /* m, " ++ x ++ ", fused with the principal port of node " ++ show n' ++ " */"
+        , "#ifdef JUMP"
+        , "  FPUSHPOP(" ++ x ++ "); goto " ++ label (target net (n', p)) ++ ";"
+        , "#else"
+        , "  MPUSH(" ++ x ++ "); " ++ j 0
+        , "#endif" ]
+      _ -> [ l p ++ " MPUSH(" ++ x ++ "); " ++ j 0 ]

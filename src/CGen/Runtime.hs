@@ -53,6 +53,7 @@ module CGen.Runtime
   , Stacks (..)
   , runtimeWith
   , mainC
+  , mainCWith
   ) where
 
 import Data.List (intercalate, isPrefixOf)
@@ -413,10 +414,26 @@ runtimeLines ntags =
 --   record holds a pointer to each stack ('runtime').
 -- * 'Heights' (@--opt=heights@): arrays, as in the reversible machine; a
 --   record holds their heights, and an undo log keeps every entry that is
---   popped or changed below what a live record saw.
--- * 'HeightsRegs' (@--opt=heights,regs@): the same, with the heights, the
---   watermarks, the record and log counts, the top of d and the top entry
---   of i in local variables of @run_once@ (see 'emitCWith' in "CGen").
+--   popped or changed below what a live record saw. Three switches go with
+--   it:
+--
+--     - 'hRegs' (@regs@): the heights of m, i and d, the watermarks of m
+--       and i, the numbers of records and undo entries, the top of d and
+--       the top entry of i are local variables of @run_once@. The s
+--       stacks' heights and watermarks are locals only if there is one t
+--       node: a leap copies all of them, and with several (church16 has 8)
+--       the copying into and out of locals costs more than they save.
+--     - 'hGuard' (@guard@): no overflow checks on m, i, d and s; each of
+--       these arrays ends at a page boundary followed by an inaccessible
+--       guard page, and a signal handler turns the fault into the same
+--       message and exit status as the check. The underflow check on m
+--       goes too: d and i are unchecked in every variant, and m does not
+--       underflow on checked programs either (no test reaches that check).
+--       The s underflow check stays (a checked program reaches it with
+--       @--per-iterator@), and so do the rare checks on the records and
+--       the undo log.
+--     - 'hFuse' (@fuse@): the counter of fused jumps and its report; the
+--       fused blocks themselves are written by "CGen".
 --
 -- Why the undo log gives exactly the stacks a question saw. Each stack has
 -- a watermark: below it, every entry is as all live records saw it. A
@@ -430,7 +447,9 @@ runtimeLines ntags =
 -- the heights and watermarks. Entries an older record needs above the new
 -- record's heights were saved in the older record's part of the log when
 -- they were popped, so nesting is safe.
-data Stacks = Persistent | Heights | HeightsRegs
+data Stacks
+  = Persistent
+  | Heights { hRegs :: Bool, hGuard :: Bool, hFuse :: Bool }
   deriving (Eq, Show)
 
 -- | The run-time system for a variant. 'Persistent' is 'runtime' itself;
@@ -438,18 +457,34 @@ data Stacks = Persistent | Heights | HeightsRegs
 -- machine's C is the same.
 runtimeWith :: Stacks -> Int -> String
 runtimeWith Persistent ntags = runtime ntags
-runtimeWith v ntags = intercalate "\n" (foldl swap (runtimeLines ntags) (jumpChunks v))
+runtimeWith v ntags = intercalate "\n" (swapLines (runtimeLines ntags) (jumpChunks v ntags))
+
+-- | 'mainC' for a variant: with 'hFuse', @-DJUMP -DCOUNT@ also prints the
+-- fused jumps and the blocks executed.
+mainCWith :: Stacks -> String
+mainCWith v@Heights{} | hFuse v = intercalate "\n" (swapLines (lines mainC)
+  [ ("  fprintf(stderr, \"answer jumps ", "  fprintf(stderr, \"answer jumps ", 0,
+      [ "  fprintf(stderr, \"answer jumps %llu  max records %ld\\n\", ajumps, maxr);"
+      , "  fprintf(stderr, \"fused jumps %llu  executed blocks %llu\\n\", fused, jumps - fused);" ]) ])
+mainCWith _ = mainC
+
+-- | Replace, for each (from, to, extra, new), the lines from the one
+-- starting with @from@ to the one starting with @to@, and @extra@ more,
+-- by @new@. Each marker must occur exactly once.
+swapLines :: [String] -> [(String, String, Int, [String])] -> [String]
+swapLines = foldl swap
   where
-    -- replace the lines from the one starting with @from@ to the one
-    -- starting with @to@, and @extra@ more, by @new@
     swap ls (from, to, extra, new) =
       case ([ k | (k, l) <- zip [0 :: Int ..] ls, from `isPrefixOf` l ], [ k | (k, l) <- zip [0 ..] ls, to `isPrefixOf` l ]) of
         ([a], [b]) | a <= b -> take a ls ++ new ++ drop (b + 1 + extra) ls
-        _ -> error ("CGen.Runtime.runtimeWith: no unique place for " ++ show from)
+        _ -> error ("CGen.Runtime.swapLines: no unique place for " ++ show from)
 
--- | The @#ifdef JUMP@ chunks of 'runtimeLines' that a variant replaces.
-jumpChunks :: Stacks -> [(String, String, Int, [String])]
-jumpChunks v =
+-- | The @#ifdef JUMP@ chunks of 'runtimeLines' that a 'Heights' variant
+-- replaces. The stacks are reached through macros (MS, IA, IB, DS, SA(t),
+-- SB(t)), so that the guard pages and the locals change only what they must.
+jumpChunks :: Stacks -> Int -> [(String, String, Int, [String])]
+jumpChunks Persistent _ = []
+jumpChunks (Heights regs guard fuse) ntags =
   [ ("/* -DJUMP: m, i and s are persistent", "static long mp, ip;", 0, stacks)
   , ("static long pk_rp; static long long pk_arena;", "static long pk_rp; static long long pk_arena;", 0,
       [ "static long pk_rp, pk_ul;                       /* peak records, peak undo-log entries */" ])
@@ -458,11 +493,15 @@ jumpChunks v =
   , ("static inline void mem_sample(void) {   /* i is short", "  if (ab > pk_arena)", 1, sample)
   , ("  fprintf(stderr, \"jumpwrites ", "  fprintf(stderr, \"jumpwrites ", 0,
       [ "  fprintf(stderr, \"jumpwrites undo_write_bytes=%llu record_write_bytes=%llu\\n\", wa, wr);" ])
-  , ("static inline void *jalloc(", "#define AJ() ((void)0)", 1, common ++ ops)
+  , ("static inline void *jalloc(", "#define AJ() ((void)0)", 1, common ++ ops ++ records ++ guardSetup)
   , ("  mp = 0; ip = 0; dp = 0; rp = 0; mtop = 0;", "  stop = jalloc(AH,", 0, reset)
   ]
   where
-    regs = v == HeightsRegs
+    unlessG s = if guard then [] else [s]
+    -- With regs and a single t node, its s stack's height and watermark are
+    -- locals too; with more, a leap's copying of all of them into and out of
+    -- locals costs more than the locals save (church16: 8 t nodes).
+    sLocal = regs && ntags == 1
     stacks =
       [ "/* --opt=heights: the leaping machine keeps m, i and s in arrays, as the"
       , "   reversible machine does, and a return record saves their heights. Each"
@@ -483,36 +522,69 @@ jumpChunks v =
       , "#define ULMAX (1L << 22)                                  /* undo log entries: untouched pages are not resident */"
       , "#endif"
       , "typedef struct { long pos; long st; long long a, b; } uent; /* an undo entry; st: 0 = m, 1 = i, 2 + t = s[t] */"
-      , "typedef struct { void *resume; long mp, ip, lw_m, lw_i, ulp; long long ns, sw; long sp[NTAGS], lw_s[NTAGS]; } jrec;"
+      , "typedef struct { void *resume; long mp, ip, lw_m, lw_i, ulp; long long ns, sw;" ++ (if regs then " long long ita, itb;" else "") ++ " long sp[NTAGS], lw_s[NTAGS]; } jrec;"
       , "static uent ul[ULMAX];                                     /* the undo log */"
       , "static jrec recs[RMAX];                                    /* the return records */"
       ] ++
-      if regs then
-      [ "/* --opt=regs: the heights, the watermarks (lw_*), the numbers of records"
-      , "   and undo entries, the top of d (dtop) and the top entry of i (ita, itb)"
-      , "   are local variables of run_once (JLOCALS). The rest of d and i is in"
-      , "   memory, entry k at [k + 1]. */"
-      , "static unsigned char ms[MMAX];                                /* m: l/r stack  */"
-      , "static long long ia[IMAX + 1], ib[IMAX + 1];                  /* i below its top */"
-      , "static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX];            /* s: one stack per t node */"
-      , "static long long dsr[DMAX + 1];                               /* d below its top */"
-      , "#define JLOCALS long mp = 0, ip = 0, dp = 0, rp = 0, ulp = 0, lw_m = 0, lw_i = 0, sp[NTAGS] = {0}, lw_s[NTAGS] = {0}; long long dtop = 0, ita = 0, itb = 0"
+      [ "static long sp[NTAGS], lw_s[NTAGS];                        /* heights and watermarks of the s stacks */" | not sLocal ] ++
+      (if guard then
+      [ "/* --opt=guard: m, i, d and each s stack end at a page boundary, followed by"
+      , "   a guard page that cannot be touched; a push past the end faults, and"
+      , "   guard_hit stops with the same message as the check it replaces. */"
+      , "#include <signal.h>"
+      , "#include <string.h>"
+      , "#include <unistd.h>"
+      , "#include <sys/mman.h>"
+      , "#ifndef GUARD"
+      , "#define GUARD 16384L                                      /* a multiple of the page size (macOS arm64, Pi 5: 16 KB) */"
+      , "#endif"
+      , "#define GROUND(b) (((b) + GUARD - 1) / GUARD * GUARD)"
+      , "#define GSIZE(n, t) ((GROUND((n) * (long)sizeof(t)) + GUARD) / (long)sizeof(t))  /* entries: padding, n, guard */"
+      , "#define GOFF(n, t) ((GROUND((n) * (long)sizeof(t)) - (n) * (long)sizeof(t)) / (long)sizeof(t))"
+      , "static unsigned char ms_g[GSIZE(MMAX, unsigned char)] __attribute__((aligned(GUARD)));"
+      , "static long long ia_g[GSIZE(IMAX, long long)] __attribute__((aligned(GUARD))), ib_g[GSIZE(IMAX, long long)] __attribute__((aligned(GUARD)));"
+      , "static long long ds_g[GSIZE(DMAX, long long)] __attribute__((aligned(GUARD)));"
+      , "static long long sa_g[NTAGS][GSIZE(SMAX, long long)] __attribute__((aligned(GUARD))), sb_g[NTAGS][GSIZE(SMAX, long long)] __attribute__((aligned(GUARD)));"
+      , "#define MS (ms_g + GOFF(MMAX, unsigned char))"
+      , "#define IA (ia_g + GOFF(IMAX, long long))"
+      , "#define IB (ib_g + GOFF(IMAX, long long))"
+      , "#define DS (ds_g + GOFF(DMAX, long long))"
+      , "#define SA(t) (sa_g[t] + GOFF(SMAX, long long))"
+      , "#define SB(t) (sb_g[t] + GOFF(SMAX, long long))"
       ]
       else
-      [ "static unsigned char ms[MMAX]; static long mp;               /* m: l/r stack  */"
-      , "static long long ia[IMAX], ib[IMAX]; static long ip;         /* i: counts / (c1,c2) */"
-      , "static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX]; static long sp[NTAGS]; /* s: one stack per t node */"
-      , "static long ulp, rp;                                       /* undo entries, records */"
-      , "static long lw_m, lw_i, lw_s[NTAGS];                       /* the watermarks */"
+      [ "static unsigned char ms[MMAX];                             /* m: l/r stack */"
+      , "static long long ia[IMAX], ib[IMAX];                       /* i: counts / (c1,c2) */"
+      , "static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX];         /* s: one stack per t node */"
+      , "#define MS ms"
+      , "#define IA ia"
+      , "#define IB ib"
+      , "#define DS ds"
+      , "#define SA(t) sa[t]"
+      , "#define SB(t) sb[t]"
+      ]) ++
+      (if regs then
+      [ "/* --opt=regs: the heights of m, i and d, the watermarks of m and i, the"
+      , "   numbers of records and undo entries, the top of d (dtop) and the top"
+      , "   entry of i (ita, itb) are local variables of run_once (JLOCALS), and"
+      , "   so are the s stack's height and watermark if there is one t node. The"
+      , "   rest of d and of i is in DS and IA/IB, entry k at [k + 1] (k + 1 is"
+      , "   below the height, so the arrays need no more room); a record keeps"
+      , "   the top entry of i itself. */"
+      , "#define JLOCALS long mp = 0, ip = 0, dp = 0, rp = 0, ulp = 0, lw_m = 0, lw_i = 0" ++ (if sLocal then ", sp[NTAGS] = {0}, lw_s[NTAGS] = {0}" else "") ++ "; long long dtop = 0, ita = 0, itb = 0"
       ]
+      else
+      [ "static long mp, ip, ulp, rp;                               /* heights of m and i; undo entries, records */"
+      , "static long lw_m, lw_i;                                    /* the watermarks of m and i */"
+      ])
     sample
       | regs =
-      [ "#define IWORDSR(k) (ib[(k) + 1] == NOPAIR ? 1 : 2)"
+      [ "#define IWORDSR(k) (IB[(k) + 1] == NOPAIR ? 1 : 2)"
       , "/* a statement expression: the token is in run_once's locals */"
       , "#define mem_sample() ({ long top_ = ip - 1, k_ = (pwok < top_ ? pwok : top_) - 1; if (k_ < 0) k_ = 0; for (; k_ < top_; k_++) pw[k_ + 1] = pw[k_] + IWORDSR(k_); pwok = top_ < 0 ? 0 : top_; long long iw_ = ip > 0 ? pw[top_] + (itb == NOPAIR ? 1 : 2) : 0, bits_ = mp + 64 * (iw_ + sw + dp); if (mp > pk_m) pk_m = mp; if (iw_ > pk_i) pk_i = iw_; if (sw > pk_s) pk_s = sw; if (dp > pk_d) pk_d = dp; if (bits_ > pk_bits) pk_bits = bits_; if (rp > pk_rp) pk_rp = rp; if (ulp > pk_ul) pk_ul = ulp; (void)0; })"
       ]
       | otherwise =
-      [ "#define IWORDS(k) (ib[k] == NOPAIR ? 1 : 2)"
+      [ "#define IWORDS(k) (IB[k] == NOPAIR ? 1 : 2)"
       , "static inline void mem_sample(void) {"
       , "  long k = (pwok < ip ? pwok : ip) - 1;  /* entries below this are unchanged */"
       , "  if (k < 0) k = 0;"
@@ -548,51 +620,108 @@ jumpChunks v =
       , "#else"
       , "#define AJ() ((void)0)"
       , "#endif"
-      , "/* save an entry before it is popped or changed below its stack's watermark */"
+      ] ++
+      (if fuse then
+      [ "/* --opt=fuse: a multiplexer side port whose edge leads to a multiplexer's"
+      , "   principal port pushes an entry the next block pops at once. The fused"
+      , "   block does neither, and goes to where that pop leads; it still counts"
+      , "   both jumps, the height m reaches and the bit written, so every statistic"
+      , "   is as before. -DCOUNT also counts the fused jumps (blocks = jumps - fused). */"
+      , "#ifdef COUNT"
+      , "static unsigned long long fused;"
+      , "#define FUSED() (fused++)"
+      , "#else"
+      , "#define FUSED() ((void)0)"
+      , "#endif"
+      , "#define FPUSHPOP(x) do { " ++ (if guard then "MS[mp] = (x); " else "if (mp >= MMAX) fail(\"m overflow: raise -DMMAX\"); ") ++ "mp++; WM(1); HI(mp, maxm); TICK(); mp--; TICK(); FUSED(); } while (0)"
+      ]
+      else []) ++
+      [ "/* save an entry before it is popped or changed below its stack's watermark */"
       , "#define ULOG(st_, pos_, a_, b_) do { if (ulp >= ULMAX) fail(\"undo log overflow: raise -DULMAX\"); uent *u_ = &ul[ulp++]; u_->st = (st_); u_->pos = (pos_); u_->a = (a_); u_->b = (b_); WA(sizeof(uent)); } while (0)"
-      , "#define MPUSH(x) do { if (mp >= MMAX) fail(\"m overflow: raise -DMMAX\"); ms[mp++] = (x); WM(1); HI(mp, maxm); } while (0)"
-      , "#define MPOP() ({ if (mp <= 0) fail(\"m underflow\"); long v_ = ms[--mp]; if (mp < lw_m) { ULOG(0, mp, v_, 0); lw_m = mp; } v_; })"
+      , "#define MPUSH(x) do { " ++ concat (unlessG "if (mp >= MMAX) fail(\"m overflow: raise -DMMAX\"); ") ++ "MS[mp++] = (x); WM(1); HI(mp, maxm); } while (0)"
+      , "#define MPOP() ({ " ++ concat (unlessG "if (mp <= 0) fail(\"m underflow\"); ") ++ "long v_ = MS[--mp]; if (mp < lw_m) { ULOG(0, mp, v_, 0); lw_m = mp; } v_; })"
       ]
     ops
       | regs =
       [ "#define DTOP dtop"
-      , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); long long x_ = (x); dsr[dp] = dtop; dtop = x_; dp++; WDP(1); HI(dp, maxd); } while (0)"
-      , "#define DPOP() ({ long long v_ = dtop; dp--; dtop = dsr[dp]; v_; })"
+      , "#define DPUSH(x) do { " ++ concat (unlessG "if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); ") ++ "long long x_ = (x); DS[dp] = dtop; dtop = x_; dp++; WDP(1); HI(dp, maxd); } while (0)"
+      , "#define DPOP() ({ long long v_ = dtop; dp--; dtop = DS[dp]; v_; })"
       , "#define ITA ita"
       , "#define ITB itb"
       , "#define IOWN() do { if (ip - 1 < lw_i) { ULOG(1, ip - 1, ita, itb); lw_i = ip - 1; } } while (0)"
-      , "#define IDROP() do { ip--; if (ip < lw_i) { ULOG(1, ip, ita, itb); lw_i = ip; } ita = ia[ip]; itb = ib[ip]; } while (0)"
-      , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); long long a_ = (a), b_ = (b); ia[ip] = ita; ib[ip] = itb; ita = a_; itb = b_; WIP(b_ == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)"
-      , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); long long a1_ = ita, b1_ = itb; IDROP(); sa[t][sp[t]] = a1_; sb[t][sp[t]] = b1_; JSW(b1_ == NOPAIR ? 1 : 2); WS(b1_ == NOPAIR ? 1 : 2); sp[t]++; SCAP(); } while (0)"
-      , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; if (sp[t] < lw_s[t]) { ULOG(2 + (t), sp[t], sa[t][sp[t]], sb[t][sp[t]]); lw_s[t] = sp[t]; } long long a2_ = sa[t][sp[t]], b2_ = sb[t][sp[t]]; JSW(b2_ == NOPAIR ? -1 : -2); IPUSH(a2_, b2_); } while (0)"
-      , "/* a question: push a return record; its answer resumes at label lbl */"
-      , "#define ASK(lbl) do { if (rp >= RMAX) fail(\"record overflow: raise -DRMAX\"); ia[ip] = ita; ib[ip] = itb; jrec *r_ = &recs[rp++]; r_->resume = &&lbl; r_->ns = 0; r_->mp = mp; r_->ip = ip; r_->lw_m = lw_m; r_->lw_i = lw_i; r_->ulp = ulp; JSAVE(r_); lw_m = mp; lw_i = ip; for (int t_ = 0; t_ < NTAGS; t_++) { r_->sp[t_] = sp[t_]; r_->lw_s[t_] = lw_s[t_]; lw_s[t_] = sp[t_]; } WR(sizeof(jrec)); HI(rp, maxr); } while (0)"
-      , "#define UNDO(mark) do { while (ulp > (mark)) { uent *u_ = &ul[--ulp]; if (u_->st == 0) ms[u_->pos] = (unsigned char)u_->a; else if (u_->st == 1) { ia[u_->pos + 1] = u_->a; ib[u_->pos + 1] = u_->b; PWINV(u_->pos); } else { sa[u_->st - 2][u_->pos] = u_->a; sb[u_->st - 2][u_->pos] = u_->b; } } } while (0)"
-      , "/* an answer: pop the record, undo the log back to it, restore the heights"
-      , "   and watermarks, add the S nodes the question passed (SHARE_SUCC) and jump */"
-      , "#define ANSWER() do { jrec *r_ = &recs[--rp]; UNDO(r_->ulp); mp = r_->mp; ip = r_->ip; ita = ia[ip]; itb = ib[ip]; lw_m = r_->lw_m; lw_i = r_->lw_i; for (int t_ = 0; t_ < NTAGS; t_++) { sp[t_] = r_->sp[t_]; lw_s[t_] = r_->lw_s[t_]; } DTOP += r_->ns; JRESTORE(r_); AJ(); TICK(); goto *r_->resume; } while (0)"
+      , "#define IDROP() do { ip--; if (ip < lw_i) { ULOG(1, ip, ita, itb); lw_i = ip; } ita = IA[ip]; itb = IB[ip]; } while (0)"
+      , "#define IPUSH(a, b) do { " ++ concat (unlessG "if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); ") ++ "long long a_ = (a), b_ = (b); IA[ip] = ita; IB[ip] = itb; ita = a_; itb = b_; WIP(b_ == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)"
+      , "#define SPUSH(t) do { " ++ concat (unlessG "if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ") ++ "long long a1_ = ita, b1_ = itb; IDROP(); SA(t)[sp[t]] = a1_; SB(t)[sp[t]] = b1_; JSW(b1_ == NOPAIR ? 1 : 2); WS(b1_ == NOPAIR ? 1 : 2); sp[t]++; SCAP(); } while (0)"
+      , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; if (sp[t] < lw_s[t]) { ULOG(2 + (t), sp[t], SA(t)[sp[t]], SB(t)[sp[t]]); lw_s[t] = sp[t]; } long long a2_ = SA(t)[sp[t]], b2_ = SB(t)[sp[t]]; JSW(b2_ == NOPAIR ? -1 : -2); IPUSH(a2_, b2_); } while (0)"
+      , "#define ISAVE(r) ((r)->ita = ita, (r)->itb = itb)  /* the record keeps the top of i */"
+      , "#define IRESTORE(r) (ita = (r)->ita, itb = (r)->itb)"
+      , "/* restore entry pos of i; the top (pos + 1 == ip) comes from the record */"
+      , "#define IUNDO(u) do { if ((u)->pos + 1 < IMAX) { IA[(u)->pos + 1] = (u)->a; IB[(u)->pos + 1] = (u)->b; } } while (0)"
       ]
       | otherwise =
-      [ "#define DTOP (ds[dp-1])"
-      , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); ds[dp++] = (x); WDP(1); HI(dp, maxd); } while (0)"
-      , "#define DPOP() (ds[--dp])"
-      , "#define ITA ia[ip-1]"
-      , "#define ITB ib[ip-1]"
-      , "#define IOWN() do { if (ip - 1 < lw_i) { ULOG(1, ip - 1, ia[ip-1], ib[ip-1]); lw_i = ip - 1; } } while (0)"
-      , "#define IDROP() do { ip--; if (ip < lw_i) { ULOG(1, ip, ia[ip], ib[ip]); lw_i = ip; } } while (0)"
-      , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); ia[ip] = (a); ib[ip] = (b); WIP((b) == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)"
-      , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); IDROP(); sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; JSW(ib[ip] == NOPAIR ? 1 : 2); WS(ib[ip] == NOPAIR ? 1 : 2); sp[t]++; SCAP(); } while (0)"
-      , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; if (sp[t] < lw_s[t]) { ULOG(2 + (t), sp[t], sa[t][sp[t]], sb[t][sp[t]]); lw_s[t] = sp[t]; } long long a_ = sa[t][sp[t]], b_ = sb[t][sp[t]]; JSW(b_ == NOPAIR ? -1 : -2); IPUSH(a_, b_); } while (0)"
-      , "/* a question: push a return record; its answer resumes at label lbl */"
-      , "#define ASK(lbl) do { if (rp >= RMAX) fail(\"record overflow: raise -DRMAX\"); jrec *r_ = &recs[rp++]; r_->resume = &&lbl; r_->ns = 0; r_->mp = mp; r_->ip = ip; r_->lw_m = lw_m; r_->lw_i = lw_i; r_->ulp = ulp; JSAVE(r_); lw_m = mp; lw_i = ip; for (int t_ = 0; t_ < NTAGS; t_++) { r_->sp[t_] = sp[t_]; r_->lw_s[t_] = lw_s[t_]; lw_s[t_] = sp[t_]; } WR(sizeof(jrec)); HI(rp, maxr); } while (0)"
-      , "#define UNDO(mark) do { while (ulp > (mark)) { uent *u_ = &ul[--ulp]; if (u_->st == 0) ms[u_->pos] = (unsigned char)u_->a; else if (u_->st == 1) { ia[u_->pos] = u_->a; ib[u_->pos] = u_->b; PWINV(u_->pos); } else { sa[u_->st - 2][u_->pos] = u_->a; sb[u_->st - 2][u_->pos] = u_->b; } } } while (0)"
+      [ "#define DTOP (DS[dp-1])"
+      , "#define DPUSH(x) do { " ++ concat (unlessG "if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); ") ++ "DS[dp++] = (x); WDP(1); HI(dp, maxd); } while (0)"
+      , "#define DPOP() (DS[--dp])"
+      , "#define ITA IA[ip-1]"
+      , "#define ITB IB[ip-1]"
+      , "#define IOWN() do { if (ip - 1 < lw_i) { ULOG(1, ip - 1, IA[ip-1], IB[ip-1]); lw_i = ip - 1; } } while (0)"
+      , "#define IDROP() do { ip--; if (ip < lw_i) { ULOG(1, ip, IA[ip], IB[ip]); lw_i = ip; } } while (0)"
+      , "#define IPUSH(a, b) do { " ++ concat (unlessG "if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); ") ++ "IA[ip] = (a); IB[ip] = (b); WIP((b) == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)"
+      , "#define SPUSH(t) do { " ++ concat (unlessG "if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); ") ++ "IDROP(); SA(t)[sp[t]] = IA[ip]; SB(t)[sp[t]] = IB[ip]; JSW(IB[ip] == NOPAIR ? 1 : 2); WS(IB[ip] == NOPAIR ? 1 : 2); sp[t]++; SCAP(); } while (0)"
+      , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; if (sp[t] < lw_s[t]) { ULOG(2 + (t), sp[t], SA(t)[sp[t]], SB(t)[sp[t]]); lw_s[t] = sp[t]; } long long a_ = SA(t)[sp[t]], b_ = SB(t)[sp[t]]; JSW(b_ == NOPAIR ? -1 : -2); IPUSH(a_, b_); } while (0)"
+      , "#define ISAVE(r) ((void)0)"
+      , "#define IRESTORE(r) ((void)0)"
+      , "#define IUNDO(u) (IA[(u)->pos] = (u)->a, IB[(u)->pos] = (u)->b)"
+      ]
+    records =
+      [ "/* a question: push a return record; its answer resumes at label lbl */"
+      , "#define ASK(lbl) do { if (rp >= RMAX) fail(\"record overflow: raise -DRMAX\"); jrec *r_ = &recs[rp++]; ISAVE(r_); r_->resume = &&lbl; r_->ns = 0; r_->mp = mp; r_->ip = ip; r_->lw_m = lw_m; r_->lw_i = lw_i; r_->ulp = ulp; JSAVE(r_); lw_m = mp; lw_i = ip; for (int t_ = 0; t_ < NTAGS; t_++) { r_->sp[t_] = sp[t_]; r_->lw_s[t_] = lw_s[t_]; lw_s[t_] = sp[t_]; } WR(sizeof(jrec)); HI(rp, maxr); } while (0)"
+      , "#define UNDO(mark) do { while (ulp > (mark)) { uent *u_ = &ul[--ulp]; if (u_->st == 0) MS[u_->pos] = (unsigned char)u_->a; else if (u_->st == 1) { IUNDO(u_); PWINV(u_->pos); } else { SA(u_->st - 2)[u_->pos] = u_->a; SB(u_->st - 2)[u_->pos] = u_->b; } } } while (0)"
       , "/* an answer: pop the record, undo the log back to it, restore the heights"
       , "   and watermarks, add the S nodes the question passed (SHARE_SUCC) and jump */"
-      , "#define ANSWER() do { jrec *r_ = &recs[--rp]; UNDO(r_->ulp); mp = r_->mp; ip = r_->ip; lw_m = r_->lw_m; lw_i = r_->lw_i; for (int t_ = 0; t_ < NTAGS; t_++) { sp[t_] = r_->sp[t_]; lw_s[t_] = r_->lw_s[t_]; } DTOP += r_->ns; JRESTORE(r_); AJ(); TICK(); goto *r_->resume; } while (0)"
+      , "#define ANSWER() do { jrec *r_ = &recs[--rp]; UNDO(r_->ulp); mp = r_->mp; ip = r_->ip; IRESTORE(r_); lw_m = r_->lw_m; lw_i = r_->lw_i; for (int t_ = 0; t_ < NTAGS; t_++) { sp[t_] = r_->sp[t_]; lw_s[t_] = r_->lw_s[t_]; } DTOP += r_->ns; JRESTORE(r_); AJ(); TICK(); goto *r_->resume; } while (0)"
       ]
-    reset
-      | regs = [ "  /* the token is in run_once's local variables (JLOCALS) */" ]
-      | otherwise = [ "  mp = 0; ip = 0; dp = 0; rp = 0; ulp = 0; lw_m = 0; lw_i = 0; for (int t = 0; t < NTAGS; t++) { sp[t] = 0; lw_s[t] = 0; }" ]
+    guardSetup
+      | guard =
+      [ "static struct { char *lo; const char *msg; } guards[4 + 2 * NTAGS];"
+      , "static int nguards;"
+      , "static void guard_hit(int sig, siginfo_t *si, void *ctx) {"
+      , "  char *a = (char *)si->si_addr; (void)ctx;"
+      , "  for (int g = 0; g < nguards; g++)"
+      , "    if (a >= guards[g].lo && a < guards[g].lo + GUARD) {"
+      , "      const char *p = \"token machine stuck: \";"
+      , "      write(2, p, strlen(p)); write(2, guards[g].msg, strlen(guards[g].msg)); write(2, \"\\n\", 1);"
+      , "      _exit(2);"
+      , "    }"
+      , "  signal(sig, SIG_DFL); raise(sig);"
+      , "}"
+      , "static void guard_add(void *end, const char *msg) {   /* end: just past an array's last entry */"
+      , "  if (mprotect(end, GUARD, PROT_NONE)) fail(\"cannot set a guard page: check -DGUARD (a multiple of the page size)\");"
+      , "  guards[nguards].lo = end; guards[nguards].msg = msg; nguards++;"
+      , "}"
+      , "static void guard_setup(void) {"
+      , "  static int done_;"
+      , "  if (done_) return;"
+      , "  done_ = 1;"
+      , "  guard_add(MS + MMAX, \"m overflow: raise -DMMAX\");"
+      , "  guard_add(IA + IMAX, \"i overflow: raise -DIMAX\");"
+      , "  guard_add(IB + IMAX, \"i overflow: raise -DIMAX\");"
+      , "  guard_add(DS + DMAX, \"d overflow: raise -DDMAX\");"
+      , "  for (int t = 0; t < NTAGS; t++) {"
+      , "    guard_add(SA(t) + SMAX, \"s overflow: raise -DSMAX (per t node)\");"
+      , "    guard_add(SB(t) + SMAX, \"s overflow: raise -DSMAX (per t node)\");"
+      , "  }"
+      , "  struct sigaction sa; memset(&sa, 0, sizeof sa);"
+      , "  sa.sa_sigaction = guard_hit; sa.sa_flags = SA_SIGINFO;"
+      , "  sigaction(SIGSEGV, &sa, 0); sigaction(SIGBUS, &sa, 0);"
+      , "}"
+      ]
+      | otherwise = []
+    reset =
+      [ "  for (int t = 0; t < NTAGS; t++) { sp[t] = 0; lw_s[t] = 0; }" | not sLocal ] ++
+      (if regs then [ "  /* the rest of the token is in run_once's local variables (JLOCALS) */" ]
+       else [ "  mp = 0; ip = 0; dp = 0; rp = 0; ulp = 0; lw_m = 0; lw_i = 0;" ]) ++
+      [ "  guard_setup();" | guard ]
 
 -- | @main@: run the program once (or @-DREPEAT@ times, or for STEADY
 -- seconds with @-DSTEADY@), print the result on stdout and the statistics
