@@ -40,6 +40,11 @@
 --    reversible machine (-DCOUNT -DMEMSTATS) and the leaping machine (-DJUMP
 --    -DCOUNT -DMEMSTATS -DWRITESTATS), half of them with the shared question
 --    (-DSHARE_SUCC, --share); 10 of them on the --per-iterator network.
+-- 5e. The code-generation options (--opt=heights, --opt=heights,regs) give
+--    the leaping C the same output, counts and statistics as the default,
+--    on the golden programs, small examples/ files and random programs
+--    chosen because they use the heights option's undo log,
+--    under both networks, with and without the shared question.
 -- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
 --    program in examples/, the example list above, and several hundred
 --    random programs from the QuickCheck generator (also needs cc).
@@ -844,6 +849,116 @@ cRandom ref = do
           pure (Right (out, err))
         _ -> pure (Left ("C compile failed: " ++ take 2000 cerr))
 
+-- 5e. Code-generation options ------------------------------------------------
+
+-- | The leaping machine's C with each code-generation option (--opt=heights,
+-- --opt=heights,regs) against the default leaping C and the Haskell leaping
+-- machine. Under -DJUMP -DCOUNT -DMEMSTATS -DWRITESTATS, the three Cs must
+-- print the same: result, exit status and stuck message, jump and leap
+-- counts, heights, peak records, every token peak and every token write.
+-- Only the lines about how records are stored (jumpstats, jumpwrites:
+-- arena against undo log) differ. Each must also agree with 'runJump' on
+-- the result, jumps, leaps and peak records, where 'runJump' finishes in
+-- 2,000,000 jumps (the final token is checked by both). Programs: the
+-- golden programs, the small examples/ files and random programs that use
+-- the undo log ('undoPrograms'), under
+-- the default network and --per-iterator, with and without the shared
+-- question. On the golden programs the options' reversible C (no -DJUMP)
+-- must print what the default's does.
+cCodeOpts :: Failures -> IO ()
+cCodeOpts ref = do
+  putStrLn "C code options (--opt=heights, --opt=heights,regs) agree with the default leaping C"
+  ok <- haveCC
+  if not ok then putStrLn "  skip  no C compiler (cc) found" else do
+    tmp <- getTemporaryDirectory
+    files <- forM optExampleFiles $ \f -> do
+      src <- readFile ("examples/" ++ f ++ ".lst")
+      pure ("examples/" ++ f ++ ".lst", either error id (parseProgram f src))
+    let perIt = defaultOptions { optPerIterator = True }
+        configs = [ (nt ++ (if sh then ", --share" else ""), o, Config sh)
+                  | (nt, o) <- [("", defaultOptions), (", --per-iterator", perIt)], sh <- [False, True] ]
+        golden = [ (src, prog (defs ++ src)) | src <- goldenPrograms ]
+        randoms = [ (pretty t, t, c) | c@(_, o, cfg) <- configs, t <- undoPrograms o cfg 10 ]
+        groups = [ ("the golden programs", [ (n, t, c) | (n, t) <- golden, c <- configs ], True)
+                 , ("small examples/ files", [ (n, t, c) | (n, t) <- files, c <- configs ], False)
+                 , ("random programs that use the undo log", randoms, False) ]
+    forM_ (zip [0 :: Int ..] groups) $ \(g, (what, cases, withRev)) -> do
+      results <- mapM (one tmp withRev) (zip [ g * 1000 + k | k <- [0 ..] ] cases)
+      let bad = [ e | (Left e, _) <- results ]
+          undo = maximum (0 : [ u | (_, u) <- results ])
+      expect ref (show (length cases) ++ " cases, " ++ what ++ " (undo log up to " ++ show undo ++ " entries)") (null bad)
+      mapM_ (putStrLn . ("        " ++)) (take 3 bad)
+  where
+    optVariants = [("default", defaultCodeOpts), ("heights", CodeOpts True False), ("heights,regs", CodeOpts True True)]
+    one tmp withRev (k, (name, t, (ctag, o, cfg))) = do
+      let net = compileOpts o t
+          base = tmp ++ "/linsyst-opt-" ++ show k
+          share = [ "-DSHARE_SUCC" | cfgShare cfg ]
+      outs <- forM optVariants $ \(_, co) -> do
+        writeFile (base ++ ".c") (emitCWith co (pretty t) net)
+        leap <- runC base (["-DJUMP", "-DCOUNT", "-DMEMSTATS", "-DWRITESTATS"] ++ share)
+        rev <- if withRev then runC base (["-DCOUNT", "-DMEMSTATS", "-DWRITESTATS"] ++ share) else pure (Right (ExitSuccess, "", []))
+        removeFile (base ++ ".c")
+        pure (leap, rev)
+      let label = name ++ ctag
+          undo = maximum (0 : [ u | (Right (_, _, err), _) <- outs, u <- kv err "peak_undo_entries" ])
+          problem = case [ (vt, l, r) | ((vt, _), (l, r)) <- zip optVariants outs ] of
+            vs@((_, Right l0, Right r0) : rest) ->
+              case [ vt | (vt, l, r) <- rest, fmap norm l /= Right (norm l0) || fmap norm r /= Right (norm r0)
+                                          || fmap (\(_, _, e) -> kv e "peak_records") l /= Right (kv (third l0) "peak_records") ] of
+                vt : _ -> Just (label ++ ": --opt=" ++ vt ++ " differs from the default\n          default "
+                                ++ show (norm l0) ++ "\n          " ++ vt ++ " " ++ show [ fmap norm l | (v, l, _) <- vs, v == vt ])
+                [] -> haskell label l0
+            vs -> Just (label ++ ": " ++ show [ e | (_, Left e, _) <- vs ] ++ show [ e | (_, _, Left e) <- vs ])
+          haskell label' (ec, out, err) = case runJump cfg 2000000 net of
+            Left "out of fuel" -> Nothing
+            Left e -> if ec /= ExitSuccess then Nothing else Just (label' ++ ": Haskell stuck (" ++ e ++ ") but C printed " ++ out)
+            Right (v, js)
+              | ec == ExitSuccess && words out == [show v] && take 2 (after err "jumps") == [jsJumps js + 1, jsJourneys js]
+                && kv err "peak_records" == [jsMaxRecords js] -> Nothing
+              | otherwise -> Just (label' ++ ": C " ++ show (ec, out, after err "jumps", kv err "peak_records")
+                                   ++ ", Haskell " ++ show (v, jsJumps js + 1, jsJourneys js, jsMaxRecords js))
+      pure (maybe (Right ()) Left problem, undo)
+    third (_, _, c) = c
+    -- what must be equal: exit status, stdout, and stderr without the lines
+    -- about the records' storage and without the peak RSS
+    norm (ec, out, err) = (ec, out, [ unwords (filter (\w -> take 12 w /= "peak_rss_kb=") (words l))
+                                    | l <- err, take 9 l /= "jumpstats", take 10 l /= "jumpwrites" ])
+    kv err key = [ read (drop 1 v) :: Int | w <- concatMap words err, let (key', v) = break (== '=') w, key' == key ]
+    after err w = let xs = concatMap words err in [ read x :: Int | (a, x) <- zip xs (drop 1 xs), a == w ]
+    runC base flags = do
+      (ec, _, cerr) <- readProcessWithExitCode "cc" (["-O1"] ++ flags ++ ["-o", base, base ++ ".c"]) ""
+      case ec of
+        ExitSuccess -> do
+          (ec', out, err) <- readProcessWithExitCode base [] ""
+          removeFile base
+          pure (Right (ec', out, lines err))
+        _ -> pure (Left ("C compile failed (" ++ unwords flags ++ "): " ++ take 2000 cerr))
+
+-- | Random programs whose leaping run pops m, i or an s stack below the
+-- heights its top record saved, so the undo log of --opt=heights is used
+-- (about 2% of the generator's programs). Fixed seeds, as in 5d.
+undoPrograms :: Options -> Config -> Int -> [Term]
+undoPrograms o cfg n = take n
+  [ t | k <- [1 ..], let t = unGen genProgram (mkQCGen k) (k `mod` 40)
+      , Right v <- [evalNat t], v <= 1000
+      , let net = compileOpts o t
+      , Right _ <- [runJump cfg 200000 net]
+      , pastHeights (walkJump cfg 200000 net) ]
+  where
+    pastHeights (s :> rest) = maybe False (below (jtToken s)) (safeHead (jtRecords s)) || pastHeights rest
+    pastHeights (Halt _) = False
+    below tok r = length (tokM tok) < length (recM r) || length (tokI tok) < length (recI r)
+               || or [ length (IM.findWithDefault [] j (tokS tok)) < length v | (j, v) <- IM.toList (recS r) ]
+    safeHead xs = case xs of x : _ -> Just x; [] -> Nothing
+
+-- | The examples/ files small enough for 5e: every option and configuration
+-- of each runs in well under a second. two4 is church16 (2^16): without
+-- the shared question its records nest 65,535 deep and the undo log holds
+-- 131,070 entries.
+optExampleFiles :: [String]
+optExampleFiles = ["add", "mult", "pairs", "succ3", "iter-add", "ack2-3", "ack3-2", "ack3-3", "two4", "empty"]
+
 -- 6. Naive closure compiler ---------------------------------------------------
 
 -- | Is there a C compiler called cc?
@@ -915,6 +1030,7 @@ main = do
   cWriteStats ref
   cJump ref
   cRandom ref
+  cCodeOpts ref
   naiveTests ref
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
