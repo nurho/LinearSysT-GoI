@@ -47,6 +47,7 @@ Options, anywhere on the command line:
 | `--share` | `run`, `back`, `trace`: S passes its question to its argument (§5); the Haskell twin of `-DSHARE_SUCC` |
 | `--jump` | `run`: the answer→question jump; the Haskell twin of `-DJUMP` |
 | `--fuel N` | `run`, `back`, `trace`: stop after N jumps (default 200,000,000) |
+| `--opt=heights[,regs]` | `c`: code-generation options for the leaping machine's C (`-DJUMP`), opt-in; without them the C is unchanged. `heights`: m, i and s are arrays, a record saves their heights, and an undo log keeps every entry popped or changed below what a live record saw. `regs` (needs `heights`): the token's heights, watermarks and the tops of d and i are local variables. The results, jump counts and statistics are the default's (the tests check this); see `docs/performance.md` |
 
 An option the command does not use draws a warning on stderr (for `c`,
 with the `-D` flag to use instead). An unknown option, or two placements
@@ -72,6 +73,7 @@ Options when compiling the generated C:
 | `-DMEMSTATS` | report the peak size of the token and the peak RSS (see [Memory](#memory)) |
 | `-DSCAP_WORDS=n` | with `-DMEMSTATS`: stop with exit code 3 once the s stacks hold more than n words |
 | `-DMMAX` `-DIMAX` `-DSMAX` `-DDMAX` | stack sizes in entries: m and i 4096, s 2¹⁶ per t node, d 2¹⁷; an overflow names the flag to raise |
+| `-DULMAX` | with `--opt=heights` and `-DJUMP`: undo-log entries (default 2²²) |
 
 **The same statistics in Haskell and in C.** Some have the same name but
 are counted differently:
@@ -85,6 +87,14 @@ are counted differently:
 | `largest s stack` | `-DMEMSTATS -DSTACKSPLIT` the largest `sN_entries` | |
 | `peak words: i`, `s`; `peak token … bits` | `-DMEMSTATS` `peak_i_words`, `peak_s_words`, `peak_token_bits` | the same |
 | `max records` | `-DJUMP -DCOUNT` `max records`; `-DJUMP -DMEMSTATS` `peak_records` | the same (the tests check `peak_records`); both count the root's record |
+
+How the records are stored is C-only. The default `-DJUMP` prints
+`jumpstats peak_records= record_bytes= peak_arena_bytes=` and, with
+`-DWRITESTATS`, `jumpwrites arena_write_bytes= record_write_bytes=`. With
+`--opt=heights` these become `peak_undo_entries= undo_entry_bytes=` (the
+undo log's peak length and the size of one entry) and `undo_write_bytes=`;
+`record_bytes` is then the size of a height-saving record. Every other
+statistic is the same in all variants.
 
 The tests check every pair marked "the same", and the C's extra jump.
 

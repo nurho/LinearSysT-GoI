@@ -1,7 +1,9 @@
 # Performance of the generated C: where the instructions per jump go
 
-Phase D, step 1: a profile of the C that `linsyst c` generates today,
-before any performance option exists. It covers the leaping machine
+Phase D, step 1: a profile of the C that `linsyst c` generates by
+default, before any performance option existed. Step 2's options and
+their measurements are in "Step 2: height-saving records and locals"
+below. It covers the leaping machine
 (`-DJUMP`) on ack 3 10 and ack 3 11, and both machines on church16. It
 breaks the instructions per jump into stack traffic, branches, checks, and
 the leaping machine's record and arena work. The measurements were taken
@@ -281,6 +283,134 @@ implemented yet.
    working set is a few hundred KB and ack runs at about 6 instructions
    per cycle. It may matter on the Pi's A76, which should be measured
    there.
+
+## Step 2: height-saving records and locals
+
+Two opt-in code-generation options for the leaping machine's C were
+measured on 20 December 2026. They are `linsyst c --opt=heights` and
+`linsyst c --opt=heights,regs` (`CodeOpts` in `src/CGen.hs`, `Stacks` in
+`src/CGen/Runtime.hs`). Without `--opt` the C is byte-identical to
+before, and `scripts/semcheck.sh` checks that. Both options change only
+the code inside `#ifdef JUMP`, so the same file compiled without `-DJUMP`
+is the default reversible machine.
+
+- **`heights`.**
+  - m, i and s are arrays, as in the reversible machine. A record saves
+    their heights instead of pointers.
+  - Each stack has a watermark: below it, every entry is as all live
+    records saw it. Popping an entry below the watermark, or changing the
+    top of i in place below it, first saves the entry in an undo log and
+    lowers the watermark. A push writes at the height, never below the
+    watermark, so it needs nothing.
+  - A question saves the heights, the watermarks and the log's length,
+    then raises the watermarks to the heights. Its answer undoes the log
+    back to that length and restores the heights and watermarks.
+  - Each entry is saved at most once per record, and the scheme nests
+    correctly; the argument is in the comment on `Stacks`.
+  - It replaces the linked cells, the arenas, copy-on-write and `JFREE`.
+- **`regs`** (needs `heights`). The heights, the watermarks, the numbers
+  of records and undo entries, the top of d and the top entry of i are
+  local variables of `run_once`. The rest of d and i is in memory.
+
+### Tests
+
+The test suite's section 5e compiles the default, `heights` and
+`heights,regs` C for 132 cases:
+- the 13 golden programs, and the small `examples/` files including
+  `two4` (church16), each under the default network and `--per-iterator`,
+  with and without the shared question;
+- 40 random programs, chosen because their leaping run pops below a
+  record's saved heights, so the undo log is used. About 2% of the
+  generator's programs do.
+
+All three Cs must print the same result, exit status and stuck message,
+jump and leap counts, heights, peak records, token peaks (`-DMEMSTATS`)
+and token writes (`-DWRITESTATS`). Each must also agree with the Haskell
+leaping machine on the result, jumps, leaps and peak records. On the
+golden programs, the options' reversible C must also print what the
+default's does. The undo log reaches 56 entries on the golden programs,
+131,070 on `two4` and up to 30 on the random programs.
+
+### Results
+
+The figures come from the same scripts as step 1: `OPT=… bench/profile/gen.sh`,
+then `bench/profile/totals.sh`. The builds use `-DSHARE_SUCC -DJUMP` at
+`-O2`. The results, jump and leap counts are the same in every variant.
+
+| per jump | default | heights | heights,regs |
+|---|---|---|---|
+| ack 3 10: instructions | 12.06 | 7.71 | **6.30** |
+| ack 3 11: instructions | 12.06 | 7.71 | **6.30** |
+| church16: instructions | 14.72 | **8.05** | 9.00 |
+| ack 3 10: cycles | 1.80 | 1.37 | **1.08** |
+| ack 3 11: cycles | 1.78 | 1.36 | **1.07** |
+| church16: cycles | 2.83 | **1.82** | 1.91 |
+
+| run | default | heights | heights,regs |
+|---|---|---|---|
+| ack 3 10: time | 0.32 s | 0.28 s | 0.25 s |
+| ack 3 11: time | 0.88 s | 0.73 s | 0.66 s |
+| ack 3 11: peak RSS | 2.8 MB | 2.8 MB | 2.8 MB |
+| church16: peak RSS | 1.65 MB | 1.70 MB | 1.70 MB |
+
+The times are single runs. Under about 0.3 s they are dominated by the
+process start, which varies from 0.03 to 0.2 s here. Cycles are the better
+measure there.
+
+- **`heights` removes 4.4 of ack's 12.1 instructions per jump and 6.7 of
+  church16's 14.7.** The persistent stacks' allocation, freeing and
+  copy-on-write go, and the compiler can keep the stack pointers in
+  registers.
+  - On the small church program, which has church16's network, the
+    instruction mix goes from 2.46 loads and 3.65 stores per jump to 1.02
+    and 1.28.
+  - The address computations of globals go from 0.99 to 0.21 per jump.
+- **`regs` removes another 1.4 per jump on ack (cycles −21%), but costs
+  0.95 on church16.**
+  - Per jump it is cheaper. On the small church program it runs 7.58
+    instructions per jump against `heights`' 8.02, with 0.66 loads and
+    0.80 stores.
+  - Per leap it is dearer: about 170 instructions against about 120.
+    `ASK` must spill the cached top of i, and the per-t-node heights and
+    watermarks are local arrays the compiler keeps on the stack. church16
+    has 8 t nodes and leaps once every 100 jumps; ack has one t node and
+    leaps once every 46,000 jumps.
+- **The checks are now a bigger share.** On the small church program they
+  are 1.2 to 1.4 of the 7.6 to 8.0 instructions per jump, so step (3)
+  matters more than before.
+
+### What the memory statistics mean with `--opt=heights`
+
+| `-DMEMSTATS` | default | `heights`, `heights,regs` |
+|---|---|---|
+| `peak_m_bits` … `peak_token_bits` | the token's peaks | the same, and checked equal by the tests |
+| `peak_records` | records live at once | the same |
+| `record_bytes` | one record: a pointer per stack and the top of every arena (96 bytes on ack, 152 on church16) | one record: the heights and watermarks of m, i and every s stack, and the log's length (80 bytes on ack, 192 on church16) |
+| `peak_arena_bytes` | arena cells in use at the peak | (absent) |
+| `peak_undo_entries`, `undo_entry_bytes` | (absent) | the undo log's peak length, and the size of one entry (32 bytes) |
+
+With `-DWRITESTATS`, `jumpwrites arena_write_bytes=` becomes
+`undo_write_bytes=`; the token's own write counts are unchanged.
+
+At the peak, ack 3 11 takes:
+- with the default, 8,191 records of 96 bytes (786 KB) and 459 KB of
+  arena cells;
+- with `heights`, 8,191 records of 80 bytes (655 KB) and 16,380 undo
+  entries (524 KB), two per record.
+
+Church16 with `-DSHARE_SUCC` uses no undo entries at all. Without
+`-DSHARE_SUCC`, `two4` reaches 131,070. The arrays m, i, s and the undo
+log are static and reserved at their maximum sizes; only the pages
+touched become resident.
+
+### Next
+
+- Measure (3), cheaper checks, and (4), fusion, as agreed.
+- Two possible follow-ups:
+  - make `regs`' leap cheaper, for example by keeping the per-t-node
+    heights and watermarks in memory and only the scalars in locals;
+  - add a `bench/lang` version for the best combination once (3) and (4)
+    are measured.
 
 ## Reproducing
 
