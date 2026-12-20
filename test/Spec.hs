@@ -40,14 +40,19 @@
 --    reversible machine (-DCOUNT -DMEMSTATS) and the leaping machine (-DJUMP
 --    -DCOUNT -DMEMSTATS -DWRITESTATS), half of them with the shared question
 --    (-DSHARE_SUCC, --share); 10 of them on the --per-iterator network.
--- 5e. The code-generation options (--opt=heights, --opt=heights,regs) give
---    the leaping C the same output, counts and statistics as the default,
---    on the golden programs, small examples/ files and random programs
---    chosen because they use the heights option's undo log,
---    under both networks, with and without the shared question.
+-- 5e. The code-generation options (--opt=heights with regs, guard, fuse)
+--    give the leaping C the same output, counts and statistics as the
+--    default, on the golden programs, small examples/ files and random
+--    programs chosen because they use the heights option's undo log,
+--    under both networks, with and without the shared question; and with
+--    small stack sizes they stop with the same overflow as heights alone.
 -- 6. The naive closure compiler (CNaive) agrees with the evaluator on every
 --    program in examples/, the example list above, and several hundred
 --    random programs from the QuickCheck generator (also needs cc).
+--
+-- SPEC_SECTION=NAME $(cabal list-bin spec) runs one section alone, without
+-- QuickCheck; NAME is the section's function (cCodeOpts for 5e; the list is
+-- in main).
 module Main (main) where
 
 import Control.Exception (IOException, try)
@@ -56,12 +61,12 @@ import Data.Bits (xor)
 import Data.Char (ord)
 import Data.IORef
 import qualified Data.IntMap.Strict as IM
-import Data.List (foldl', intercalate, isSuffixOf, sort, sortOn)
+import Data.List (foldl', intercalate, isInfixOf, isSuffixOf, sort, sortOn)
 import Data.Maybe (isJust)
 import Data.Word (Word64)
 import System.Directory (getTemporaryDirectory, listDirectory, removeFile)
 import System.Environment (lookupEnv)
-import System.Exit (ExitCode (..), exitFailure, exitSuccess)
+import System.Exit (ExitCode (..), die, exitFailure, exitSuccess)
 import System.Process (readProcessWithExitCode)
 import Test.QuickCheck
 import Test.QuickCheck.Gen (unGen)
@@ -851,23 +856,24 @@ cRandom ref = do
 
 -- 5e. Code-generation options ------------------------------------------------
 
--- | The leaping machine's C with each code-generation option (--opt=heights,
--- --opt=heights,regs) against the default leaping C and the Haskell leaping
--- machine. Under -DJUMP -DCOUNT -DMEMSTATS -DWRITESTATS, the three Cs must
--- print the same: result, exit status and stuck message, jump and leap
+-- | The leaping machine's C with code-generation options (heights alone and
+-- with regs, guard and fuse) against the default leaping C and the Haskell
+-- leaping machine. Under -DJUMP -DCOUNT -DMEMSTATS -DWRITESTATS, every C
+-- must print the same: result, exit status and stuck message, jump and leap
 -- counts, heights, peak records, every token peak and every token write.
 -- Only the lines about how records are stored (jumpstats, jumpwrites:
--- arena against undo log) differ. Each must also agree with 'runJump' on
+-- arena against undo log) differ, and with fuse the line "fused jumps F
+-- executed blocks B", where F + B must be the jumps. Each must also agree with 'runJump' on
 -- the result, jumps, leaps and peak records, where 'runJump' finishes in
 -- 2,000,000 jumps (the final token is checked by both). Programs: the
 -- golden programs, the small examples/ files and random programs that use
 -- the undo log ('undoPrograms'), under
 -- the default network and --per-iterator, with and without the shared
 -- question. On the golden programs the options' reversible C (no -DJUMP)
--- must print what the default's does.
+-- must be the default's once preprocessed.
 cCodeOpts :: Failures -> IO ()
 cCodeOpts ref = do
-  putStrLn "C code options (--opt=heights, --opt=heights,regs) agree with the default leaping C"
+  putStrLn "C code options (--opt=heights with regs, guard, fuse) agree with the default leaping C"
   ok <- haveCC
   if not ok then putStrLn "  skip  no C compiler (cc) found" else do
     tmp <- getTemporaryDirectory
@@ -879,37 +885,77 @@ cCodeOpts ref = do
                   | (nt, o) <- [("", defaultOptions), (", --per-iterator", perIt)], sh <- [False, True] ]
         golden = [ (src, prog (defs ++ src)) | src <- goldenPrograms ]
         randoms = [ (pretty t, t, c) | c@(_, o, cfg) <- configs, t <- undoPrograms o cfg 10 ]
-        groups = [ ("the golden programs", [ (n, t, c) | (n, t) <- golden, c <- configs ], True)
-                 , ("small examples/ files", [ (n, t, c) | (n, t) <- files, c <- configs ], False)
-                 , ("random programs that use the undo log", randoms, False) ]
-    forM_ (zip [0 :: Int ..] groups) $ \(g, (what, cases, withRev)) -> do
-      results <- mapM (one tmp withRev) (zip [ g * 1000 + k | k <- [0 ..] ] cases)
+        groups = [ ("the golden programs", [ (n, t, c) | (n, t) <- golden, c <- configs ], True, False)
+                 , ("small examples/ files", [ (n, t, c) | (n, t) <- files, c <- configs ], False, True)
+                 , ("random programs that use the undo log", randoms, False, False) ]
+    forM_ (zip [0 :: Int ..] groups) $ \(g, (what, cases, withRev, withO1)) -> do
+      results <- mapM (one tmp withRev withO1) (zip [ g * 1000 + k | k <- [0 ..] ] cases)
       let bad = [ e | (Left e, _) <- results ]
           undo = maximum (0 : [ u | (_, u) <- results ])
       expect ref (show (length cases) ++ " cases, " ++ what ++ " (undo log up to " ++ show undo ++ " entries)") (null bad)
       mapM_ (putStrLn . ("        " ++)) (take 3 bad)
+    overflows tmp
   where
-    optVariants = [("default", defaultCodeOpts), ("heights", CodeOpts True False), ("heights,regs", CodeOpts True True)]
-    one tmp withRev (k, (name, t, (ctag, o, cfg))) = do
+    optVariants = ("default", defaultCodeOpts) : [ (name, either error id (parseCodeOpts name)) | name <- heightsVariants ]
+    -- every pair of settings of regs, guard and fuse occurs, and all three
+    heightsVariants = ["heights", "heights,regs,guard", "heights,regs,fuse", "heights,guard,fuse", "heights,regs,guard,fuse"]
+    -- Overflows: with each stack's size set just below what a program
+    -- needs, every heights variant stops as plain heights does (the same
+    -- message and exit status), whether by a check or by a guard page; and
+    -- at exactly the size it needs, each runs to the end.
+    overflows tmp = do
+      cases <- fmap concat $ forM ["ack3-2", "mult"] $ \f -> do
+        src <- readFile ("examples/" ++ f ++ ".lst")
+        let t = either error id (parseProgram f src)
+        pure [ (f, t, sh, lim) | sh <- [False, True]
+                               , lim <- ["-DMMAX=1", "-DMMAX=2", "-DIMAX=1", "-DIMAX=2", "-DDMAX=3", "-DSMAX=1", "-DRMAX=3", "-DULMAX=1"] ]
+      results <- forM (zip [0 :: Int ..] cases) $ \(k, (f, t, sh, lim)) -> do
+        let base = tmp ++ "/linsyst-ovf-" ++ show k
+            flags = ["-O1", "-DJUMP", lim] ++ [ "-DSHARE_SUCC" | sh ]
+        outs <- forM ["heights", "heights,guard", "heights,fuse", "heights,regs,guard,fuse"] $ \v -> do
+          writeFile (base ++ ".c") (emitCWith (either error id (parseCodeOpts v)) (pretty t) (compileOpts defaultOptions t))
+          r <- runC base flags
+          removeFile (base ++ ".c")
+          pure (v, fmap (\(ec, out, err) -> (ec, out, filter (\l -> take 12 l /= "peak_rss_kb=") err)) r)
+        pure $ case outs of
+          (_, Right r0) : rest -> ( [ f ++ " " ++ unwords flags ++ ": --opt=" ++ v ++ " gives " ++ show r ++ ", heights " ++ show r0
+                                    | (v, r) <- rest, r /= Right r0 ]
+                                  , case r0 of (ExitFailure 2, _, _) -> 1; _ -> 0 :: Int )
+          _ -> ([f ++ " " ++ unwords flags ++ ": " ++ show outs], 0)
+      let bad = concatMap fst results
+      expect ref (show (length cases) ++ " cases of small stack sizes: the same stop or result under every heights variant ("
+                  ++ show (sum (map snd results)) ++ " stop with an overflow)") (null bad)
+      mapM_ (putStrLn . ("        " ++)) (take 3 bad)
+    -- Every variant is built at -O0 with all the statistics (MEMSTATS makes
+    -- -O1 builds slow), and for the examples/ files without --per-iterator
+    -- also at -O1 with -DCOUNT. The reversible C is compared before
+    -- compiling: preprocessed without -DJUMP, every variant's must be the
+    -- default's, token for token.
+    one tmp withRev withO1 (k, (name, t, (ctag, o, cfg))) = do
       let net = compileOpts o t
           base = tmp ++ "/linsyst-opt-" ++ show k
           share = [ "-DSHARE_SUCC" | cfgShare cfg ]
+          none = pure (Right (ExitSuccess, "", []))
       outs <- forM optVariants $ \(_, co) -> do
         writeFile (base ++ ".c") (emitCWith co (pretty t) net)
-        leap <- runC base (["-DJUMP", "-DCOUNT", "-DMEMSTATS", "-DWRITESTATS"] ++ share)
-        rev <- if withRev then runC base (["-DCOUNT", "-DMEMSTATS", "-DWRITESTATS"] ++ share) else pure (Right (ExitSuccess, "", []))
+        leap <- runC base (["-O0", "-DJUMP", "-DCOUNT", "-DMEMSTATS", "-DWRITESTATS"] ++ share)
+        o1 <- if withO1 && not (optPerIterator o) then runC base (["-O1", "-DJUMP", "-DCOUNT"] ++ share) else none
+        rev <- if withRev then preprocess base (["-DCOUNT", "-DMEMSTATS", "-DWRITESTATS"] ++ share) else none
         removeFile (base ++ ".c")
-        pure (leap, rev)
+        pure (leap, o1, rev)
       let label = name ++ ctag
-          undo = maximum (0 : [ u | (Right (_, _, err), _) <- outs, u <- kv err "peak_undo_entries" ])
-          problem = case [ (vt, l, r) | ((vt, _), (l, r)) <- zip optVariants outs ] of
-            vs@((_, Right l0, Right r0) : rest) ->
-              case [ vt | (vt, l, r) <- rest, fmap norm l /= Right (norm l0) || fmap norm r /= Right (norm r0)
-                                          || fmap (\(_, _, e) -> kv e "peak_records") l /= Right (kv (third l0) "peak_records") ] of
+          undo = maximum (0 : [ u | (Right (_, _, err), _, _) <- outs, u <- kv err "peak_undo_entries" ])
+          problem = case [ (vt, l, o1, r) | ((vt, _), (l, o1, r)) <- zip optVariants outs ] of
+            vs@((_, Right l0, Right o0, Right r0) : rest) ->
+              case [ vt | (vt, l, o1, r) <- rest, fmap norm l /= Right (norm l0) || fmap norm o1 /= Right (norm o0) || r /= Right r0
+                                              || fmap (\(_, _, e) -> kv e "peak_records") l /= Right (kv (third l0) "peak_records")
+                                              || fmap (fusedOk vt) l /= Right True ] of
                 vt : _ -> Just (label ++ ": --opt=" ++ vt ++ " differs from the default\n          default "
-                                ++ show (norm l0) ++ "\n          " ++ vt ++ " " ++ show [ fmap norm l | (v, l, _) <- vs, v == vt ])
+                                ++ show (norm l0, norm o0) ++ "\n          " ++ vt ++ " "
+                                ++ show [ (fmap norm l, fmap norm o1, r == Right r0) | (v, l, o1, r) <- vs, v == vt ])
                 [] -> haskell label l0
-            vs -> Just (label ++ ": " ++ show [ e | (_, Left e, _) <- vs ] ++ show [ e | (_, _, Left e) <- vs ])
+            vs -> Just (label ++ ": " ++ show [ e | (_, Left e, _, _) <- vs ] ++ show [ e | (_, _, Left e, _) <- vs ]
+                        ++ show [ e | (_, _, _, Left e) <- vs ])
           haskell label' (ec, out, err) = case runJump cfg 2000000 net of
             Left "out of fuel" -> Nothing
             Left e -> if ec /= ExitSuccess then Nothing else Just (label' ++ ": Haskell stuck (" ++ e ++ ") but C printed " ++ out)
@@ -920,14 +966,24 @@ cCodeOpts ref = do
                                    ++ ", Haskell " ++ show (v, jsJumps js + 1, jsJourneys js, jsMaxRecords js))
       pure (maybe (Right ()) Left problem, undo)
     third (_, _, c) = c
+    -- with fuse, -DCOUNT also prints "fused jumps F  executed blocks B",
+    -- and F + B is the jump count; without it there is no such line
+    fusedOk vt (_, _, err) = case [ words l | l <- err, take 11 l == "fused jumps" ] of
+      [["fused", "jumps", f, "executed", "blocks", b]] -> "fuse" `isInfixOf` vt && take 1 (after err "jumps") == [read f + read b]
+      [] -> not ("fuse" `isInfixOf` vt)
+      _ -> False
     -- what must be equal: exit status, stdout, and stderr without the lines
     -- about the records' storage and without the peak RSS
     norm (ec, out, err) = (ec, out, [ unwords (filter (\w -> take 12 w /= "peak_rss_kb=") (words l))
-                                    | l <- err, take 9 l /= "jumpstats", take 10 l /= "jumpwrites" ])
+                                    | l <- err, take 9 l /= "jumpstats", take 10 l /= "jumpwrites", take 11 l /= "fused jumps" ])
     kv err key = [ read (drop 1 v) :: Int | w <- concatMap words err, let (key', v) = break (== '=') w, key' == key ]
     after err w = let xs = concatMap words err in [ read x :: Int | (a, x) <- zip xs (drop 1 xs), a == w ]
+    -- the C preprocessed (no line markers): compared as text
+    preprocess base flags = do
+      (ec, out, cerr) <- readProcessWithExitCode "cc" (["-E", "-P"] ++ flags ++ [base ++ ".c"]) ""
+      pure (if ec == ExitSuccess then Right (ExitSuccess, unwords (words out), [] :: [String]) else Left ("C preprocessing failed: " ++ take 2000 cerr))
     runC base flags = do
-      (ec, _, cerr) <- readProcessWithExitCode "cc" (["-O1"] ++ flags ++ ["-o", base, base ++ ".c"]) ""
+      (ec, _, cerr) <- readProcessWithExitCode "cc" (flags ++ ["-o", base, base ++ ".c"]) ""
       case ec of
         ExitSuccess -> do
           (ec', out, err) <- readProcessWithExitCode base [] ""
@@ -1020,18 +1076,19 @@ main = do
   printOnly <- lookupEnv "GOLDEN_PRINT"
   when (isJust printOnly) (printGolden >> exitSuccess)
   ref <- newIORef 0
-  paperTraces ref
-  examples ref
-  jumpExamples ref
-  goldenTests ref
-  paperNets ref
-  rejections ref
-  cMemStats ref
-  cWriteStats ref
-  cJump ref
-  cRandom ref
-  cCodeOpts ref
-  naiveTests ref
+  -- SPEC_SECTION=cCodeOpts (say) runs that one section and no QuickCheck
+  section <- lookupEnv "SPEC_SECTION"
+  let sections = [ ("paperTraces", paperTraces), ("examples", examples), ("jumpExamples", jumpExamples)
+                 , ("goldenTests", goldenTests), ("paperNets", paperNets), ("rejections", rejections)
+                 , ("cMemStats", cMemStats), ("cWriteStats", cWriteStats), ("cJump", cJump)
+                 , ("cRandom", cRandom), ("cCodeOpts", cCodeOpts), ("naiveTests", naiveTests) ]
+  case section of
+    Just name -> do
+      maybe (die ("SPEC_SECTION: no section " ++ name)) ($ ref) (lookup name sections)
+      fails <- readIORef ref
+      if fails == 0 then putStrLn "Section passed." else putStrLn (show fails ++ " failure(s).") >> exitFailure
+      exitSuccess
+    Nothing -> mapM_ (($ ref) . snd) sections
   putStrLn "QuickCheck"
   let args = stdArgs { maxSuccess = 1000, maxDiscardRatio = 20 }
   r0 <- quickCheckWithResult args prop_generatorWellTyped
