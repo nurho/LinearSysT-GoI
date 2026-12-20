@@ -50,10 +50,12 @@
 -- * @-DMEMSTATS@, @-DSTACKSPLIT@, @-DWRITESTATS@: see 'runtime'.
 module CGen.Runtime
   ( runtime
+  , Stacks (..)
+  , runtimeWith
   , mainC
   ) where
 
-import Data.List (intercalate)
+import Data.List (intercalate, isPrefixOf)
 
 -- | The run-time system: the four stacks of the token and the macros the
 -- node blocks use.
@@ -93,7 +95,11 @@ import Data.List (intercalate)
 -- the total bytes written (m bits rounded up to bytes, 8 bytes a word).
 -- Off, all the counting macros are empty and the code is unchanged.
 runtime :: Int -> String
-runtime ntags = intercalate "\n"
+runtime ntags = intercalate "\n" (runtimeLines ntags)
+
+-- | The lines of 'runtime'.
+runtimeLines :: Int -> [String]
+runtimeLines ntags =
   [ "#include <stdio.h>"
   , "#include <stdlib.h>"
   , ""
@@ -397,6 +403,196 @@ runtime ntags = intercalate "\n"
   , "}"
   , ""
   ]
+
+-- = Code-generation options for the leaping machine (@linsyst c --opt=…@)
+
+-- | How the leaping machine (@-DJUMP@) keeps m, i and s. The reversible
+-- machine (no @-DJUMP@) is the same in every variant.
+--
+-- * 'Persistent' (the default): linked cells in arenas, copy-on-write; a
+--   record holds a pointer to each stack ('runtime').
+-- * 'Heights' (@--opt=heights@): arrays, as in the reversible machine; a
+--   record holds their heights, and an undo log keeps every entry that is
+--   popped or changed below what a live record saw.
+-- * 'HeightsRegs' (@--opt=heights,regs@): the same, with the heights, the
+--   watermarks, the record and log counts, the top of d and the top entry
+--   of i in local variables of @run_once@ (see 'emitCWith' in "CGen").
+--
+-- Why the undo log gives exactly the stacks a question saw. Each stack has
+-- a watermark: below it, every entry is as all live records saw it. A
+-- push writes at the stack's height, which is never below the watermark,
+-- so it needs no care. A pop below the watermark, or a change in place to
+-- the top of i below it, first saves the entry in the log and lowers the
+-- watermark to it, so each entry is saved at most once per record. A
+-- question (ASK) saves the heights, the watermarks and the log's length in
+-- its record and raises the watermarks to the heights. Its answer
+-- (ANSWER) undoes the log back to that length, newest first, and restores
+-- the heights and watermarks. Entries an older record needs above the new
+-- record's heights were saved in the older record's part of the log when
+-- they were popped, so nesting is safe.
+data Stacks = Persistent | Heights | HeightsRegs
+  deriving (Eq, Show)
+
+-- | The run-time system for a variant. 'Persistent' is 'runtime' itself;
+-- the others replace only code inside @#ifdef JUMP@, so the reversible
+-- machine's C is the same.
+runtimeWith :: Stacks -> Int -> String
+runtimeWith Persistent ntags = runtime ntags
+runtimeWith v ntags = intercalate "\n" (foldl swap (runtimeLines ntags) (jumpChunks v))
+  where
+    -- replace the lines from the one starting with @from@ to the one
+    -- starting with @to@, and @extra@ more, by @new@
+    swap ls (from, to, extra, new) =
+      case ([ k | (k, l) <- zip [0 :: Int ..] ls, from `isPrefixOf` l ], [ k | (k, l) <- zip [0 ..] ls, to `isPrefixOf` l ]) of
+        ([a], [b]) | a <= b -> take a ls ++ new ++ drop (b + 1 + extra) ls
+        _ -> error ("CGen.Runtime.runtimeWith: no unique place for " ++ show from)
+
+-- | The @#ifdef JUMP@ chunks of 'runtimeLines' that a variant replaces.
+jumpChunks :: Stacks -> [(String, String, Int, [String])]
+jumpChunks v =
+  [ ("/* -DJUMP: m, i and s are persistent", "static long mp, ip;", 0, stacks)
+  , ("static long pk_rp; static long long pk_arena;", "static long pk_rp; static long long pk_arena;", 0,
+      [ "static long pk_rp, pk_ul;                       /* peak records, peak undo-log entries */" ])
+  , ("  fprintf(stderr, \"jumpstats ", "  fprintf(stderr, \"jumpstats ", 0,
+      [ "  fprintf(stderr, \"jumpstats peak_records=%ld record_bytes=%ld peak_undo_entries=%ld undo_entry_bytes=%ld\\n\", pk_rp, (long)sizeof(jrec), pk_ul, (long)sizeof(uent));" ])
+  , ("static inline void mem_sample(void) {   /* i is short", "  if (ab > pk_arena)", 1, sample)
+  , ("  fprintf(stderr, \"jumpwrites ", "  fprintf(stderr, \"jumpwrites ", 0,
+      [ "  fprintf(stderr, \"jumpwrites undo_write_bytes=%llu record_write_bytes=%llu\\n\", wa, wr);" ])
+  , ("static inline void *jalloc(", "#define AJ() ((void)0)", 1, common ++ ops)
+  , ("  mp = 0; ip = 0; dp = 0; rp = 0; mtop = 0;", "  stop = jalloc(AH,", 0, reset)
+  ]
+  where
+    regs = v == HeightsRegs
+    stacks =
+      [ "/* --opt=heights: the leaping machine keeps m, i and s in arrays, as the"
+      , "   reversible machine does, and a return record saves their heights. Each"
+      , "   stack has a watermark: below it, every entry is as all live records saw"
+      , "   it. Popping an entry below the watermark, or changing the top of i in"
+      , "   place below it, first saves the entry in the undo log and lowers the"
+      , "   watermark. A question saves the heights, the watermarks and the log's"
+      , "   length in its record and raises the watermarks to the heights; its"
+      , "   answer undoes the log back to that length and restores the rest, so m,"
+      , "   i and s are exactly as the question saw them. */"
+      , "#ifdef STACKSPLIT"
+      , "#error \"-DSTACKSPLIT is not supported with -DJUMP\""
+      , "#endif"
+      , "#ifndef RMAX"
+      , "#define RMAX (1L << 17)                                   /* as DMAX: one record per pending question */"
+      , "#endif"
+      , "#ifndef ULMAX"
+      , "#define ULMAX (1L << 22)                                  /* undo log entries: untouched pages are not resident */"
+      , "#endif"
+      , "typedef struct { long pos; long st; long long a, b; } uent; /* an undo entry; st: 0 = m, 1 = i, 2 + t = s[t] */"
+      , "typedef struct { void *resume; long mp, ip, lw_m, lw_i, ulp; long long ns, sw; long sp[NTAGS], lw_s[NTAGS]; } jrec;"
+      , "static uent ul[ULMAX];                                     /* the undo log */"
+      , "static jrec recs[RMAX];                                    /* the return records */"
+      ] ++
+      if regs then
+      [ "/* --opt=regs: the heights, the watermarks (lw_*), the numbers of records"
+      , "   and undo entries, the top of d (dtop) and the top entry of i (ita, itb)"
+      , "   are local variables of run_once (JLOCALS). The rest of d and i is in"
+      , "   memory, entry k at [k + 1]. */"
+      , "static unsigned char ms[MMAX];                                /* m: l/r stack  */"
+      , "static long long ia[IMAX + 1], ib[IMAX + 1];                  /* i below its top */"
+      , "static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX];            /* s: one stack per t node */"
+      , "static long long dsr[DMAX + 1];                               /* d below its top */"
+      , "#define JLOCALS long mp = 0, ip = 0, dp = 0, rp = 0, ulp = 0, lw_m = 0, lw_i = 0, sp[NTAGS] = {0}, lw_s[NTAGS] = {0}; long long dtop = 0, ita = 0, itb = 0"
+      ]
+      else
+      [ "static unsigned char ms[MMAX]; static long mp;               /* m: l/r stack  */"
+      , "static long long ia[IMAX], ib[IMAX]; static long ip;         /* i: counts / (c1,c2) */"
+      , "static long long sa[NTAGS][SMAX], sb[NTAGS][SMAX]; static long sp[NTAGS]; /* s: one stack per t node */"
+      , "static long ulp, rp;                                       /* undo entries, records */"
+      , "static long lw_m, lw_i, lw_s[NTAGS];                       /* the watermarks */"
+      ]
+    sample
+      | regs =
+      [ "#define IWORDSR(k) (ib[(k) + 1] == NOPAIR ? 1 : 2)"
+      , "/* a statement expression: the token is in run_once's locals */"
+      , "#define mem_sample() ({ long top_ = ip - 1, k_ = (pwok < top_ ? pwok : top_) - 1; if (k_ < 0) k_ = 0; for (; k_ < top_; k_++) pw[k_ + 1] = pw[k_] + IWORDSR(k_); pwok = top_ < 0 ? 0 : top_; long long iw_ = ip > 0 ? pw[top_] + (itb == NOPAIR ? 1 : 2) : 0, bits_ = mp + 64 * (iw_ + sw + dp); if (mp > pk_m) pk_m = mp; if (iw_ > pk_i) pk_i = iw_; if (sw > pk_s) pk_s = sw; if (dp > pk_d) pk_d = dp; if (bits_ > pk_bits) pk_bits = bits_; if (rp > pk_rp) pk_rp = rp; if (ulp > pk_ul) pk_ul = ulp; (void)0; })"
+      ]
+      | otherwise =
+      [ "#define IWORDS(k) (ib[k] == NOPAIR ? 1 : 2)"
+      , "static inline void mem_sample(void) {"
+      , "  long k = (pwok < ip ? pwok : ip) - 1;  /* entries below this are unchanged */"
+      , "  if (k < 0) k = 0;"
+      , "  for (; k < ip; k++) pw[k + 1] = pw[k] + IWORDS(k);"
+      , "  pwok = ip;"
+      , "  long long iw = pw[ip], bits = mp + 64 * (iw + sw + dp);"
+      , "  if (mp > pk_m) pk_m = mp;"
+      , "  if (iw > pk_i) pk_i = iw;"
+      , "  if (sw > pk_s) pk_s = sw;"
+      , "  if (dp > pk_d) pk_d = dp;"
+      , "  if (bits > pk_bits) pk_bits = bits;"
+      , "  if (rp > pk_rp) pk_rp = rp;"
+      , "  if (ulp > pk_ul) pk_ul = ulp;"
+      , "}"
+      ]
+    common =
+      [ "#ifndef SCAP"
+      , "#define SCAP() ((void)0)"
+      , "#endif"
+      , "#ifdef MEMSTATS"
+      , "#define JSW(n) (sw += (n))"
+      , "#define PWINV(k) do { if ((k) < pwok) pwok = (k); } while (0)  /* entry k of i was restored */"
+      , "#define JSAVE(r) ((r)->sw = sw)"
+      , "#define JRESTORE(r) (sw = (r)->sw)"
+      , "#else"
+      , "#define JSW(n) ((void)0)"
+      , "#define PWINV(k) ((void)0)"
+      , "#define JSAVE(r) ((void)0)"
+      , "#define JRESTORE(r) ((void)0)"
+      , "#endif"
+      , "#ifdef COUNT"
+      , "#define AJ() (ajumps++)"
+      , "#else"
+      , "#define AJ() ((void)0)"
+      , "#endif"
+      , "/* save an entry before it is popped or changed below its stack's watermark */"
+      , "#define ULOG(st_, pos_, a_, b_) do { if (ulp >= ULMAX) fail(\"undo log overflow: raise -DULMAX\"); uent *u_ = &ul[ulp++]; u_->st = (st_); u_->pos = (pos_); u_->a = (a_); u_->b = (b_); WA(sizeof(uent)); } while (0)"
+      , "#define MPUSH(x) do { if (mp >= MMAX) fail(\"m overflow: raise -DMMAX\"); ms[mp++] = (x); WM(1); HI(mp, maxm); } while (0)"
+      , "#define MPOP() ({ if (mp <= 0) fail(\"m underflow\"); long v_ = ms[--mp]; if (mp < lw_m) { ULOG(0, mp, v_, 0); lw_m = mp; } v_; })"
+      ]
+    ops
+      | regs =
+      [ "#define DTOP dtop"
+      , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); long long x_ = (x); dsr[dp] = dtop; dtop = x_; dp++; WDP(1); HI(dp, maxd); } while (0)"
+      , "#define DPOP() ({ long long v_ = dtop; dp--; dtop = dsr[dp]; v_; })"
+      , "#define ITA ita"
+      , "#define ITB itb"
+      , "#define IOWN() do { if (ip - 1 < lw_i) { ULOG(1, ip - 1, ita, itb); lw_i = ip - 1; } } while (0)"
+      , "#define IDROP() do { ip--; if (ip < lw_i) { ULOG(1, ip, ita, itb); lw_i = ip; } ita = ia[ip]; itb = ib[ip]; } while (0)"
+      , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); long long a_ = (a), b_ = (b); ia[ip] = ita; ib[ip] = itb; ita = a_; itb = b_; WIP(b_ == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)"
+      , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); long long a1_ = ita, b1_ = itb; IDROP(); sa[t][sp[t]] = a1_; sb[t][sp[t]] = b1_; JSW(b1_ == NOPAIR ? 1 : 2); WS(b1_ == NOPAIR ? 1 : 2); sp[t]++; SCAP(); } while (0)"
+      , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; if (sp[t] < lw_s[t]) { ULOG(2 + (t), sp[t], sa[t][sp[t]], sb[t][sp[t]]); lw_s[t] = sp[t]; } long long a2_ = sa[t][sp[t]], b2_ = sb[t][sp[t]]; JSW(b2_ == NOPAIR ? -1 : -2); IPUSH(a2_, b2_); } while (0)"
+      , "/* a question: push a return record; its answer resumes at label lbl */"
+      , "#define ASK(lbl) do { if (rp >= RMAX) fail(\"record overflow: raise -DRMAX\"); ia[ip] = ita; ib[ip] = itb; jrec *r_ = &recs[rp++]; r_->resume = &&lbl; r_->ns = 0; r_->mp = mp; r_->ip = ip; r_->lw_m = lw_m; r_->lw_i = lw_i; r_->ulp = ulp; JSAVE(r_); lw_m = mp; lw_i = ip; for (int t_ = 0; t_ < NTAGS; t_++) { r_->sp[t_] = sp[t_]; r_->lw_s[t_] = lw_s[t_]; lw_s[t_] = sp[t_]; } WR(sizeof(jrec)); HI(rp, maxr); } while (0)"
+      , "#define UNDO(mark) do { while (ulp > (mark)) { uent *u_ = &ul[--ulp]; if (u_->st == 0) ms[u_->pos] = (unsigned char)u_->a; else if (u_->st == 1) { ia[u_->pos + 1] = u_->a; ib[u_->pos + 1] = u_->b; PWINV(u_->pos); } else { sa[u_->st - 2][u_->pos] = u_->a; sb[u_->st - 2][u_->pos] = u_->b; } } } while (0)"
+      , "/* an answer: pop the record, undo the log back to it, restore the heights"
+      , "   and watermarks, add the S nodes the question passed (SHARE_SUCC) and jump */"
+      , "#define ANSWER() do { jrec *r_ = &recs[--rp]; UNDO(r_->ulp); mp = r_->mp; ip = r_->ip; ita = ia[ip]; itb = ib[ip]; lw_m = r_->lw_m; lw_i = r_->lw_i; for (int t_ = 0; t_ < NTAGS; t_++) { sp[t_] = r_->sp[t_]; lw_s[t_] = r_->lw_s[t_]; } DTOP += r_->ns; JRESTORE(r_); AJ(); TICK(); goto *r_->resume; } while (0)"
+      ]
+      | otherwise =
+      [ "#define DTOP (ds[dp-1])"
+      , "#define DPUSH(x) do { if (dp >= DMAX) fail(\"d overflow: raise -DDMAX\"); ds[dp++] = (x); WDP(1); HI(dp, maxd); } while (0)"
+      , "#define DPOP() (ds[--dp])"
+      , "#define ITA ia[ip-1]"
+      , "#define ITB ib[ip-1]"
+      , "#define IOWN() do { if (ip - 1 < lw_i) { ULOG(1, ip - 1, ia[ip-1], ib[ip-1]); lw_i = ip - 1; } } while (0)"
+      , "#define IDROP() do { ip--; if (ip < lw_i) { ULOG(1, ip, ia[ip], ib[ip]); lw_i = ip; } } while (0)"
+      , "#define IPUSH(a, b) do { if (ip >= IMAX) fail(\"i overflow: raise -DIMAX\"); ia[ip] = (a); ib[ip] = (b); WIP((b) == NOPAIR ? 1 : 2); ip++; HI(ip, maxi); } while (0)"
+      , "#define SPUSH(t) do { if (sp[t] >= SMAX) fail(\"s overflow: raise -DSMAX (per t node)\"); IDROP(); sa[t][sp[t]] = ia[ip]; sb[t][sp[t]] = ib[ip]; JSW(ib[ip] == NOPAIR ? 1 : 2); WS(ib[ip] == NOPAIR ? 1 : 2); sp[t]++; SCAP(); } while (0)"
+      , "#define SPOP(t) do { if (sp[t] <= 0) fail(\"s underflow\"); sp[t]--; if (sp[t] < lw_s[t]) { ULOG(2 + (t), sp[t], sa[t][sp[t]], sb[t][sp[t]]); lw_s[t] = sp[t]; } long long a_ = sa[t][sp[t]], b_ = sb[t][sp[t]]; JSW(b_ == NOPAIR ? -1 : -2); IPUSH(a_, b_); } while (0)"
+      , "/* a question: push a return record; its answer resumes at label lbl */"
+      , "#define ASK(lbl) do { if (rp >= RMAX) fail(\"record overflow: raise -DRMAX\"); jrec *r_ = &recs[rp++]; r_->resume = &&lbl; r_->ns = 0; r_->mp = mp; r_->ip = ip; r_->lw_m = lw_m; r_->lw_i = lw_i; r_->ulp = ulp; JSAVE(r_); lw_m = mp; lw_i = ip; for (int t_ = 0; t_ < NTAGS; t_++) { r_->sp[t_] = sp[t_]; r_->lw_s[t_] = lw_s[t_]; lw_s[t_] = sp[t_]; } WR(sizeof(jrec)); HI(rp, maxr); } while (0)"
+      , "#define UNDO(mark) do { while (ulp > (mark)) { uent *u_ = &ul[--ulp]; if (u_->st == 0) ms[u_->pos] = (unsigned char)u_->a; else if (u_->st == 1) { ia[u_->pos] = u_->a; ib[u_->pos] = u_->b; PWINV(u_->pos); } else { sa[u_->st - 2][u_->pos] = u_->a; sb[u_->st - 2][u_->pos] = u_->b; } } } while (0)"
+      , "/* an answer: pop the record, undo the log back to it, restore the heights"
+      , "   and watermarks, add the S nodes the question passed (SHARE_SUCC) and jump */"
+      , "#define ANSWER() do { jrec *r_ = &recs[--rp]; UNDO(r_->ulp); mp = r_->mp; ip = r_->ip; lw_m = r_->lw_m; lw_i = r_->lw_i; for (int t_ = 0; t_ < NTAGS; t_++) { sp[t_] = r_->sp[t_]; lw_s[t_] = r_->lw_s[t_]; } DTOP += r_->ns; JRESTORE(r_); AJ(); TICK(); goto *r_->resume; } while (0)"
+      ]
+    reset
+      | regs = [ "  /* the token is in run_once's local variables (JLOCALS) */" ]
+      | otherwise = [ "  mp = 0; ip = 0; dp = 0; rp = 0; ulp = 0; lw_m = 0; lw_i = 0; for (int t = 0; t < NTAGS; t++) { sp[t] = 0; lw_s[t] = 0; }" ]
 
 -- | @main@: run the program once (or @-DREPEAT@ times, or for STEADY
 -- seconds with @-DSTEADY@), print the result on stdout and the statistics
