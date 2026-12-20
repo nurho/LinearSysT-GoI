@@ -1,0 +1,311 @@
+# Performance of the generated C: where the instructions per jump go
+
+Phase D, step 1: a profile of the C that `linsyst c` generates today,
+before any performance option exists. It covers the leaping machine
+(`-DJUMP`) on ack 3 10 and ack 3 11, and both machines on church16. It
+breaks the instructions per jump into stack traffic, branches, checks, and
+the leaping machine's record and arena work. The measurements were taken
+on 20 December 2026 at commit 2a19e2a. Every run was short, at most a few
+seconds; the instruction traces used smaller programs.
+
+Words: a *jump* is any move of the token along an edge, which is one
+`goto` in the C. A *leap* is the leaping machine's shortcut from an answer
+to its question, and it counts as one jump.
+
+## Summary
+
+- **The leaping machine runs about 12 instructions per jump on Ackermann
+  (12.06 on ack 3 10 and on ack 3 11) and 14.7 on church16.** On the Mac
+  that is 1.8 to 2.0 cycles per jump on ack. The Pi figure for ack 3 12,
+  about 13, is consistent, since the Pi uses gcc and a Cortex-A76.
+- **The reversible machine runs 1.3 instructions per jump** on church16,
+  the same network and the same blocks. So the leaping machine's cost is
+  not in the node rules. It comes from how the leaping machine stores the
+  token: m, i and s are linked cells in arenas, so that a record can hold
+  a pointer to each.
+- **The leap itself is cheap.** One ask and its answer cost roughly 90 to
+  180 instructions, which comes to 0.002 per jump on ack (one leap per
+  46,000 jumps) and about 1 to 2 per jump on church16 (one leap per 100
+  jumps).
+- **The cost is in the persistent stacks.** Of ack's 12.06 instructions:
+  - 2.6 go to popping linked cells (`jmpop`) and 2.5 to allocating them
+    (`jalloc`).
+  - Giving popped cells back at once (`JFREE`) costs 3.4 (an ablation).
+    It cannot simply be dropped: without it church16's peak memory goes
+    from 1.7 MB to 474 MB.
+  - The overflow and underflow checks cost 2.8 (an ablation).
+  - Without both, ack runs 6.7 instructions per jump, and ack 3 11 takes
+    1.03 s instead of 1.33 s.
+- **There are no m bit operations.** m is one byte per entry in the
+  reversible machine and one 16-byte linked cell per entry in the leaping
+  machine. Its height is at most 5 in these programs.
+- **The persistent stacks are almost never needed.** In ack 3 10 and in
+  church16:
+  - The token never pops m below the height saved in the top record, and
+    pops i below it once in all of ack 3 10.
+  - Copy-on-write copies a cell only once per ask.
+  - `JFREE` gives back nearly every popped cell at once.
+
+  So a cheaper representation that gives the same results looks possible
+  (see "What this suggests").
+- **Pushes and pops of m are a quarter to a half of all jumps.** On ack, 4
+  of the 17 blocks in the hot cycle push on m and 4 pop. Half the pushes
+  (37% on church16) go straight to a multiplexer's principal port, where
+  the next block pops the entry again.
+  - In the reversible build, clang removes such pairs. It threads through
+    the gotos and keeps the stack tops in registers: only 0.08 of a `b`
+    instruction runs per jump, and only 0.13 loads and 0.13 stores.
+  - In the leaping build it does not. There, the stores per jump reach 2.8
+    and the address computations of globals 1.0.
+
+## Setup
+
+- **Machine:** Apple M3 Pro, macOS 27.3, Apple clang 21.0.0. Every run
+  is at `-O2`.
+- **Builds:** the same flags as `bench/lang`'s versions. goi-rev uses
+  `-DSHARE_SUCC`, and goi-jump uses `-DSHARE_SUCC -DJUMP`. The default
+  network is used (`--tpaper`, known base).
+- **Timed builds don't count.** They have no `-DCOUNT`, which adds about 4
+  instructions per jump (16.0 against 12.06 on ack 3 10). The jump counts
+  come from a separate `-DCOUNT` build.
+- **No reversible ack runs.** The reversible machine is not run on ack 3 N
+  at all, because it is far too slow: ack 3 3 already takes 227,640M
+  jumps (README, "Against the paper's table"). ack 3 12 and church17 and
+  above are for the Pi.
+
+## Totals
+
+Instructions retired and cycles come from `/usr/bin/time -l`. The empty
+program's count, about 11.4 million (the process start), is subtracted
+before dividing by the jumps. The times are single runs; RSS is the
+process's peak.
+
+| program | machine | jumps | leaps | instr/jump | cycles/jump | time | peak RSS |
+|---|---|---|---|---|---|---|---|
+| church16 | reversible | 112,215,438 | | 1.31 | 0.39 | 0.07 s | 1.6 MB |
+| church16 | leaping | 56,107,720 | 559,497 | 14.72 | 2.9 | 0.22 s | 1.7 MB |
+| ack 3 10 | leaping | 380,078,900 | 8,180 | 12.06 | 1.8 | 0.4–0.5 s | 2.2 MB |
+| ack 3 11 | leaping | 1,520,724,796 | 16,371 | 12.06 | 1.8–2.0 | 1.2–1.3 s | 2.8 MB |
+
+The leaping machine's jump count on ack 3 N grows by a factor of about 4
+per step of N. So ack 3 12 is about 6.1 billion jumps.
+
+## Where the jumps go
+
+A block-counting copy of the C (`bench/profile/blocks.py`) counts how
+often each (node, port) block runs. The counts sum exactly to the jumps.
+
+On ack 3 10 the run is almost entirely one fixed cycle of 17 blocks,
+each run about 22.35 million times:
+
+| blocks in the cycle | rules |
+|---|---|
+| 4 multiplexer side ports | l, r (push on m) |
+| 4 multiplexer principal ports | l*, r* (pop m) |
+| 3 counter c blocks | s ×2, and s* at the principal port |
+| 3 counter c′ blocks | s′* or z′* at the principal port ×2, z′ |
+| 2 t node blocks | t₀ and t₀*: move the top of i to s and back |
+| 1 S result side | §5 shared question: S counts itself in the top record |
+
+The other blocks (I, the numbers, z, s′) run about 8,000 times each.
+
+On church16 the mix is the same for both machines, even though the
+leaping machine makes half the jumps:
+
+| block kind | share of jumps |
+|---|---|
+| multiplexer side ports (push on m) | 28% |
+| multiplexer principal ports (pop m) | 28% |
+| t nodes | 13% |
+| known-base t nodes | 6% |
+| counters c, c′ | about 20% |
+| numbers, I and S | the rest |
+
+## The instruction mix per jump
+
+These figures come from single-stepping one whole run under lldb
+(`bench/profile/trace.py`). Each executed instruction is classified by
+opcode, and attributed to the inlined helper it came from with `atos`
+(`bench/profile/mix.py`). Stepping is slow, so the traced programs are
+small but have the same hot blocks:
+- ack 3 2, 5,076 jumps;
+- `two two two (λx.Sx) 0`, the church16 network with one `two` fewer
+  (3,328 leaping jumps, 6,654 reversible).
+
+Their totals match the large runs: 12.46 against 12.06, 14.75 against
+14.72, and 1.34 against 1.31.
+
+| per jump | ack 3 2, leaping | church, leaping | church, reversible |
+|---|---|---|---|
+| **all instructions** | **12.46** | **14.75** | **1.34** |
+| load | 2.05 | 2.46 | 0.13 |
+| store | 2.82 | 3.65 | 0.13 |
+| conditional branch (rule choices) | 1.44 | 1.46 | 0.15 |
+| compare (rule choices) | 1.27 | 1.29 | 0.03 |
+| check: compare and branch to a fail path | 0.93 | 1.18 | 0.17 |
+| goto (`b`) | 0.08 | 0.20 | 0.08 |
+| computed goto (`br`, the leap) | 0.01 | 0.01 | — |
+| address of a global (`adrp`) | 1.03 | 0.99 | 0.00 |
+| other ALU (add, mov, select, …) | 2.84 | 3.50 | 0.66 |
+| *of which, by inlined helper:* | | | |
+| `jmpop` (pop a linked m cell, with JFREE) | 2.57 | 3.33 | — |
+| `jalloc` (allocate an arena cell, with its check) | 2.53 | 3.09 | — |
+
+Notes:
+
+- **Gotos cost almost nothing.** Clang lays the blocks out so that most
+  gotos fall through or merge into a conditional branch. A "jump" is
+  rarely a branch instruction.
+- **The trace's check count is too low.** It counts 0.9 to 1.2 check
+  instructions per jump, but removing the checks saves 2.8 (below).
+  Without the checks, the compiler also stops computing the values they
+  compare, such as each arena's limit, and stops keeping them in
+  registers.
+- **Code can't be attributed to blocks.** Clang merges code across blocks
+  and leaves some without a line number. In the ack trace that is about
+  14% of the executed instructions. So the table goes by instruction kind
+  and helper, which are exact, not by block.
+
+## Ablations
+
+These are throwaway copies of the generated C with one cost removed
+(`bench/profile/ablate.sh`). Each copy gives the same result and the same
+jump and leap counts as the original. The ablations overlap, so their
+savings do not add up.
+
+| variant | ack 3 10 | ack 3 11 | ack 3 11 time | church16 | church16 peak RSS |
+|---|---|---|---|---|---|
+| as generated | 12.06 | 12.06 | 1.33 s | 14.72 | 1.7 MB |
+| no overflow or underflow checks | 9.30 | 9.30 | 1.10 s | 11.84 | 1.7 MB |
+| no `JFREE` (cells given back only at the answer) | 8.65 | 8.65 | 1.10 s | 14.78 | 474 MB |
+| neither | 6.66 | 6.66 | 1.03 s | 12.16 | 474 MB |
+
+The figures are instructions per jump.
+
+- **Checks:** 2.8 instructions per jump on ack, 23% of the total. The
+  checks are:
+  - the overflow tests on d, m and i;
+  - the arena limit in `jalloc`;
+  - the record limit in `ASK`;
+  - the underflow tests on m and s.
+- **`JFREE`:** 3.4 per jump on ack, 28% of the total. It costs a compare
+  with the arena's mark and its top on every pop. On church16 it costs
+  nothing extra, and it is what keeps memory small. With few records the
+  arenas are rarely cut back, so popped cells must be given back at once.
+
+## Events in the persistent stacks
+
+A counting copy (`bench/profile/events.py`):
+
+| | ack 3 10 | church16 |
+|---|---|---|
+| jumps | 380,078,900 | 56,107,720 |
+| asks = answers (leaps, plus the root) | 8,180 | 559,497 |
+| m cells allocated (per jump) | 89.4M (0.235) | 15.6M (0.279) |
+| i cells allocated | 22.4M | 5.7M |
+| s cells allocated | 22.4M | 3.6M |
+| cells given back at once by `JFREE` | 134.1M | 24.9M |
+| pops not given back (shared with a record) | 8,177 | 0 |
+| copy-on-write copies of i / of the s heads | 8,178 / 8,178 | 0 / 1 |
+| m pops below the top record's saved height | **0** | **0** |
+| i pops below the top record's saved height | 1 | 0 |
+
+Copy-on-write happens about once per ask. Between a question and its
+answer the token never popped m below the height it had when the question
+was asked, and popped i below it once in all of ack 3 10. That is only
+what these two programs do, not a property proved for every program.
+
+## The leap's records
+
+- **Size:** a record is 96 bytes on ack, which has 1 t node, and 152 bytes
+  on church16. It holds a pointer per stack and the top of every arena,
+  so it grows with the number of t nodes.
+- **Cost per leap:** from the traces, an ask and its answer cost
+  - about 19 instructions on the `ASK` line,
+  - about 21 on the `ANSWER()` line,
+  - and up to about 48 more of merged code, run at most twice per leap.
+
+  That totals roughly 90 instructions on ack. It is roughly 180 on the
+  small church program, whose loops over the arenas have 9 entries
+  instead of 4.
+- **Per jump:** that is negligible on ack (0.002) and about 1 to 2 on
+  church16.
+- **Memory at peak, ack 3 11** (`-DMEMSTATS`):
+  - 8,191 records, 786 KB;
+  - 459 KB of arena cells;
+  - d of 8,191 words, 64 KB.
+
+  The whole process peaks at 2.8 MB.
+
+## What this suggests for step 2
+
+These are ordered by the size of the cost they address. None of them is
+implemented yet.
+
+1. **Cheaper leap bookkeeping (`--opt=heights` or similar).** In these
+   programs the token keeps m and i intact below the height a question
+   saw until its answer comes. If so, m, i and s can be plain arrays as
+   in the reversible build, and a record can save heights instead of
+   pointers.
+   - The rare pop below a saved height, or an in-place change below it,
+     would have to save the overwritten entries, for example in an undo
+     log, to keep results identical.
+   - This would remove `jalloc`, `jmpop`, `JFREE` and copy-on-write: about
+     5 to 8 of the 12 instructions per jump.
+   - It would also let the compiler do what it does for the reversible
+     build.
+
+   This is the "cheaper leap bookkeeping" item, and the profile says it
+   is the big one. The undo log needs care: it must save every entry the
+   rare pop overwrites, in order, so that restoring gives exactly what
+   the record saw.
+2. **Stack tops in local variables (`--opt=regs`).** In the leaping build
+   the tops of m, i and s, the arena tops and the record pointer are
+   globals, written through `char *` arena pointers that may alias them.
+   So they are reloaded and stored around every block: 1.0 `adrp` and 2.8
+   stores per jump. Locals whose address is never taken would let them
+   live in registers. This partly overlaps with item 1.
+3. **Cheaper checks (`--opt=nocheck` or guard pages).** The checks cost 2.8
+   instructions per jump. Overflow could instead be caught by an unmapped
+   guard page after each array or arena; underflow cannot happen in a
+   checked program. To keep the default safe, this should stay opt-in,
+   or use guard pages so that an overflow still stops the program.
+4. **Superblocks (`--opt=fuse`).** A push whose next block is a
+   multiplexer's principal port is always popped again, with a known
+   direction: 12% of ack's jumps are such pairs. Fusing fixed sequences
+   removes the stack traffic and keeps the jump count, which can be
+   reported separately from the executed blocks. The reversible build
+   shows how much the compiler already gains when it can see through a
+   sequence.
+5. **Stack layout for locality.** Not a bottleneck on the Mac: the
+   working set is a few hundred KB and ack runs at about 6 instructions
+   per cycle. It may matter on the Pi's A76, which should be measured
+   there.
+
+## Reproducing
+
+Every tool is in `bench/profile/` and works on a scratch directory.
+Nothing there changes the compiler or the committed C.
+
+```sh
+W=$(bench/profile/gen.sh)                       # ack3_{2,3,10,11}.c, church16.c, ch4.c, empty.c
+bench/profile/totals.sh  $W empty church16 ack3_10 ack3_11
+bench/profile/ablate.sh  $W church16 ack3_10 ack3_11
+python3 bench/profile/events.py $W/ack3_10.c $W/ev.c && cc -O2 -DSHARE_SUCC -DJUMP -o $W/ev $W/ev.c && $W/ev
+python3 bench/profile/blocks.py $W/ack3_10.c $W/cnt.c && cc -O2 -DSHARE_SUCC -DJUMP -o $W/cnt $W/cnt.c && BLOCKS=$W/blocks $W/cnt
+# instruction traces (slow, about 300 steps a second: small programs only)
+cd $W && cc -O2 -g -DSHARE_SUCC -DJUMP -c -o t.o ack3_2.c && cc -g -o t t.o && dsymutil t
+TRACE_BIN=t TRACE_OUT=t.pcs xcrun lldb -b -o "command script import $OLDPWD/bench/profile/trace.py"
+python3 $OLDPWD/bench/profile/mix.py t ack3_2.c t.pcs 5076 --leaps 28
+```
+
+Caveats:
+
+- These are Mac figures from clang. The Pi's gcc and Cortex-A76 give
+  somewhat different counts, and a much lower number of instructions per
+  cycle.
+- `-DCOUNT` builds cost about 4 more instructions per jump, so they are
+  used only for the counts.
+- Instruments' CPU counters (`xctrace`) were not used. The traces are
+  exact for the small programs, and the totals check that those programs
+  are representative.

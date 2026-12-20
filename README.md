@@ -133,7 +133,8 @@ each copy is used linearly.
 leaping machine), `known-base-default.md` (the default network before and
 after December 2026), `methodology.md` (how `bench/lang` measures),
 `notes-phase1.md` (open questions), `codebase-review.md` (a map of the
-code and an assessment).
+code and an assessment), `performance.md` (where the generated C's
+instructions per jump go; the tools are in `bench/profile/`).
 
 ## How to read this codebase
 
@@ -185,6 +186,7 @@ Then the documents:
 - `docs/jump.md`: the leaping machine.
 - `docs/codebase-review.md`: a map of the code.
 - `bench/README.md` and `docs/methodology.md`: the measurements.
+- `docs/performance.md`: the instructions per jump of the generated C.
 
 ## Decisions where the paper is incomplete
 
